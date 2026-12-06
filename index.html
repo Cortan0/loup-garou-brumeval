@@ -104,8 +104,6 @@ label.tg input{flex:none;width:22px;height:22px;min-height:0}
 </head>
 <body>
 <div id="app"><div class="wrap"><h1>La nuit de Brumeval</h1><p class="mut">Chargement…</p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script>if(!window.Peer){const e=document.createElement('script');e.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(e)}</script>
 <script>
 {
 /* ====== Données de base ====== */
@@ -192,32 +190,69 @@ const MUSIC=(()=>{
 /* ====== Réseau : PeerJS (internet) ou BroadcastChannel (onglets, ?local) ====== */
 const PID=c=>'brumeval-v1-'+c;
 function mkConn(send,close){const h={data:[],close:[]};return{send,close,on:(e,f)=>h[e].push(f),_fire:(e,x)=>h[e].forEach(f=>f(x))}}
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const TOP=c=>'brumeval-v1/'+c;
+function loadLib(url,test){return new Promise(r=>{if(test())return r(true);const e=document.createElement('script');e.src=url;e.onload=()=>r(test());e.onerror=()=>r(false);document.head.appendChild(e)})}
+const libMqtt=()=>loadLib('https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',()=>!!window.mqtt).then(ok=>ok||loadLib('https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',()=>!!window.mqtt));
+const libPeer=()=>loadLib('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',()=>!!window.Peer).then(ok=>ok||loadLib('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',()=>!!window.Peer));
+const NETST={relay:0,direct:0};
 const NET={
+  /* L'hôte écoute sur deux chemins à la fois : le relais (MQTT, passe partout) et la connexion directe (PeerJS/WebRTC). */
   host(code,onConn,onReady,onErr){
     if(LOCAL){const bc=new BroadcastChannel(PID(code)),cs={};
       bc.onmessage=e=>{const m=e.data;if(m.to!=='host')return;
         if(m.k==='open'){const c=mkConn(d=>bc.postMessage({to:m.cid,k:'msg',d}),()=>bc.postMessage({to:m.cid,k:'close'}));cs[m.cid]=c;bc.postMessage({to:m.cid,k:'ok'});onConn(c)}
         else if(m.k==='msg'&&cs[m.cid])cs[m.cid]._fire('data',m.d);
         else if(m.k==='close'&&cs[m.cid]){cs[m.cid]._fire('close');delete cs[m.cid]}};
-      setTimeout(onReady,0);return}
-    if(!window.Peer)return onErr('lib');
-    const p=new Peer(PID(code));
-    p.on('open',onReady);p.on('error',e=>onErr(e.type));
-    p.on('connection',c=>{const w=mkConn(d=>{try{c.send(d)}catch(e){}},()=>c.close());c.on('open',()=>onConn(w));c.on('data',d=>w._fire('data',d));c.on('close',()=>w._fire('close'));c.on('error',()=>w._fire('close'))});
-    p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
+      NETST.relay=1;setTimeout(onReady,0);return}
+    let ready=false;const ok=()=>{if(!ready){ready=true;onReady()}else render()};
+    setTimeout(()=>{if(!ready)onErr('none')},12000);
+    libMqtt().then(has=>{if(!has)return;BROKERS.forEach(url=>{
+      const cs={};let cl;try{cl=mqtt.connect(url,{clientId:'bvh-'+rid(10),clean:true,connectTimeout:6000,reconnectPeriod:3000,keepalive:20})}catch(e){return}
+      const pub=(cid,o)=>cl.publish(TOP(code)+'/c/'+cid,JSON.stringify(o));
+      cl.on('connect',()=>cl.subscribe(TOP(code)+'/h',err=>{if(!err){NETST.relay++;ok()}}));
+      cl.on('offline',()=>{NETST.relay=Math.max(0,NETST.relay-1);render()});
+      cl.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch(e){return}if(!m||!m.cid)return;const cid=String(m.cid).slice(0,24);
+        if(m.k==='open'){if(cs[cid])cs[cid]._fire('close');const c=mkConn(d=>pub(cid,{k:'msg',d}),()=>pub(cid,{k:'close'}));cs[cid]=c;pub(cid,{k:'ok'});onConn(c)}
+        else if(m.k==='msg'&&cs[cid])cs[cid]._fire('data',m.d);
+        else if(m.k==='close'&&cs[cid]){cs[cid]._fire('close');delete cs[cid]}});
+    })});
+    libPeer().then(has=>{if(!has)return;
+      const p=new Peer(PID(code));
+      p.on('open',()=>{NETST.direct=1;ok()});
+      p.on('error',e=>{if(e.type==='unavailable-id'){if(!ready)onErr('unavailable-id');else NETST.direct=0}});
+      p.on('connection',c=>{const w=mkConn(d=>{try{c.send(d)}catch(e){}},()=>c.close());c.on('open',()=>onConn(w));c.on('data',d=>w._fire('data',d));c.on('close',()=>w._fire('close'));c.on('error',()=>w._fire('close'))});
+      p.on('disconnected',()=>{NETST.direct=0;try{p.reconnect()}catch(e){}});
+    });
   },
+  /* Le joueur essaie d'abord le relais (2 serveurs), puis la connexion directe. */
   join(code,onOpen,onData,onClose,onErr){
     if(LOCAL){const bc=new BroadcastChannel(PID(code)),cid=rid(8);let ok=false;
       bc.onmessage=e=>{const m=e.data;if(m.to!==cid)return;if(m.k==='ok'){ok=true;onOpen(d=>bc.postMessage({to:'host',k:'msg',cid,d}))}else if(m.k==='msg')onData(m.d);else if(m.k==='close'){bc.close();onClose()}};
       addEventListener('beforeunload',()=>bc.postMessage({to:'host',k:'close',cid}));
       bc.postMessage({to:'host',k:'open',cid});setTimeout(()=>{if(!ok){bc.close();onErr('peer-unavailable')}},2500);return}
-    if(!window.Peer)return onErr('lib');
-    const p=new Peer();
-    p.on('error',e=>onErr(e.type));
-    p.on('open',()=>{const c=p.connect(PID(code),{reliable:true});c.on('open',()=>onOpen(d=>{try{c.send(d)}catch(e){}}));c.on('data',onData);c.on('close',()=>{p.destroy();onClose()})});
+    const direct=()=>{S.status='Recherche de la partie '+code+' (connexion directe)…';render();
+      libPeer().then(has=>{if(!has)return onErr('lib');
+        const p=new Peer();let opened=false;
+        const to=setTimeout(()=>{if(!opened){p.destroy();onErr('peer-unavailable')}},9000);
+        p.on('error',e=>{clearTimeout(to);if(!opened)onErr(e.type)});
+        p.on('open',()=>{const c=p.connect(PID(code),{reliable:true});c.on('open',()=>{opened=true;clearTimeout(to);onOpen(d=>{try{c.send(d)}catch(e){}})});c.on('data',onData);c.on('close',()=>{p.destroy();if(opened)onClose()})});
+      })};
+    libMqtt().then(has=>{if(!has)return direct();let i=0;
+      const tryB=()=>{if(i>=BROKERS.length)return direct();const url=BROKERS[i++],cid=rid(12);let opened=false,dead=false,cl;
+        S.status='Recherche de la partie '+code+' (relais '+i+'/'+BROKERS.length+')…';render();
+        try{cl=mqtt.connect(url,{clientId:'bvc-'+cid,clean:true,connectTimeout:5000,reconnectPeriod:0,keepalive:15,will:{topic:TOP(code)+'/h',payload:JSON.stringify({cid,k:'close'}),qos:0,retain:false}})}catch(e){return tryB()}
+        const fail=()=>{if(dead)return;dead=true;clearTimeout(to);try{cl.end(true)}catch(e){}if(opened)onClose();else tryB()};
+        const to=setTimeout(()=>{if(!opened)fail()},9000);
+        const send=o=>cl.publish(TOP(code)+'/h',JSON.stringify(Object.assign({cid},o)));
+        cl.on('connect',()=>cl.subscribe(TOP(code)+'/c/'+cid,()=>send({k:'open'})));
+        cl.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch(e){return}
+          if(m.k==='ok'&&!opened){opened=true;clearTimeout(to);onOpen(d=>send({k:'msg',d}))}else if(m.k==='msg')onData(m.d);else if(m.k==='close')fail()});
+        cl.on('error',fail);cl.on('close',()=>{if(opened||dead)fail()});
+        addEventListener('beforeunload',()=>{try{send({k:'close'})}catch(e){}});
+      };tryB()});
   }
 };
-
 
 /* ====== HÔTE : détient toute la partie et n'envoie à chacun que ce qu'il a le droit de voir ====== */
 let H=null;const conns={};let botT=null;
@@ -254,7 +289,7 @@ function hostOpen(code,resume){
   },()=>{S.status='';push()},e=>{
     if(e==='unavailable-id'){if(resume){S.status='Reconnexion de la partie…';render();setTimeout(()=>hostOpen(code,true),3000)}else{H.code=rid(4).toUpperCase();hostOpen(H.code)}}
     else if(e==='lib'){S.status='Impossible de charger le module réseau. Vérifie ta connexion internet.';render()}
-    else if(e!=='peer-unavailable'){S.status='Problème réseau ('+e+'). Nouvelle tentative…';render()}
+    else if(e==='none'){S.status='Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.';render()}
   });
 }
 const OPTS=()=>({timer:180,showRole:true,cap:false,secret:false,nofirst:false,cheat:false});
@@ -537,7 +572,7 @@ function vLobby(){
   const roles=SPEC.map(r=>`<div class="ctr">${ic(r)}<span>${R[r].n}</span>${v.host?`<button data-a="dec" data-v="${r}">−</button>`:'<span></span>'}<b>${comp[r]||0}</b>${v.host?`<button data-a="inc" data-v="${r}">+</button>`:'<span></span>'}</div>`).join('')+`<div class="ctr">${ic('villageois')}<span>Villageois</span><span></span><b>${Math.max(vil,0)}</b><span></span></div>`;
   const o=v.opts,ck=(id,l,on)=>`<label class="tg"><input type="checkbox" id="o-${id}" ${on?'checked':''} ${v.host?'':'disabled'}> ${l}</label>`;
   return top(v.test?'Partie d’essai':'Salle d’attente',v.test?'Toi contre des robots. Ils jouent au hasard.':`Code de la partie : ${esc(v.code)}`)+`<div class="wrap"><div class="grid2">
-  <section class="card">${v.test?'':`<div class="code">${esc(v.code)}</div><p class="note center">Les autres ouvrent cette page, choisissent « Rejoindre » et tapent ce code.</p>`}<h3>Joueurs (${n})</h3>${pl}${v.host?`<button data-a="addbot">Ajouter un robot</button>${v.test?'':'<p class="note">Il vous manque du monde ? Les robots complètent la table et jouent leur rôle au hasard.</p>'}`:''}</section>
+  <section class="card">${v.test?'':`<div class="code">${esc(v.code)}</div><p class="note center">Les autres ouvrent cette page, choisissent « Rejoindre » et tapent ce code.</p>${v.host?`<p class="note center">Connexion : relais ${NETST.relay?'✓':'en cours…'} · directe ${NETST.direct?'✓':'en cours…'}</p>`:''}`}<h3>Joueurs (${n})</h3>${pl}${v.host?`<button data-a="addbot">Ajouter un robot</button>${v.test?'':'<p class="note">Il vous manque du monde ? Les robots complètent la table et jouent leur rôle au hasard.</p>'}`:''}</section>
   <section class="card"><div class="row sp"><h3>Rôles</h3>${v.host?'<button class="ghost" data-a="sugg">Composition conseillée</button>':''}</div>${roles}
    ${tip(n)?`<p class="note">Conseil pour ${n} joueurs : ${tip(n)}</p>`:''}
    <h3 style="margin-top:16px">Règles</h3>
