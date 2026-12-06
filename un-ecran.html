@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La nuit de Brumeval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un conteur de veillée, sombre mais complice, phrases courtes.
+   IDEA: une carte de rôle et un tableau de village sous la lune, comme un livre d'images nocturne.
+   PICTURE: le village de Brumeval la nuit (lune, toits, sapins, deux yeux rouges), qui passe à l'aube le jour.
+   COLOUR and TYPE: aubergine profond, os pâle, rouge sang en accent, lune dorée ; Grenze Gotisch + Nunito Sans.
+   LAYOUT: une colonne centrale qui tient sur PC comme sur téléphone, l'accueil en deux colonnes sur grand écran. */
+:root{color-scheme:dark;--bg:#140d1c;--s1:#20162b;--s2:#2c2039;--ink:#f1e9dc;--mut:#b3a6c0;--red:#e0324b;--moon:#f4e2b0;--line:#3b2d4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px;font-weight:500}
+p{margin:.4em 0}
+.scene{display:block;width:100%;height:clamp(180px,34vh,340px)}
+.scene.sm{height:clamp(90px,15vh,140px)}
+.top{position:relative}
+.top .ttl{padding:4px max(5vw,16px) 0;max-width:1000px;margin:auto}
+.top .ttl p{color:var(--mut);font-size:17px}
+.menu{position:absolute;top:12px;right:max(3vw,12px)}
+.wrap{max-width:1000px;margin:auto;padding:20px max(5vw,16px) 64px}
+.col{max-width:620px;margin:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-bottom:10px}
+.mut{color:var(--mut)}
+.err{color:#ff8a9b;font-weight:600;min-height:1.5em}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--s2)}
+button:hover{border-color:var(--mut)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn{background:var(--red);border-color:var(--red);font-weight:800;color:#fff;font-size:17px;min-height:52px;padding:0 26px}
+.btn:hover{border-color:#fff}
+.ghost{background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px}
+input{flex:1}
+ol.pl{list-style:none;padding:0;margin:0 0 12px;counter-reset:n}
+ol.pl li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);counter-increment:n}
+ol.pl li::before{content:counter(n);width:1.6em;color:var(--mut);text-align:right}
+ol.pl li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.pl button{min-height:36px;padding:0 10px}
+.ctr{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ctr b{width:2ch;text-align:center;font-size:18px}
+.ctr button{width:44px;padding:0}
+.ic{width:30px;height:30px;flex:none}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wolf{color:var(--red)}.vil{color:var(--moon)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.picks button{min-height:56px;font-weight:600;text-align:left;display:flex;align-items:center;gap:8px}
+.picks button.on{border:2px solid var(--red);background:#3a1726}
+.picks small{color:var(--mut);font-weight:400;margin-left:auto}
+.center{text-align:center}
+.hand{padding:40px 20px}
+.hand .who{font-family:"Grenze Gotisch",serif;font-size:clamp(44px,8vw,72px);color:var(--moon);line-height:1;margin:14px 0 24px}
+.role{border-radius:20px;padding:28px;text-align:center;background:radial-gradient(circle at 50% 0,#3a2a4c,var(--s1) 70%);border:1px solid var(--line);animation:up .4s ease-out}
+.role .ic{width:84px;height:84px;margin:0 auto 10px}
+.role h2{font-size:clamp(38px,6vw,52px)}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;font-size:14px;font-weight:700;margin:8px 0;background:var(--s2)}
+.tag.wolf{background:#4a1522;color:#ffc2cc}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.role{animation:none}}
+.clock{font-family:"Grenze Gotisch",serif;font-size:clamp(64px,12vw,110px);line-height:1;color:var(--moon);font-variant-numeric:tabular-nums}
+.dead li{margin:6px 0}
+ul.clean{list-style:none;padding:0;margin:8px 0}
+ul.clean li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.clean li.out span.n{text-decoration:line-through;color:var(--mut)}
+.log{font-size:15px;color:var(--mut);padding-left:1.2em}
+.ov{position:fixed;inset:0;background:#0b0710e6;display:grid;place-items:center;padding:20px;z-index:9}
+.ov .card{max-width:420px;width:100%}
+.stack{display:grid;gap:10px;margin-top:14px}
+label.tg{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+label.tg input{flex:none;width:22px;height:22px;min-height:0}
+.note{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><h1>La nuit de Brumeval</h1><p class="mut">Chargement…</p></div></div>
+<script>
+{
+const R={
+  loup:{n:'Loup-garou',w:1,d:"Chaque nuit, avec les autres loups, choisis une victime. Le jour, fais-toi passer pour un simple villageois.",i:'<path d="M4 3l4 5h8l4-5v9l-3 5-5 4-5-4-3-5z"/><path d="M9 12l1.5 1M15 12l-1.5 1M10 17h4"/>'},
+  villageois:{n:'Villageois',d:"Aucun pouvoir, sauf ta voix au vote. Observe, accuse, démasque les loups.",i:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>'},
+  voyante:{n:'Voyante',d:"Chaque nuit, découvre le rôle secret d'un joueur de ton choix.",i:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
+  sorciere:{n:'Sorcière',d:"Tu as une potion de vie pour sauver la victime des loups et une potion de mort pour éliminer quelqu'un. Une seule fois chacune.",i:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/>'},
+  garde:{n:'Garde',d:"Chaque nuit, protège un joueur (toi compris) de l'attaque des loups. Jamais le même deux nuits de suite.",i:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'},
+  chasseur:{n:'Chasseur',d:"Si tu meurs, de nuit comme de jour, tu emportes aussitôt un joueur de ton choix.",i:'<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.5"/>'}
+};
+const SPEC=['loup','voyante','sorciere','garde','chasseur'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(r,cls)=>`<span class="ic ${cls||(R[r].w?'wolf':'vil')}"><svg viewBox="0 0 24 24">${R[r].i}</svg></span>`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const sv=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function suggest(n){return{loup:n<7?1:n<12?2:3,voyante:1,sorciere:n>=6?1:0,garde:n<=5||n>=8?1:0,chasseur:n>=7?1:0}}
+function tip(n){return n<=5?'Petit groupe : un seul loup face à la Voyante et au Garde, pour que le village ait sa chance. Au vote, chaque erreur coûte cher !':n<=6?'Un loup, une Voyante et une Sorcière : parties courtes et tendues.':n<=11?'Deux loups : la meute peut se coordonner la nuit.':'Grand groupe : trois loups.'}
+const st=ld('lg-setup')||{};
+let names=st.names||['Alice','Bruno','Chloé','David'];
+let comp=st.comp||suggest(names.length);
+let opts=Object.assign({timer:180,voice:false,showRole:true},st.opts||{});
+let G=ld('lg-game');
+let V=G?resetV():{};
+function resetV(){return G&&G.phase==='day'?{t:opts.timer}:{hand:true}}
+const saveSetup=()=>sv('lg-setup',{names,comp,opts});
+const same=(a,b)=>SPEC.every(r=>(a[r]||0)===(b[r]||0));
+function follow(old){if(same(comp,suggest(old)))comp=suggest(names.length)}
+function say(t){if(!opts.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+function scene(day,sm){
+  let stars='';for(let i=0;i<90;i++){const x=(i*389+i*i*13)%1000,y=(i*i*7+i*31)%125,r=i%6?.7:1.4;stars+=`<circle cx="${x}" cy="${y}" r="${r}"/>`}
+  const pine=(x,h)=>`<path d="M${x} ${200-h}l${h*.28} ${h*.55}h-${h*.12}l${h*.2} ${h*.45}h-${h*.72}l${h*.2}-${h*.45}h-${h*.12}z"/>`;
+  const house=(x,w,h,lit)=>`<path d="M${x} 200v-${h}l${w/2}-${w*.45}l${w/2} ${w*.45}v${h}z"/>${lit?`<rect x="${x+w*.35}" y="${200-h*.62}" width="${w*.3}" height="${h*.28}" rx="1" fill="${day?'#7a4440':'#f4c76b'}"/>`:''}`;
+  const id=sm?1:0,mx=day?500:640,my=day?(sm?175:150):(sm?120:70),mr=day?36:(sm?22:30);
+  const pines=[[20,70],[60,50],[110,64],[160,44],[215,58],[700,46],[745,72],[790,54],[840,66],[885,48],[930,70],[975,56]];
+  return `<svg class="scene${sm?' sm':''}" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1">${day?'<stop offset="0" stop-color="#3b2650"/><stop offset=".65" stop-color="#b8566a"/><stop offset="1" stop-color="#f2a35e"/>':'<stop offset="0" stop-color="#0c0714"/><stop offset="1" stop-color="#2e1d42"/>'}</linearGradient>
+  <radialGradient id="glow${id}"><stop offset="0" stop-color="${day?'#ffd38a':'#f4e2b0'}" stop-opacity=".5"/><stop offset="1" stop-color="${day?'#ffd38a':'#f4e2b0'}" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1000" height="220" fill="url(#sky${id})"/>
+  ${day?'':`<g fill="#f1e9dc" opacity=".7">${stars}</g>`}
+  <circle cx="${mx}" cy="${my}" r="${mr*2.4}" fill="url(#glow${id})"/>
+  <circle cx="${mx}" cy="${my}" r="${mr}" fill="${day?'#ffcf7a':'#f4e2b0'}"/>
+  ${day?'':`<circle cx="${mx-9}" cy="${my-6}" r="${mr/6}" fill="#e3cf98"/><circle cx="${mx+8}" cy="${my+9}" r="${mr/8}" fill="#e3cf98"/>`}
+  <path d="M0 165q120-45 260-12t240-14 250 8 250-6v79H0z" fill="${day?'#5a2f4a':'#1d1229'}"/>
+  <g fill="${day?'#3a1f36':'#120b1a'}">${pines.map(([x,h])=>pine(x,h)).join('')}</g>
+  <g fill="${day?'#2b1a2a':'#0d0812'}">${house(350,34,30,1)}${house(392,26,24,0)}${house(424,40,38,1)}<path d="M474 200v-62l5-9 5 9v62z"/>${house(492,28,26,1)}${house(528,32,30,0)}${house(568,38,34,1)}${house(614,26,22,1)}</g>
+  ${day?'':'<g fill="#e0324b"><ellipse cx="174" cy="188" rx="2.6" ry="1.6"/><ellipse cx="184" cy="188" rx="2.6" ry="1.6"/></g>'}
+  <rect y="198" width="1000" height="22" fill="#140d1c"/></svg>`;
+}
+
+function top(day,title,sub,sm=true){
+  return `<div class="top">${scene(day,sm)}<div class="ttl">${title?`<h${sm?2:1}>${title}</h${sm?2:1}>`:''}${sub?`<p>${sub}</p>`:''}</div>${G&&G.phase!=='end'?'<button class="menu ghost" data-a="menu">Menu</button>':''}</div>`;
+}
+const P=i=>G.p[i];
+const alive=()=>G.p.map((p,i)=>i).filter(i=>P(i).alive);
+function picks(list,dis=[],sel=V.sel){return `<div class="picks">${list.map(i=>`<button data-a="sel" data-v="${i}" class="${sel===i?'on':''}" ${dis.includes(i)?'disabled':''}>${esc(P(i).n)}</button>`).join('')}</div>`}
+function handoff(sub){const p=P(G.i);return `<div class="card center hand"><p class="mut">${sub}</p><p>Laisse l'écran à</p><div class="who">${esc(p.n)}</div><p class="note">Les autres, détournez le regard.</p><p><button class="btn" data-a="see">C'est moi, ${esc(p.n)}</button></p></div>`}
+
+/* ---------- Écrans ---------- */
+function vSetup(){
+  const n=names.length,sum=SPEC.reduce((a,r)=>a+(comp[r]||0),0),vil=n-sum;
+  let err='';
+  if(n<4)err='Il faut au moins 4 joueurs.';
+  else if(comp.loup<1)err='Il faut au moins un loup.';
+  else if(comp.loup*2>=n)err='Trop de loups pour ce nombre de joueurs.';
+  else if(vil<0)err='Plus de rôles que de joueurs : retire un rôle ou ajoute un joueur.';
+  const saved=ld('lg-game');
+  return top(false,'La nuit de Brumeval','Loup-garou entre amis, sur un seul écran. L’appli fait le meneur.',false)+`<div class="wrap">
+  <div class="grid2">
+   <section class="card"><h3>Joueurs (${n})</h3><p class="note">Dans l'ordre où vous êtes assis : l'écran passera dans cet ordre.</p>
+    <ol class="pl">${names.map((m,i)=>`<li><span>${esc(m)}</span><button class="ghost" data-a="up" data-v="${i}" aria-label="Monter" ${i?'':'disabled'}>↑</button><button class="ghost" data-a="rm" data-v="${i}" aria-label="Retirer">✕</button></li>`).join('')}</ol>
+    <form class="row" id="addf"><input id="nm" maxlength="18" placeholder="Prénom" autocomplete="off"><button type="submit">Ajouter</button></form>
+    <p class="err">${esc(V.err||'')}</p>
+   </section>
+   <section class="card"><div class="row sp"><h3>Rôles</h3><button class="ghost" data-a="sugg">Composition conseillée</button></div>
+    ${SPEC.map(r=>`<div class="ctr">${ic(r)}<span>${R[r].n}</span><button data-a="dec" data-v="${r}" aria-label="Moins">−</button><b>${comp[r]||0}</b><button data-a="inc" data-v="${r}" aria-label="Plus">+</button></div>`).join('')}
+    <div class="ctr">${ic('villageois')}<span>Villageois</span><span></span><b>${Math.max(vil,0)}</b><span></span></div>
+    ${n>=4?`<p class="note">Conseil pour ${n} joueurs : ${tip(n)}</p>`:''}
+    <h3 style="margin-top:18px">Options</h3>
+    <div class="row"><label for="tm">Débat du jour</label><select id="tm">${[60,120,180,240,300,420].map(s=>`<option value="${s}" ${opts.timer===s?'selected':''}>${s/60} min</option>`).join('')}</select></div>
+    <label class="tg"><input type="checkbox" id="o-showRole" ${opts.showRole?'checked':''}> Révéler le rôle des morts</label>
+    <label class="tg"><input type="checkbox" id="o-voice" ${opts.voice?'checked':''}> Voix du conteur (synthèse vocale)</label>
+   </section>
+  </div>
+  <div class="center" style="margin-top:24px"><p class="err">${err}</p>
+   <button class="btn" data-a="start" ${err?'disabled':''}>Distribuer les rôles</button>
+   ${saved&&saved.phase!=='end'?'<p><button class="ghost" data-a="resume">Reprendre la partie en cours</button></p>':''}
+  </div>
+  <section class="card" style="margin-top:28px"><h3>Comment ça marche</h3>
+   <p>1. Chacun vient à l'écran à son tour pour découvrir son rôle en secret.</p>
+   <p>2. La nuit, l'écran repasse par tout le monde. Ceux qui ont un pouvoir l'utilisent, les autres désignent un suspect pour faire illusion : ainsi personne ne devine qui fait quoi.</p>
+   <p>3. Le jour, l'appli annonce les morts, lance le chrono du débat, puis vous votez ensemble à voix haute et indiquez qui est éliminé.</p>
+   <p>4. Le village gagne quand tous les loups sont morts. Les loups gagnent quand ils sont aussi nombreux que les autres.</p>
+  </section></div>`;
+}
+
+function vReveal(){
+  const p=P(G.i);
+  if(V.hand)return top(false,'Découverte des rôles',`Joueur ${G.i+1} sur ${G.p.length}`)+`<div class="wrap col">${handoff('Rôle secret')}</div>`;
+  const mates=R[p.r].w?G.p.filter((q,j)=>q.r==='loup'&&j!==G.i).map(q=>esc(q.n)):[];
+  return top(false,'Découverte des rôles',`Joueur ${G.i+1} sur ${G.p.length}`)+`<div class="wrap col"><div class="role">${ic(p.r)}<p class="mut">${esc(p.n)}, tu es…</p><h2>${R[p.r].n}</h2>
+  <span class="tag ${R[p.r].w?'wolf':''}">${R[p.r].w?'Camp des loups':'Camp du village'}</span><p>${R[p.r].d}</p>
+  ${R[p.r].w?`<p><b>${mates.length?'Ta meute : '+mates.join(', '):'Tu chasses seul.'}</b></p>`:''}
+  <p style="margin-top:18px"><button class="btn" data-a="next">Cacher et passer</button></p></div></div>`;
+}
+
+function vNightIntro(){
+  return top(false,`Nuit ${G.night+1}`,'Le village s’endort.')+`<div class="wrap col"><div class="card center">
+  <p>L'écran va passer par chaque joueur vivant, dans l'ordre. Chacun joue son tour sans que les autres regardent.</p>
+  ${hasWitch()?'<p>Il y a <b>deux tours de table</b> chaque nuit : le second permet à la Sorcière d’agir après les loups.</p>':''}
+  <p class="note">Ceux sans pouvoir désignent un suspect : ça ne compte pas, mais ça brouille les pistes.</p>
+  <p><button class="btn" data-a="night">Commencer la nuit</button></p></div></div>`;
+}
+const hasWitch=()=>G.p.some(p=>p.r==='sorciere');
+
+function vNight(){
+  const p=P(G.i),passes=hasWitch()?2:1;
+  const head=top(false,`Nuit ${G.night}`,`Tour de table ${G.pass} sur ${passes}`);
+  if(V.hand)return head+`<div class="wrap col">${handoff('Tour de nuit')}</div>`;
+  const others=alive().filter(i=>i!==G.i);
+  let body='',can=V.sel!=null,lbl='Valider';
+  if(G.pass===1&&p.r==='loup'){
+    const wolves=alive().filter(i=>P(i).r==='loup'&&i!==G.i);
+    body=`<h3 class="wolf">Loup-garou : choisis la victime</h3>${wolves.length?`<ul class="clean">${wolves.map(i=>`<li>${ic('loup')}<span>${esc(P(i).n)}</span><span class="mut">${G.act.votes[i]!=null?'vise '+esc(P(G.act.votes[i]).n):'n’a pas encore voté'}</span></li>`).join('')}</ul>`:'<p class="mut">Tu chasses seul cette nuit.</p>'}
+    ${picks(alive().filter(i=>P(i).r!=='loup'))}<p class="note">En cas d'égalité entre loups, le sort tranche.</p>`;
+  }else if(G.pass===1&&p.r==='voyante'){
+    if(V.res!=null){const q=P(V.res);body=`<h3>Voyante</h3><div class="role">${ic(q.r)}<p class="mut">${esc(q.n)} est…</p><h2>${R[q.r].n}</h2></div>`;can=true;lbl='J’ai vu, passer'}
+    else body=`<h3>Voyante : qui veux-tu sonder ?</h3>${picks(others)}`;
+  }else if(G.pass===1&&p.r==='garde'){
+    body=`<h3>Garde : qui protèges-tu cette nuit ?</h3>${picks(alive(),G.lastGuard!=null?[G.lastGuard]:[])}${G.lastGuard!=null&&P(G.lastGuard).alive?`<p class="note">Tu as protégé ${esc(P(G.lastGuard).n)} la nuit dernière.</p>`:''}`;
+  }else if(G.pass===2&&p.r==='sorciere'){
+    const v=G.act.victim;
+    body=`<h3>Sorcière</h3><p>${v!=null?`Les loups ont attaqué <b>${esc(P(v).n)}</b>.`:'Les loups n’ont attaqué personne.'}</p>
+    ${v!=null&&G.pot.heal?`<p><button data-a="heal" class="${V.heal?'btn':''}">${V.heal?'✓ Potion de vie utilisée sur '+esc(P(v).n):'Utiliser la potion de vie'}</button></p>`:`<p class="note">${G.pot.heal?'':'Potion de vie déjà utilisée.'}</p>`}
+    ${G.pot.kill?`<p>Potion de mort : touche un joueur pour l'empoisonner (ou personne).</p>${picks(others)}`:'<p class="note">Potion de mort déjà utilisée.</p>'}`;
+    can=true;lbl=V.sel!=null?'Empoisonner '+esc(P(V.sel).n)+' et finir':'Finir mon tour';
+  }else if(G.pass===2){
+    body=`<h3>Rien pour toi cette fois</h3><p>Compte lentement jusqu'à cinq, puis continue.</p>`;can=true;lbl='Continuer';
+  }else{
+    body=`<h3>${R[p.r].n} : rien à faire la nuit</h3><p>Pour brouiller les pistes, touche le joueur que tu soupçonnes le plus.</p>${picks(others)}`;
+  }
+  return head+`<div class="wrap col"><div class="card">${body}<p style="margin-top:16px"><button class="btn" data-a="nok" ${can?'':'disabled'}>${lbl}</button></p></div></div>`;
+}
+
+function deadList(d){return d.length?`<ul class="clean">${d.map(i=>`<li>${opts.showRole?ic(P(i).r):''}<span><b>${esc(P(i).n)}</b>${opts.showRole?' · '+R[P(i).r].n:''}</span></li>`).join('')}</ul>`:''}
+function vDawn(){
+  const d=G.dead;
+  return top(true,`Jour ${G.night}`,'Le village se réveille.')+`<div class="wrap col"><div class="card center">
+  ${d.length?`<h3>Cette nuit, ${d.length>1?'on a perdu':'on a perdu'} :</h3>${deadList(d)}`:'<h3>Miracle : personne n’est mort cette nuit.</h3>'}
+  <p><button class="btn" data-a="cont" data-v="day">Ouvrir le débat</button></p></div></div>`;
+}
+function vHunter(){
+  const h=G.hunt[0];
+  if(V.done!=null)return top(G.then==='night'||G.then==='day'?true:false,'Le Chasseur a tiré')+`<div class="wrap col"><div class="card center"><p>${esc(P(h).n)} emporte avec lui :</p>${deadList([V.done])}<p><button class="btn" data-a="hdone">Continuer</button></p></div></div>`;
+  return top(true,'Le dernier tir du Chasseur')+`<div class="wrap col"><div class="card"><p><b>${esc(P(h).n)}</b> était Chasseur. Avant de mourir, il désigne un joueur à emporter.</p>${picks(alive())}
+  <p><button class="btn" data-a="shoot" ${V.sel!=null?'':'disabled'}>Tirer</button></p></div></div>`;
+}
+function vDay(){
+  const a=alive();
+  if(!V.vote)return top(true,`Jour ${G.night} : le débat`,`${a.length} survivants`)+`<div class="wrap col"><div class="card center">
+   <div class="clock" id="clock">${fmt(V.t)}</div>
+   <div class="row" style="justify-content:center;margin:14px 0"><button data-a="clk">${V.run?'Pause':V.t===opts.timer?'Lancer le chrono':'Reprendre'}</button><button data-a="add30">+30 s</button></div>
+   <p class="mut">Discutez, accusez, défendez-vous. Puis votez à main levée.</p>
+   <p><button class="btn" data-a="tovote">Passer au vote</button></p></div>
+   <div class="card" style="margin-top:16px"><h3>Encore en vie</h3><p>${a.map(i=>esc(P(i).n)).join(', ')}</p></div></div>`;
+  return top(true,`Jour ${G.night} : le vote`,'Qui le village élimine-t-il ?')+`<div class="wrap col"><div class="card">
+   <p>Votez à voix haute, puis touchez le joueur qui a reçu le plus de voix.</p>${picks(a)}
+   <div class="row"><button class="btn" data-a="exec" ${V.sel!=null?'':'disabled'}>${V.sel!=null?'Éliminer '+esc(P(V.sel).n):'Éliminer'}</button><button data-a="nobody">Égalité : personne</button><button class="ghost" data-a="back">Retour au débat</button></div></div></div>`;
+}
+function vVerdict(){
+  return top(true,'Le verdict')+`<div class="wrap col"><div class="card center">${G.out!=null?`<h3>Le village a éliminé</h3>${deadList([G.out])}`:'<h3>Pas d’élimination aujourd’hui.</h3>'}
+  <p><button class="btn" data-a="cont" data-v="night">La nuit tombe</button></p></div></div>`;
+}
+function vEnd(){
+  const w=G.win==='loups';
+  return top(!w,w?'Les loups ont gagné':'Le village a gagné',w?'Brumeval s’éteint dans un dernier hurlement.':'Plus un loup ne rôde à Brumeval.')+`<div class="wrap col">
+  <div class="card"><h3>Les rôles</h3><ul class="clean">${G.p.map(p=>`<li class="${p.alive?'':'out'}">${ic(p.r)}<span class="n"><b>${esc(p.n)}</b></span><span class="mut" style="margin-left:auto">${R[p.r].n}${p.alive?'':' · mort'}</span></li>`).join('')}</ul></div>
+  <div class="card" style="margin-top:16px"><h3>Journal de la partie</h3><ul class="log">${G.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+  <div class="row" style="justify-content:center;margin-top:20px"><button class="btn" data-a="again">Rejouer avec les mêmes</button><button data-a="home">Modifier les joueurs</button></div></div>`;
+}
+
+function render(){
+  const ph=G?G.phase:'setup';
+  const f={setup:vSetup,reveal:vReveal,nightIntro:vNightIntro,night:vNight,dawn:vDawn,hunter:vHunter,day:vDay,verdict:vVerdict,end:vEnd}[ph]||vSetup;
+  let h=f();
+  if(V.menu)h+=`<div class="ov"><div class="card"><h3>Menu</h3><div class="stack"><button data-a="menu">Reprendre la partie</button>
+   ${V.quit?'<button class="btn" data-a="quit2">Oui, abandonner la partie</button>':'<button data-a="quit">Abandonner et revenir à l’accueil</button>'}</div></div></div>`;
+  $('#app').innerHTML=h;
+  if(G&&G.phase!=='end')sv('lg-game',G);
+}
+
+/* ---------- Logique ---------- */
+function startGame(){
+  const deck=[];SPEC.forEach(r=>{for(let k=0;k<(comp[r]||0);k++)deck.push(r)});
+  while(deck.length<names.length)deck.push('villageois');
+  shuffle(deck);
+  G={p:names.map((n,i)=>({n,r:deck[i],alive:true})),night:0,pot:{heal:true,kill:true},lastGuard:null,log:[],phase:'reveal',i:0,hunt:[]};
+  V={hand:true};window.scrollTo(0,0);
+}
+function startNight(){G.night++;G.pass=1;G.i=-1;G.act={votes:{},guard:null,heal:false,poison:null,victim:null};G.phase='night';nextTurn()}
+function tally(){
+  const c={};Object.values(G.act.votes).forEach(v=>{if(P(v).alive)c[v]=(c[v]||0)+1});
+  const ks=Object.keys(c);if(!ks.length)return null;
+  const m=Math.max(...ks.map(k=>c[k]));const top=ks.filter(k=>c[k]===m);
+  return +top[Math.floor(Math.random()*top.length)];
+}
+function nextTurn(){
+  let i=G.i+1;while(i<G.p.length&&!P(i).alive)i++;
+  if(i<G.p.length){G.i=i;V={hand:true};return}
+  if(G.pass===1){G.act.victim=tally();if(hasWitch()){G.pass=2;G.i=-1;return nextTurn()}}
+  dawn();
+}
+function kill(list){list.forEach(i=>{if(!P(i).alive)return;P(i).alive=false;if(P(i).r==='chasseur')G.hunt.push(i)})}
+function dawn(){
+  const a=G.act,v=a.victim,d=[];let l=`Nuit ${G.night} : `;
+  l+=v!=null?`les loups attaquent ${P(v).n}`:'les loups n’attaquent personne';
+  if(v!=null&&a.guard===v)l+=', protégé par la Garde';
+  if(v!=null&&a.heal)l+=', sauvé par la Sorcière';
+  if(v!=null&&a.guard!==v&&!a.heal)d.push(v);
+  if(a.heal)G.pot.heal=false;
+  if(a.poison!=null){G.pot.kill=false;l+=`. La Sorcière empoisonne ${P(a.poison).n}`;if(!d.includes(a.poison))d.push(a.poison)}
+  if(a.seen!=null)l+=`. La Voyante sonde ${P(a.seen).n}`;
+  G.log.push(l+'.');G.lastGuard=a.guard;
+  kill(d);G.dead=d;G.phase='dawn';V={};
+  say(d.length?'Le jour se lève. Cette nuit, '+d.map(i=>P(i).n).join(' et ')+(d.length>1?' sont morts.':' est mort.'):'Le jour se lève. Personne n’est mort cette nuit.');
+}
+function winner(){const a=alive(),w=a.filter(i=>P(i).r==='loup').length;if(!w)return 'village';if(w*2>=a.length)return 'loups';return null}
+function proceed(then){
+  G.then=then;V={};
+  if(G.hunt.length){G.phase='hunter';say('Le Chasseur est mort. Il désigne quelqu’un à emporter.');return}
+  const w=winner();
+  if(w){G.win=w;G.phase='end';sv('lg-game',null);say(w==='loups'?'Les loups ont gagné.':'Le village a gagné.');return}
+  if(then==='day'){G.phase='day';V={t:opts.timer}}
+  else{G.phase='nightIntro';say('La nuit tombe sur Brumeval. Tout le monde s’endort.')}
+}
+
+const A={
+  rm:v=>{const o=names.length;names.splice(+v,1);follow(o);saveSetup()},
+  up:v=>{v=+v;[names[v-1],names[v]]=[names[v],names[v-1]];saveSetup()},
+  inc:v=>{comp[v]=Math.min((comp[v]||0)+1,v==='loup'?6:1);saveSetup()},
+  dec:v=>{comp[v]=Math.max((comp[v]||0)-1,0);saveSetup()},
+  sugg:()=>{comp=suggest(names.length);saveSetup()},
+  start:()=>startGame(),
+  resume:()=>{G=ld('lg-game');V=resetV()},
+  see:()=>{V={}},
+  sel:v=>{v=+v;V.sel=V.sel===v?null:v},
+  next:()=>{G.i++;if(G.i>=G.p.length){G.phase='nightIntro';say('Tout le monde connaît son rôle. La nuit tombe sur Brumeval.')}V={hand:true};},
+  night:()=>startNight(),
+  heal:()=>{V.heal=!V.heal},
+  nok:()=>{
+    const r=P(G.i).r;
+    if(G.pass===1){
+      if(r==='loup')G.act.votes[G.i]=V.sel;
+      else if(r==='voyante'){if(V.res==null){V.res=V.sel;G.act.seen=V.sel;return}}
+      else if(r==='garde')G.act.guard=V.sel;
+    }else if(r==='sorciere'){G.act.heal=!!V.heal&&G.act.victim!=null;G.act.poison=V.sel!=null?V.sel:null}
+    nextTurn();
+  },
+  cont:v=>proceed(v),
+  shoot:()=>{const h=G.hunt[0];G.log.push(`Le Chasseur ${P(h).n} emporte ${P(V.sel).n}.`);const s=V.sel;kill([s]);V={done:s}},
+  hdone:()=>{G.hunt.shift();proceed(G.then)},
+  clk:()=>{V.run=!V.run},
+  add30:()=>{V.t+=30},
+  tovote:()=>{V.run=false;V.vote=true;V.sel=null;say('Le débat est clos. Votez.')},
+  back:()=>{V.vote=false},
+  exec:()=>{G.out=V.sel;G.log.push(`Jour ${G.night} : le village élimine ${P(V.sel).n}.`);kill([V.sel]);G.phase='verdict';V={}},
+  nobody:()=>{G.out=null;G.log.push(`Jour ${G.night} : égalité, personne n’est éliminé.`);G.phase='verdict';V={}},
+  again:()=>startGame(),
+  home:()=>{G=null;V={}},
+  menu:()=>{V.menu=!V.menu;V.quit=false},
+  quit:()=>{V.quit=true},
+  quit2:()=>{sv('lg-game',null);G=null;V={}}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+  const a=b.dataset.a;if(!A[a])return;
+  const keep=a==='menu'||a==='quit'?null:V.menu;
+  A[a](b.dataset.v);
+  if(keep&&a!=='quit2')V.menu=false;
+  render();
+  if(!['sel','heal','clk','add30','inc','dec','rm','up','menu','quit'].includes(a))window.scrollTo(0,0);
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const el=$('#nm');const v=el.value.trim().slice(0,18);
+  if(!v)return;
+  if(names.some(m=>m.toLowerCase()===v.toLowerCase()))V.err='Ce prénom est déjà pris.';
+  else{const o=names.length;names.push(v);follow(o);V.err='';saveSetup()}
+  render();$('#nm').focus();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='tm')opts.timer=+t.value;
+  else if(t.id&&t.id.startsWith('o-'))opts[t.id.slice(2)]=t.checked;
+  else return;
+  saveSetup();
+});
+setInterval(()=>{
+  if(!G||G.phase!=='day'||!V.run||V.vote)return;
+  V.t=Math.max(0,V.t-1);const c=$('#clock');if(c)c.textContent=fmt(V.t);
+  if(V.t===0){V.run=false;say('Le temps du débat est écoulé.');render()}
+},1000);
+render();
+}
+</script>
+</body>
+</html>
