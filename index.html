@@ -266,7 +266,7 @@ function push(){
   if(!H)return;
   for(const id in conns){const p=byId(id);if(p)conns[id].send({t:'view',v:viewFor(id)});else{conns[id].send({t:'err',msg:'Tu as été retiré de la partie.'});delete conns[id]}}
   S.view=viewFor(H.hostId);if(!H.test)sv('bv-host',H);render();
-  if(H.test){clearTimeout(botT);botT=setTimeout(botStep,600+Math.random()*700)}
+  if(H.players.some(q=>isBot(q.id))){clearTimeout(botT);botT=setTimeout(botStep,600+Math.random()*700)}
 }
 function startGame(){
   const deck=[];SPEC.forEach(r=>{for(let k=0;k<(H.comp[r]||0);k++)deck.push(r)});
@@ -364,7 +364,7 @@ function act(pid,a){
   case 'sugg':H.auto=true;autoComp();break;
   case 'opt':if(a.k==='timer')H.opts.timer=+a.v||180;if(['showRole','cap','secret','nofirst','cheat'].includes(a.k))H.opts[a.k]=!!a.v;break;
   case 'kick':if(H.phase==='lobby'&&t!==H.hostId){H.players=H.players.filter(q=>q.id!==t);autoComp();if(conns[t]){conns[t].send({t:'err',msg:'Tu as été retiré de la partie.'});delete conns[t]}}break;
-  case 'addbot':if(H.test&&H.phase==='lobby'&&H.players.length<18){const used=H.players.map(q=>q.name);const n=BOTS.find(b=>!used.includes(b))||('Robot '+H.players.length);H.players.push({id:'bot-'+rid(4),name:n,role:null,alive:true});autoComp()}break;
+  case 'addbot':if(H.phase==='lobby'&&H.players.length<18){const used=H.players.map(q=>q.name);const n=BOTS.find(b=>!used.includes(b))||('Robot '+H.players.length);H.players.push({id:'bot-'+rid(4),name:n,role:null,alive:true});autoComp()}break;
   case 'cont':if(H.phase==='dawn')proceed('day');else if(H.phase==='verdict')proceed('night');else if(H.phase==='shot'){H.hunt.shift();proceed(H.then)}break;
   case 'clk':if(H.phase==='day'){if(H.day.run){H.day.left=dayLeft();H.day.run=false}else{H.day.at=Date.now();H.day.run=true}}break;
   case 'add30':if(H.phase==='day'){H.day.left+=30}break;
@@ -384,7 +384,7 @@ setInterval(()=>{if(H&&H.phase==='day'&&H.day.run&&dayLeft()<=0){H.day.left=0;H.
 
 /* ---------- Robots du mode test : ils jouent leur rôle au hasard, un par un ---------- */
 function botStep(){
-  if(!H||!H.test)return;
+  if(!H||!H.players.some(q=>isBot(q.id)))return;
   const al=aliveP(),bots=H.players.filter(p=>isBot(p.id)),ph=H.phase;
   const others=b=>al.filter(q=>q.id!==b.id);
   let b;
@@ -530,7 +530,7 @@ function vLobby(){
   const roles=SPEC.map(r=>`<div class="ctr">${ic(r)}<span>${R[r].n}</span>${v.host?`<button data-a="dec" data-v="${r}">−</button>`:'<span></span>'}<b>${comp[r]||0}</b>${v.host?`<button data-a="inc" data-v="${r}">+</button>`:'<span></span>'}</div>`).join('')+`<div class="ctr">${ic('villageois')}<span>Villageois</span><span></span><b>${Math.max(vil,0)}</b><span></span></div>`;
   const o=v.opts,ck=(id,l,on)=>`<label class="tg"><input type="checkbox" id="o-${id}" ${on?'checked':''} ${v.host?'':'disabled'}> ${l}</label>`;
   return top(v.test?'Partie d’essai':'Salle d’attente',v.test?'Toi contre des robots. Ils jouent au hasard.':`Code de la partie : ${esc(v.code)}`)+`<div class="wrap"><div class="grid2">
-  <section class="card">${v.test?'':`<div class="code">${esc(v.code)}</div><p class="note center">Les autres ouvrent cette page, choisissent « Rejoindre » et tapent ce code.</p>`}<h3>Joueurs (${n})</h3>${pl}${v.test&&v.host?'<button data-a="addbot">Ajouter un robot</button>':''}</section>
+  <section class="card">${v.test?'':`<div class="code">${esc(v.code)}</div><p class="note center">Les autres ouvrent cette page, choisissent « Rejoindre » et tapent ce code.</p>`}<h3>Joueurs (${n})</h3>${pl}${v.host?`<button data-a="addbot">Ajouter un robot</button>${v.test?'':'<p class="note">Il vous manque du monde ? Les robots complètent la table et jouent leur rôle au hasard.</p>'}`:''}</section>
   <section class="card"><div class="row sp"><h3>Rôles</h3>${v.host?'<button class="ghost" data-a="sugg">Composition conseillée</button>':''}</div>${roles}
    ${tip(n)?`<p class="note">Conseil pour ${n} joueurs : ${tip(n)}</p>`:''}
    <h3 style="margin-top:16px">Règles</h3>
