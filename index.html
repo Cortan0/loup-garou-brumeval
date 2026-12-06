@@ -131,6 +131,7 @@ label.tg input{flex:none;width:20px;height:20px;min-height:0;accent-color:var(--
 .pill{background:#0a0d10b8;backdrop-filter:blur(6px);border:1px solid #ffffff1c;border-radius:4px;padding:5px 12px;font-size:14px;min-height:34px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .pill[aria-pressed=false]{color:var(--mut)}
+.pill.skip{color:var(--gold);border-color:var(--gold2)}
 .code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:800;font-size:clamp(48px,9vw,76px);letter-spacing:.18em;text-align:center;color:var(--moon);line-height:1.1;padding-left:.18em;text-shadow:0 0 30px #e9dbb233}
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:40;width:min(92vw,420px)}
 .toast{background:#161b20f2;border:1px solid var(--line);border-left:3px solid var(--gold);color:var(--ink);border-radius:4px;padding:12px 16px;font-weight:500;box-shadow:0 12px 30px #000a}.toast.new{animation:up .3s ease-out}
@@ -732,7 +733,7 @@ const ICO={music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx
 function top(title,sub){
   const v=S.view,day=v&&(isDay(v.phase)||(v.phase==='end'&&['village','amoureux'].includes(v.win)));
   const pills=(v?`<span class="pill">${v.test?'Partie d’essai':'Partie <b>'+esc(v.code)+'</b>'}</span><span class="pill">${esc(v.me.name)}${v.host&&!v.test?' · hôte':''}</span>${v.me.role?`<button class="pill" data-a="myrole">${U.showRole?'Cacher mon rôle':'Mon rôle'}</button>`:''}`:'')+
-    `<button class="pill" data-a="music" aria-pressed="${MUSIC.on}">${ICO.music}${MUSIC.on?'Musique':'Musique coupée'}</button><button class="pill" data-a="voice" aria-pressed="${S.voice}">${ICO.voice}${S.voice?'Conteur':'Conteur muet'}</button>${S.inst?'<button class="pill" data-a="install">Installer l’appli</button>':''}`;
+    `<button class="pill" data-a="music" aria-pressed="${MUSIC.on}">${ICO.music}${MUSIC.on?'Musique':'Musique coupée'}</button>${SQ.intro?'<button class="pill skip" data-a="skipintro">Passer l’introduction ›</button>':''}<button class="pill" data-a="voice" aria-pressed="${S.voice}">${ICO.voice}${S.voice?'Conteur':'Conteur muet'}</button>${S.inst?'<button class="pill" data-a="install">Installer l’appli</button>':''}`;
   const ph=v&&v.phase,kick=!v?'Loup-garou entre amis':({lobby:'Avant la veillée',reveal:'Le tirage des cartes',n1:'Pendant que Brumeval dort',n2:'Pendant que Brumeval dort',dawn:'Au lever du jour',capvote:'L’élection',day:'Sur la place du village',vote:'Le jugement',verdict:'Le verdict',hunter:'Un dernier souffle',shot:'Un dernier souffle',succ:'La succession',end:'Fin de la veillée'})[ph]||'';
   const OF=['','Première','Deuxième','Troisième','Quatrième','Cinquième','Sixième','Septième','Huitième','Neuvième','Dixième','Onzième','Douzième'];
   let kk=kick;const mm=String(title||'').match(/^(Nuit|Jour) (\d+)(?: : (.*))?$/);
@@ -837,7 +838,7 @@ function vLobby(){
   <div class="center" style="margin-top:22px"><p class="err">${v.host?esc(v.err):''}</p>${v.host?`<button class="btn" data-a="start" ${v.err?'disabled':''}>Distribuer les rôles</button>`:'<p class="mut">En attente que l’hôte lance la partie…</p>'}
   <p><button class="ghost small" data-a="leave">Quitter</button></p></div></div>`;
 }
-function vReveal(){const v=S.view;return top('Ton rôle secret','Ne montre pas ton écran.')+`<div class="wrap col">${roleCard()}<div class="center" style="margin-top:18px">${v.ready?`<p class="mut">${W(v.wait)}</p>${forceBtn()}`:'<button class="btn" data-a="seen">J’ai vu mon rôle</button>'}</div></div>`}
+function vReveal(){const v=S.view;return top('Ton rôle secret','Ne montre pas ton écran.')+`<div class="wrap col">${roleCard()}<div class="center" style="margin-top:18px">${v.ready?`<p class="mut">${W(v.wait)}</p>${forceBtn()}`:'<button class="btn" data-a="seen">J’ai vu mon rôle</button>'}${SQ.intro?'<p><button class="ghost small" data-a="skipintro">Passer l’introduction</button></p>':''}</div></div>`}
 function chatBox(v){
   if(!v.chat)return '';const ro=v.spying;
   return `<div class="card" style="margin-top:14px"><h3 class="wolf">${ro?'Ce que murmurent les loups':'Chat secret de la meute'}</h3><div class="msgs" id="msgs">${v.chat.length?v.chat.map(m=>`<p><b class="wolf">${m.f?esc(m.f===v.me.id?'Toi':pname(m.f)):'Un loup'}</b> ${esc(m.t)}</p>`).join(''):'<p class="note">Aucun message pour l’instant.</p>'}</div>${ro?'':'<form class="row" id="chatf"><input id="chatin" maxlength="200" placeholder="Message aux loups" autocomplete="off"><button type="submit">Envoyer</button></form>'}</div>`;
@@ -957,14 +958,16 @@ const SQ={q:[],busy:false,intro:false,gen:0};
 function say(t,o={}){
   if(!S.voice||!window.speechSynthesis)return;
   const parts=t.replace(/\s+/g,' ').trim().split(/(?<=[.!?…:;])\s+/).filter(Boolean);
-  if(o.queue||(SQ.intro&&SQ.busy))SQ.q.push(...parts);
-  else{SQ.gen++;SQ.q=parts;SQ.busy=false;try{speechSynthesis.cancel()}catch(e){}}
+  const wasIntro=SQ.intro;
+  if(o.queue)SQ.q.push(...parts);
+  else{SQ.gen++;SQ.q=parts;SQ.busy=false;SQ.intro=false;try{speechSynthesis.cancel()}catch(e){}}
   if(o.intro)SQ.intro=true;
+  if(SQ.intro!==wasIntro)setTimeout(render,0);
   if(!SQ.busy)setTimeout(line,60);
 }
 function line(){
   const p=SQ.q.shift(),g=SQ.gen;
-  if(!p){SQ.busy=false;SQ.intro=false;MUSIC.duck(false);return}
+  if(!p){SQ.busy=false;MUSIC.duck(false);if(SQ.intro){SQ.intro=false;setTimeout(render,0)}return}
   SQ.busy=true;MUSIC.duck(true);
   const u=new SpeechSynthesisUtterance(p),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='fr-FR';
   u.rate=VO.rate;u.pitch=.95;
@@ -974,7 +977,7 @@ function line(){
   u.onend=fin;u.onerror=fin;
   try{speechSynthesis.speak(u)}catch(e){fin()}
 }
-function hush(){SQ.gen++;SQ.q=[];SQ.busy=false;SQ.intro=false;try{speechSynthesis.cancel()}catch(e){}MUSIC.duck(false)}
+function hush(){const w=SQ.intro;SQ.gen++;SQ.q=[];SQ.busy=false;SQ.intro=false;try{speechSynthesis.cancel()}catch(e){}MUSIC.duck(false);if(w)setTimeout(render,0)}
 const NB=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'];
 const ART={loup:'un loup-garou',villageois:'un simple villageois',voyante:'la Voyante',sorciere:'la Sorcière',garde:'le Garde',chasseur:'le Chasseur',cupidon:'Cupidon',petitefille:'la Petite fille',ancien:'l’Ancien',loupblanc:'le Loup blanc'};
 const POW={voyante:'une voyante qui lit dans les âmes',sorciere:'une sorcière et ses deux potions',garde:'un garde qui veille sur les portes',chasseur:'un chasseur qui ne part jamais seul',cupidon:'Cupidon et ses flèches',petitefille:'une petite fille qui espionne la nuit',ancien:'un ancien qui a survécu à tout'};
@@ -1085,7 +1088,7 @@ const UI={
   heal:()=>{U.heal=!U.heal;render()},
   myrole:()=>{U.showRole=!U.showRole;render()},
   music:()=>{MUSIC.toggle();render()},
-  voice:()=>{S.vmenu=true;render()},vclose:()=>{S.vmenu=false;render()},vtest:()=>{const was=S.voice;S.voice=true;say('Bonsoir. Je suis le conteur de Brumeval. Ce soir, la brume est épaisse… et les loups ont faim.');S.voice=was},
+  voice:()=>{S.vmenu=true;render()},vclose:()=>{S.vmenu=false;render()},skipintro:()=>{hush();const v=S.view;if(v&&v.phase!=='reveal'&&v.phase!=='lobby')narrate(v)},vtest:()=>{const was=S.voice;S.voice=true;say('Bonsoir. Je suis le conteur de Brumeval. Ce soir, la brume est épaisse… et les loups ont faim.');S.voice=was},
   install:()=>{const e=S.inst;S.inst=null;if(e){e.prompt();e.userChoice.finally(render)}render()},
   n1:()=>{const v=S.view;if(v.cupidNight)sendAct({t:'n1',target:U.pair[0],target2:U.pair[1]});else sendAct({t:'n1',target:U.sel||null,target2:U.sel2||null})},
   spy:()=>sendAct({t:'n1',spy:true}),
