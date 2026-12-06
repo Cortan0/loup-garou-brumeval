@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=JetBrains+Mono:wght@800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: un conteur de veillée, sombre mais complice, phrases courtes.
    IDEA: une carte de rôle et un tableau de village sous la lune, comme un livre d'images nocturne.
@@ -88,7 +88,10 @@ label.tg input{flex:none;width:22px;height:22px;min-height:0}
 .note{font-size:14px;color:var(--mut)}
 .bar{position:absolute;top:10px;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;padding:0 max(3vw,12px);justify-content:flex-end}
 .pill{background:#140d1ccc;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:4px}
-.code{font-family:"Grenze Gotisch",serif;font-size:clamp(56px,10vw,84px);letter-spacing:.12em;text-align:center;color:var(--moon);line-height:1}
+.code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:800;font-size:clamp(48px,9vw,76px);letter-spacing:.18em;text-align:center;color:var(--moon);line-height:1.1;padding-left:.18em}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:20;width:min(92vw,420px)}
+.toast{background:#2c2039;border:1px solid var(--moon);color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px #0008;animation:up .3s ease-out}
+.toast.out{border-color:var(--line);color:var(--mut)}
 .dot{width:10px;height:10px;border-radius:50%;background:#6b5a7a;flex:none}.dot.on{background:#5fd38d}
 .banner{position:sticky;top:0;z-index:5;background:#4a1522;color:#ffd6dc;text-align:center;padding:8px 12px;font-weight:600}
 .small{min-height:38px;font-size:14px}
@@ -180,6 +183,8 @@ const MUSIC=(()=>{
     sting(k){if(!on)return;const t=ctx.currentTime+.05;
       if(k==='death'){note(38,t,4,.14,'sine');note(45,t+.01,3.5,.08,'sine');note(50,t+.5,3,.05,'triangle')}
       else if(k==='wolves'){[50,53,57,56].forEach((m,i)=>note(m,t+i*.35,2,.07,'sawtooth'))}
+      else if(k==='join'){note(69,t,.6,.08,'triangle');note(76,t+.12,.9,.08,'triangle')}
+      else if(k==='leave'){note(64,t,.6,.06,'triangle');note(57,t+.12,.9,.06,'triangle')}
       else if(k==='village'){[62,66,69,74].forEach((m,i)=>note(m,t+i*.22,2.2,.07,'triangle'))}}
   };
 })();
@@ -239,12 +244,13 @@ function hostOpen(code,resume){
           else if(same)return c.send({t:'err',msg:'Ce prénom est déjà pris dans la partie.'});
           else if(H.phase!=='lobby')return c.send({t:'err',msg:'La partie a déjà commencé.'});
           else if(H.players.length>=18)return c.send({t:'err',msg:'La partie est complète.'});
-          else{p={id,name,role:null,alive:true};H.players.push(p);autoComp()}}
+          else{p={id,name,role:null,alive:true};H.players.push(p);autoComp();notify(`${name} a rejoint la partie`)}}
+        else if(!online(p.id))notify(`${p.name} est de retour`);
         pid=p.id;if(conns[pid]&&conns[pid]!==c)try{conns[pid].close()}catch(e){}
         conns[pid]=c;push();
       }else if(m.t==='act'&&pid&&byId(pid))act(pid,m.a||{});
     });
-    c.on('close',()=>{if(pid&&conns[pid]===c){delete conns[pid];push()}});
+    c.on('close',()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=byId(pid);if(q)notify(`${q.name} s’est déconnecté`,true);push()}});
   },()=>{S.status='';push()},e=>{
     if(e==='unavailable-id'){if(resume){S.status='Reconnexion de la partie…';render();setTimeout(()=>hostOpen(code,true),3000)}else{H.code=rid(4).toUpperCase();hostOpen(H.code)}}
     else if(e==='lib'){S.status='Impossible de charger le module réseau. Vérifie ta connexion internet.';render()}
@@ -261,6 +267,7 @@ function createTest(n){
   shuffle(BOTS.slice()).slice(0,n).forEach((b,i)=>H.players.push({id:'bot-'+i,name:b,role:null,alive:true}));
   autoComp();S.role='host';S.status='';push();
 }
+function notify(t,out){const n={t,out,id:Math.random()};S.toasts=(S.toasts||[]).concat(n).slice(-4);MUSIC.sting(out?'leave':'join');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n);render()},4500)}
 function autoComp(){if(H.auto)H.comp=suggest(Math.max(4,H.players.length))}
 function push(){
   if(!H)return;
@@ -508,7 +515,7 @@ function vHome(){
    <button class="btn" data-a="create">Créer une partie</button>
    ${saved&&saved.phase!=='lobby'&&saved.phase!=='end'?`<p><button class="ghost" data-a="resume">Reprendre ma partie ${esc(saved.code)}</button></p>`:''}</section>
   <section class="card"><h3>Rejoindre une partie</h3><p class="note">Demande le code à l’hôte.</p>
-   <form class="row" id="joinf"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;font-weight:800" value="${esc(join?.code||'')}"><button class="btn" type="submit">Rejoindre</button></form>
+   <form class="row" id="joinf"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;font-weight:800;font-family:'JetBrains Mono',ui-monospace,monospace" value="${esc(join?.code||'')}"><button class="btn" type="submit">Rejoindre</button></form>
    <h3 style="margin-top:22px">Partie d’essai</h3><p class="note">Joue seul contre des robots pour découvrir le jeu, entendre la musique ou tester une composition. Aucune connexion nécessaire.</p>
    <div class="row"><label for="nb">Robots</label><select id="nb">${[3,4,5,6,7,8,9,10,11].map(n=>`<option value="${n}" ${n===5?'selected':''}>${n}</option>`).join('')}</select><button data-a="test">Lancer l’essai</button></div>
   </section></div>
@@ -670,6 +677,7 @@ function render(){
   }
   if(!v)MUSIC.setMode('night');
   const f=document.activeElement&&document.activeElement.id;
+  if(S.toasts&&S.toasts.length)h+=`<div class="toasts" role="status">${S.toasts.map(n=>`<div class="toast ${n.out?'out':''}">${esc(n.t)}</div>`).join('')}</div>`;
   $('#app').innerHTML=h;
   if(f&&$('#'+f))$('#'+f).focus();
   const ci=$('#chatin');if(ci)ci.value=U.draft||'';
