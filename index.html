@@ -100,6 +100,18 @@ label.tg input{flex:none;width:22px;height:22px;min-height:0}
 .msgs p{margin:4px 0;overflow-wrap:anywhere}
 .love{color:#ff8fb1}
 .av{flex:none;border-radius:50%;vertical-align:middle}
+.atelier{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;background:linear-gradient(160deg,#261a34,#1a1224 60%)}
+.atl{display:grid;gap:6px;align-content:start}.atl label{margin-top:6px;font-size:14px;color:var(--mut)}
+.avstage{justify-self:center;padding:10px;border-radius:50%;background:radial-gradient(circle,#f4e2b022,transparent 70%)}.avstage .av{width:176px;height:176px;box-shadow:0 0 0 4px #f4e2b0,0 12px 40px #000a}
+.avname{text-align:center;display:grid;margin-bottom:6px}.avname b{font-family:"Grenze Gotisch",serif;font-size:28px;line-height:1.1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.tab{min-height:40px;border-radius:99px;padding:0 14px;font-size:15px}.tab.on{background:var(--moon);color:#140d1c;border-color:var(--moon);font-weight:800}
+.tabbody h4{margin:14px 0 8px;font-size:15px;color:var(--mut);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tile{display:grid;justify-items:center;gap:4px;padding:8px 4px;min-height:0;font-size:13px;line-height:1.2;border-radius:14px}.tile.on{border:2px solid var(--moon);background:#3a2a4c}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}.sw{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:2px solid #0006}.sw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--moon)}
+.filebtn{display:inline-flex;align-items:center;cursor:pointer}
+.cropwrap{margin-top:14px;max-width:340px}#cropc{width:100%;aspect-ratio:1;border-radius:16px;touch-action:none;cursor:grab;background:#140d1c}
+@media(max-width:700px){.atelier{grid-template-columns:1fr}}
 .avedit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .avbig{display:grid;gap:8px;justify-items:center}.avbig .av{width:112px;height:112px}
 .avopts .row.sp{padding:2px 0}.avopts button{min-height:36px;width:40px;padding:0}.avopts b{min-width:3ch;text-align:center}
@@ -158,17 +170,68 @@ function suggest(n){return{loup:n<7?1:n<15?2:3,loupblanc:n>=12?1:0,voyante:1,sor
 function tip(n){return n<4?'':n<=5?'Petit groupe : un seul loup face à la Voyante et au Garde, pour que le village ait sa chance.':n<=6?'Un loup, une Voyante et une Sorcière : parties courtes et tendues.':n<=11?'Deux loups : la meute se coordonne la nuit. Cupidon, la Petite fille et l’Ancien arrivent à partir de 8, 9 et 10 joueurs.':'Grand groupe : deux loups et un Loup blanc qui joue pour lui seul.'}
 function compErr(n,c){const sum=SPEC.reduce((a,r)=>a+(c[r]||0),0),w=(c.loup||0)+(c.loupblanc||0);if(n<4)return 'Il faut au moins 4 joueurs.';if((c.loup||0)<1)return 'Il faut au moins un Loup-garou.';if(w*2>=n)return 'Trop de loups pour ce nombre de joueurs.';if(sum>n)return 'Plus de rôles que de joueurs.';return ''}
 
-/* ====== Personnage : portrait composé de pièces dessinées ====== */
-const AVN={s:5,h:6,c:6,a:7,b:6};
-const AVL={s:'Peau',h:'Coiffure',c:'Cheveux',a:'Accessoire',b:'Couleurs'};
-const SK=['#f6d3b3','#e8b48a','#c68a5e','#8d5a3b','#5c3a24'],HC=['#2b1d14','#6b3e1f','#c8873a','#e8d39a','#9a9a9a','#b0352c'],BG=['#3b2a52','#5a2f4a','#24414a','#4a3a1e','#2f4a2f','#4a1e2a'],CL=['#7a2e3a','#2e5a7a','#5a7a2e','#7a5a2e','#4a2e7a','#2e7a6a'];
+/* ====== Personnage : portrait illustré, composé de pièces dessinées ====== */
+const AVN={s:6,e:5,f:4,h:9,c:8,o:6,k:8,a:9,g:8};
+const SK=['#f9dcc4','#efc39f','#d9a278','#b67a52','#8a5636','#5e3a24'];
+const HC=['#1f1712','#4a2c1a','#7a4a26','#b27a3e','#e3c27a','#c9c4bd','#a2342a','#3b4b7a'];
+const OC=['#7a2e3a','#2e5a7a','#4f6e2e','#8a6a2e','#4a2e7a','#2e7a6a','#3a3a44','#c9b48a'];
+const BGC=[['#4a3566','#1d1429'],['#6a3858','#2a1322'],['#2c5260','#0f2026'],['#5c4824','#22190b'],['#3a5c3a','#132213'],['#5c2434','#220b12'],['#34416a','#11172a'],['#6a5844','#2a2018']];
+const AVOPT={e:['Doux','Rieur','Sévère','Mi-clos','Grands yeux'],f:['Rasé','Moustache','Barbe courte','Grande barbe'],h:['Courts','Longs','Chignon','Hérissés','Chauve','Frange','Tresses','Bouclés','Queue de cheval'],o:['Tunique','Cape','Tablier','Manteau','Armure','Robe lacée'],a:['Aucun','Chapeau','Capuche','Lunettes','Foulard','Fleur','Bonnet','Couronne de feuilles','Boucles d’oreilles']};
 const TITLES=['le meunier','la forgeronne','le boulanger','la tisserande','le berger','la guérisseuse','le tavernier','la bûcheronne','le colporteur','la sonneuse de cloches','le pêcheur','la fermière'];
-const randAv=()=>({s:Math.floor(Math.random()*5),h:Math.floor(Math.random()*6),c:Math.floor(Math.random()*6),a:Math.floor(Math.random()*7),b:Math.floor(Math.random()*6)});
-function cleanAv(a){const o={};for(const k in AVN){const n=Math.floor(+((a||{})[k]));o[k]=n>=0&&n<AVN[k]?n:0}return o}
-function avatar(a,sz=28){a=cleanAv(a);const hc=HC[a.c];
-  const hair=['<path d="M12 17a8 8 0 0 1 16 0c-2-3-5-4-8-4s-6 1-8 4z" fill="H"/>','<path d="M11 18a9 9 0 0 1 18 0v10h-3v-9c-2-3-4-4-6-4s-4 1-6 4v9h-3z" fill="H"/>','<path d="M12 17a8 8 0 0 1 16 0c-2-3-5-4-8-4s-6 1-8 4z" fill="H"/><circle cx="20" cy="8" r="3.2" fill="H"/>','<path d="M12 16l2-6 2 3 2-5 2 4 2-4 2 5 2-3 2 6c-3-2-5-3-8-3s-5 1-8 3z" fill="H"/>','','<path d="M12 18a8 8 0 0 1 16 0h-2l-1-3-1.5 3h-2l-1.5-3-1.5 3h-2l-1-3-1 3z" fill="H"/>'][a.h].replace(/H/g,hc);
-  const acc=['','<path d="M9 13h22v2H9z" fill="#2a1a12"/><path d="M13 13c0-5 3-7 7-7s7 2 7 7z" fill="#2a1a12"/><path d="M13 12h14v1.5H13z" fill="#b0352c"/>','<path d="M9 30c0-14 4-21 11-21s11 7 11 21h-4c0-9-3-14-7-14s-7 5-7 14z" fill="#2a2036"/>','<g fill="none" stroke="#1a1020" stroke-width="1.2"><circle cx="16.5" cy="18.5" r="2.6"/><circle cx="23.5" cy="18.5" r="2.6"/><path d="M19.1 18.5h1.8"/></g>','<path d="M12 27c3 2 13 2 16 0l1 3c-4 2-14 2-18 0z" fill="#c43b4a"/>','<g><circle cx="27" cy="12" r="2.2" fill="#f4c76b"/><circle cx="27" cy="12" r="1" fill="#c43b4a"/></g>','<path d="M11.5 16a8.5 8.5 0 0 1 17 0z" fill="#3a6a8a"/><path d="M11 15.5h18v2H11z" fill="#e8e0d0"/><circle cx="20" cy="7" r="2" fill="#e8e0d0"/>'][a.a];
-  return `<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${BG[a.b]}"/><path d="M5 40c0-9 6-13 15-13s15 4 15 13z" fill="${CL[a.b]}"/><rect x="17.5" y="23" width="5" height="5" fill="${SK[a.s]}"/><circle cx="20" cy="18" r="8" fill="${SK[a.s]}"/>${a.h===1?hair:''}<circle cx="20" cy="18" r="8" fill="${SK[a.s]}"/><circle cx="17" cy="18.5" r="1" fill="#1a1020"/><circle cx="23" cy="18.5" r="1" fill="#1a1020"/><path d="M17.5 22q2.5 1.6 5 0" stroke="#5a2a2a" stroke-width="1" fill="none" stroke-linecap="round"/>${a.h!==1?hair:'<path d="M12 17a8 8 0 0 1 16 0c-2-3-5-4-8-4s-6 1-8 4z" fill="'+hc+'"/>'}${acc}</svg>`}
+const ri=n=>Math.floor(Math.random()*n);
+const randAv=()=>{const o={};for(const k in AVN)o[k]=ri(AVN[k]);if(Math.random()<.6)o.f=0;if(Math.random()<.4)o.a=0;return o};
+function cleanAv(a){a=a||{};const o={};for(const k in AVN){const n=Math.floor(+a[k]);o[k]=n>=0&&n<AVN[k]?n:0}
+  if(a.g==null&&a.b!=null){o.g=(+a.b||0)%8;o.k=(+a.b||0)%8}return o}
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(x+(p>0?(255-x)*p:x*p))));return '#'+[f(r),f(g),f(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let AVID=0;
+function avatar(a,sz=28){
+  a=cleanAv(a);const id='a'+(++AVID),sk=SK[a.s],skd=shade(sk,-.18),hc=HC[a.c],hcd=shade(hc,-.25),oc=OC[a.k],ocd=shade(oc,-.3),ocl=shade(oc,.25),[g1,g2]=BGC[a.g];
+  // cheveux à l'arrière (derrière la tête)
+  const back={1:`<path d="M27 46q0-26 23-26t23 26l3 36q-7 5-14 0l-3-32H41l-3 32q-7 5-14 0z" fill="${hc}"/>`,
+    6:`<g fill="${hc}">${[0,1,2,3,4].map(i=>`<ellipse cx="29" cy="${56+i*8}" rx="4.6" ry="5"/><ellipse cx="71" cy="${56+i*8}" rx="4.6" ry="5"/>`).join('')}</g>`,
+    7:`<g fill="${hc}">${[[28,52],[72,52],[26,62],[74,62],[30,70],[70,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>`,
+    8:`<path d="M66 30q16 6 12 30q-2 14-8 22q-4-14-4-26q0-14-6-20z" fill="${hc}"/>`}[a.h]||'';
+  // tenue
+  const outfit=[
+    `<path d="M41 72l9 13 9-13" fill="${sk}"/><path d="M41 72l9 13 9-13" fill="none" stroke="${ocd}" stroke-width="2"/><path d="M50 85v15" stroke="${ocd}" stroke-width="1.5"/>`,
+    `<path d="M10 100c2-22 18-30 40-30s38 8 40 30H78c-2-14-12-20-28-20s-26 6-28 20z" fill="${ocd}"/><path d="M42 73l8 10 8-10" fill="${sk}"/><circle cx="50" cy="82" r="3.4" fill="#e3c27a" stroke="#8a6a2e"/>`,
+    `<path d="M42 73l8 9 8-9" fill="${sk}"/><path d="M37 82h26l3 18H34z" fill="#efe6d4"/><path d="M40 82l-4-9M60 82l4-9" stroke="#efe6d4" stroke-width="2.5"/><path d="M42 90h16" stroke="#cfc3ab" stroke-width="1.2"/>`,
+    `<path d="M35 71l15 16 15-16 3 7-18 16-18-16z" fill="${ocl}"/><g fill="#e3c27a">${[90,96].map(y=>`<circle cx="50" cy="${y}" r="1.6"/>`).join('')}</g>`,
+    `<path d="M14 100c0-18 14-26 26-27h20c12 1 26 9 26 27z" fill="#8a8f99"/><path d="M22 86q28-12 56 0M18 96q32-12 64 0" stroke="#5b606b" stroke-width="2" fill="none"/><path d="M42 72l8 8 8-8" fill="${sk}"/><g fill="#d6d9df">${[[28,84],[72,84],[24,94],[76,94]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4"/>`).join('')}</g>`,
+    `<path d="M42 72l8 10 8-10" fill="${sk}"/><path d="M46 84l8 5m0-5l-8 5m0 1l8 5m0-5l-8 5" stroke="${ocl}" stroke-width="1.4"/>`][a.o];
+  // yeux et sourcils
+  const eyeN=(x,big)=>`<ellipse cx="${x}" cy="47" rx="${big?4.2:3.3}" ry="${big?3.4:2.5}" fill="#fff"/><circle cx="${x}" cy="47.3" r="${big?2.3:1.8}" fill="${big?'#3e6a8a':'#2a1d14'}"/><circle cx="${x+.7}" cy="46.4" r=".7" fill="#fff"/>`;
+  const eyes=[eyeN(42)+eyeN(58),
+    `<path d="M38.5 48q3.5-3.6 7 0M54.5 48q3.5-3.6 7 0" stroke="#2a1d14" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+    eyeN(42)+eyeN(58),
+    `<path d="M38.5 47h7M54.5 47h7" stroke="#2a1d14" stroke-width="1.6" stroke-linecap="round"/><path d="M39.5 47.5q3 2.2 5 0M55.5 47.5q3 2.2 5 0" fill="#2a1d14"/>`,
+    eyeN(42,1)+eyeN(58,1)][a.e];
+  const brows=a.e===2?`<path d="M37 42l9 2.4M63 42l-9 2.4" stroke="${hcd}" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M37.5 41.5q4.5-2.4 9 0M53.5 41.5q4.5-2.4 9 0" stroke="${a.h===4?skd:hcd}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  const must=`<path d="M41.5 57.5q4.2-3.4 8.5-.6q4.3-2.8 8.5.6q-4 2.8-8.5 1q-4.5 1.8-8.5-1z" fill="${hc}"/>`;
+  const beard=['',must,`<path d="M29.5 48q1 24 20.5 26q19.5-2 20.5-26q-2 13-8 17t-12.5 4q-6.5 0-12.5-4t-8-17z" fill="${hc}"/>`+must,
+    `<path d="M29 47q0 26 10 34q5 5 11 6q6-1 11-6q10-8 10-34q-3 15-9 19t-12 4q-6 0-12-4t-9-19z" fill="${hc}"/>`+must][a.f];
+  // cheveux devant
+  const front=[`<path d="M29 45q0-22 21-22.5Q71 23 71 45q-4-10-10-12q-6 4-14 3q-8-1-12-3q-5 3-6 12z" fill="${hc}"/>`,
+    `<path d="M29 47q0-24 21-24.5Q71 23 71 47q-6-12-16-14q-8 8-26 14z" fill="${hc}"/>`,
+    `<circle cx="50" cy="19" r="8" fill="${hc}"/><path d="M29 45q0-22 21-22.5Q71 23 71 45q-3-9-9-12q-12 3-24 0q-6 3-9 12z" fill="${hc}"/>`,
+    `<path d="M28 43l3-17 5 8 4-15 5 11 5-13 5 12 4-10 5 13 5-3-2 14q-10-8-21-8t-21 8z" fill="${hc}"/>`,
+    `<ellipse cx="44" cy="30" rx="6" ry="3" fill="#fff" opacity=".18"/>`,
+    `<path d="M29 46q0-23 21-23.5Q71 23 71 46h-3q-1-6-3-8l-2 7-3-8-3 8-3-8-3 8-3-8-3 8-3-8-2 7q-2 2-3 8z" fill="${hc}"/>`,
+    `<path d="M29 45q0-22 21-22.5Q71 23 71 45q-4-12-19-14q-1 0-2 2q-1-2-2-2q-15 2-19 14z" fill="${hc}"/>`,
+    `<g fill="${hc}">${[200,222,244,266,288,310,332].map(d=>{const r=d*Math.PI/180;return `<circle cx="${(50+21*Math.cos(r)).toFixed(1)}" cy="${(44+21*Math.sin(r)).toFixed(1)}" r="7.4"/>`}).join('')}</g>`,
+    `<path d="M28 46q-1-24 22-25q20 0 22 18q-14-10-30-2q-6 3-8 12z" fill="${hc}"/><path d="M68 32q6 0 7 4" stroke="${hcd}" stroke-width="3" stroke-linecap="round"/>`][a.h];
+  const acc=['',
+    `<ellipse cx="50" cy="27" rx="31" ry="6.5" fill="#2a1a12"/><path d="M34 27q0-17 16-17t16 17z" fill="#3a2418"/><path d="M34.5 23.5h31v3h-31z" fill="${oc}"/>`,
+    `<path d="M21 64q-5-46 29-48t29 48q-5 9-11 13l-3-22q-2-17-15-19q-13 2-15 19l-3 22q-6-4-11-13z" fill="${ocd}"/><path d="M33 56q-1-26 17-28q18 2 17 28" fill="none" stroke="${shade(ocd,-.3)}" stroke-width="1.5"/>`,
+    `<g fill="none" stroke="#1d1420" stroke-width="1.7"><circle cx="42" cy="47" r="5.4"/><circle cx="58" cy="47" r="5.4"/><path d="M47.4 46.5h5.2M36.6 46l-6-2M63.4 46l6-2"/></g><circle cx="42" cy="47" r="5" fill="#fff" opacity=".12"/><circle cx="58" cy="47" r="5" fill="#fff" opacity=".12"/>`,
+    `<path d="M33 69q17 9 34 0l2 7q-19 10-38 0z" fill="#c43b4a"/><path d="M58 74l6 14-6-2-2 6-3-16z" fill="#a82f3d"/>`,
+    `<g transform="translate(67 29)">${[0,72,144,216,288].map(d=>`<ellipse rx="2.6" ry="4.2" transform="rotate(${d}) translate(0 -3.6)" fill="#f2b8c6"/>`).join('')}<circle r="2.2" fill="#f4c76b"/></g>`,
+    `<path d="M28.5 40q0-24 21.5-24t21.5 24z" fill="#3a6a8a"/><path d="M27.5 37.5h45v5h-45z" fill="#e8e0d0" rx="2"/><circle cx="50" cy="14" r="3.4" fill="#e8e0d0"/>`,
+    `<g>${[200,225,250,275,300,325,350].map((d,i)=>{const r=d*Math.PI/180,x=50+23*Math.cos(r),y=40+23*Math.sin(r);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.6" ry="2.4" transform="rotate(${d+90} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2?'#5a8a3a':'#7aa84a'}"/>`}).join('')}<circle cx="50" cy="17" r="2.4" fill="#d2453a"/></g>`,
+    `<circle cx="29.5" cy="56" r="2.4" fill="#e3c27a" stroke="#8a6a2e" stroke-width=".8"/><circle cx="70.5" cy="56" r="2.4" fill="#e3c27a" stroke="#8a6a2e" stroke-width=".8"/>`][a.a];
+  return `<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${id}b" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></radialGradient><radialGradient id="${id}f" cx=".4" cy=".35" r=".75"><stop offset=".6" stop-color="${sk}" stop-opacity="0"/><stop offset="1" stop-color="${skd}" stop-opacity=".55"/></radialGradient><clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${id}c)"><rect width="100" height="100" fill="url(#${id}b)"/><circle cx="22" cy="20" r="9" fill="#f4e2b0" opacity=".14"/>${back}<path d="M14 100c0-20 16-28 36-28s36 8 36 28z" fill="${oc}"/>${outfit}<rect x="43" y="58" width="14" height="16" rx="5" fill="${sk}"/><ellipse cx="50" cy="69" rx="8" ry="3" fill="${skd}" opacity=".5"/><ellipse cx="30" cy="49" rx="4" ry="6" fill="${sk}"/><ellipse cx="70" cy="49" rx="4" ry="6" fill="${sk}"/><ellipse cx="50" cy="46" rx="20" ry="23" fill="${sk}"/><ellipse cx="50" cy="46" rx="20" ry="23" fill="url(#${id}f)"/><circle cx="39" cy="55" r="4" fill="#e8767a" opacity=".22"/><circle cx="61" cy="55" r="4" fill="#e8767a" opacity=".22"/>${eyes}${brows}<path d="M50 48q-2.4 6.5-.4 8.6q2 .6 3.6-.8" stroke="${skd}" stroke-width="1.5" fill="none" stroke-linecap="round"/>${a.f?'':''}<path d="M44.5 61q5.5 ${a.e===1?4.5:a.e===2?.6:2.8} 11 0" stroke="#8a3e3e" stroke-width="1.8" fill="none" stroke-linecap="round"/>${beard}${front}${acc}</g></svg>`;
+}
+const okPhoto=x=>typeof x==='string'&&x.length<32000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 
 const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=randAv();if(ME.title==null)ME.title='';sv('bv-me',ME);
 /* ====== Musique d'ambiance originale, générée en direct (Web Audio) ====== */
@@ -307,7 +370,7 @@ function hostOpen(code,resume){
     c.on('data',m=>{
       if(!m||typeof m!=='object')return;
       if(m.t==='hello'){
-        const id=String(m.id||'').slice(0,20),name=String(m.name||'').trim().slice(0,18),av=cleanAv(m.av),title=String(m.title||'').trim().slice(0,24);
+        const id=String(m.id||'').slice(0,20),name=String(m.name||'').trim().slice(0,18),av=cleanAv(m.av),title=String(m.title||'').trim().slice(0,24),photo=okPhoto(m.photo)?m.photo:null;
         if(!id||!name)return c.send({t:'err',msg:'Prénom manquant.'});
         if(id===H.hostId||isBot(id))return c.send({t:'err',msg:'Cet appareil est déjà l’hôte de la partie.'});
         let p=byId(id);
@@ -318,9 +381,9 @@ function hostOpen(code,resume){
           else if(H.players.length>=18)return c.send({t:'err',msg:'La partie est complète.'});
           else{p={id,name,role:null,alive:true,av,title};H.players.push(p);autoComp();notify(`${name} a rejoint la partie`)}}
         else if(!online(p.id))notify(`${p.name} est de retour`);
-        p.av=av;p.title=title;
+        p.av=av;p.title=title;H.photos=H.photos||{};if(photo)H.photos[p.id]=photo;else delete H.photos[p.id];
         pid=p.id;if(conns[pid]&&conns[pid]!==c)try{conns[pid].close()}catch(e){}
-        conns[pid]=c;push();
+        conns[pid]=c;sendPhotos();push();
       }else if(m.t==='act'&&pid&&byId(pid))act(pid,m.a||{});
     });
     c.on('close',()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=byId(pid);if(q)notify(`${q.name} s’est déconnecté`,true);push()}});
@@ -332,14 +395,15 @@ function hostOpen(code,resume){
 }
 const OPTS=()=>({timer:180,showRole:true,cap:false,secret:false,nofirst:false,cheat:false});
 function createGame(){
-  H={code:rid(4).toUpperCase(),hostId:ME.id,phase:'lobby',players:[{id:ME.id,name:ME.name,role:null,alive:true,av:cleanAv(ME.av),title:ME.title||''}],comp:suggest(4),auto:true,opts:OPTS(),log:[]};
-  S.role='host';S.status='Ouverture de la partie…';render();hostOpen(H.code);
+  H={code:rid(4).toUpperCase(),hostId:ME.id,photos:ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{},phase:'lobby',players:[{id:ME.id,name:ME.name,role:null,alive:true,av:cleanAv(ME.av),title:ME.title||''}],comp:suggest(4),auto:true,opts:OPTS(),log:[]};
+  S.role='host';S.status='Ouverture de la partie…';S.photos=H.photos;render();hostOpen(H.code);
 }
 function createTest(n){
-  H={code:'ESSAI',test:true,hostId:ME.id,phase:'lobby',players:[{id:ME.id,name:ME.name,role:null,alive:true,av:cleanAv(ME.av),title:ME.title||''}],comp:suggest(4),auto:true,opts:Object.assign(OPTS(),{timer:60}),log:[]};
+  H={code:'ESSAI',test:true,hostId:ME.id,photos:ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{},phase:'lobby',players:[{id:ME.id,name:ME.name,role:null,alive:true,av:cleanAv(ME.av),title:ME.title||''}],comp:suggest(4),auto:true,opts:Object.assign(OPTS(),{timer:60}),log:[]};
   shuffle(BOTS.slice()).slice(0,n).forEach((b,i)=>H.players.push({id:'bot-'+i,name:b,role:null,alive:true,av:randAv(),title:rnd(TITLES)}));
-  autoComp();S.role='host';S.status='';push();
+  autoComp();S.role='host';S.status='';S.photos=H.photos;push();
 }
+function sendPhotos(){H.photos=H.photos||{};S.photos=H.photos;for(const id in conns)conns[id].send({t:'photos',p:H.photos})}
 function notify(t,out){const n={t,out,id:Math.random(),ts:Date.now()};S.toasts=(S.toasts||[]).concat(n).slice(-4);MUSIC.sting(out?'leave':'join');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n);render()},4500)}
 function autoComp(){if(H.auto)H.comp=suggest(Math.max(4,H.players.length))}
 function push(){
@@ -495,7 +559,7 @@ function viewFor(pid){
   const p=byId(pid),ph=H.phase,end=ph==='end',cheat=H.test&&H.opts.cheat,spec=!p.alive&&ph!=='lobby'&&ph!=='end';
   const v={code:H.code,test:!!H.test,phase:ph,night:H.night,host:pid===H.hostId,opts:H.opts,cap:H.cap||null,
     me:{id:p.id,name:p.name,role:p.role,alive:p.alive},
-    players:H.players.map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||'',alive:q.alive,on:online(q.id),bot:isBot(q.id),role:(end||cheat||spec||(!q.alive&&H.opts.showRole)||q.id===pid)?q.role:null}))};
+    players:H.players.map(q=>({id:q.id,name:q.name,av:q.av,ph:!!(H.photos&&H.photos[q.id]),title:q.title||'',alive:q.alive,on:online(q.id),bot:isBot(q.id),role:(end||cheat||spec||(!q.alive&&H.opts.showRole)||q.id===pid)?q.role:null}))};
   if(spec){v.spec=true;v.grave=H.grave||[];if((ph==='n1'||ph==='n2')&&H.act){const a=H.act;v.board={votes:a.votes,guard:a.guard,seen:a.seen,cupid:a.cupid,spy:a.spy,caught:a.caught,wk:a.wk,victim:ph==='n2'?a.victim:null,done:Object.keys(a.done),chat:a.chat}}}
   const alive=aliveP();
   v.comp=H.comp;if(ph==='lobby')v.err=compErr(H.players.length,H.comp);
@@ -528,14 +592,14 @@ function viewFor(pid){
 }
 
 /* ====== CLIENT ====== */
-const S={open:{},rules:false,role:null,view:null,status:'',send:null,code:'',err:'',inst:null,wl:null,voice:ld('bv-voice')===true};
+const S={photos:{},open:{},rules:false,role:null,view:null,status:'',send:null,code:'',err:'',inst:null,wl:null,voice:ld('bv-voice')===true};
 let U={};let uKey='';
 function sendAct(a){if(S.role==='host')act(H.hostId,a);else if(S.send)S.send({t:'act',a})}
 function joinGame(code){
   S.role='client';S.code=code;S.status='Connexion à la partie '+code+'…';S.err='';render();
   sv('bv-join',{code});
-  NET.join(code,send=>{S.send=send;S.status='';send({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title})},
-    m=>{if(m.t==='view'){S.view=m.v;S.status='';render()}else if(m.t==='err'){S.err=m.msg;S.role=null;S.view=null;sv('bv-join',null);render()}},
+  NET.join(code,send=>{S.send=send;S.status='';send({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:ME.usePhoto&&okPhoto(ME.photo)?ME.photo:null})},
+    m=>{if(m.t==='photos'){const o={};for(const k in (m.p||{}))if(okPhoto(m.p[k]))o[k]=m.p[k];S.photos=o;render()}else if(m.t==='view'){S.view=m.v;S.status='';render()}else if(m.t==='err'){S.err=m.msg;S.role=null;S.view=null;sv('bv-join',null);render()}},
     ()=>{if(S.role!=='client')return;S.send=null;S.status='Connexion perdue. Nouvelle tentative…';render();setTimeout(()=>{if(S.role==='client')joinGame(S.code)},3000)},
     e=>{if(e==='peer-unavailable'){if(S.view){S.status='L’hôte est injoignable. Nouvelle tentative…';render();setTimeout(()=>{if(S.role==='client')joinGame(S.code)},3000)}else{S.role=null;S.err='Partie '+code+' introuvable. Vérifie le code.';sv('bv-join',null);render()}}
       else if(e==='lib'){S.role=null;S.err='Impossible de charger le module réseau. Vérifie ta connexion internet.';render()}
@@ -576,21 +640,54 @@ function top(title,sub){
 }
 const pname=id=>S.view.players.find(p=>p.id===id)?.name||'?';
 const capMark=id=>S.view.cap===id?' ★':'';
-const face=(id,sz)=>{const p=S.view.players.find(q=>q.id===id);return p?avatar(p.av,sz):''};
-function picks(list,dis=[],key='sel'){return `<div class="picks">${list.map(p=>{const on=key==='pair'?(U.pair||[]).includes(p.id):U[key]===p.id;return `<button data-a="${key}" data-v="${esc(p.id)}" class="${on?'on':''}" ${dis.includes(p.id)?'disabled':''}>${avatar(p.av)}${esc(p.name)}${capMark(p.id)}${p.role&&p.id!==S.view.me.id?`<small>${R[p.role].n}</small>`:''}</button>`}).join('')}</div>`}
-function deadList(ids){const v=S.view;return ids&&ids.length?`<ul class="clean">${ids.map(id=>{const p=v.players.find(q=>q.id===id);return `<li>${avatar(p.av,36)}<span><b>${esc(p.name)}</b>${p.title?' <span class="mut">'+esc(p.title)+'</span>':''}${p.role?' · '+R[p.role].n:''}</span>${p.role?ic(p.role):''}</li>`}).join('')}</ul>`:''}
+const pav=(p,sz=28)=>p.ph&&okPhoto(S.photos[p.id])?`<img class="av" src="${S.photos[p.id]}" width="${sz}" height="${sz}" alt="">`:avatar(p.av,sz);
+const face=(id,sz)=>{const p=S.view.players.find(q=>q.id===id);return p?pav(p,sz):''};
+function picks(list,dis=[],key='sel'){return `<div class="picks">${list.map(p=>{const on=key==='pair'?(U.pair||[]).includes(p.id):U[key]===p.id;return `<button data-a="${key}" data-v="${esc(p.id)}" class="${on?'on':''}" ${dis.includes(p.id)?'disabled':''}>${pav(p)}${esc(p.name)}${capMark(p.id)}${p.role&&p.id!==S.view.me.id?`<small>${R[p.role].n}</small>`:''}</button>`}).join('')}</div>`}
+function deadList(ids){const v=S.view;return ids&&ids.length?`<ul class="clean">${ids.map(id=>{const p=v.players.find(q=>q.id===id);return `<li>${pav(p,36)}<span><b>${esc(p.name)}</b>${p.title?' <span class="mut">'+esc(p.title)+'</span>':''}${p.role?' · '+R[p.role].n:''}</span>${p.role?ic(p.role):''}</li>`}).join('')}</ul>`:''}
 const hostBtn=(a,l,cls='btn')=>S.view.host?`<button class="${cls}" data-a="${a}">${l}</button>`:'';
 const waitHost=t=>S.view.host?'':`<p class="note">${t||'L’hôte lance la suite.'}</p>`;
 const forceBtn=()=>S.view.host&&!S.view.test?`<p><button class="ghost small" data-a="force">Ne plus attendre (joueur absent)</button></p>`:'';
 const W=n=>`En attente de ${n} joueur${n>1?'s':''}…`;
 function roleCard(){const v=S.view,r=v.me.role;return `<div class="role">${ic(r)}<p class="mut">${face(v.me.id,32)} ${esc(v.me.name)}, tu es…</p><h2>${R[r].n}</h2><span class="tag ${R[r].w?'wolf':''}">${r==='loupblanc'?'Avec les loups, mais pour toi seul':R[r].w?'Camp des loups':'Camp du village'}</span><p>${R[r].d}</p>${R[r].w?`<p><b>${v.mates&&v.mates.length?'Ta meute : '+v.mates.map(id=>esc(pname(id))).join(', '):'Tu chasses seul.'}</b></p>`:''}${v.love?`<p class="love">Tu es amoureux de <b>${esc(pname(v.love))}</b>. Si l’un meurt, l’autre aussi.</p>`:''}${v.lovers&&r==='cupidon'?`<p class="love">Tes amoureux : ${v.lovers.map(id=>esc(pname(id))).join(' et ')}</p>`:''}</div>`}
 
+const TABS=[['visage','Visage'],['cheveux','Cheveux'],['tenue','Tenue'],['acc','Accessoire'],['fond','Fond'],['photo','Photo']];
+function meFace(sz){return ME.usePhoto&&okPhoto(ME.photo)?`<img class="av" src="${ME.photo}" width="${sz}" height="${sz}" alt="Ta photo">`:avatar(ME.av,sz)}
+function tiles(k){const a=cleanAv(ME.av);return `<div class="tiles">${AVOPT[k].map((l,i)=>`<button class="tile ${a[k]===i?'on':''}" data-a="avset" data-v="${k}:${i}" aria-pressed="${a[k]===i}">${avatar(Object.assign({},a,{[k]:i}),64)}<span>${l}</span></button>`).join('')}</div>`}
+function sw(k,cols){const a=cleanAv(ME.av);return `<div class="swatches">${cols.map((c,i)=>`<button class="sw ${a[k]===i?'on':''}" data-a="avset" data-v="${k}:${i}" style="background:${Array.isArray(c)?`radial-gradient(circle at 35% 30%,${c[0]},${c[1]})`:c}" aria-label="Couleur ${i+1}" aria-pressed="${a[k]===i}"></button>`).join('')}</div>`}
+function atelier(){
+  const t=S.atab||'visage';let body='';
+  if(t==='visage')body=`<h4>Teint</h4>${sw('s',SK)}<h4>Regard</h4>${tiles('e')}<h4>Barbe</h4>${tiles('f')}`;
+  else if(t==='cheveux')body=`<h4>Couleur</h4>${sw('c',HC)}<h4>Coiffure</h4>${tiles('h')}`;
+  else if(t==='tenue')body=`<h4>Couleur</h4>${sw('k',OC)}<h4>Vêtement</h4>${tiles('o')}`;
+  else if(t==='acc')body=`<h4>Accessoire</h4>${tiles('a')}`;
+  else if(t==='fond')body=`<h4>Ciel derrière toi</h4>${sw('g',BGC)}`;
+  else body=`<h4>Ta photo</h4><p class="note">Choisis une image sur ton ordinateur ou ton téléphone, puis cadre ton visage. Elle reste sur ton appareil et n’est envoyée qu’aux joueurs de ta partie, en petite taille.</p>
+    <label class="btn filebtn"><input type="file" id="photoin" accept="image/*" hidden>Choisir une photo</label>
+    ${S.crop?`<div class="cropwrap"><canvas id="cropc" width="480" height="480" aria-label="Recadrage : fais glisser pour déplacer"></canvas><label class="row" style="margin-top:10px"><span>Zoom</span><input type="range" id="cropz" min="1" max="4" step="0.01" value="${S.crop.z}" style="flex:1"></label><p class="note">Fais glisser l’image pour placer ton visage dans le cercle.</p><div class="row"><button class="btn" data-a="cropok">Utiliser cette photo</button><button class="ghost" data-a="cropno">Annuler</button></div></div>`:''}
+    ${ME.photo&&!S.crop?`<div class="row" style="margin-top:12px">${`<img class="av" src="${ME.photo}" width="64" height="64" alt="">`}<label class="tg"><input type="checkbox" id="usephoto" ${ME.usePhoto?'checked':''}> Utiliser ma photo comme portrait</label><button class="ghost small" data-a="photodel">Supprimer la photo</button></div>`:''}`;
+  return `<section class="card atelier"><div class="atl"><div class="avstage">${meFace(176)}</div><div class="avname"><b>${esc(ME.name||'Ton prénom')}</b><span class="mut">${esc(ME.title||'')}</span></div>
+   <label for="nm">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
+   <label for="ttl">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||'')}" placeholder="ex : la boulangère" autocomplete="off">
+   <button class="ghost" data-a="avrnd" style="margin-top:10px">Portrait au hasard</button></div>
+   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?'on':''}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join('')}</div><div class="tabbody">${body}</div></div></section>`;
+}
+/* recadrage de photo */
+function drawCrop(){const c=$('#cropc');if(!c||!S.crop)return;const x=c.getContext('2d'),C=S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;
+  x.fillStyle='#140d1c';x.fillRect(0,0,W,W);x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);
+  x.save();x.fillStyle='rgba(10,6,14,.62)';x.beginPath();x.rect(0,0,W,W);x.arc(W/2,W/2,W*.42,0,Math.PI*2,true);x.fill('evenodd');x.restore();
+  x.strokeStyle='#f4e2b0';x.lineWidth=3;x.beginPath();x.arc(W/2,W/2,W*.42,0,Math.PI*2);x.stroke()}
+function exportCrop(){const C=S.crop,W=480,R=W*.42,o=document.createElement('canvas');o.width=o.height=144;const x=o.getContext('2d'),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;
+  x.fillStyle='#140d1c';x.fillRect(0,0,144,144);x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f);x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);
+  let q=.85,d=o.toDataURL('image/jpeg',q);while(d.length>30000&&q>.3){q-=.15;d=o.toDataURL('image/jpeg',q)}return d}
+document.addEventListener('change',e=>{if(e.target.id!=='photoin')return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{S.crop={img:im,z:1,ox:0,oy:0};render()};im.onerror=()=>{S.err='Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.';render()};im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener('input',e=>{if(e.target.id==='cropz'&&S.crop){S.crop.z=+e.target.value;drawCrop()}});
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='cropc'||!S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);
+  const mv=ev=>{S.crop.ox+=(ev.clientX-lx)*k;S.crop.oy+=(ev.clientY-ly)*k;lx=ev.clientX;ly=ev.clientY;drawCrop()};const up=()=>{c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};
+  c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up)});
 function vHome(){
   const saved=ld('bv-host'),join=ld('bv-join');
-  return top('La nuit de Brumeval','Loup-garou entre amis, chacun sur son écran. L’appli fait le meneur.')+`<div class="wrap"><div class="grid2">
-  <section class="card"><h3>Ton personnage</h3><div class="avedit"><div class="avbig">${avatar(ME.av,112)}<button class="ghost small" data-a="avrnd">Au hasard</button></div><div class="avopts">${Object.keys(AVN).map(k=>`<div class="row sp"><span>${AVL[k]}</span><span class="row"><button class="ghost" data-a="avp" data-v="${k}" aria-label="${AVL[k]} précédent">◀</button><b>${cleanAv(ME.av)[k]+1}/${AVN[k]}</b><button class="ghost" data-a="avn" data-v="${k}" aria-label="${AVL[k]} suivant">▶</button></span></div>`).join('')}</div></div>
-   <label for="nm" style="display:block;margin-top:12px">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off" style="width:100%">
-   <label for="ttl" style="display:block;margin-top:10px">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||'')}" placeholder="ex : la boulangère" autocomplete="off" style="width:100%"></section>
+  return top('La nuit de Brumeval','Loup-garou entre amis, chacun sur son écran. L’appli fait le meneur.')+`<div class="wrap">${atelier()}<div class="grid2" style="margin-top:20px">
   <section class="card"><h3>Créer une partie</h3><p class="note">Tu deviens l’hôte : tu joues aussi, et ton écran fait tourner la partie. Garde-le ouvert jusqu’à la fin.</p>
    <button class="btn" data-a="create">Créer une partie</button>
    ${saved&&saved.phase!=='lobby'&&saved.phase!=='end'?`<p><button class="ghost" data-a="resume">Reprendre ma partie ${esc(saved.code)}</button></p>`:''}</section>
@@ -612,7 +709,7 @@ function vHome(){
 }
 function vLobby(){
   const v=S.view,n=v.players.length;
-  const pl=`<ol class="pl">${v.players.map(p=>`<li>${avatar(p.av,32)}<span>${esc(p.name)}${p.title?' <span class="mut">· '+esc(p.title)+'</span>':''}${p.id===v.me.id?' (toi)':''}${p.bot?' · robot':''}</span><i class="dot ${p.on?'on':''}" title="${p.on?'connecté':'déconnecté'}"></i>${v.host&&p.id!==v.me.id?`<button class="ghost" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer">✕</button>`:''}</li>`).join('')}</ol>`;
+  const pl=`<ol class="pl">${v.players.map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}${p.title?' <span class="mut">· '+esc(p.title)+'</span>':''}${p.id===v.me.id?' (toi)':''}${p.bot?' · robot':''}</span><i class="dot ${p.on?'on':''}" title="${p.on?'connecté':'déconnecté'}"></i>${v.host&&p.id!==v.me.id?`<button class="ghost" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer">✕</button>`:''}</li>`).join('')}</ol>`;
   const comp=v.comp,vil=n-SPEC.reduce((a,r)=>a+(comp[r]||0),0);
   const roles=SPEC.map(r=>`<div class="ctr">${ic(r)}<span>${R[r].n}</span>${v.host?`<button data-a="dec" data-v="${r}">−</button>`:'<span></span>'}<b>${comp[r]||0}</b>${v.host?`<button data-a="inc" data-v="${r}">+</button>`:'<span></span>'}</div>`).join('')+`<div class="ctr">${ic('villageois')}<span>Villageois</span><span></span><b>${Math.max(vil,0)}</b><span></span></div>`;
   const o=v.opts,ck=(id,l,on)=>`<label class="tg"><input type="checkbox" id="o-${id}" ${on?'checked':''} ${v.host?'':'disabled'}> ${l}</label>`;
@@ -695,7 +792,7 @@ function vN2(){
   <button class="btn" data-a="n2">${U.sel?'Empoisonner '+esc(pname(U.sel))+' et finir':'Finir mon tour'}</button></div></div>`;
 }
 function vDawn(){const v=S.view;return top(`Jour ${v.night}`,'Le village se réveille.')+`<div class="wrap col">${v.loveNew?`<div class="card lovecard center" style="margin-bottom:14px"><h3 class="love">Cupidon t’a choisi !</h3><p>${face(v.love,56)}</p><p>Tu es amoureux de <b>${esc(pname(v.love))}</b>. Si l’un de vous meurt, l’autre meurt de chagrin. Si vous êtes les deux derniers en vie, vous gagnez ensemble, même si vous êtes de camps opposés.</p><p class="note">Un chat secret entre vous deux est ouvert en bas de l’écran.</p></div>`:''}<div class="card center">${v.dead.length?`<h3>Cette nuit, on a perdu :</h3>${deadList(v.dead)}`:'<h3>Miracle : personne n’est mort cette nuit.</h3>'}${hostBtn('cont',v.opts.cap&&!v.cap?'Élire le capitaine':'Ouvrir le débat')}${waitHost()}</div></div>`}
-function aliveCard(v){const al=v.players.filter(p=>p.alive);return `<div class="card" style="margin-top:16px"><h3>Encore en vie (${al.length})</h3><div class="faces">${al.map(p=>`<span>${avatar(p.av,40)}<b>${esc(p.name)}${capMark(p.id)}</b>${p.role&&p.id!==v.me.id?'<small>'+R[p.role].n+'</small>':''}</span>`).join('')}</div>${v.cap?'<p class="note">★ capitaine : son vote compte double.</p>':''}${v.love?`<p class="love">Tu aimes ${esc(pname(v.love))}.</p>`:''}</div>`}
+function aliveCard(v){const al=v.players.filter(p=>p.alive);return `<div class="card" style="margin-top:16px"><h3>Encore en vie (${al.length})</h3><div class="faces">${al.map(p=>`<span>${pav(p,40)}<b>${esc(p.name)}${capMark(p.id)}</b>${p.role&&p.id!==v.me.id?'<small>'+R[p.role].n+'</small>':''}</span>`).join('')}</div>${v.cap?'<p class="note">★ capitaine : son vote compte double.</p>':''}${v.love?`<p class="love">Tu aimes ${esc(pname(v.love))}.</p>`:''}</div>`}
 function vDay(){
   const v=S.view;
   return top(`Jour ${v.night} : le débat`,'Discutez, accusez, défendez-vous.')+`<div class="wrap col"><div class="card center"><div class="clock" id="clock">${fmt(v.left)}</div>
@@ -735,7 +832,7 @@ function vSucc(){
 function vEnd(){
   const v=S.view,[t,s]=WIN[v.win]||WIN.personne;
   return top(t,s)+`<div class="wrap col">
-  <div class="card"><h3>Les rôles</h3><ul class="clean">${v.players.map(p=>`<li class="${p.alive?'':'out'}">${ic(p.role)}${avatar(p.av,32)}<span class="n"><b>${esc(p.name)}</b>${p.title?' <span class="mut">'+esc(p.title)+'</span>':''}${v.lovers&&v.lovers.includes(p.id)?' <span class="love">♥</span>':''}</span><span class="mut" style="margin-left:auto">${R[p.role]?.n||''}${p.alive?'':' · mort'}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>Les rôles</h3><ul class="clean">${v.players.map(p=>`<li class="${p.alive?'':'out'}">${ic(p.role)}${pav(p,32)}<span class="n"><b>${esc(p.name)}</b>${p.title?' <span class="mut">'+esc(p.title)+'</span>':''}${v.lovers&&v.lovers.includes(p.id)?' <span class="love">♥</span>':''}</span><span class="mut" style="margin-left:auto">${R[p.role]?.n||''}${p.alive?'':' · mort'}</span></li>`).join('')}</ul></div>
   <div class="card" style="margin-top:16px"><h3>Journal de la partie</h3><ul class="log">${v.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
   <div class="row" style="justify-content:center;margin-top:20px">${hostBtn('again',v.test?'Rejouer un essai':'Nouvelle partie avec les mêmes')}${waitHost('L’hôte peut relancer une partie.')}<button class="ghost" data-a="leave">Quitter</button></div></div>`;
 }
@@ -789,6 +886,7 @@ function render(){
   const dsc=$('.drawer')?$('.drawer').scrollTop:0;
   $('#app').innerHTML=h;
   if($('.drawer'))$('.drawer').scrollTop=dsc;
+  drawCrop();
   if(f&&$('#'+f))$('#'+f).focus();
   const ci=$('#chatin');if(ci)ci.value=U.draft||'';
   const gi=$('#gravein');if(gi)gi.value=U.gdraft||'';
@@ -803,12 +901,17 @@ setInterval(()=>{const c=$('#clock');if(c&&S.dayEnd)c.textContent=fmt((S.dayEnd-
 function saveName(){const el=$('#nm');if(el){ME.name=el.value.trim().slice(0,18);sv('bv-me',ME)}return ME.name}
 const UI={
   rules:()=>{S.rules=!S.rules;S.dOpen=S.rules;render();S.dOpen=false},
-  avrnd:()=>{ME.av=randAv();sv('bv-me',ME);render()},
+  avrnd:()=>{ME.av=randAv();ME.usePhoto=false;sv('bv-me',ME);render()},
+  avset:v=>{const [k,i]=v.split(':');const a=cleanAv(ME.av);if(k in AVN){a[k]=+i;ME.av=cleanAv(a);ME.usePhoto=false;sv('bv-me',ME);render()}},
+  atab:v=>{S.atab=v;render()},
+  cropok:()=>{ME.photo=exportCrop();ME.usePhoto=true;S.crop=null;sv('bv-me',ME);render()},
+  cropno:()=>{S.crop=null;render()},
+  photodel:()=>{ME.photo=null;ME.usePhoto=false;sv('bv-me',ME);render()},
   avp:k=>{const a=cleanAv(ME.av);a[k]=(a[k]+AVN[k]-1)%AVN[k];ME.av=a;sv('bv-me',ME);render()},
   avn:k=>{const a=cleanAv(ME.av);a[k]=(a[k]+1)%AVN[k];ME.av=a;sv('bv-me',ME);render()},
   create:()=>{if(!saveName()){S.err='Indique ton prénom.';return render()}createGame()},
   test:()=>{if(!saveName()){ME.name='Moi';sv('bv-me',ME)}createTest(+($('#nb')?.value||5))},
-  resume:()=>{H=ld('bv-host');H.hostId=ME.id;S.role='host';S.status='Réouverture de la partie…';render();hostOpen(H.code,true)},
+  resume:()=>{H=ld('bv-host');H.hostId=ME.id;S.photos=H.photos||{};S.role='host';S.status='Réouverture de la partie…';render();hostOpen(H.code,true)},
   sel:v=>{U.sel=U.sel===v?null:v;render()},
   sel2:v=>{U.sel2=U.sel2===v?null:v;render()},
   pair:v=>{const p=U.pair||[];U.pair=p.includes(v)?p.filter(x=>x!==v):[...p,v].slice(-2);render()},
@@ -840,8 +943,8 @@ document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='joinf'){const c=$('#code').value.trim().toUpperCase();if(!saveName()){S.err='Indique ton prénom.';return render()}if(!/^[A-Z0-9]{4}$/.test(c)){S.err='Le code fait 4 caractères.';return render()}joinGame(c)}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.k)S.open[d.dataset.k]=d.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.rules){S.rules=false;render()}});
-document.addEventListener('input',e=>{if(e.target.id==='chatin')U.draft=e.target.value;if(e.target.id==='gravein')U.gdraft=e.target.value;if(e.target.id==='lovein')U.ldraft=e.target.value;if(e.target.id==='ttl'){ME.title=e.target.value.slice(0,24);sv('bv-me',ME)}});
-document.addEventListener('change',e=>{const id=e.target.id;if(id==='tm')sendAct({t:'opt',k:'timer',v:+e.target.value});else if(id.startsWith('o-'))sendAct({t:'opt',k:id.slice(2),v:e.target.checked});else if(id==='nm')saveName()});
+document.addEventListener('input',e=>{if(e.target.id==='chatin')U.draft=e.target.value;if(e.target.id==='gravein')U.gdraft=e.target.value;if(e.target.id==='lovein')U.ldraft=e.target.value;if(e.target.id==='ttl'){ME.title=e.target.value.slice(0,24);sv('bv-me',ME);const t=$('.avname span');if(t)t.textContent=ME.title}if(e.target.id==='nm'){const t=$('.avname b');if(t)t.textContent=e.target.value.trim()||'Ton prénom'}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='tm')sendAct({t:'opt',k:'timer',v:+e.target.value});else if(id.startsWith('o-'))sendAct({t:'opt',k:id.slice(2),v:e.target.checked});else if(id==='nm')saveName();else if(id==='usephoto'){ME.usePhoto=e.target.checked&&okPhoto(ME.photo);sv('bv-me',ME);render()}});
 addEventListener('beforeunload',e=>{if(S.role==='host'&&H&&!H.test&&H.phase!=='lobby'&&H.phase!=='end'){e.preventDefault();e.returnValue=''}});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.inst=e;render()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
