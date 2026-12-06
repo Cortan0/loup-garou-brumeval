@@ -89,7 +89,8 @@ ol.pl button{min-height:36px;padding:0 10px}
 .ctr b{width:2ch;text-align:center;font-size:18px;font-family:var(--serif)}
 .ctr button{width:40px;min-height:36px;padding:0}
 .ic{display:inline-block;vertical-align:middle;width:30px;height:30px;flex:none}
-.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic svg{width:100%;height:100%;fill:currentColor;stroke:none;display:block}
+.ic.wolf.lb,.ctr .ic.wolf.lb,.drawer .ic.wolf.lb,.role .ic.wolf.lb{color:#e6dfd0}
 .wolf{color:var(--wolf)}.vil{color:var(--moon)}
 .ctr .ic{color:var(--gold)}.ctr .ic.wolf{color:var(--wolf)}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
@@ -100,7 +101,8 @@ ol.pl button{min-height:36px;padding:0 10px}
 .hand{padding:40px 20px}
 .hand .who{font-family:var(--serif);font-weight:800;font-size:clamp(44px,8vw,72px);color:var(--moon);line-height:1;margin:14px 0 24px}
 .role{position:relative;border-radius:8px;padding:34px 28px 28px;text-align:center;background:radial-gradient(120% 70% at 50% 0,#1f2a31,#121619 70%);border:1px solid var(--gold2);box-shadow:0 30px 60px -30px #000,inset 0 0 0 6px #0c0f12,inset 0 0 0 7px #c9a45e33}
-.role .ic{display:block;width:88px;height:88px;margin:0 auto 12px;color:var(--gold)}
+.role .ic{display:block;width:136px;height:136px;margin:0 auto 14px;color:var(--gold);padding:22px;border-radius:50%;background:radial-gradient(circle,#c9a45e14,transparent 70%);box-shadow:inset 0 0 0 1px #c9a45e55,inset 0 0 0 5px #0c0f12,inset 0 0 0 6px #c9a45e2a}
+.role .ic.wolf{box-shadow:inset 0 0 0 1px #d4604866,inset 0 0 0 5px #0c0f12,inset 0 0 0 6px #d460482a;background:radial-gradient(circle,#d4604814,transparent 70%)}
 .role .ic.wolf{color:var(--wolf)}
 .role h2{font-size:clamp(40px,6vw,56px);margin:4px 0}
 .role>p{max-width:46ch;margin-left:auto;margin-right:auto}
@@ -219,7 +221,20 @@ const R={
 const SPEC=['loup','loupblanc','voyante','sorciere','garde','chasseur','cupidon','petitefille','ancien'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=(r,cls)=>R[r]?`<span class="ic ${cls||(R[r].w?'wolf':'vil')}"><svg viewBox="0 0 24 24">${R[r].i}</svg></span>`:'';
+/* Emblèmes des rôles : silhouettes pleines façon gravure (viewBox 64), les détails sont des évidements (evenodd). */
+const EMB={
+loup:'<path fill-rule="evenodd" d="M13 5L24 19Q32 16 40 19L51 5L53 23Q59 29 57 37L51 39L53 45L43 49L36 59Q32 62 28 59L21 49L11 45L13 39L7 37Q5 29 11 23Z M17 11L23 20L19 22Z M47 11L41 20L45 22Z M19 31L28 34L26 37Z M45 31L36 34L38 37Z M32 22L30 28L32 31L34 28Z M28.5 47Q32 45 35.5 47L32 53Z"/>',
+loupblanc:'<g transform="translate(1 11) scale(.84)"><path fill-rule="evenodd" d="M13 5L24 19Q32 16 40 19L51 5L53 23Q59 29 57 37L51 39L53 45L43 49L36 59Q32 62 28 59L21 49L11 45L13 39L7 37Q5 29 11 23Z M17 11L23 20L19 22Z M47 11L41 20L45 22Z M19 31L28 34L26 37Z M45 31L36 34L38 37Z M32 22L30 28L32 31L34 28Z M28.5 47Q32 45 35.5 47L32 53Z"/></g><path d="M44 3A11 11 0 1 0 60 17A8.6 8.6 0 1 1 44 3Z"/>',
+villageois:'<path d="M7 37L32 14L57 37L53 40L32 21L11 40Z"/><path d="M42 13H48V25.5L42 20Z"/><path fill-rule="evenodd" d="M15 36.5L32 22L49 36.5V57H15Z M28 57V46Q32 41 36 46V57Z M19 40H25V47H19Z M39 40H45V47H39Z"/><path d="M5 57H59V60H5Z"/><circle cx="46" cy="8" r="2.6" opacity=".6"/><circle cx="50" cy="3.5" r="1.8" opacity=".4"/>',
+voyante:'<path fill-rule="evenodd" d="M32 9A19 19 0 1 1 31.9 9Z M20 23A13 13 0 0 1 28 14L29 16.5A10.5 10.5 0 0 0 22.5 24Z M36 20L38.2 27.8L46 30L38.2 32.2L36 40L33.8 32.2L26 30L33.8 27.8Z M19 52Q23 46 32 47Q41 46 45 52L49 56H15Z M11 56H53V60H11Z"/><path d="M53 8l1.2 3.3L57.5 12.5L54.2 13.7L53 17L51.8 13.7L48.5 12.5L51.8 11.3Z M10 16l.8 2.2L13 19L10.8 19.8L10 22L9.2 19.8L7 19L9.2 18.2Z" opacity=".6"/>',
+sorciere:'<path fill-rule="evenodd" d="M26 7H38V11H36.5V22Q51 27 51 41A19 19 0 1 1 13 41Q13 27 27.5 22V11H26Z M30 11H34V24.5Q47 28.5 48 39H16Q17 28.5 30 24.5Z M24 47A2.6 2.6 0 1 0 24.1 47Z M36 51A2.2 2.2 0 1 0 36.1 51Z M31 43A1.6 1.6 0 1 0 31.1 43Z"/><path d="M27 2H37V6.5H27Z"/><circle cx="25" cy="34" r="1.6" opacity=".6"/><circle cx="35" cy="30" r="1.2" opacity=".6"/>',
+garde:'<path fill-rule="evenodd" d="M32 3L55 9.5V29Q55 50 32 61Q9 50 9 29V9.5Z M32 7.5L51 12.8V29Q51 47 32 56.5Q13 47 13 29V12.8Z M29 12H35V24H47V30H35V53H29V30H17V24H29Z"/><circle cx="21" cy="18" r="1.8" opacity=".6"/><circle cx="43" cy="18" r="1.8" opacity=".6"/><circle cx="23" cy="39" r="1.8" opacity=".6"/><circle cx="41" cy="39" r="1.8" opacity=".6"/>',
+chasseur:'<g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40C22 33 15 27 13 9M19.5 28.5L8 25M16 20L7 13.5M14 13.5L19 6"/><path d="M36 40C42 33 49 27 51 9M44.5 28.5L56 25M48 20L57 13.5M50 13.5L45 6"/></g><path fill-rule="evenodd" d="M24 37Q32 33 40 37L38 46L35 58Q32 61 29 58L26 46Z M27.5 41.5L31 43.5L28.5 45Z M36.5 41.5L33 43.5L35.5 45Z"/>',
+cupidon:'<path fill-rule="evenodd" d="M32 57L11.5 36.5A10.6 10.6 0 0 1 32 21.5A10.6 10.6 0 0 1 52.5 36.5Z M9 56.5L52 15.5L54 17.5L11 58.5Z"/><path d="M60 5L51 10L56 14Z M5 50L11 52L7 54Z M3 55L9 56L5 59Z M9 57L10 63L12.5 58.5Z"/>',
+petitefille:'<path fill-rule="evenodd" d="M32 3A15 15 0 0 1 41 30L48 60H16L23 30A15 15 0 0 1 32 3Z M18 18Q32 6 46 18Q32 30 18 18Z M32 12A6 6 0 1 0 32.1 12Z"/><path d="M32 15.5A2.5 2.5 0 1 0 32.1 15.5Z M30.2 16.2A1 1 0 1 0 30.3 16.2Z" opacity="0"/>',
+ancien:'<path fill-rule="evenodd" d="M13 3H51V8.5H13Z M13 55.5H51V61H13Z M15.5 8.5H19V55.5H15.5Z M45 8.5H48.5V55.5H45Z M22 8.5H42Q42 23 34.5 29.5V34.5Q42 41 42 55.5H22Q22 41 29.5 34.5V29.5Q22 23 22 8.5Z M25 11H39Q38.5 22.5 32 28Q25.5 22.5 25 11Z M28 19H36Q35 24 32 26.5Q29 24 28 19Z M32 36Q38.5 41.5 39 53H25Q25.5 41.5 32 36Z M26.5 53Q32 45 37.5 53Z"/>',
+};
+const ic=(r,cls)=>R[r]?`<span class="ic ${cls||(r==='loupblanc'?'wolf lb':R[r].w?'wolf':'vil')}"><svg viewBox="0 0 64 64" aria-hidden="true">${EMB[r]||''}</svg></span>`:'';
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const LOCAL=/[?&]local/.test(location.search);
@@ -299,7 +314,7 @@ const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=randAv();if(ME.title=
 const MUSIC=(()=>{
   /* Vraies pistes orchestrales (Tanner Helland, CC BY 4.0), en fondu enchaîné, plus quelques effets courts synthétisés. */
   const TR={village:'musique/village.mp3',nuit:'musique/nuit.mp3',jour:'musique/jour.mp3',vote:'musique/vote.mp3',victoire:'musique/victoire.mp3',loups:'musique/loups.mp3'};
-  const VOL={village:.55,nuit:.8,jour:.6,vote:.62,victoire:.55,loups:.7};
+  const VOL={village:.85,nuit:.8,jour:.6,vote:.62,victoire:.55,loups:.7};
   let ctx=null,master,fx,on=false,mode='village',cur=null,duck=1,pref=false;
   try{pref=localStorage.getItem('bv-music')==='1'}catch(e){}
   function init(){
@@ -800,7 +815,7 @@ function vHome(){
   </section>
   ${CREDIT}</div>`;
 }
-const CREDIT=`<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Familiar Roads », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>`;
+const CREDIT=`<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>`;
 function vLobby(){
   const v=S.view,n=v.players.length;
   const pl=`<ol class="pl">${v.players.map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}${p.title?' <span class="mut">· '+esc(p.title)+'</span>':''}${p.id===v.me.id?' (toi)':''}${p.bot?' · robot':''}</span><i class="dot ${p.on?'on':''}" title="${p.on?'connecté':'déconnecté'}"></i>${v.host&&p.id!==v.me.id?`<button class="ghost" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer">✕</button>`:''}</li>`).join('')}</ol>`;

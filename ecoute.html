@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brumeval · Choisir la musique d’accueil</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0f12;--ink:#ece4d3;--mut:#a29c8f;--line:#2b3239;--gold:#c9a45e}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,#141b21 0,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:48px 20px 80px}
+.kick{font-family:"Alegreya SC",serif;letter-spacing:.18em;font-size:14px;color:var(--gold);margin:0}
+h1{font-family:Alegreya,serif;font-weight:800;font-size:clamp(34px,5vw,48px);margin:4px 0 8px;line-height:1.1}
+p{color:var(--mut)}
+ol{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;counter-reset:n}
+li{counter-increment:n;background:linear-gradient(180deg,#161b20,#12161a);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:center}
+li::before{content:counter(n);grid-row:span 2;font-family:Alegreya,serif;font-weight:700;font-size:28px;color:var(--gold);text-align:center}
+li b{font-size:19px}li span{color:var(--mut);font-weight:400;margin-left:8px;font-size:15px}
+audio{width:100%;grid-column:2;height:40px}
+a{color:#e9dbb2}
+</style>
+</head>
+<body><div class="wrap">
+<p class="kick">La nuit de Brumeval</p>
+<h1>Quelle musique pour l’accueil ?</h1>
+<p>Écoute ces morceaux et dis-moi le numéro de celui qui colle le mieux à l’ambiance : il passera sur l’accueil et dans la salle d’attente. Si aucun ne va, dis-moi ce que tu imagines (plus calme, plus inquiétant, plus médiéval…).</p>
+<ol>
+<li><b>Surreptitious<span>très calme, feutré, mystérieux · 1 min 13, en boucle</span></b><audio controls preload="none" src="musique/essais/surreptitious.mp3"></audio></li>
+<li><b>Deeper<span>sombre et posé, mineur · 4 min 18</span></b><audio controls preload="none" src="musique/essais/deeper.mp3"></audio></li>
+<li><b>Remember<span>doux et mélancolique · 1 min 03</span></b><audio controls preload="none" src="musique/essais/remember.mp3"></audio></li>
+<li><b>Purgatory’s Mansion<span>inquiétant, demeure hantée · 1 min 07</span></b><audio controls preload="none" src="musique/essais/purgatory.mp3"></audio></li>
+<li><b>Destiny<span>épique et sombre, mineur · 3 min 31</span></b><audio controls preload="none" src="musique/essais/destiny.mp3"></audio></li>
+<li><b>From Here<span>tension qui monte, mineur · 2 min 44</span></b><audio controls preload="none" src="musique/essais/from-here.mp3"></audio></li>
+<li><b>Cyaron’s Gate<span>solennel, mineur · 2 min 27</span></b><audio controls preload="none" src="musique/essais/cyarons-gate.mp3"></audio></li>
+<li><b>The Haunting<span>celle de la nuit, pour comparer · 1 min 40</span></b><audio controls preload="none" src="musique/nuit.mp3"></audio></li>
+</ol>
+<p style="margin-top:28px;font-size:14px">Musique : <a href="https://tannerhelland.com/music.html">Tanner Helland</a>, licence CC BY 4.0. <a href="./">Retour au jeu</a></p>
+</div>
+<script>document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true)</script>
+</body>
+</html>
