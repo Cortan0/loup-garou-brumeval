@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brumeval en ligne</title>
 <meta name="theme-color" content="#0c0f12">
 <link rel="manifest" href="manifest.webmanifest">
@@ -131,9 +131,10 @@ label.tg{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer
 label.tg input{flex:none;width:20px;height:20px;min-height:0;accent-color:var(--gold)}
 .note{font-size:15px;color:var(--mut)}
 .bar{position:absolute;top:12px;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;padding:0 max(3vw,12px);justify-content:flex-end;z-index:3}
+.bar .grow{display:none}.pill.rb{display:none}
 .pill{background:#0a0d10b8;backdrop-filter:blur(6px);border:1px solid #ffffff1c;border-radius:4px;padding:5px 12px;font-size:14px;min-height:34px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.pill[aria-pressed=false]{color:var(--mut)}
+.pill[data-a=music][aria-pressed=false],.pill[data-a=voice][aria-pressed=false]{color:var(--mut)}
 .pill.skip{color:var(--gold);border-color:var(--gold2)}
 .code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:800;font-size:clamp(48px,9vw,76px);letter-spacing:.18em;text-align:center;color:var(--moon);line-height:1.1;padding-left:.18em;text-shadow:0 0 30px #e9dbb233}
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:40;width:min(92vw,420px)}
@@ -227,7 +228,31 @@ label.tg input{flex:none;width:20px;height:20px;min-height:0;accent-color:var(--
 /* ---- conteur ---- */
 .vmenu .row{margin:10px 0}
 .vmenu select{flex:1}
-@media(max-width:600px){.bar{position:static;justify-content:flex-start;padding:8px 12px 0;background:var(--bg)}.pill{font-size:13px;padding:4px 10px}.hero .ttl,.top .ttl{margin-top:10px}.card{padding:20px 18px}}
+@media(max-width:600px){
+ html{-webkit-tap-highlight-color:transparent}button,label,input,select{touch-action:manipulation}
+ .bar{position:sticky;top:0;z-index:20;flex-wrap:nowrap;justify-content:flex-start;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right));background:#0c0f12eb;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff10;overflow-x:auto;scrollbar-width:none}
+ .bar::-webkit-scrollbar{display:none}
+ .bar .grow{display:block;flex:1}
+ .pill{font-size:13px;padding:4px 10px;min-height:38px;flex:none;background:#151a1f}
+ .pill .lb,.pill.nm{display:none}.pill.skip .lb{display:inline}.pill.rb{display:inline-flex}
+ .pill[data-a=music],.pill[data-a=voice],.pill.rb,.pill[data-a=myrole]{width:40px;justify-content:center;padding:0}
+ .pill svg{width:18px;height:18px}
+ .rulesbtn{display:none}
+ .scenebox.sm{height:112px}
+ .wrap{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+ .picks{grid-template-columns:1fr 1fr;gap:8px}
+ .picks button{min-height:54px;padding:0 10px;gap:8px;font-size:15px}
+ .picks button>.av{width:26px;height:26px}
+ .card>.btn,.card>.row:has(>[data-a=vote]){position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6}
+ .card>.btn{width:100%;margin-top:6px;box-shadow:0 12px 30px #000d,inset 0 1px 0 #ffffff2e}
+ .card>.row:has(>[data-a=vote]){background:#12161af2;padding:8px 0;margin:0 -2px}
+ .card>.row:has(>[data-a=vote]) .btn{flex:1}
+ h2{font-size:30px}.top .ttl p{font-size:16px}
+ .clock{font-size:84px}
+ .drawer{width:100vw;z-index:30;padding-top:calc(20px + env(safe-area-inset-top))}
+ .toasts{bottom:calc(16px + env(safe-area-inset-bottom))}
+ .ov{align-items:end;padding:0}.ov .card{max-width:none;border-radius:12px 12px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.hero .ttl,.top .ttl{margin-top:10px}.card{padding:20px 18px}}
 </style>
 </head>
 <body>
@@ -762,16 +787,16 @@ function mistLayer(){if(document.getElementById('mist'))return;const m=document.
 const isDay=ph=>['dawn','day','vote','capvote','verdict','hunter','shot','succ'].includes(ph);
 const WIN={loups:['Les loups ont gagné','Brumeval s’éteint dans un dernier hurlement.'],village:['Le village a gagné','Plus un loup ne rôde à Brumeval.'],amoureux:['Les amoureux ont gagné','Seuls au monde, ils se tiennent la main au lever du jour.'],loupblanc:['Le Loup blanc a gagné','Il a trahi sa meute et règne seul sur Brumeval.'],personne:['Personne n’a gagné','Brumeval est désert.']};
 const ROM=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'][n]||n;
-const ICO={music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',voice:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'};
+const ICO={music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',voice:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',card:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l2.5 4L12 16l-2.5-4z"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'};
 function top(title,sub){
   const v=S.view,day=v&&(isDay(v.phase)||(v.phase==='end'&&['village','amoureux'].includes(v.win)));
-  const pills=(v?`<span class="pill">${v.test?'Partie d’essai':'Partie <b>'+esc(v.code)+'</b>'}</span><span class="pill">${esc(v.me.name)}${v.host&&!v.test?' · hôte':''}</span>${v.me.role?`<button class="pill" data-a="myrole">${U.showRole?'Cacher mon rôle':'Mon rôle'}</button>`:''}`:'')+
-    `<button class="pill" data-a="music" aria-pressed="${MUSIC.on}">${ICO.music}${MUSIC.on?'Musique':'Musique coupée'}</button>${SQ.intro?'<button class="pill skip" data-a="skipintro">Passer l’introduction ›</button>':''}<button class="pill" data-a="voice" aria-pressed="${S.voice}">${ICO.voice}${S.voice?'Conteur':'Conteur muet'}</button>${S.inst?'<button class="pill" data-a="install">Installer l’appli</button>':''}`;
+  const pills=(v?`<span class="pill">${v.test?'Essai':'Partie <b>'+esc(v.code)+'</b>'}</span><span class="pill nm">${esc(v.me.name)}${v.host&&!v.test?' · hôte':''}</span>${v.me.role?`<button class="pill" data-a="myrole" aria-pressed="${!!U.showRole}">${ICO.card}<span class="lb">${U.showRole?'Cacher mon rôle':'Mon rôle'}</span></button>`:''}`:'')+
+    `${SQ.intro?'<button class="pill skip" data-a="skipintro">Passer l’intro ›</button>':''}<span class="grow"></span><button class="pill" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique">${ICO.music}<span class="lb">${MUSIC.on?'Musique':'Musique coupée'}</span></button><button class="pill" data-a="voice" aria-pressed="${S.voice}" aria-label="Conteur">${ICO.voice}<span class="lb">${S.voice?'Conteur':'Conteur muet'}</span></button><button class="pill rb" data-a="rules" aria-label="Règles et rôles">${ICO.book}<span class="lb">Règles</span></button>${S.inst?'<button class="pill" data-a="install">Installer</button>':''}`;
   const ph=v&&v.phase,kick=!v?'Loup-garou entre amis':({lobby:'Avant la veillée',reveal:'Le tirage des cartes',n1:'Pendant que Brumeval dort',n2:'Pendant que Brumeval dort',dawn:'Au lever du jour',capvote:'L’élection',day:'Sur la place du village',vote:'Le jugement',verdict:'Le verdict',hunter:'Un dernier souffle',shot:'Un dernier souffle',succ:'La succession',end:'Fin de la veillée'})[ph]||'';
   const OF=['','Première','Deuxième','Troisième','Quatrième','Cinquième','Sixième','Septième','Huitième','Neuvième','Dixième','Onzième','Douzième'];
   let kk=kick;const mm=String(title||'').match(/^(Nuit|Jour) (\d+)(?: : (.*))?$/);
   if(mm&&OF[mm[2]]){const o=mm[1]==='Nuit'?OF[mm[2]]+' nuit':(mm[2]==1?'Premier':OF[mm[2]])+' jour';if(mm[3]){title=mm[3][0].toUpperCase()+mm[3].slice(1);kk=o}else title=o}
-  return `<div class="top${v?'':' hero'}"><div class="scenebox${v?' sm':''}">${scene(day,!!v)}</div><div class="bar">${pills}</div><div class="ttl">${kk?`<p class="kick">${kk}</p>`:''}${title?`<h${v?2:1}>${title}</h${v?2:1}>`:''}<div class="orn"></div>${sub?`<p>${sub}</p>`:''}</div></div>`;
+  return `<div class="bar">${pills}</div><div class="top${v?'':' hero'}"><div class="scenebox${v?' sm':''}">${scene(day,!!v)}</div><div class="ttl">${kk?`<p class="kick">${kk}</p>`:''}${title?`<h${v?2:1}>${title}</h${v?2:1}>`:''}<div class="orn"></div>${sub?`<p>${sub}</p>`:''}</div></div>`;
 }
 const pname=id=>S.view.players.find(p=>p.id===id)?.name||'?';
 const capMark=id=>S.view.cap===id?' ★':'';
