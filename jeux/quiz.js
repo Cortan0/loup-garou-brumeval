@@ -35,7 +35,7 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
     if(g.ph==='reveal'){o.gain=g.gain;o.bon=q.bon;o.a=q.a;o.ok=[];o.rep=Object.fromEntries(Object.entries(g.rep).map(([k,r])=>[k,r.v]))}return o},
   render(v){const g=v.g,rv=g.ph==='reveal';if(g.ph==='fin'){let rec='';if(v.players.length===1){const s=g.scores[v.moi],k=[v.opts.n,v.opts.niveau].join('-'),b=ld('qz-best')||{};if(!(b[k]>=s)){b[k]=s;sv('qz-best',b)}rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p></section>`}return finPartie(v,rec)}
     const nom=g.dbl?'Dernière question, points doublés':{choix:'Quatre réponses',eclair:'Vrai ou faux, vite !',estime:'Au plus près',ordre:'Dans l’ordre'}[g.t],qui=i=>rv?v.players.filter(p=>g.rep[p.id]===i):null;
-    let c=`<h1 class="q ${g.q.length>70?'long':''}">${esc(g.q)}</h1>${rv?'':barre()}`,n=rv&&g.gain[v.moi];
+    let c=`<h1 class="q ${g.q.length>70?'long':''}">${esc(g.q)}</h1>`,n=rv&&g.gain[v.moi];
     if(g.t==='choix')c+=reponses(g.r.map((t,i)=>({t,qui:qui(i)})),{ma:g.ma,bon:rv?g.bon:null,fige:g.ma!=null});
     else if(g.t==='eclair')c+=`<div class="vf ${rv?'fini':''}">${['Vrai','Faux'].map((t,i)=>`<button data-a="rep" data-v="${i}" ${rv||g.ma!=null?'disabled':''} class="${rv&&g.bon===i?'bon':''} ${g.ma===i?'on':''}">${t}${rv?`<span class="qui">${qui(i).map(p=>pav(p,30)).join('')}</span>`:''}</button>`).join('')}</div>`;
     else if(g.t==='estime'){const f=x=>g.min>=1000&&g.max<=2100&&!g.u?String(x):x.toLocaleString('fr-FR'),pc=x=>(x-g.min)/(g.max-g.min)*100;
@@ -43,7 +43,7 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
       else{const x=g.ma??Math.round((g.min+g.max)/2);c+=`<p class="gros reponse"><output id="esto">${f(x)}</output> ${g.u}</p><input type="range" class="curseur" id="estim" min="${g.min}" max="${g.max}" step="1" value="${x}" ${g.ma!=null?'disabled':''} aria-label="Ton estimation"><div class="bornes"><button class="rond" data-a="estpm" data-v="-1" aria-label="Moins">−</button><button class="btn" data-a="estok" ${g.ma!=null?'disabled':''}>${g.ma!=null?'C’est noté':'Je valide'}</button><button class="rond" data-a="estpm" data-v="1" aria-label="Plus">+</button></div>`}}
     else{const O=g.ma||U.ordre||[],tri=[0,1,2].sort((a,b)=>rv?g.a[a]-g.a[b]:a-b);
       c+=`<div class="ordre ${rv?'fini':''}">${tri.map((i,z)=>{const pos=O.indexOf(i);return `<button data-a="ordre" data-v="${i}" ${rv||g.ma?'disabled':''} class="${pos>=0?'on':''} ${rv&&pos===z?'bon':''}"><i>${rv?z+1:pos>=0?pos+1:'?'}</i><span>${esc(g.r[i])}</span>${rv?`<strong>${enAnnee(g.a[i])}</strong>`:''}</button>`}).join('')}</div>`}
-    c+=rv?verdict(n?(g.t==='estime'?'Joli flair !':'Bonne réponse !'):g.ma==null?'Trop tard !':'Eh non…',n)+hote('next',g.i<g.n?'Question suivante':'Voir les résultats'):`<p class="aide">${g.t==='ordre'&&g.ma==null?'Touche les événements dans l’ordre.':g.ma!=null&&v.players.length>1?'Réponse verrouillée. On attend les autres.':'&nbsp;'}</p>`;
+    c+=rv?verdict(n?(g.t==='estime'?'Joli flair !':'Bonne réponse !'):g.ma==null?'Trop tard !':'Eh non…',n,hote('next',g.i<g.n?'Question suivante':'Voir les résultats')):`<p class="aide">${g.t==='ordre'&&g.ma==null?'Touche les événements dans l’ordre.':g.ma!=null&&v.players.length>1?'Réponse verrouillée. On attend les autres.':'&nbsp;'}</p>`;
     return plateau(nom,c,{ok:g.ok,gain:g.gain,cl:g.dbl?'double':''})}
 };
 Object.assign(ACTIONS,{

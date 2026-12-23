@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La nuit de Brumeval · loup-garou</title>
-<meta name="theme-color" content="#05061c">
+<meta name="theme-color" content="#1c1b22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Tilt+Neon&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="commun.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100,900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css?v=17">
 </head>
 <body>
 <div id="app"><div class="wrap"><h1>La nuit de Brumeval</h1><p class="mut">Chargement…</p></div></div>
-<script src="commun.js?v=15"></script>
+<script src="commun.js?v=17"></script>
+<script src="tetes.js?v=17"></script>
 <script>
 {
 /* ====== Données de base ====== */
@@ -323,7 +324,12 @@ function top(title,sub){
 }
 const pname=id=>S.view.players.find(p=>p.id===id)?.name||'?';
 const capMark=id=>S.view.cap===id?' ★':'';
-const pav=(p,sz=28)=>p.ph&&okPhoto(S.photos[p.id])?`<img class="av" src="${S.photos[p.id]}" width="${sz}" height="${sz}" alt="">`:avatar(p.av,sz);
+/* la même tête que dans le salon ; « Ta photo » donne la photo, ou le portrait dessiné */
+const pav=(p,sz=28)=>{const a=cleanAv(p.av);if(a.m!==11)return tete(p,sz).replace('class="te"','class="av te"');const ph=p.photo||(p.ph&&S.photos[p.id]);return okPhoto(ph)?`<img class="av" src="${ph}" width="${sz}" height="${sz}" alt="">`:avatar(a,sz)};
+function vMoi(){return `<section class="card moi">${S.portrait?atelier()+'<button class="btn" data-a="portrait">Revenir au choix de la tête</button>':`<div class="moi1">${pav({av:ME.av,photo:ME.usePhoto?ME.photo:null},170)}<div>
+  <label for="nm">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
+  <label for="ttl">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||'')}" placeholder="ex : la boulangère" autocomplete="off">
+  ${choixCouleurs()}</div></div>${choixTete()}`}</section>`}
 const face=(id,sz)=>{const p=S.view.players.find(q=>q.id===id);return p?pav(p,sz):''};
 function picks(list,dis=[],key='sel'){return `<div class="picks">${list.map(p=>{const on=key==='pair'?(U.pair||[]).includes(p.id):U[key]===p.id;return `<button data-a="${key}" data-v="${esc(p.id)}" class="${on?'on':''}" ${dis.includes(p.id)?'disabled':''}>${pav(p)}${esc(p.name)}${capMark(p.id)}${p.role&&p.id!==S.view.me.id?`<small>${R[p.role].n}</small>`:''}</button>`}).join('')}</div>`}
 function deadList(ids){const v=S.view;return ids&&ids.length?`<ul class="clean">${ids.map(id=>{const p=v.players.find(q=>q.id===id);return `<li>${pav(p,36)}<span><b>${esc(p.name)}</b>${p.title?' <span class="mut">'+esc(p.title)+'</span>':''}${p.role?' · '+R[p.role].n:''}</span>${p.role?ic(p.role):''}</li>`}).join('')}</ul>`:''}
@@ -337,7 +343,7 @@ function vHome(){
   const saved=ld('bv-host'),join=ld('bv-join');
   return top('La nuit de Brumeval','Un loup-garou à jouer entre amis, chacun sur son écran. L’appli tient le rôle du meneur.')+`<div class="wrap">
   <header class="sect"><p class="kick">Avant tout</p><h2>Qui seras-tu ce soir ?</h2></header>
-  ${atelier()}
+  ${vMoi()}
   <header class="sect"><p class="kick">La veillée</p><h2>Rejoindre ou ouvrir une partie</h2></header>
   <div class="grid2">
   <section class="card"><h3>Rejoindre</h3><p class="note">Demande le code de quatre lettres à celui qui a ouvert la partie.</p>
@@ -606,12 +612,14 @@ function needsMe(v){const p=v.phase,me=v.me;return (p==='reveal'&&!v.ready)||(p=
 function keepAwake(){if(S.wl||!navigator.wakeLock||!S.view)return;navigator.wakeLock.request('screen').then(l=>{S.wl=l;l.addEventListener('release',()=>{S.wl=null})}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 
+/* à chaque étape, une encre se retire : jaune le jour, bleue la nuit */
+function rideau(jour){const z=document.createElement('div');z.className='rideau'+(jour?' jour':'');z.setAttribute('aria-hidden','true');document.body.appendChild(z);setTimeout(()=>z.remove(),900)}
 function render(){
-  mistLayer();const v=S.view;let h;
+  const v=S.view;let h;
   if(!S.role||(!v&&!S.status))h=vHome();
   else if(!v)h=top('La nuit de Brumeval')+`<div class="wrap col"><div class="card center"><p>${esc(S.status)}</p><p><button class="ghost" data-a="leave">Annuler</button></p></div></div>`;
   else{
-    const k=v.phase+v.night+(v.done?1:0)+(v.spying?1:0);if(k!==uKey){uKey=k;document.body.classList.add('fresh');clearTimeout(S.fT);S.fT=setTimeout(()=>document.body.classList.remove('fresh'),600);U={showRole:U.showRole&&v.phase!=='lobby',gdraft:U.gdraft,ldraft:U.ldraft}}
+    const k=v.phase+v.night+(v.done?1:0)+(v.spying?1:0);if(k!==uKey){uKey=k;document.body.classList.add('fresh');clearTimeout(S.fT);S.fT=setTimeout(()=>document.body.classList.remove('fresh'),1300);if(v.phase!=='lobby')rideau(isDay(v.phase));U={showRole:U.showRole&&v.phase!=='lobby',gdraft:U.gdraft,ldraft:U.ldraft}}
     h=({lobby:vLobby,reveal:vReveal,n1:vN1,n2:vN2,dawn:vDawn,capvote:vCap,day:vDay,vote:vVote,verdict:vVerdict,hunter:vHunter,shot:vShot,succ:vSucc,end:vEnd}[v.phase]||vHome)();
     if(U.showRole&&v.me.role&&v.phase!=='reveal')h=h.replace('<div class="wrap','<div class="wrap col" style="padding-bottom:0">'+roleCard()+'</div><div class="wrap');
     if(v.spec&&v.grave)h+=graveBox(v);
