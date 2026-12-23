@@ -124,13 +124,54 @@ const MUSIC=(()=>{
 
 /* ====== Réseau : PeerJS (internet) ou BroadcastChannel (onglets, ?local) ====== */
 const PID=c=>APP.ns+'-'+c;
+const TOP=c=>APP.ns+'/'+c;
 function mkConn(send,close){const h={data:[],close:[]};return{send,close,on:(e,f)=>h[e].push(f),_fire:(e,x)=>h[e].forEach(f=>f(x))}}
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const TOP=c=>APP.ns+'/'+c;
 function loadLib(url,test){return new Promise(r=>{if(test())return r(true);const e=document.createElement('script');e.src=url;e.onload=()=>r(test());e.onerror=()=>r(false);document.head.appendChild(e)})}
 const libMqtt=()=>loadLib('https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',()=>!!window.mqtt).then(ok=>ok||loadLib('https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',()=>!!window.mqtt));
 const libPeer=()=>loadLib('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',()=>!!window.Peer).then(ok=>ok||loadLib('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',()=>!!window.Peer));
 const NETST={relay:0,direct:0};
+
+/* ====== Chiffrement : les relais sont publics, seuls l'hôte et le joueur concerné peuvent lire leurs échanges. ======
+   - Le code ne circule jamais. On en tire, par un calcul volontairement lent, le nom de la salle et un sel.
+   - À chaque connexion, l'hôte et le joueur créent chacun une clé jetable (ECDH P-256). La clé commune mélange le sel :
+     sans le code, on ne peut pas se glisser entre les deux.
+   - Chaque message est chiffré en AES-256-GCM, avec une clé par sens et un numéro qui ne sert qu'une fois.
+   Trame : numéro sur 4 octets, puis message chiffré. Vers l'hôte, elle est précédée des 12 caractères du joueur. */
+const CHIF=(()=>{
+  const te=new TextEncoder(),td=new TextDecoder(),P256={name:'ECDH',namedCurve:'P-256'},salles={};
+  const b64=u=>btoa(String.fromCharCode(...u)),deb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  const joint=(...l)=>{const o=new Uint8Array(l.reduce((n,x)=>n+x.length,0));let i=0;for(const x of l){o.set(x,i);i+=x.length}return o};
+  async function calcul(code){
+    const k=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']);
+    const u=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode(APP.ns+'/salle'),iterations:600000},k,512));
+    return{nom:Array.from(u.slice(0,16),x=>x.toString(16).padStart(2,'0')).join(''),sel:u.slice(32)}}
+  async function paire(){const k=await crypto.subtle.generateKey(P256,false,['deriveBits']);return{k,pub:new Uint8Array(await crypto.subtle.exportKey('raw',k.publicKey))}}
+  /* le canal d'un côté : envoie() et recoit() gardent l'ordre des messages */
+  async function canal(moi,autre,sel,hote,sortie){
+    const bits=await crypto.subtle.deriveBits({name:'ECDH',public:await crypto.subtle.importKey('raw',autre,P256,false,[])},moi.k.privateKey,256);
+    const base=await crypto.subtle.importKey('raw',bits,'HKDF',false,['deriveKey']),pubs=hote?[moi.pub,autre]:[autre,moi.pub];
+    const cle=(sens,usage)=>crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:sel,info:joint(te.encode(sens),...pubs)},base,{name:'AES-GCM',length:256},false,[usage]);
+    const kE=await cle(hote?'hote':'joueur','encrypt'),kR=await cle(hote?'joueur':'hote','decrypt');
+    let nE=0,nR=0,file=Promise.resolve();
+    const iv=n=>{const u=new Uint8Array(12);new DataView(u.buffer).setUint32(8,n);return u};
+    const scelle=async t=>{const v=iv(++nE);return joint(v.slice(8),new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:v},kE,t)))};
+    return{scelle:o=>scelle(te.encode(JSON.stringify(o))),
+      envoie(o){const t=te.encode(JSON.stringify(o));file=file.then(()=>scelle(t)).then(sortie).catch(e=>console.error(e))},
+      apres(f){file=file.then(f).catch(()=>{})},
+      /* rend le message, ou undefined s'il est faux, abîmé ou déjà vu */
+      async ouvre(u){try{const n=new DataView(u.buffer,u.byteOffset).getUint32(0);if(n<=nR)return;
+        const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv(n)},kR,u.subarray(4))));nR=n;return o}catch(e){}}}}
+  return{joint,te,td,b64,deb64,paire,canal,
+    dispo:()=>!!(window.crypto&&crypto.subtle),
+    salle:code=>salles[code]||(salles[code]=calcul(code)),
+    /* l'hôte répond à la clé d'un joueur ; « c » prouve qu'il connaît le code */
+    async accueille(pub,sel,sortie){const moi=await paire(),x=await canal(moi,deb64(pub),sel,true,sortie);return{x,ok:{k:'ok',p:b64(moi.pub),c:b64(await x.scelle('ok'))}}},
+    /* le joueur vérifie la réponse ; rien si elle ne vient pas d'un hôte qui connaît le code */
+    async verifie(moi,m,sel,sortie){try{const x=await canal(moi,deb64(m.p),sel,false,sortie);return await x.ouvre(deb64(m.c))==='ok'?x:null}catch(e){return null}},
+    /* traite les messages reçus un par un, dans l'ordre */
+    file(f){let q=Promise.resolve();return x=>{q=q.then(()=>f(x)).catch(e=>console.error(e))}}};
+})();
 const NET={
   /* L'hôte écoute sur deux chemins à la fois : le relais (MQTT, passe partout) et la connexion directe (PeerJS/WebRTC). */
   host(code,onConn,onReady,onErr){
@@ -141,26 +182,38 @@ const NET={
         else if(m.k==='close'&&cs[m.cid]){cs[m.cid]._fire('close');delete cs[m.cid]}};
       NETST.relay=1;bc.postMessage({to:'tous',k:'close'});setTimeout(onReady,0);return}
     let ready=false;const ok=()=>{if(!ready){ready=true;onReady()}else APP.render()};
+    if(!CHIF.dispo())return onErr('none');
     setTimeout(()=>{if(!ready)onErr('none')},12000);
+    CHIF.salle(code).then(({nom,sel})=>{
     libMqtt().then(has=>{if(!has)return;BROKERS.forEach(url=>{
       const cs={};let cl;try{cl=mqtt.connect(url,{clientId:'bvh-'+rid(10),clean:true,connectTimeout:6000,reconnectPeriod:3000,keepalive:20})}catch(e){return}
-      const pub=(cid,o)=>cl.publish(TOP(code)+'/c/'+cid,JSON.stringify(o));
-      cl.on('connect',()=>cl.subscribe(TOP(code)+'/h',err=>{if(!err){NETST.relay++;cl.publish(TOP(code)+'/tous',JSON.stringify({k:'close'}));ok()}}));
+      const pub=(cid,o)=>cl.publish(TOP(nom)+'/c/'+cid,o instanceof Uint8Array?o:JSON.stringify(o));
+      cl.on('connect',()=>cl.subscribe(TOP(nom)+'/h',err=>{if(!err){NETST.relay++;cl.publish(TOP(nom)+'/tous',JSON.stringify({k:'close'}));ok()}}));
       cl.on('offline',()=>{NETST.relay=Math.max(0,NETST.relay-1);APP.render()});
-      cl.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch(e){return}if(!m||!m.cid)return;const cid=String(m.cid).slice(0,24);
-        if(m.k==='open'){if(cs[cid]){pub(cid,{k:'ok'});return}const c=mkConn(d=>pub(cid,{k:'msg',d}),()=>pub(cid,{k:'close'}));cs[cid]=c;pub(cid,{k:'ok'});onConn(c)}
-        else if(m.k==='msg'&&cs[cid])cs[cid]._fire('data',m.d);
-        else if(m.k==='close'&&cs[cid]){cs[cid]._fire('close');delete cs[cid]}});
+      const recu=CHIF.file(async b=>{
+        if(b[0]!==123){const s=cs[CHIF.td.decode(b.subarray(0,12))],d=s&&await s.x.ouvre(b.subarray(12));if(d!==undefined)s.c._fire('data',d);return}
+        let m;try{m=JSON.parse(CHIF.td.decode(b))}catch(e){return}if(!m||!m.cid)return;const cid=String(m.cid),s=cs[cid];
+        if(m.k==='open'){if(s)return pub(cid,s.ok);if(!/^[a-z0-9]{12}$/.test(cid))return;
+          let r;try{r=await CHIF.accueille(m.p,sel,u=>pub(cid,u))}catch(e){return}
+          const c=mkConn(r.x.envoie,()=>r.x.apres(()=>pub(cid,{k:'close'})));cs[cid]={c,x:r.x,ok:r.ok};pub(cid,r.ok);onConn(c)}
+        else if(m.k==='close'&&s){delete cs[cid];s.c._fire('close')}});
+      cl.on('message',(t,b)=>recu(b));
     })});
     libPeer().then(has=>{if(!has)return;
       /* L'identifiant peut rester pris quelques secondes après un rechargement : on réessaie sans gêner le relais. */
-      const open=n=>{const p=new Peer(PID(code));
+      const open=n=>{const p=new Peer(PID(nom));
         p.on('open',()=>{NETST.direct=1;ok()});
         p.on('error',e=>{if(e.type==='unavailable-id'){NETST.direct=0;p.destroy();if(n<10)setTimeout(()=>open(n+1),4000)}});
-        p.on('connection',c=>{const w=mkConn(d=>{try{c.send(d)}catch(e){}},()=>c.close());c.on('open',()=>onConn(w));c.on('data',d=>w._fire('data',d));c.on('close',()=>w._fire('close'));c.on('error',()=>w._fire('close'))});
+        p.on('connection',c=>{let w,x;const envoi=d=>{try{c.send(d)}catch(e){}};
+          c.on('data',CHIF.file(async m=>{
+            if(w){const d=await x.ouvre(new Uint8Array(m));if(d!==undefined)w._fire('data',d);return}
+            if(!m||m.k!=='open')return;let r;try{r=await CHIF.accueille(m.p,sel,envoi)}catch(e){return}
+            x=r.x;w=mkConn(x.envoie,()=>x.apres(()=>c.close()));envoi(r.ok);onConn(w)}));
+          c.on('close',()=>w&&w._fire('close'));c.on('error',()=>w&&w._fire('close'))});
         p.on('disconnected',()=>{NETST.direct=0;if(!p.destroyed)try{p.reconnect()}catch(e){}});
       };open(0);
     });
+    }).catch(()=>onErr('none'));
   },
   /* Le joueur essaie d'abord le relais (2 serveurs), puis la connexion directe. */
   join(code,onOpen,onData,onClose,onErr){
@@ -168,26 +221,39 @@ const NET={
       bc.onmessage=e=>{const m=e.data;if(m.to!==cid&&!(m.to==='tous'&&ok))return;if(m.k==='ok'){ok=true;onOpen(d=>bc.postMessage({to:'host',k:'msg',cid,d}))}else if(m.k==='msg')onData(m.d);else if(m.k==='close'){bc.close();onClose()}};
       addEventListener('beforeunload',()=>bc.postMessage({to:'host',k:'close',cid}));
       bc.postMessage({to:'host',k:'open',cid});setTimeout(()=>{if(!ok){bc.close();onErr('peer-unavailable')}},2500);return}
+    if(!CHIF.dispo())return onErr('lib');
+    CHIF.salle(code).then(({nom,sel})=>{
     const direct=()=>{APP.status('Recherche de la partie '+code+' (connexion directe)…');
       libPeer().then(has=>{if(!has)return onErr('lib');
         const p=new Peer();let opened=false;
         const to=setTimeout(()=>{if(!opened){p.destroy();onErr('peer-unavailable')}},9000);
         p.on('error',e=>{clearTimeout(to);if(!opened)onErr(e.type)});
-        p.on('open',()=>{const c=p.connect(PID(code),{reliable:true});c.on('open',()=>{opened=true;clearTimeout(to);onOpen(d=>{try{c.send(d)}catch(e){}})});c.on('data',onData);c.on('close',()=>{p.destroy();if(opened)onClose()})});
+        p.on('open',async()=>{const moi=await CHIF.paire(),c=p.connect(PID(nom),{reliable:true}),envoi=d=>{try{c.send(d)}catch(e){}};let x;
+          c.on('open',()=>envoi({k:'open',p:CHIF.b64(moi.pub)}));
+          c.on('data',CHIF.file(async m=>{
+            if(x){const d=await x.ouvre(new Uint8Array(m));if(d!==undefined)onData(d);return}
+            if(!m||m.k!=='ok')return;x=await CHIF.verifie(moi,m,sel,envoi);if(x&&!p.destroyed){opened=true;clearTimeout(to);onOpen(x.envoie)}}));
+          c.on('close',()=>{p.destroy();if(opened)onClose()})});
       })};
     libMqtt().then(has=>{if(!has)return direct();let i=0;
-      const tryB=()=>{if(i>=BROKERS.length)return direct();const url=BROKERS[i++],cid=rid(12);let opened=false,dead=false,cl;
+      const tryB=async()=>{if(i>=BROKERS.length)return direct();const moi=await CHIF.paire();const url=BROKERS[i++],cid=rid(12);let opened=false,dead=false,cl,x;
         APP.status('Recherche de la partie '+code+' (relais '+i+'/'+BROKERS.length+')…');
-        try{cl=mqtt.connect(url,{clientId:'bvc-'+cid,clean:true,connectTimeout:5000,reconnectPeriod:0,keepalive:15,will:{topic:TOP(code)+'/h',payload:JSON.stringify({cid,k:'close'}),qos:0,retain:false}})}catch(e){return tryB()}
+        try{cl=mqtt.connect(url,{clientId:'bvc-'+cid,clean:true,connectTimeout:5000,reconnectPeriod:0,keepalive:15,will:{topic:TOP(nom)+'/h',payload:JSON.stringify({cid,k:'close'}),qos:0,retain:false}})}catch(e){return tryB()}
         const fail=()=>{if(dead)return;dead=true;clearTimeout(to);try{cl.end(true)}catch(e){}if(opened)onClose();else tryB()};
         const to=setTimeout(()=>{if(!opened)fail()},9000);
-        const send=o=>cl.publish(TOP(code)+'/h',JSON.stringify(Object.assign({cid},o)));
-        cl.on('connect',()=>cl.subscribe([TOP(code)+'/c/'+cid,TOP(code)+'/tous'],()=>{const ask=()=>{if(opened||dead)return;send({k:'open'});setTimeout(ask,1500)};ask()}));
-        cl.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch(e){return}
-          if(m.k==='ok'&&!opened){opened=true;clearTimeout(to);onOpen(d=>send({k:'msg',d}))}else if(m.k==='msg')onData(m.d);else if(m.k==='close'&&(opened||!t.endsWith('/tous')))fail()});
+        const send=o=>cl.publish(TOP(nom)+'/h',JSON.stringify(Object.assign({cid},o)));
+        const envoi=u=>cl.publish(TOP(nom)+'/h',CHIF.joint(CHIF.te.encode(cid),u));
+        cl.on('connect',()=>cl.subscribe([TOP(nom)+'/c/'+cid,TOP(nom)+'/tous'],()=>{const ask=()=>{if(opened||dead)return;send({k:'open',p:CHIF.b64(moi.pub)});setTimeout(ask,1500)};ask()}));
+        const recu=CHIF.file(async([t,b])=>{if(dead)return;
+          if(b[0]!==123){const d=x&&await x.ouvre(b);if(d!==undefined&&!dead)onData(d);return}
+          let m;try{m=JSON.parse(CHIF.td.decode(b))}catch(e){return}
+          if(m.k==='ok'&&!opened){const y=await CHIF.verifie(moi,m,sel,envoi);if(y&&!dead){x=y;opened=true;clearTimeout(to);onOpen(x.envoie)}}
+          else if(m.k==='close'&&(opened||!t.endsWith('/tous')))fail()});
+        cl.on('message',(t,b)=>recu([t,b]));
         cl.on('error',fail);cl.on('close',()=>{if(opened||dead)fail()});
         addEventListener('beforeunload',()=>{try{send({k:'close'})}catch(e){}});
       };tryB()});
+    }).catch(()=>onErr('lib'));
   }
 };
 
