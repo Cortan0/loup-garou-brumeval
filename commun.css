@@ -1,15 +1,11 @@
-/* Le loup-garou, dans la famille de La grande soirée : mêmes titres (Barlow Condensed), mêmes gros boutons, mais de nuit.
-   Les surfaces sont bleu nuit, la lune éclaire en jaune, le danger est rouge orangé. */
-:root{color-scheme:dark;--bg:#05061c;--s1:#101f5c;--s2:#1a307f;--s3:#2549b5;--ink:#fff;--mut:#b4c0e2;--line:#2c3e72;--gold:#ffd45e;--gold2:#6fe3ff;--red:#ff5a3c;--red2:#ff7a5c;--moon:#ffe7a8;--wolf:#ff8064;--love:#ff9fc0;
-  --serif:"Barlow Condensed","Arial Narrow",sans-serif;--sc:"Barlow Condensed","Arial Narrow",sans-serif;--sans:Barlow,system-ui,sans-serif}
+/* Le loup-garou, dans la famille de La grande soirée : mêmes encres et mêmes titres (Bricolage Grotesque), mais imprimées sur du noir.
+   La lune et les boutons sont jaunes, les loups et le danger vermillon. */
+:root{color-scheme:dark;--bg:#1c1b22;--s1:#2a2933;--s2:#3b3a47;--s3:#4e4d5d;--ink:#f2e6cd;--mut:#c9bfa9;--line:#4e4d5d;--gold:#f3b32a;--gold2:#b5d6dc;--red:#e4472b;--red2:#ff7a5c;--moon:#f3b32a;--wolf:#ff7a5c;--love:#f2b49c;
+  --serif:"Bricolage Grotesque",system-ui,sans-serif;--sc:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
 #app{position:relative;z-index:1}
-#mist{position:fixed;left:0;right:0;bottom:0;height:46vh;pointer-events:none;z-index:0;overflow:hidden;opacity:.16;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
-#mist i{position:absolute;left:0;bottom:0;width:200%;height:100%;background-repeat:repeat-x;background-size:50% 100%;animation:mist 140s linear infinite}
-#mist i+i{animation-duration:95s;opacity:.7;height:70%;animation-direction:reverse}
-@keyframes mist{to{transform:translateX(-50%)}}
 h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.005em}
 h1{font-size:clamp(40px,6.4vw,66px);font-weight:800}
 h2{font-size:clamp(30px,4.4vw,44px)}
@@ -90,14 +86,13 @@ label.tg.infect{align-items:flex-start;margin-top:14px;padding:12px;border:1px s
 .role .ic.wolf{color:var(--wolf)}
 .role h2{font-size:clamp(40px,6vw,56px);margin:4px 0}
 .role>p{max-width:46ch;margin-left:auto;margin-right:auto}
-.fresh .role{animation:card .6s cubic-bezier(.2,.7,.2,1)}
+
 @keyframes card{from{opacity:0;transform:translateY(14px) rotateX(18deg)}to{opacity:1;transform:none}}
 .tag{display:inline-block;padding:3px 12px;border-radius:3px;font-family:var(--sc);font-size:14px;letter-spacing:.08em;margin:8px 0;background:var(--s3);color:var(--moon)}
 .tag.wolf{background:#3a1a14;color:#f3b7a6}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.fresh .wrap>.card,.fresh .wrap>.grid2,.fresh .wrap>.center{animation:fade .5s ease-out both}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 .clock{font-family:var(--serif);font-weight:700;font-size:clamp(64px,12vw,112px);line-height:1;color:var(--moon);font-variant-numeric:tabular-nums lining-nums}
 .dead li{margin:6px 0}
 ul.clean{list-style:none;padding:0;margin:8px 0}
@@ -235,38 +230,44 @@ label.tg input{flex:none;width:20px;height:20px;min-height:0;accent-color:var(--
  .ov{align-items:end;padding:0}.ov .card{max-width:none;border-radius:12px 12px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .hero .ttl,.top .ttl{margin-top:10px}.card{padding:20px 18px}}
 
-/* ---- la famille « La grande soirée » ---- */
-h1,h2,h3,.btn,.clock,.code,.hand .who,.ctr b,.avname b,.kick,.tag,.steps li::before,.ccap,.pl li::before{font-weight:400!important;font-style:normal!important;letter-spacing:0}
-.kick,.top .ttl p.kick{font-size:19px;letter-spacing:0}.orn{display:none}
-h1{line-height:.95}h3{font-size:25px;color:#fff}.top .ttl p,.avname span,.log{font-family:var(--sans);font-style:normal}
-.card{background:var(--s1);border:0;border-radius:22px;padding:26px;box-shadow:none}
-button{border:0;border-radius:14px;background:var(--s2);font-weight:700}button:hover{background:var(--s3)}
-.ghost{background:#ffffff14}
-.btn{background:var(--gold);color:#1c1730;font:400 21px/1.1 var(--serif);min-height:54px;padding:6px 26px 8px;border-radius:14px;box-shadow:0 6px 0 #c98a00;border:0}
-.btn:hover{background:#ffdf85}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c98a00}
-input,select{background:#fff;color:#1c1730;border:0;border-radius:14px;min-height:50px;font-weight:500}input::placeholder{color:#8a86a0}input[type=checkbox]{border-radius:6px}
-.picks button{background:var(--s2);min-height:66px;border-radius:16px}.picks button.on{background:var(--red);box-shadow:0 0 0 4px #fff}
-.picks button.on small{color:#fff}
-.pill{border:0;border-radius:22px;min-height:42px;padding:0 16px;background:#05061cd9;font-weight:700;font-size:15px}.pill:hover{background:var(--s2)}
-.pill[data-a=music][aria-pressed=false],.pill[data-a=voice][aria-pressed=false]{color:#8c9ac8}
-.role{border:0;border-radius:26px;background:var(--s1);box-shadow:0 0 0 7px var(--gold),0 14px 0 7px #c98a00;margin:7px 7px 34px}
-.role .ic,.role .ic.wolf{background:#05061c;box-shadow:none;width:150px;height:150px}
-.code{color:var(--gold);text-shadow:none;letter-spacing:.12em}.tag{background:#05061c;border-radius:10px;font-size:17px;padding:4px 14px}
-.toast{border:0;background:#fff;color:#1c1730;border-radius:14px;font-weight:700}.banner{background:var(--red);color:#fff}
-.drawer{background:var(--s1);border:0}.rulesbtn{border:0;background:var(--gold);color:#1c1730;border-radius:26px;padding:0 20px}.rulesbtn:hover{background:#ffdf85}
-.msgs{background:var(--bg);border:0;border-radius:14px}.tile,.sw{border:0}.tile{border-radius:14px;background:var(--s2)}.tile.on{background:var(--s3);box-shadow:inset 0 0 0 4px var(--gold)}
-.tab{border-radius:0;background:none}.steps li::before{border:0;content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1c1730;display:grid;place-items:center;font-size:24px}
-.grave,.lovecard{background:var(--s1)}label.tg.infect{border:0;background:#05061c;border-radius:14px}
-.ov{background:#080f28d9;backdrop-filter:none}.credit,.credit a{color:var(--mut)}.ccap{font-family:var(--sans);font-size:clamp(20px,2.4vw,27px);font-weight:500!important}
-#code{font-family:var(--serif)!important;font-weight:400!important;color:#1c1730}
-.hero h1{color:var(--gold);text-shadow:0 3px 0 #c98a00,0 6px 0 #c98a00,0 9px 0 #0a1230;font-size:clamp(50px,8.4vw,104px)}
-@media(max-width:600px){.bar{background:var(--bg);border:0}.pill{background:var(--s1)}.role{margin:7px 7px 32px}.card>.row:has(>[data-a=vote]){background:var(--s1)}.card>.btn{box-shadow:0 6px 0 #c98a00}}
-/* ---- néons : le village vu depuis le studio ---- */
-h1,h2,h3,.btn,.clock,.code,.hand .who,.ctr b,.avname b,.kick,.tag,.steps li::before{font-weight:700!important}
-.hero h1{font:400 clamp(50px,8vw,100px)/.95 "Tilt Neon",var(--serif)!important;color:#fff;text-shadow:0 0 6px #fff,0 0 18px #ff9d0a,0 0 44px #ff9d0a,0 0 80px #ff9d0a}
-.card{background:linear-gradient(#15308ff0,#0a1450f0);box-shadow:inset 0 0 0 1.500px #4f86ff;border-radius:8px}button,.picks button,.tile,.msgs,input,select{border-radius:6px}
-.btn{background:linear-gradient(#ffd45c,#ff9d0a);color:#2a1300;font-size:24px;border-radius:6px;box-shadow:inset 0 1px 0 #fff8,0 0 0 2px #ffcf6b,0 0 26px #ff9d0a80!important}.btn:hover{background:linear-gradient(#ffe08a,#ffae2e)}.btn:active{transform:scale(.97)}.btn:disabled{box-shadow:none!important}
-.kick,.top .ttl p.kick{color:#8fdcff;font-size:22px}h3{font-size:28px}.pill{border-radius:6px;box-shadow:inset 0 0 0 1.500px #3f6be0;font:600 18px/1 var(--serif)}
-.role{border-radius:10px;background:linear-gradient(#15308f,#0a1450);box-shadow:0 0 0 3px #ffcf6b,0 0 60px #ff9d0a80;margin-bottom:26px!important}.role .ic,.role .ic.wolf{background:#05061c;box-shadow:0 0 0 2px currentColor,0 0 34px currentColor}
-.picks button.on{background:linear-gradient(#e5432e,#a81c0d);box-shadow:0 0 0 3px #fff,0 0 34px #e5432e}.picks button{font:600 21px/1.1 var(--serif)}
-.code{text-shadow:0 0 28px #ff9d0a}.rulesbtn{border-radius:6px}.clock{text-shadow:0 0 34px #ff9d0a}
+/* ---- l'affiche imprimée, de nuit ---- */
+body::after{content:'';position:fixed;inset:-220px;z-index:90;background:url(grain.png);opacity:.6;pointer-events:none;animation:grain 1.2s steps(1) infinite}@keyframes grain{25%{transform:translate(90px,-60px)}50%{transform:translate(-70px,130px)}75%{transform:translate(150px,80px)}}
+h1,h2,h3,.btn,.clock,.code,.hand .who,.ctr b,.avname b,.kick,.tag,.steps li::before,.ccap,.pl li::before{font-weight:800!important;font-style:normal!important;letter-spacing:-.025em}
+h1{line-height:.92}h3{font-size:26px;color:var(--ink)}.orn{display:none}.top .ttl p,.avname span,.log{font-family:var(--sans);font-style:normal}
+.kick,.top .ttl p.kick{font-size:19px;letter-spacing:0;font-weight:600!important;color:var(--gold)}
+.hero h1{font:900 clamp(56px,9vw,124px)/.88 Anybody,"Arial Black",sans-serif!important;letter-spacing:-.04em;color:var(--ink);text-shadow:none}
+.card{background:var(--s1);border:0;border-radius:0;padding:28px;box-shadow:none}
+button{border:0;border-radius:0;background:var(--s2);font-weight:600}button:hover{background:var(--s3)}.ghost{background:var(--s2)}
+.btn{background:var(--gold);color:#1c1b22;font:800 21px/1.1 var(--serif);min-height:56px;padding:4px 28px 6px;border-radius:0;box-shadow:none;border:0}
+.btn:hover{background:var(--ink)}.btn:active{transform:translateY(2px)}.btn:disabled{background:var(--s3);color:var(--mut)}
+input,select{background:#fffaf0;color:#1c1b22;border:0;border-radius:0;min-height:50px;font-weight:600}input::placeholder{color:#77705f}
+.picks button{background:var(--s2);min-height:66px;border-radius:0;font:600 19px/1.1 var(--serif)}.picks button:not(:disabled):hover{background:var(--s3)}.picks button.on{background:var(--red);box-shadow:inset 0 0 0 5px var(--ink)}.picks button.on small{color:var(--ink)}
+.pill{border:0;border-radius:0;min-height:44px;padding:0 16px 1px;background:var(--s2);font:600 16px/1 var(--sans)}.pill:hover{background:var(--red)}
+.pill[data-a=music][aria-pressed=false],.pill[data-a=voice][aria-pressed=false]{color:#a39a88}
+.role{border:0;border-radius:0;background:var(--ink);color:#1c1b22;box-shadow:none;margin:0 0 22px}.role h2,.role h3{color:#1c1b22}.role p,.role small{color:#1c1b22!important}
+.role .ic{background:#1d4e89;color:var(--ink);box-shadow:none;width:150px;height:150px;border-radius:50%}.role .ic.wolf{background:var(--red);color:var(--ink)}
+.code{color:var(--gold);text-shadow:none;letter-spacing:.04em;font-family:Anybody,"Arial Black",sans-serif}.clock{text-shadow:none}
+.tag{background:var(--bg);border-radius:0;font-size:16px;padding:4px 12px 6px}
+.toast{border:0;background:var(--ink);color:#1c1b22;border-radius:0;font-weight:800}.banner{background:var(--red);color:var(--ink);border-radius:0}
+.drawer{background:var(--s1);border:0}.rulesbtn{border:0;background:var(--gold);color:#1c1b22;border-radius:0;padding:0 20px}.rulesbtn:hover{background:var(--ink)}
+.msgs{background:var(--bg);border:0;border-radius:0}.tile,.sw{border:0}.tile{border-radius:0;background:var(--s2)}.tile.on{background:var(--s3);box-shadow:inset 0 0 0 4px var(--gold)}
+.tab{border-radius:0;background:none}.steps li::before{border:0;content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1c1b22;display:grid;place-items:center;font-size:22px}
+.grave,.lovecard{background:var(--s1)}label.tg.infect{border:0;background:var(--bg);border-radius:0}
+.ov{background:#1c1b22d9;backdrop-filter:none}.credit,.credit a{color:var(--mut)}.ccap{font-family:var(--sans);font-size:clamp(20px,2.4vw,27px);font-weight:600!important}
+#code{font-family:var(--serif)!important;font-weight:800!important;color:#1c1b22}
+@media(max-width:600px){.bar{background:var(--bg);border:0}.pill{background:var(--s1)}.role{margin:0 0 20px}.card>.row:has(>[data-a=vote]){background:var(--s1)}.card>.btn{box-shadow:none}}
+/* la tête du joueur, sur une pastille de papier */
+.av.te{background:#f2e6cd;overflow:hidden}
+.moi1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;margin-bottom:24px}.moi1>div{display:grid;gap:6px}.moi1>.av{width:170px;height:170px}.moi .atelier{padding:0;margin:0 0 20px}
+.coult{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.coult button{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;box-shadow:0 0 0 2px #f2e6cd55}.coult .on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #f2e6cd}
+.tast{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.tast button{display:grid;justify-items:center;gap:6px;padding:12px 6px;font-size:15px;line-height:1.2;background:#f2e6cd;color:#1c1b22}.tast .on{background:var(--gold)}.tast+button{margin-top:16px}
+@media(max-width:720px){.moi1{grid-template-columns:1fr;justify-items:center;gap:16px}.moi1>div{width:100%}.tast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ce qui bouge à chaque étape */
+.rideau{position:fixed;inset:0;z-index:80;pointer-events:none;background:#1d4e89;animation:rideau .85s cubic-bezier(.7,0,.3,1) both}.rideau.jour{background:var(--gold)}
+@keyframes rideau{from{clip-path:circle(150vmax at 63vw 12vh)}to{clip-path:circle(0 at 63vw 12vh)}}
+.fresh .top .ttl{animation:monte .55s .25s cubic-bezier(.2,.9,.2,1) backwards}.fresh .wrap>*{animation:monte .55s .35s cubic-bezier(.2,.9,.2,1) backwards}.fresh .wrap>*+*{animation-delay:.45s}@keyframes monte{from{transform:translateY(50px);opacity:0}}
+.fresh .role{animation:retourne .8s .4s cubic-bezier(.2,1.2,.4,1) backwards}@keyframes retourne{from{transform:perspective(900px) rotateY(-88deg) scale(.8)}}
+.role .ic svg{animation:penche 5s ease-in-out infinite}@keyframes penche{0%,20%,100%{transform:none}35%,50%{transform:rotate(-7deg)}65%,85%{transform:rotate(6deg)}}
+.fresh .picks button{animation:presse .4s .5s cubic-bezier(.2,1.3,.4,1) backwards}.fresh .picks button:nth-child(2n){animation-delay:.58s}.fresh .picks button:nth-child(3n){animation-delay:.66s}@keyframes presse{from{transform:translateY(30%) scale(.8);opacity:0}}
+.hero h1{animation:monte .7s cubic-bezier(.2,.9,.2,1)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
