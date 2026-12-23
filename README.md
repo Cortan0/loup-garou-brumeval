@@ -24,6 +24,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - Les répliques de Croc sont dans `croc.js`, les créatures des joueurs dans `creatures.js`.
 - Style : `jeux.css` pour l'accueil et les jeux, `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` fabrique les bruitages.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
+- Chiffrement (`CHIF` dans `commun.js`) : tout ce que s'envoient l'hôte et les joueurs est chiffré de bout en bout, et le code n'apparaît pas sur le relais. Il faut donc une page en https (ou localhost). Une personne qui connaît le code peut toujours rejoindre, elle apparaît alors dans la liste des joueurs.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `decor.js` et `jeux.css`, ses répliques dans `croc.js` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
