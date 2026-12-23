@@ -9,7 +9,7 @@ function copier(t,ok){const f=()=>{S.copie=ok;render();setTimeout(()=>{S.copie=f
 const inviteLien=()=>new URL(lien('./',{rejoindre:S.view.code}),location.href).href;
 
 function barreHaut(){const v=S.view,dedans=S.role||S.page!=='accueil';
-  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ta tête')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}
+  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ta tête')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?'':'coupe'}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}
 const insec=t=>t.replace(/ ([?!:;])/g,'\u00a0$1');
 function carte(k,o={}){const j=JEUX[k]||{},n=insec(o.n||j.n),dans=`<span class="cad">${affiche(o.af||k,o.large)}<b>${n}</b></span><span class="sous"><strong>${o.qui||j.qui}</strong> ${o.d||j.d}</span>`;
   return o.href?`<a class="jeu ${o.cl||''}" href="${o.href}">${dans}</a>`:`<button class="jeu ${o.cl||''}" data-a="${o.a||'ouvrir'}" data-v="${k}">${dans}</button>`}
@@ -19,11 +19,12 @@ function vAccueil(){
     <div class="portes"><form id="joinf"><label for="code">On t’a donné un code ?</label><div><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" value="${esc(S.invite||(join&&join.code)||'')}"><button class="btn" type="submit">Rejoindre</button></div></form>
     <div class="ouvre"><p>C’est toi qui reçois ?</p><button class="btn b2 grand" data-a="ouvrir" data-v="quiz">Ouvrir un salon</button>${sauve&&sauve.code?`<button class="lienb" data-a="reprendre">Reprendre le salon ${esc(sauve.code)}</button>`:''}</div>
     ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}</div></div></section>
+  <section class="avec">${duo()}<div><h2>Ce soir, avec Midi et Minuit</h2><p>Ils lancent les jeux, posent les questions et commentent vos réponses. L’un s’emballe pour tout, l’autre pour rien.</p><button class="btn" data-a="ecouter">Écouter le duo</button></div></section>
   <div class="progr"><h2>À plusieurs, chacun son écran</h2>
   <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['connais','quidenous'].map(k=>carte(k)).join('')}</div>
   <h2>Seul ce soir</h2>
   <div class="jeux solo">${carte('mot',{a:'mot',n:'Le mot du soir',qui:e==='fini'?'Joué aujourd’hui':'3 min',d:e==='fini'?'Revois ton résultat, ou continue en jeu libre.':e==='encours'?'Ta partie du jour t’attend.':'Un mot secret par jour, six essais.'})}${carte('frise',{a:'frise',n:'La frise',qui:r?`Ton record : ${r}`:'5 min',d:'Replace les événements dans l’histoire.'})}${carte('quiz',{a:'solo',n:'Quiz en solo',qui:'5 min',d:'Le grand quiz, face à toi-même.'})}${carte('blindtest',{a:'solo',n:'Blind test en solo',qui:'5 min',d:'Les mêmes extraits, contre la montre.'})}</div>
-  <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p>${CREDIT}</footer></div></main>`;
+  <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p>${CREDIT}<p class="credit">Bruitages : instruments de la VCSL et public de freesound.org (CC0), <a href="sons/CREDITS.txt">détail</a>. Voix de Midi et Minuit : synthèse vocale Kokoro.</p></footer></div></main>`;
 }
 const fenetre=(t,c)=>`<div class="voile"><div class="fen" role="dialog" aria-modal="true" aria-label="${t}">${c}</div></div>`;
 
@@ -46,7 +47,7 @@ function render(){
   if(S.sur&&v)h+=fenetre('Fermer le salon','<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>');
   else if(S.nom)h+=fenetre('Ton prénom',`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`);
   else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${S.portrait?atelier():vTete()}<button class="btn" data-a="${S.portrait?'portrait':'perso'}">${S.portrait?'Revenir à ma tête':'C’est moi !'}</button></div></div>`;
-  const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.monde=monde;rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
+  const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.monde=monde;rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='annonce'?'annonce':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
   /* un nouvel écran repart du haut ; sinon on garde la saisie, le curseur et la position */
   const a=document.activeElement,id=a&&a.id,champs={},f0=$('.fen'),ft=f0&&f0.scrollTop;let sel=null;
   if(!neuf)document.querySelectorAll('#app input:not([type=checkbox]):not([type=file])').forEach(x=>{if(x.id)champs[x.id]=x.value});
@@ -58,18 +59,34 @@ function render(){
   else if(bt&&!neuf&&$(bt))$(bt).focus({preventScroll:true});
   if($('.fen')&&f0)$('.fen').scrollTop=ft;
   estAff();if(g&&g.ph!=='intro'&&JEUX[v.jeu].apres)JEUX[v.jeu].apres(v);
-  if(neuf){scrollTo(0,0);const f=$('.saisie:not([hidden]) input');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
+  if(neuf){finSuspense();scrollTo(0,0);const f=$('.saisie:not([hidden]) input');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
     document.body.classList.remove('neuf');void document.body.offsetWidth;document.body.classList.add('neuf');clearTimeout(S.fT);S.fT=setTimeout(()=>document.body.classList.remove('neuf'),1400);
-    if(g)SFX.jouer(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='reveal'?(g.gain&&g.gain[v.moi]?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):v.jeu==='blindtest'?(g.ph==='pret'?'question':''):'question')}
-  if(neuf)mouvement(v,g,avant&&avant!==rac.dataset.scene);
+    const change=avant&&avant!==rac.dataset.scene,att=g&&g.ph==='reveal'&&SUSPENSE[v.jeu]&&!calme()?SUSPENSE[v.jeu]:0;
+    if(!g){SFX.fond(false);DUO.silence();if(v)DUO.accueil(v);else MUSIC.hold(false)}
+    else{if(att)suspense(v,g,att);else SFX.jouer(sonDe(v,g));DUO.ecran(v,g,att)}
+    if(!att)mouvement(v,g,change)}
+  if(v&&!g){MUSIC.hold(false);const n=v.players.filter(p=>p.on).length;if(!neuf&&S.nbj&&n>S.nbj){SFX.jouer('arrive');DUO.arrivee(v)}S.nbj=n}else if(!v)S.nbj=0;
   drawCrop();veille();
+}
+/* le bon son pour chaque moment */
+const sonDe=(v,g)=>({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?(g.gain&&g.gain[v.moi]?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
+/* le suspense : roulement de caisse, les mauvaises réponses tombent une à une, puis la bonne s'imprime. Durée en ms, par jeu. */
+const SUSPENSE={quiz:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600};let suT=[];
+function finSuspense(){suT.forEach(clearTimeout);suT=[];document.body.classList.remove('suspense','bis')}
+function suspense(v,g,ms){
+  const c=document.body.classList;c.add('suspense');SFX.jouer('roulement');
+  document.querySelectorAll('[data-de]').forEach(z=>{z.dataset.a=z.textContent;z.textContent=z.dataset.de});
+  const F=[...document.querySelectorAll('.reps.fini button,.defs.fini button')].map((b,i)=>b.classList.contains('bon')?-1:i).filter(i=>i>=0).sort((a,b)=>(a*7+(g.i||0)*3)%5-(b*7+(g.i||0)*3)%5),pas=Math.min(330,1000/F.length);
+  F.forEach((i,k)=>suT.push(setTimeout(()=>{const b=document.querySelectorAll('.reps.fini button,.defs.fini button')[i];if(b)b.classList.add('out');SFX.jouer('elimine')},420+k*pas)));
+  suT.push(setTimeout(()=>{c.remove('suspense','neuf');document.querySelectorAll('[data-a][data-de]').forEach(z=>z.textContent=z.dataset.a);
+    void document.body.offsetWidth;c.add('neuf','bis');clearTimeout(S.fT);S.fT=setTimeout(()=>c.remove('neuf','bis'),1400);SFX.jouer(sonDe(v,g));mouvement(v,g,false)},ms));
 }
 /* ce qui bouge une seule fois, quand un nouvel écran arrive : le rideau d'encre, les points qui montent, les confettis */
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function eclat(cl,html,ms){const z=document.createElement('div');z.className=cl;z.setAttribute('aria-hidden','true');z.innerHTML=html;document.body.appendChild(z);setTimeout(()=>z.remove(),ms)}
 function mouvement(v,g,change){
   if(calme())return;
-  if(change)eclat('rideau','',900);
+  if(change){eclat('rideau','',900);SFX.jouer('rideau')}
   const L=[...document.querySelectorAll('[data-de]')].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==='fin'?900:250);
   if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e));if(k<1&&L[0].z.isConnected)requestAnimationFrame(f)};f(performance.now())}
   const n=!g?0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]?26:0;
@@ -84,7 +101,7 @@ const UI={...ATUI,...ACTIONS,
   perso:()=>{if(S.atelier)saveName();S.atelier=!S.atelier;S.portrait=false;render()},
   ouvrir:v=>avecNom(()=>ouvrirSalon(v)),
   solo:v=>avecNom(()=>ouvrirSalon(v,true)),
-  nomnon:()=>{S.nom=null;render()},frise:()=>{history.replaceState(null,'','#frise');FRISE.aller()},sfx:()=>{SFX.basculer();render()},
+  nomnon:()=>{S.nom=null;render()},frise:()=>{history.replaceState(null,'','#frise');FRISE.aller()},sfx:()=>{SFX.basculer();render()},voix:()=>{SFX.basculerVoix();if(!SFX.voix)DUO.silence();render()},ecouter:()=>DUO.dire(REPLIQUES.bienvenue[S.duoN=((S.duoN??-1)+1)%3]),
   reprendre:()=>avecNom(reprendreSalon),
   mot:()=>{history.replaceState(null,'','#mot');MOT.aller()},
   accueil:()=>{history.replaceState(null,'',lien('./'));S.page='accueil';render()},

@@ -1,0 +1,83 @@
+"""Enregistre les voix de Midi et Minuit : une petite piste mp3 par réplique et par question, dans voix/.
+
+Le nom du fichier est l'empreinte de « qui|texte » (voir empreinte() ici et dans presentateurs.js), donc
+seules les répliques nouvelles ou modifiées sont refaites, et les pistes devenues inutiles sont supprimées.
+
+Il faut : node, ffmpeg, pip install onnxruntime espeakng-loader phonemizer-fork numpy
+et le modèle Kokoro (licence Apache 2.0) : archive kokoro-multi-lang-v1_0 des « releases » de k2-fsa/sherpa-onnx.
+Usage : python3 outils/voix.py <dossier du modèle>
+"""
+import json, os, subprocess, sys
+from multiprocessing import Pool
+
+ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VOIX = os.path.join(ICI, 'voix')
+MODELE = sys.argv[1]
+# mélange de voix du modèle (30 est la voix française, 26 une voix d'homme posée), vitesse, et hauteur (moins de 1 : plus grave)
+QUI = {'M': ([(30, 1)], 1.06, 1), 'N': ([(26, .55), (30, .45)], .95, .86)}
+
+
+def empreinte(s):
+    h = 2166136261
+    for c in s.encode('utf-16-le')[::2]:
+        h = (h ^ c) * 16777619 & 0xffffffff
+    return format(h, '08x')
+
+
+def textes():
+    js = """const fs=require('fs');const lire=(f,n)=>new Function(fs.readFileSync(f,'utf8')+';return ['+n+']')();
+const [R]=lire('repliques.js','REPLIQUES');const [A,B,C]=lire('jeux/quiz-questions.js','QZ_CHOIX,QZ_ECLAIR,QZ_ESTIME');const [Q]=lire('jeux/questions.js','Q_QUI');
+console.log(JSON.stringify({r:Object.values(R).flat(2),q:[...[A,B,C].flatMap(x=>x.split('\\n').map(l=>l.split('|')[0])),...Q.split('\\n').map(x=>'Qui de nous '+x)]}))"""
+    d = json.loads(subprocess.run(['node', '-e', js], cwd=ICI, capture_output=True, text=True, check=True).stdout)
+    return [tuple(x) for x in d['r']] + [('MN'[int(empreinte(q), 16) % 2], q) for q in d['q']]
+
+
+def preparer():
+    global np, session, table, voix, phonemes
+    import espeakng_loader, numpy as np, onnxruntime as ort
+    from phonemizer.backend import EspeakBackend
+    from phonemizer.backend.espeak.wrapper import EspeakWrapper
+    EspeakWrapper.set_library(espeakng_loader.get_library_path())
+    EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+    phonemes = EspeakBackend('fr-fr', preserve_punctuation=True, with_stress=True, language_switch='remove-flags')
+    table = {}
+    for l in open(os.path.join(MODELE, 'tokens.txt'), encoding='utf8'):
+        k, v = l.rstrip('\n').rsplit(' ', 1)
+        table[k] = int(v)
+    voix = np.fromfile(os.path.join(MODELE, 'voices.bin'), '<f4').reshape(-1, 510, 256)
+    o = ort.SessionOptions()
+    o.intra_op_num_threads = o.inter_op_num_threads = 1
+    session = ort.InferenceSession(os.path.join(MODELE, 'model.onnx'), o, providers=['CPUExecutionProvider'])
+
+
+def enregistrer(x):
+    qui, texte = x
+    f = os.path.join(VOIX, empreinte(qui + '|' + texte) + '.mp3')
+    mix, vitesse, hauteur = QUI[qui]
+    t = texte.replace('’', "'").replace('«', '').replace('»', '').replace('\u00a0', ' ').replace('2e ', 'deuxième ')
+    p = phonemes.phonemize([t], strip=True)[0].replace('r', 'ɹ').replace('\u0303', '̃').replace('-', '')
+    j = [table[c] for c in p if c in table]
+    style = sum(k * voix[i] for i, k in mix)[len(j)][None].astype('f4')
+    a = session.run(None, {'tokens': np.array([[0, *j, 0]], 'i8'), 'style': style, 'speed': np.array([vitesse], 'f4')})[0].ravel()
+    n = np.flatnonzero(np.abs(a) > .01)
+    a = a[max(0, n[0] - 1200):n[-1] + 3600]
+    a = a / np.sqrt((a[np.abs(a) > .02] ** 2).mean()) * .13
+    # une présence de studio : grave tenu, voix claire, légère compression
+    filtre = f'asetrate={int(24000 * hauteur)},aresample=24000,atempo={1 / hauteur:.4f},' * (hauteur < 1) + 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-18dB:ratio=3:attack=5:release=90:makeup=1.6,alimiter=limit=0.9'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', filtre, '-c:a', 'libmp3lame', '-b:a', '48k', f],
+                   input=a.astype('f4').tobytes(), check=True)
+    return len(a) / 24000
+
+
+if __name__ == '__main__':
+    T = dict.fromkeys(textes())
+    noms = {empreinte(q + '|' + t) + '.mp3' for q, t in T}
+    assert len(noms) == len(T), 'deux répliques ont la même empreinte'
+    os.makedirs(VOIX, exist_ok=True)
+    for f in os.listdir(VOIX):
+        if f.endswith('.mp3') and f not in noms:
+            os.remove(os.path.join(VOIX, f))
+    A = [x for x in T if not os.path.exists(os.path.join(VOIX, empreinte('|'.join(x)) + '.mp3'))]
+    with Pool(4, preparer) as p:
+        d = sum(p.imap_unordered(enregistrer, A))
+    print(len(T), 'répliques,', len(A), 'enregistrées,', round(d), 'secondes')

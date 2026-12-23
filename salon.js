@@ -63,7 +63,7 @@ function push(){
     const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);if(a)act(b.id,a)}},350+Math.random()*1000);
 }
 function recevoir(v){S.view=v;S.status='';S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null;S.duree=v.g&&v.g.dur||0;render()}
-function lancer(){const j=JEUX[H.jeu];if(j.lien||joueurs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};phase('intro',3600)}
+function lancer(){const j=JEUX[H.jeu];if(j.lien||joueurs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};phase('intro',7600)}
 /* passe à l'étape suivante, en sortant d'abord du générique */
 function suite(){const j=JEUX[H.jeu];if(H.g.ph==='intro'){H.g={};j.start(H,optsDe(H.jeu))}else j.next(H)}
 /* points : comptés pour la partie en cours et pour la soirée */
@@ -115,7 +115,7 @@ const de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`;
 const pl=(n,m)=>`${n} ${m}${n>1?'s':''}`;
 const hote=(a,l,c='btn')=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:'';
 /* l'éclipse : la lune finit de cacher le soleil quand le temps est écoulé */
-const eclipse=g=>`<i class="soleil"></i>${g.left!=null&&g.ph!=='reveal'?`<i class="lune" id="tps" role="timer" aria-label="Temps restant" style="--r:${S.duree?g.left/S.duree:0}"></i>`:''}`;
+const eclipse=g=>{const t=g.left!=null&&g.ph!=='reveal';return `<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':''} style="--r:${t?(S.duree?g.left/S.duree:0):1.18}"><i class="soleil">${visage('M')}</i><i class="lune">${visage('N')}</i></div>`};
 /* les joueurs, serrés comme sur une affiche : au fond les premiers arrivés, devant les derniers */
 function pupitres(v,o={}){
   const L=v.players.filter(p=>p.on||p.partie),n=L.length,co=n<3?n:n<5?2:n<10?3:n<13?4:5;
@@ -124,7 +124,7 @@ function pupitres(v,o={}){
 function plateau(titre,corps,o={}){const v=S.view,g=v.g;
   return `<div class="plateau ${o.cl||''}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}</div></div>`}
 const verdict=(t,n,suivant='')=>`<div class="bilan"><p class="verdict ${n?'bon':''}">${n?`<b>+${n}</b> `:''}${t}</p>${suivant}</div>`;
-function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu,true)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div></div>`}
+function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu,true)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div>${duo()}</div>`}
 function finPartie(v,extra=''){
   const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1;
   const titre=un?`${t[v.moi]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
@@ -145,4 +145,4 @@ function vSalon(){
    ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,'joueur')}. ${j.robots===false?'Ce jeu se joue sans robots.':'Attends tes amis ou ajoute un robot.'}</p>`:''}<button class="btn grand" data-a="${j.lien?'loup':'start'}" ${manque?'disabled':''}>${j.lien?'Tout le monde à Brumeval':'Lancer la partie'}</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:''}</section></div>`;
 }
 const champ=(k,l,val,opts,host)=>`<label><span>${l}</span>${host?`<select id="o-${k}" data-opt="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(val)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`:`<b>${(opts.find(o=>String(o[0])===String(val))||['',''])[1]}</b>`}</label>`;
-let ticS=0;setInterval(()=>{const b=$('#tps');if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1000);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle('vite',r<=5);if(r>0&&r<=5&&v&&v.g&&v.g.ph!=='reveal'&&v.g.ph!=='intro'&&v.jeu!=='blindtest'&&v.g.ph!=="pret")SFX.jouer('tic')}b.style.setProperty('--r',Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree)))},100);
+let ticS=0;setInterval(()=>{const b=$('#tps');if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1000);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle('vite',r<=5);if(r>0&&r<=5&&v&&v.g&&v.g.ph!=='reveal'&&v.g.ph!=='intro'&&v.jeu!=='blindtest'&&v.g.ph!=="pret"){SFX.jouer(r%2?'tic':'tac');if(r===5&&v.g.i%3===1)DUO.presse(v)}}b.style.setProperty('--r',Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree)))},100);

@@ -1,0 +1,7 @@
+Bruitages et musique de réflexion de « La grande soirée »
+Montés par outils/bruitages.py à partir d'enregistrements réels, tous en licence CC0 (domaine public) :
+
+- Instruments : Versilian Community Sample Library, https://github.com/sgossner/VCSL
+- Public (applaudissements, cris, rires), sons de freesound.org repris dans ESC-50, https://github.com/karolpiczak/ESC-50 :
+  toiletrolltube 181278, issalcake 115920 et 115921, snakebarney 138114, AlaskaRobotics 221567 et 221568,
+  sagetyrtle 36164 et 33658, scottemoil 263775, Eneasz 119459.

@@ -1,0 +1,92 @@
+/* ====== Ce que disent Midi et Minuit ======
+   M : Midi, le soleil, qui s'emballe pour tout. N : Minuit, la lune, qui n'en pense pas moins.
+   Une réplique est une suite de [qui, texte]. Après un changement, relancer outils/voix.py pour enregistrer les voix manquantes. */
+const REPLIQUES={
+  bienvenue:[
+    [['M','Bonsoir ! Moi, c’est Midi.'],['N','Et moi, Minuit. Il fallait bien équilibrer.']],
+    [['M','Le salon est ouvert ! Entrez, entrez !'],['N','Essuyez vos pieds, tout de même.']],
+    [['N','Bonsoir. Je vois que vous avez du temps à perdre.'],['M','Il veut dire : bienvenue !']]],
+  arrivee:[
+    [['M','Quelqu’un arrive ! On se serre !']],
+    [['N','Tiens. Une nouvelle victime.']],
+    [['M','Et un de plus ! J’adore quand il y a du monde.']],
+    [['N','Encore du monde. Je vais chercher une chaise.']]],
+  quiz:[
+    [['M','Le grand quiz ! Les plus rapides marquent plus de points.'],['N','Les autres auront au moins appris quelque chose.']],
+    [['M','C’est l’heure du grand quiz ! Doigts prêts ?'],['N','Le cerveau aussi, si possible.']]],
+  blindtest:[
+    [['M','Blind test ! Montez le son, ça va chanter !'],['N','Pas trop fort. Je me lève tout juste.']],
+    [['N','Blind test. Midi, interdiction de fredonner.'],['M','Je ne promets rien !']]],
+  croquis:[
+    [['M','Croquis ! Un dessine, les autres devinent.'],['N','Le talent est facultatif. Je dirais même absent.']],
+    [['N','Sortez les crayons. Et les excuses.'],['M','Moi, je suis sûr que ce sera magnifique !']]],
+  intrus:[
+    [['N','Parmi vous se cache un intrus. Et il ne le sait même pas.'],['M','Oh, j’en ai des frissons !']],
+    [['M','Un mot pour tout le monde, sauf un ! Ouvrez l’œil.'],['N','Et méfiez-vous des gens trop sûrs d’eux.']]],
+  menteurs:[
+    [['M','Le dico des menteurs ! Inventez, brodez, trompez vos amis !'],['N','Enfin un jeu honnête.']],
+    [['N','Ce soir, le mensonge rapporte des points.'],['M','Mais seulement ce soir !']]],
+  connais:[
+    [['M','Tu me connais ? On va voir qui sont les vrais amis !'],['N','Préparez les mouchoirs.']],
+    [['N','On croit connaître les gens. Et puis on joue à ça.'],['M','Allez, un peu de confiance !']]],
+  quidenous:[
+    [['M','Qui de nous ? On vote, et on assume !'],['N','Je prépare les réconciliations.']],
+    [['N','Le jeu où l’on apprend ce que pensent les autres.'],['M','Rien que des compliments, j’en suis sûr !']]],
+  /* les cartons, avant une manche du quiz */
+  choix:[[['M','Quatre réponses, une seule est bonne !']],[['N','Quatre réponses. Trois vont vous décevoir.']]],
+  eclair:[[['M','Vrai ou faux, et que ça saute !']],[['N','Vrai ou faux. Une chance sur deux, ne gâchez rien.']]],
+  estime:[[['M','Au plus près ! Visez juste !']],[['N','Au plus près. Le pifomètre est autorisé.']]],
+  ordre:[[['M','Remettez-moi tout ça dans l’ordre !']],[['N','Du plus ancien au plus récent. Je me souviens de tout, moi.']]],
+  finale:[
+    [['M','Dernière question, et elle compte double !'],['N','Tout peut basculer. C’est cruel. J’adore.']],
+    [['N','Dernière question. Les points sont doublés.'],['M','Respirez un grand coup !']]],
+  /* pendant qu'on répond */
+  presse:[[['M','Vite, vite, vite !']],[['N','Je vais bientôt tout recouvrir.']],[['M','Plus que quelques secondes !']],[['N','Le temps passe. C’est mon passe-temps.']],[['M','Allez, on se décide !']]],
+  /* après une réponse */
+  tous:[
+    [['M','Tout le monde a trouvé ! Mais vous êtes brillants !']],
+    [['N','Carton plein. C’était donc trop facile.']],
+    [['M','C’est un sans faute !'],['N','Je vais demander des questions plus dures.']],
+    [['M','Cent pour cent de réussite, je rayonne !']]],
+  personne:[
+    [['N','Personne. Absolument personne.'],['M','Ce n’est rien, on se reprend !']],
+    [['M','Oh non, personne n’a trouvé !']],
+    [['N','Un silence d’éclipse.']],
+    [['N','Je note : zéro. C’est rond, c’est joli.']],
+    [['M','Aïe, elle était coriace, celle-là !']]],
+  seulbon:[[['M','Exact ! Continuez comme ça !']],[['N','C’est correct. Je m’incline.']],[['M','Et voilà, bien joué !']],[['N','Bonne réponse. Je suis presque ému.']]],
+  seulrate:[[['N','Raté. Mais avec élégance.']],[['M','Oh, pas cette fois !']],[['N','Ce n’était pas ça. Du tout.']],[['M','Aïe ! La prochaine sera la bonne !']]],
+  un:[
+    [['M','Une seule bonne réponse ! Chapeau !']],
+    [['N','Un seul cerveau allumé. On progresse.']],
+    [['M','Seul contre tous, et ça passe !']],
+    [['N','Quelqu’un révise la nuit. J’ai des noms.']]],
+  partage:[
+    [['M','Joli ! Ça se resserre au score !']],
+    [['N','Pas mal. J’ai vu pire. J’ai vu mieux aussi.']],
+    [['M','Bravo à ceux qui ont trouvé !'],['N','Et courage aux familles des autres.']],
+    [['N','Certains savent. D’autres espèrent.']],
+    [['M','Quel match, mais quel match !']],
+    [['N','Intéressant.'],['M','Il est très enthousiaste, là.']],
+    [['M','On ne lâche rien, tout est encore possible !']]],
+  /* les autres jeux */
+  oreille:[[['M','Tendez l’oreille…']],[['N','Silence. On écoute.']],[['M','Celle-là, je l’adore !']],[['N','Celle-ci, vous la connaissez.']],[['M','Attention, ça part !']]],
+  crayon:[[['M','Un nouvel artiste entre en scène !']],[['N','À qui le crayon ? Bon courage à tous.']],[['M','On choisit son mot, et on se lance !']]],
+  chefdoeuvre:[[['M','Magnifique ! À encadrer !']],[['N','C’était donc ça. Si vous le dites.']],[['N','L’art contemporain, sans doute.']],[['M','Quel coup de crayon !']]],
+  soupcon:[[['N','C’est l’heure de voter. Regardez-vous bien dans les yeux.']],[['M','Alors, qui est l’intrus ? Votez !']]],
+  demasque:[[['M','Démasqué ! Bien joué !']],[['N','L’intrus est pris. Belle enquête.']]],
+  echappe:[[['N','L’intrus vous a bien eus.']],[['M','Raté ! L’intrus court toujours !']]],
+  plume:[[['N','Un mot rare. Mentez bien.']],[['M','À vos plumes ! Soyez crédibles !']],[['N','Je connais la réponse. Je ne dirai rien.']]],
+  mensonge:[[['M','Laquelle est la vraie ? Méfiance !']],[['N','Une seule dit vrai. Les autres sont de vos amis.']]],
+  debat:[[['N','Voilà. C’est dit.']],[['M','Oh là là, ça va discuter !']],[['N','Assumez, maintenant.']],[['M','La majorité a parlé !']]],
+  complices:[[['M','Comme vous vous connaissez bien !']],[['N','Voilà une amitié solide.']]],
+  mystere:[[['N','Il faudrait vous parler, parfois.']],[['M','Quel mystère, celui-là !']]],
+  /* la fin */
+  victoire:[
+    [['M','Et voilà notre grand gagnant ! Quel talent !'],['N','La gloire dure une nuit. Profitez-en.']],
+    [['M','C’est la victoire ! Un tonnerre d’applaudissements !'],['N','Les autres, vous avez bien participé.']],
+    [['N','Le verdict est tombé.'],['M','Bravo, bravo, bravo ! On en refait une ?']]],
+  egalite:[[['M','Égalité au sommet ! Incroyable !'],['N','Tant d’efforts pour un match nul.']]],
+  bredouille:[[['N','Aucun point. C’est une performance.'],['M','On va dire que c’était un échauffement !']]],
+  seul:[[['M','Partie terminée ! Beau score !'],['N','Vous étiez seul en lice, mais tout de même.']],[['N','C’est fini. Vous pouvez faire mieux.'],['M','Moi, je suis déjà fier de vous !']]]
+};

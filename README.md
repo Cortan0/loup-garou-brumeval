@@ -22,7 +22,10 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` : profil, portraits, musique et connexion, partagés avec le loup-garou.
 - Style « affiche imprimée » : encres plates, grain (`grain.png`), disques superposés. Les couleurs de chaque jeu sont dans `jeux.css` sous `[data-monde]`, les animations à la fin du même fichier et dans `mouvement()` (`accueil.js`).
 - `tetes.js` : les têtes de profil des joueurs, communes au salon et au loup-garou.
-- Style : `jeux.css` pour l'accueil et les jeux, `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` fabrique les bruitages.
+- Style : `jeux.css` pour l'accueil et les jeux, `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` joue les bruitages et les voix.
+- Midi et Minuit, les deux présentateurs : dessin et réactions dans `presentateurs.js`, textes dans `repliques.js`. Leurs têtes servent de chrono pendant les jeux.
+- `voix/` : une piste par réplique et par question, faite par `outils/voix.py`. **Après avoir changé une réplique ou une question du quiz, relancer ce script**, sinon le texte s'affiche mais reste muet.
+- `sons/` : de vrais instruments et un vrai public (CC0), montés par `outils/bruitages.py`. Sources dans `sons/CREDITS.txt` et `voix/CREDITS.txt`.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
 - Chiffrement (`CHIF` dans `commun.js`) : tout ce que s'envoient l'hôte et les joueurs est chiffré de bout en bout, et le code n'apparaît pas sur le relais. Il faut donc une page en https (ou localhost). Une personne qui connaît le code peut toujours rejoindre, elle apparaît alors dans la liste des joueurs.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
