@@ -20,9 +20,11 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 ## Organisation
 
 - `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` : profil, portraits, musique et connexion, partagés avec le loup-garou.
-- Style : `jeux.css` pour l'accueil et les jeux (une couleur par jeu, `[data-monde]`), `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` fabrique les bruitages.
+- Le studio en 3D et Croc, le loup présentateur, sont dans `decor.js` (avec `vendor/three.js`, licence MIT). Un décor et deux néons par jeu (`MONDES`, repris dans `jeux.css` sous `[data-monde]`). Sans carte graphique, un fond fixe et `croc.webp` les remplacent.
+- Les répliques de Croc sont dans `croc.js`, les créatures des joueurs dans `creatures.js`.
+- Style : `jeux.css` pour l'accueil et les jeux, `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` fabrique les bruitages.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
-- **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, sa couleur dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
+- **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `decor.js` et `jeux.css`, ses répliques dans `croc.js` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
 ## Blind test

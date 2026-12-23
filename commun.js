@@ -14,7 +14,7 @@ const ld=k=>{try{return JSON.parse(ST.getItem(k)||'null')}catch(e){return null}}
 const sv=(k,v)=>{try{v==null?ST.removeItem(k):ST.setItem(k,JSON.stringify(v))}catch(e){}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 /* ====== Personnage : portrait illustré, composé de pièces dessinées ====== */
-const AVN={s:6,e:5,f:4,h:9,c:8,o:6,k:8,a:9,g:8};
+const AVN={s:6,e:5,f:4,h:9,c:8,o:6,k:8,a:9,g:8,m:12,q:8};
 const SK=['#f9dcc4','#efc39f','#d9a278','#b67a52','#8a5636','#5e3a24'];
 const HC=['#1f1712','#4a2c1a','#7a4a26','#b27a3e','#e3c27a','#c9c4bd','#a2342a','#3b4b7a'];
 const OC=['#7a2e3a','#2e5a7a','#4f6e2e','#8a6a2e','#4a2e7a','#2e7a6a','#3a3a44','#c9b48a'];
@@ -22,7 +22,7 @@ const BGC=[['#4a3566','#1d1429'],['#6a3858','#2a1322'],['#2c5260','#0f2026'],['#
 const AVOPT={e:['Doux','Rieur','Sévère','Mi-clos','Grands yeux'],f:['Rasé','Moustache','Barbe courte','Grande barbe'],h:['Courts','Longs','Chignon','Hérissés','Chauve','Frange','Tresses','Bouclés','Queue de cheval'],o:['Tunique','Cape','Tablier','Manteau','Armure','Robe lacée'],a:['Aucun','Chapeau','Capuche','Lunettes','Foulard','Fleur','Bonnet','Couronne de feuilles','Boucles d’oreilles']};
 const TITLES=['le meunier','la forgeronne','le boulanger','la tisserande','le berger','la guérisseuse','le tavernier','la bûcheronne','le colporteur','la sonneuse de cloches','le pêcheur','la fermière'];
 const ri=n=>Math.floor(Math.random()*n);
-const randAv=()=>{const o={};for(const k in AVN)o[k]=ri(AVN[k]);if(Math.random()<.6)o.f=0;if(Math.random()<.4)o.a=0;return o};
+const randAv=()=>{const o={};for(const k in AVN)o[k]=ri(AVN[k]);if(Math.random()<.6)o.f=0;if(Math.random()<.4)o.a=0;o.m=ri(11);return o};
 function cleanAv(a){a=a||{};const o={};for(const k in AVN){const n=Math.floor(+a[k]);o[k]=n>=0&&n<AVN[k]?n:0}
   if(a.g==null&&a.b!=null){o.g=(+a.b||0)%8;o.k=(+a.b||0)%8}return o}
 function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(x+(p>0?(255-x)*p:x*p))));return '#'+[f(r),f(g),f(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -76,7 +76,7 @@ function avatar(a,sz=28){
 }
 const okPhoto=x=>typeof x==='string'&&x.length<32000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 
-const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=randAv();if(ME.title==null)ME.title='';sv('bv-me',ME);
+const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=randAv();if(ME.av.m==null){ME.av.m=ri(11);ME.av.q=ri(8)}if(ME.title==null)ME.title='';sv('bv-me',ME);
 /* ====== Musique d'ambiance originale, générée en direct (Web Audio) ====== */
 const MUSIC=(()=>{
   /* Vraies pistes orchestrales (Tanner Helland, CC BY 4.0), en fondu enchaîné, plus quelques effets courts synthétisés. */
@@ -211,7 +211,7 @@ function scene(day,sm,tall){
   let stars='';if(!day)for(let i=0;i<(tall?260:110);i++){const x=(i*389+i*i*13)%1000,y=Y0+(i*i*7+i*31)%(150-Y0),r=i%7?.6:1.2;stars+=`<circle cx="${x}" cy="${y}" r="${r}"${i%9===0?` class="tw" style="animation-delay:-${i%4}s"`:''}/>`}
   const mx=day?300:635,my=tall?-20:sm?(day?150:120):(day?118:78),mr=day?44:(sm?20:30);
   const P=day?{s0:'#2f5fb0',s1:'#f08a5d',s2:'#ffd98a',far:'#b0628a',mid:'#6b4a86',vil:'#33306b',fg:'#1b1f4a',win:'#ffe7a8',fog:.35}
-             :{s0:'#0a1436',s1:'#1d3a7a',s2:'#4d72b8',far:'#2f4f92',mid:'#1b3168',vil:'#0f1c44',fg:'#0a1230',win:'#ffd45e',fog:.22};
+             :{s0:'#07082a',s1:'#2a1f7a',s2:'#c22a86',far:'#4a2a92',mid:'#241a66',vil:'#120f3e',fg:'#080824',win:'#ffc63d',fog:.2};
   const trees=[];for(let x=-10;x<1010;x+=11){const h=16+((x*7919)%13);trees.push(pine(x+((x*31)%5),B-38+Math.sin(x*.012)*6,h))}
   const fg=[[18,150],[66,112],[112,138],[150,96],[862,104],[902,146],[948,118],[990,156]].map(([x,h])=>pine(x,B+18,h)).join('');
   const house=(x,w,h,r,o={})=>{const b=B-24;let s=`<path d="M${x} ${b}V${b-h}L${x+w/2} ${b-h-r}L${x+w} ${b-h}V${b}Z"/>`;
@@ -223,7 +223,7 @@ function scene(day,sm,tall){
   return `<svg class="scene" viewBox="0 ${Y0} 1000 ${260-Y0}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.s0}"/><stop offset=".6" stop-color="${P.s1}"/><stop offset="1" stop-color="${P.s2}"/></linearGradient>
   <radialGradient id="glow${id}"><stop offset="0" stop-color="${day?'#fff1c9':'#e9dbb2'}" stop-opacity="${day?.75:.42}"/><stop offset="1" stop-color="${day?'#fff1c9':'#e9dbb2'}" stop-opacity="0"/></radialGradient>
-  <filter id="bl${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1734" stop-opacity="0"/><stop offset="1" stop-color="#0d1734"/></linearGradient></defs>
+  <filter id="bl${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061c" stop-opacity="0"/><stop offset="1" stop-color="#05061c"/></linearGradient></defs>
   <rect y="${Y0}" width="1000" height="${260-Y0}" fill="url(#sky${id})"/>
   ${day?'':`<g fill="#ece4d3" opacity=".75">${stars}</g>`}
   <circle cx="${mx}" cy="${my}" r="${mr*3.2}" fill="url(#glow${id})"/>
@@ -283,7 +283,7 @@ const CREDIT=`<p class="credit">Musique : <a href="https://tannerhelland.com/mus
 function saveName(){const el=$('#nm');if(el){ME.name=el.value.trim().slice(0,18);sv('bv-me',ME)}return ME.name}
 /* ====== Actions du personnage, communes aux pages ====== */
 const ATUI={
-  avrnd:()=>{ME.av=randAv();ME.usePhoto=false;sv('bv-me',ME);APP.render()},
+  avrnd:()=>{const {m,q}=ME.av;ME.av={...randAv(),m,q};ME.usePhoto=false;sv('bv-me',ME);APP.render()},
   avset:v=>{const [k,i]=v.split(':');const a=cleanAv(ME.av);if(k in AVN){a[k]=+i;ME.av=cleanAv(a);ME.usePhoto=false;sv('bv-me',ME);APP.render()}},
   atab:v=>{APP.S.atab=v;APP.render()},
   cropok:()=>{ME.photo=exportCrop();ME.usePhoto=true;APP.S.crop=null;sv('bv-me',ME);APP.render()},
