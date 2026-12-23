@@ -1,12 +1,12 @@
 {
-  "name": "Les veillées de Brumeval",
-  "short_name": "Veillées",
-  "description": "Loup-garou, blind test, jeux de complicité et jeux solo, chacun sur son écran.",
+  "name": "La grande soirée",
+  "short_name": "La soirée",
+  "description": "Quiz, dessin, blind test, bluff, loup-garou et jeux solo, chacun sur son écran.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c0f12",
-  "theme_color": "#0c0f12",
+  "background_color": "#1a43c8",
+  "theme_color": "#1a43c8",
   "lang": "fr",
   "icons": [
     {

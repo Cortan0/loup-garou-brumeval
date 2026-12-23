@@ -210,8 +210,8 @@ function scene(day,sm,tall){
   const id=(tall?'t':sm?'s':'b')+(day?'d':'n'),B=236,Y0=tall?-150:0;
   let stars='';if(!day)for(let i=0;i<(tall?260:110);i++){const x=(i*389+i*i*13)%1000,y=Y0+(i*i*7+i*31)%(150-Y0),r=i%7?.6:1.2;stars+=`<circle cx="${x}" cy="${y}" r="${r}"${i%9===0?` class="tw" style="animation-delay:-${i%4}s"`:''}/>`}
   const mx=day?300:635,my=tall?-20:sm?(day?150:120):(day?118:78),mr=day?44:(sm?20:30);
-  const P=day?{s0:'#2d3a44',s1:'#8f9a98',s2:'#e2cf9f',far:'#7d8a8d',mid:'#56636a',vil:'#2c3439',fg:'#1b2124',win:'#e9b866',fog:.85}
-             :{s0:'#05070a',s1:'#0f171e',s2:'#1e2c35',far:'#26333d',mid:'#141d24',vil:'#0a0e12',fg:'#06080a',win:'#f2bf62',fog:.5};
+  const P=day?{s0:'#2f5fb0',s1:'#f08a5d',s2:'#ffd98a',far:'#b0628a',mid:'#6b4a86',vil:'#33306b',fg:'#1b1f4a',win:'#ffe7a8',fog:.35}
+             :{s0:'#0a1436',s1:'#1d3a7a',s2:'#4d72b8',far:'#2f4f92',mid:'#1b3168',vil:'#0f1c44',fg:'#0a1230',win:'#ffd45e',fog:.22};
   const trees=[];for(let x=-10;x<1010;x+=11){const h=16+((x*7919)%13);trees.push(pine(x+((x*31)%5),B-38+Math.sin(x*.012)*6,h))}
   const fg=[[18,150],[66,112],[112,138],[150,96],[862,104],[902,146],[948,118],[990,156]].map(([x,h])=>pine(x,B+18,h)).join('');
   const house=(x,w,h,r,o={})=>{const b=B-24;let s=`<path d="M${x} ${b}V${b-h}L${x+w/2} ${b-h-r}L${x+w} ${b-h}V${b}Z"/>`;
@@ -223,7 +223,7 @@ function scene(day,sm,tall){
   return `<svg class="scene" viewBox="0 ${Y0} 1000 ${260-Y0}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.s0}"/><stop offset=".6" stop-color="${P.s1}"/><stop offset="1" stop-color="${P.s2}"/></linearGradient>
   <radialGradient id="glow${id}"><stop offset="0" stop-color="${day?'#fff1c9':'#e9dbb2'}" stop-opacity="${day?.75:.42}"/><stop offset="1" stop-color="${day?'#fff1c9':'#e9dbb2'}" stop-opacity="0"/></radialGradient>
-  <filter id="bl${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0f12" stop-opacity="0"/><stop offset="1" stop-color="#0c0f12"/></linearGradient></defs>
+  <filter id="bl${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1734" stop-opacity="0"/><stop offset="1" stop-color="#0d1734"/></linearGradient></defs>
   <rect y="${Y0}" width="1000" height="${260-Y0}" fill="url(#sky${id})"/>
   ${day?'':`<g fill="#ece4d3" opacity=".75">${stars}</g>`}
   <circle cx="${mx}" cy="${my}" r="${mr*3.2}" fill="url(#glow${id})"/>
