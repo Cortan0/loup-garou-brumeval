@@ -1,0 +1,53 @@
+/* ====== La télé ====== s'ajoute à jeux.css, seulement sur tv.html. L'écran fait 1280 × 720, agrandi d'un bloc à la taille de la télé.
+   Peu de mouvements à la fois : une télé est lente, et chaque élément qui bouge lui coûte. */
+html{background:var(--no);height:100%;overflow:hidden}
+body{position:absolute;left:0;top:0;width:1280px;height:720px;min-height:0;overflow:hidden;transform-origin:0 0;background:var(--cr);font-size:20px;cursor:none}
+body::after{display:none}
+#app{height:720px;overflow:hidden}
+.jeuz button{pointer-events:none}
+:focus{outline:6px solid var(--ja);outline-offset:4px}
+.haut{position:absolute;left:0;right:0;top:0}
+/* le temps : la lune cache le soleil, sans mélange d'encres */
+.lune{transition:transform .3s linear}
+.trous{font-size:42px}.nom em{font-size:24px}
+.neuf .rangs li{animation:monte .45s .3s backwards}.neuf .rangs li:nth-child(1){animation-delay:1.2s}.neuf .rangs li:nth-child(2){animation-delay:.9s}.neuf .rangs li:nth-child(3){animation-delay:.6s}
+.pup.actif::before{height:calc(var(--w)*.92)}
+.ouvre,.yeuxh{transform-box:view-box}.midi .ouvre{transform-origin:97px 114px}.minuit .ouvre{transform-origin:100px 132px}.midi .yeuxh{transform-origin:97px 84px}.minuit .yeuxh{transform-origin:100px 92px}
+.plateau,.generique,.annonce{margin-top:0;height:720px;min-height:0;overflow:hidden}
+.jeuz .aide,.jeuz .saisie,.jeuz .bornes,.jeuz .curseur,.jeuz .pied,.jeuz .trouve{display:none}
+.tvest{line-height:1}.tvest small{font:800 44px/1 var(--ti)}[data-ph=question] .regle{height:60px;margin-bottom:70px}.regle b{position:absolute;top:80px;left:0;font-size:32px}.regle b+b{left:auto;right:0;margin:0}
+.compte{order:3;font-weight:800;font-size:26px;line-height:1;padding:4px 0 22px;margin-top:0}.compte strong{display:inline-block;background:var(--no);color:var(--cr);padding:6px 14px 8px;margin-right:10px}
+.reps button,.vf button{font-size:38px}.reps button{padding:22px 28px}.qui .te{width:44px;height:44px;margin:0 4px 4px 0}
+.atelierd{grid-template-columns:555px 1fr}.toile{height:388px}.fil{max-height:388px;font-size:20px;overflow:hidden}
+.avance{font-size:24px}.sellette p{font-size:30px}.sellette .te{width:120px;height:120px}.pochette a{display:none}.pochette p{font-size:32px}
+.gens{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));grid-auto-rows:minmax(270px,auto)}.gens>*{justify-content:center;font-size:30px;padding:16px 8px 18px}.gens>*>.te{width:140px;height:140px}.gens .nv{font-size:34px}.gens .qui .te{width:40px;height:40px}.secret{font-size:26px}.secret strong{font-size:40px}
+.consigne{font-weight:600;font-size:38px;line-height:1.2;max-width:18ch}.q.motrare{font-size:100px}.defs button{font-size:30px;line-height:1.15}.defs small{font-size:21px}
+.disque{width:150px}[data-ph=pret] .disque,[data-ph=prepa] .disque{width:400px}
+.jeuz .bilan{padding-bottom:24px}.verdict{font-size:34px}
+/* n'animer que ce qui se voit de loin */
+.signe,.bu>svg,.rayons,.hote .corps,.annonce::before,.pup.actif::before{animation:none}
+.bu .tt,.hote .chef,.hote .bras,.bu .oeil,.duo2 .hote{will-change:auto}
+.tvm .affiche *{animation:none!important}
+/* avant la partie */
+.tva{position:relative;height:720px;overflow:hidden;background:var(--ro);color:var(--cr)}
+.tva .soleil{--d:640px;left:640px;top:60px;background:var(--ja)}.tva .lune{--d:520px;left:880px;top:-120px;background:#6fb0cf;transform:none}
+.tva .duo2{position:absolute;right:20px;bottom:-60px;width:620px;height:600px}
+.tvh{position:absolute;left:60px;top:70px;width:640px}.tvh .logo{font:900 142px/.865 var(--lo);margin:0 0 26px}.tvh p{font-weight:600;font-size:27px;line-height:1.25;max-width:470px;margin-bottom:26px}.tvh .btn{display:flex;margin:0 0 14px;min-height:70px;font-size:28px;width:430px}.tvh small{font-size:19px;font-weight:600}
+.tvh .btn:focus{outline-color:var(--no)}
+.tvs{height:720px;display:grid;grid-template-columns:440px 1fr}
+.tvq{background:var(--ro);color:var(--cr);padding:34px 40px 0}.tvq h1{font-size:46px;margin-bottom:18px}.qr{display:block;width:330px;height:330px}.tvq p{font-weight:600;font-size:19px;line-height:1.3;margin:16px 0 6px}.tvq p b{overflow-wrap:break-word;word-wrap:break-word}.tvq strong{display:block;font:900 122px/.95 var(--lo);letter-spacing:-.01em}
+.tvp{background:var(--p);position:relative;overflow:hidden;padding:80px 40px 0}
+.tvm{display:flex}.tvm .mini{flex:1;height:138px;opacity:.55;margin-right:8px}.tvm .mini .affiche{height:100%}.tvm .on{opacity:1;outline-width:6px}
+.tvj{margin-top:26px}.tvj h2{font-size:62px;margin-bottom:8px}.tvj p{font-weight:600;font-size:25px}
+.tvt{position:absolute;left:0;right:0;bottom:0;height:300px}.tvt ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:flex-end;height:100%;--w:200px}.tvt li{margin:0 -4px}.tvt .duo2{height:370px;width:460px;margin:0 auto}
+.nouveau{animation:entre .6s cubic-bezier(.2,1.2,.4,1) backwards}
+#dit,[data-scene=jeu] #dit{font-size:24px}[data-scene=salon] #dit{left:460px;top:10px;bottom:auto;width:620px;max-width:none;padding:4px 16px 6px 6px;transform:translateY(-140%)}[data-scene=salon] #dit.la{transform:none}[data-scene=salon] #dit i{width:52px;height:52px}
+/* les arrivées se voient déjà à l'écran */
+[data-tele=ecran]:not([data-scene=jeu]) #etat p:not(.alerte):not(.cle){display:none}
+.confettis i{animation-duration:3.200s}
+/* découper une forme en mouvement coûte cher à une télé : on glisse à la place */
+@keyframes tire{from{transform:translateX(-70px);opacity:0}}
+@keyframes bravo{from{transform:scale(.86)}}
+@keyframes rideau{to{transform:translateX(-101%)}}
+/* chaque case sur sa couche : sans cela, un moteur de 2017 laisse des bandes noires */
+.reps button,.vf button,.defs button{will-change:transform}

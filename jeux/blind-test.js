@@ -38,7 +38,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
   d:'Reconnais le morceau avant les autres.',
   regles:'Un extrait démarre sur tous les écrans. Trouve le titre avant les autres : 100 points pour la bonne réponse, et jusqu’à 100 de plus pour la vitesse.',
   opts:{theme:'tout',n:10,mode:'choix',son:'tous'},
-  champs:(o,h)=>champ('theme','Thème',o.theme,[['tout','Tout mélangé'],...Object.entries(TITRES).map(([k,t])=>[k,t.n])],h)+champ('n','Morceaux',o.n,[[5,'5'],[10,'10'],[15,'15'],[20,'20']],h)+champ('mode','Réponses',o.mode,[['choix','Quatre propositions'],['libre','À taper au clavier']],h)+champ('son','Le son sort',o.son,[['tous','Sur tous les écrans'],['hote','Seulement chez l’hôte']],h),
+  champs:(o,h)=>champ('theme','Thème',o.theme,[['tout','Tout mélangé'],...Object.entries(TITRES).map(([k,t])=>[k,t.n])],h)+champ('n','Morceaux',o.n,[[5,'5'],[10,'10'],[15,'15'],[20,'20']],h)+champ('mode','Réponses',o.mode,[['choix','Quatre propositions'],['libre','À taper au clavier']],h)+(S.view.tele?'':champ('son','Le son sort',o.son,[['tous','Sur tous les écrans'],['hote','Seulement chez l’hôte']],h)),
   start(h,o){const themes=o.theme==='tout'?Object.keys(TITRES):[o.theme],vus=h.vuB||[];
     let L=themes.flatMap(k=>BT.liste(k).map(x=>Object.assign(x,{k})));const neufs=L.filter(x=>!vus.includes(x.k+x.t));if(neufs.length>=o.n+5)L=neufs;else h.vuB=[];
     h.g={L:shuffle(L),n:Math.min(o.n,L.length),i:0,mode:o.mode,son:o.son,panne:0,id:rid(6)};phase('prepa');this.charger(h);},
@@ -67,7 +67,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
   view(h,pid){const g=h.g,m=g.m,o={i:g.i,n:g.n,mode:g.mode};
     if(g.ph==='fin'){o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0]));o.erreur=!!g.erreur;return o}
     if(g.ph==='prepa')return o;
-    o.son=g.son==='tous'||pid===h.hostId;if(o.son)o.url=m.url;
+    o.son=h.tele?pid===h.hostId:g.son==='tous'||pid===h.hostId;if(o.son)o.url=m.url;
     if(g.ph==='pret')return o;
     o.film=!m.ar;if(g.mode==='choix')o.choix=m.choix;const r=g.rep[pid];if(r)o.ma={v:r.v,t:g.mode==='libre'||g.ph==='reveal'?r.t:undefined,a:r.a,rate:r.rate,dit:r.dit,pts:g.ph==='reveal'?r.pts:undefined};
     o.ok=Object.keys(g.rep).filter(id=>this.pret(h,id));
@@ -78,7 +78,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     if(g.ph==='fin'&&g.erreur)return `<div class="plateau"><div class="jeuz"><h1>La musique ne répond pas</h1><p>Impossible de charger les extraits depuis Deezer. Vérifie la connexion de l’hôte, ou un bloqueur de publicité qui arrêterait deezer.com.</p><div class="row fin">${hote('again','Réessayer')}${hote('lobby','Choisir un autre jeu','btn b2')}</div></div></div>`;
     if(g.ph==='fin'){let rec='';if(v.players.length===1){const b=ld('bt-best')||{},k=g.n+g.mode,s=g.scores[v.moi];if(!b[k]||s>b[k]){b[k]=s;sv('bt-best',b)}rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p><p>sur ${g.n} morceaux</p></section>`}return finPartie(v,rec)}
     if(g.ph==='prepa')return plateau('Blind test','<h1 class="q">On cherche le bon disque…</h1>'+disque(false));
-    const son=SON.bloque&&g.son?'<button class="btn" data-a="son">Activer le son</button>':'',vol=`<p class="pied">${g.son?`<label class="volume">Volume <input type="range" id="btvol" min="0" max="1" step="0.05" value="${SON.volume}"></label>`:'Le son sort chez l’hôte.'} <span>Extraits fournis par Deezer</span></p>`;
+    const son=SON.bloque&&g.son?'<button class="btn" data-a="son">Activer le son</button>':'',vol=`<p class="pied">${g.son?`<label class="volume">Volume <input type="range" id="btvol" min="0" max="1" step="0.05" value="${SON.volume}"></label>`:S.view.tele?'Le son sort de la télé.':'Le son sort chez l’hôte.'} <span>Extraits fournis par Deezer</span></p>`;
     if(g.ph==='pret')return plateau(titre,`<h1 class="q">Tends l’oreille…</h1>${disque(false)}${son}${vol}`);
     let c='';
     if(rv)c=`<div class="pochette">${DZ.ok(g.img)?`<img src="${esc(g.img)}" alt="" width="180" height="180">`:''}<div><h1>${esc(g.t)}</h1>${g.ar?`<p>${esc(g.ar)}</p>`:''}${/^https:\/\/www\.deezer\.com\//.test(g.lien)?`<a href="${esc(g.lien)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:''}</div></div>`;

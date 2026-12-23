@@ -110,6 +110,7 @@ const MUSIC=(()=>{
   return{
     get on(){return on||pref&&!ctx},
     toggle(){try{if(on||(pref&&!ctx)){pref=false;stop()}else{pref=true;start()}save()}catch(e){}},
+    lancer(){pref=true;if(!on)try{start()}catch(e){}},
     hold(b){if(b===held)return;held=b;if(!on)return;if(b){stopV(cur,.6);cur=null}else play()},
     setMode(m){if(!TR[m]||m===mode)return;mode=m;if(on)play()},
     duck(d){duck=d?.3:1;if(on&&cur&&!cur.dead)ramp(cur.g,VOL[cur.k]*duck,d?.4:1.8)},
