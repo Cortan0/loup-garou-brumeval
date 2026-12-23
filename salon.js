@@ -7,6 +7,9 @@ APP.S=S;APP.render=()=>render();APP.ns='veillee-v1';
 let U={},uKey='',H=null,botT=null;const conns={};
 const hj=id=>H.players.find(p=>p.id===id);
 const isBot=id=>String(id).startsWith('bot-');
+/* le salon ouvert sur une télé (H.tele) : la télé tient la partie sans y jouer, et le premier téléphone connecté commande */
+const GARDE=window.TELE?'tl-host':'sl-host';
+const chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id};
 const online=id=>id===H.hostId||isBot(id)||!!conns[id];
 const okC=c=>/^[A-Z0-9]{4}$/.test(c);
 const moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||'',score:0});
@@ -17,7 +20,8 @@ function ouvrirSalon(jeu,seul){
   S.role='host';S.err='';S.photos=H.photos;
   if(seul){S.status='';push()}else{S.status='Ouverture du salon…';render();ecouter()}
 }
-function reprendreSalon(){H=ld('sl-host');H.photos=Object.assign(H.photos||{},mesPhotos());S.role='host';S.photos=H.photos;S.status='Réouverture du salon…';render();ecouter()}
+function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:true,hostId:'ecran',photos:{},phase:'lobby',jeu:'quiz',opts:{},players:[],g:null};S.role='host';S.err='';S.photos=H.photos;S.status='Ouverture du salon…';render();ecouter()}
+function reprendreSalon(){H=ld(GARDE);H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos());S.role='host';S.photos=H.photos;S.status='Réouverture du salon…';render();ecouter()}
 function ecouter(){
   NET.host(H.code,c=>{
     let pid=null;
@@ -45,12 +49,12 @@ function ecouter(){
     c.on('close',()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);if(q)notify(`${q.name} s’est déconnecté`,true);push()}});
   },()=>{S.status='';push()},()=>{S.status='Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.';render()});
 }
-function notify(t,out){const n={t,out,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4);MUSIC.sting(out?'leave':'join');setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n);render()},4500)}
+function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4);MUSIC.sting(out?'leave':'join');setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n);render()},4500)}
 /* ceux qui jouent : les robots ne savent pas dessiner ni donner des indices */
 const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==false||!isBot(p.id)));
 function vue(pid){
   const j=JEUX[H.jeu],g=H.phase==='jeu'?H.g:null,sans=g&&j.robots===false;
-  return{code:H.code,seul:H.seul,host:pid===H.hostId,moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),
+  return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),
     players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||'',ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),
     g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==='intro'?{}:j.view(H,pid)):null};
 }
@@ -58,7 +62,7 @@ const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);
 function push(){
   if(!H)return;
   for(const id in conns){if(hj(id))conns[id].send({t:'view',v:vue(id)});else{conns[id].send({t:'err',msg:'Tu as été retiré du salon.'});delete conns[id]}}
-  recevoir(vue(H.hostId));if(!H.seul)sv('sl-host',H);
+  recevoir(vue(H.hostId));if(!H.seul)sv(GARDE,H);
   if(H.phase==='jeu'&&!botT&&H.players.some(q=>isBot(q.id)))botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=='jeu'||H.g.ph==='intro'||!j.bot)return;
     const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);if(a)act(b.id,a)}},350+Math.random()*1000);
 }
@@ -70,32 +74,34 @@ function suite(){const j=JEUX[H.jeu];if(H.g.ph==='intro'){H.g={};j.start(H,optsD
 const points=(p,n)=>{if(p){p.partie=(p.partie||0)+n;p.score+=n}};
 function phase(ph,ms){H.g.ph=ph;H.g.dur=ms||0;H.g.end=ms?Date.now()+ms:0}
 function act(pid,a){
-  const p=hj(pid);if(!p)return;
-  if(pid===H.hostId)switch(a.t){
-    case 'jeu':if(H.phase==='lobby'&&JEUX[a.v])H.jeu=a.v;return push();
+  const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(!p)return;
+  if(tv||pid===chef())switch(a.t){
+    case 'jeu':if(H.phase==='lobby'&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien))H.jeu=a.v;return push();
     case 'opt':{const o=JEUX[H.jeu].opts;if(H.phase==='lobby'&&a.k in o)H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]==='number'?+a.v:a.v});return push()}
     case 'bot':{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);H.players.push({id:'bot-'+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:'robot',score:0});return push()}
-    case 'kick':if(a.v!==H.hostId){H.players=H.players.filter(q=>q.id!==a.v)}return push();
+    case 'kick':if(a.v!==chef()){H.players=H.players.filter(q=>q.id!==a.v)}return push();
     case 'zero':H.players.forEach(q=>q.score=0);return push();
     case 'start':case 'again':if(H.phase==='lobby'||H.g.ph==='fin')lancer();return push();
     case 'lobby':H.phase='lobby';H.g=null;return push();
-    case 'loup':if(H.seul)return;for(const id in conns)conns[id].send({t:'loup'});sv('sl-host',H);
+    case 'loup':if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:'loup'});sv('sl-host',H);
       setTimeout(()=>location.replace(lien('loup-garou.html',{ouvrir:H.code})),700);return;
     case 'next':if(H.phase==='jeu'&&H.g.ph!=='fin')suite();return push();
   }
+  if(tv&&a.t!=='tout')return;
   if(H.phase==='jeu'&&H.g.ph!=='intro'&&JEUX[H.jeu].act(H,p,a)!==false)push();
 }
 /* l'horloge de l'hôte fait avancer les jeux */
 setInterval(()=>{if(!H||H.phase!=='jeu')return;const j=JEUX[H.jeu],g=H.g;
   if(g.end&&Date.now()>=g.end){g.end=0;suite();push()}
-  else if(j.tous&&g.ph===j.tous&&joueurs().every(p=>j.pret(H,p.id))){g.end=0;suite();push()}},250);
+  else if(j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id))){g.end=0;suite();push()}},250);
 
 function envoyer(a){if(S.role==='host')act(H.hostId,a);else if(S.send)S.send({t:'act',a})}
+const bonjour=()=>({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});
 function rejoindre(code){
   S.role='client';S.code=code;S.status='Connexion au salon '+code+'…';S.err='';render();sv('sl-join',{code});
   const encore=t=>{S.status=t;render();setTimeout(()=>{if(S.role==='client')rejoindre(S.code)},2500)};
   const arret=t=>{S.role=null;S.view=null;S.send=null;S.err=t;S.status='';sv('sl-join',null);render()};
-  NET.join(code,send=>{S.send=send;S.status='';S.patience=0;send({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null})},
+  NET.join(code,send=>{S.send=send;S.status='';S.patience=0;send(bonjour())},
     m=>{if(m.t==='photos'){const o={};for(const k in(m.p||{}))if(okPhoto(m.p[k]))o[k]=m.p[k];S.photos=o;render()}
       else if(m.t==='view'&&m.v&&JEUX[m.v.jeu])recevoir(m.v);
       else if(m.t==='dessin')CROQ.recu(m);
@@ -118,26 +124,28 @@ const hote=(a,l,c='btn')=>S.view.host?`<button class="${c}" data-a="${a}">${l}</
 const eclipse=g=>{const t=g.left!=null&&g.ph!=='reveal';return `<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':''} style="--r:${t?(S.duree?g.left/S.duree:0):1.18}"><i class="soleil">${visage('M')}</i><i class="lune">${visage('N')}</i></div>`};
 /* les joueurs, serrés comme sur une affiche : au fond les premiers arrivés, devant les derniers */
 function pupitres(v,o={}){
-  const L=v.players.filter(p=>p.on||p.partie),n=L.length,co=n<3?n:n<5?2:n<10?3:n<13?4:5;
-  return `<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:''}>${p.partie}</span>${g?`<em>+${g}</em>`:''}`,`pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g?'gagne':o.gain&&!o.actif?'perdu':''} ${p.on?'':'off'}`)}).join('')}</div>`}
+  const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),
+    co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;
+  return `<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:''}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:''}>${p.partie}</span>${g?`<em>+${g}</em>`:''}`,`pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g?'gagne':o.gain&&!o.actif?'perdu':''} ${p.on?'':'off'}`)}).join('')}</div>`}
 /* un écran de jeu : en-tête avec l'avancement, le jeu, les pupitres */
 function plateau(titre,corps,o={}){const v=S.view,g=v.g;
-  return `<div class="plateau ${o.cl||''}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}</div></div>`}
-const verdict=(t,n,suivant='')=>`<div class="bilan"><p class="verdict ${n?'bon':''}">${n?`<b>+${n}</b> `:''}${t}</p>${suivant}</div>`;
+  return `<div class="plateau ${o.cl||''}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):''}</div></div>`}
+/* sur la télé, le verdict parle de tout le monde */
+const verdict=(t,n,suivant='')=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?'bon':''}">${n?`<b>+${n}</b> `:''}${t}</p>${suivant}</div>`;
 function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu,true)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div>${duo()}</div>`}
 function finPartie(v,extra=''){
   const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1;
-  const titre=un?`${t[v.moi]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
+  const titre=un?`${t[L[0].id]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
   const rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);
-  return `<div class="plateau final ${un?'seul':''}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,'pup')).join('')}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?'':`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join('')}</ol>`}
-   <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':'<p>L’hôte choisit la suite.</p>'}</div>
+  return `<div class="plateau final ${un?'seul':''}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:''}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,'pup')).join('')}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?'':`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join('')}</ol>`}
+   <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':`<p>${v.tele&&v.chef?esc(jp(v.chef).name):'L’hôte'} choisit la suite${v.ecran?' sur son téléphone':''}.</p>`}</div>
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join('')}</ol></section>`:''}</div>`:''}</div></div>`}
 const ORDRE=['quiz','blindtest','croquis','intrus','menteurs','connais','quidenous','loupgarou'];
 function vSalon(){
   const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==false||!p.bot)),manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-P.length);
-  const ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo));
+  const ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo)&&!(v.tele&&JEUX[k].lien));
   return `<div class="salon">
-  <div class="stete"><div class="invit">${v.seul?'<h1>En solo</h1><p>Seul, ou contre des robots.</p>':`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn" data-a="inviter">${S.copie?'Lien copié !':'Envoyer le lien'}</button></div>`}</div>
+  <div class="stete"><div class="invit">${v.tele?'<h1>À toi de jouer</h1><p>C’est toi qui commandes la télé.</p>':v.seul?'<h1>En solo</h1><p>Seul, ou contre des robots.</p>':`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn" data-a="inviter">${S.copie?'Lien copié !':'Envoyer le lien'}</button></div>`}</div>
    <div class="table"><ul style="--nb:${v.players.length}">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?'':(U.vus[p.id]=1,'nouveau')}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.on?(p.id===v.moi?'toi':p.bot?'robot':p.title?esc(p.title):'prêt'):'parti')}</span>`,p.on?'':'off')}${v.host&&p.id!==v.moi?`<button class="rond" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:''}</li>`).join('')}</ul></div>
    ${v.host?`<div class="row outilsal"><button class="lienb" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="lienb" data-a="zero">Remettre les scores à zéro</button>':''}</div>`:''}</div>
   <section class="programme"><h2>${v.host?'À quoi on joue ?':'L’hôte choisit le jeu'}</h2><div class="minis" role="radiogroup" aria-label="Jeu">${ids.map(k=>`<button role="radio" aria-checked="${v.jeu===k}" class="mini ${v.jeu===k?'on':''}" ${v.host?`data-a="jeu" data-v="${k}"`:'disabled'}>${affiche(k)}<b>${insec(JEUX[k].n)}</b></button>`).join('')}</div></section>
