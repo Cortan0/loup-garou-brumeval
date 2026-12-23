@@ -14,16 +14,19 @@ const DZ=(()=>{
   let n=0;
   const appel=q=>new Promise(res=>{const cb='dz'+(++n)+rid(4),e=document.createElement('script');const fin=r=>{clearTimeout(t);window[cb]=()=>{};e.remove();res(r)};
     const t=setTimeout(()=>fin(null),8000);window[cb]=r=>fin(r&&!r.error&&Array.isArray(r.data)?r.data:null);e.onerror=()=>fin(null);
-    e.src='https://api.deezer.com/search?limit=10&output=jsonp&callback='+cb+'&q='+encodeURIComponent(q);document.head.appendChild(e)});
+    e.src='https://api.deezer.com/search?limit=15&output=jsonp&callback='+cb+'&q='+encodeURIComponent(q);document.head.appendChild(e)});
   const ok=u=>typeof u==='string'&&/^https:\/\/[a-z0-9.-]+\.(dzcdn\.net|deezer\.com)\//.test(u)?u:'';
+  /* versions de concert, remixées ou sans paroles : seulement faute de mieux */
+  const bof=x=>/\b(live|alive|remix|mix|acoustic|acoustique|instrumental|reprise|demo)\b/i.test(x.title);
   const choisir=(L,t,ar)=>{const T=BT.norm(t),A=BT.norm(ar).split(' ')[0];
-    const c=(L||[]).filter(x=>ok(x.preview)&&!/karaok|tribute|made famous|cover|8.?bit|lullab/i.test(x.title+' '+x.artist.name+' '+(x.album&&x.album.title)));
-    const s=x=>{const xt=BT.norm(x.title_short||x.title),xa=BT.norm(x.artist.name);return(xt===T?4:xt.includes(T)||T.includes(xt)&&xt.length>3?2:-9)+(xa===BT.norm(ar)?3:xa.includes(A)||BT.norm(x.title).includes(A)?1:-9)-(/live|remix|acoustic|instrumental/i.test(x.title)?1:0)};
+    const c=(L||[]).filter(x=>ok(x.preview)&&!/karaok|tribute|made famous|originally|cover|8.?bit|lullab|lo-?fi|nightcore|sped up|music box|ringtone/i.test(x.title+' '+x.artist.name+' '+(x.album&&x.album.title)));
+    const s=x=>{const xt=BT.norm(x.title_short||x.title),xa=BT.norm(x.artist.name);return(xt===T?4:xt.startsWith(T+' ')||T.length>7&&xt.includes(T)||T.startsWith(xt+' ')&&xt.length>3?2:-9)+(xa===BT.norm(ar)?3:xa.includes(A)||BT.norm(x.title).includes(A)?1:-9)-(bof(x)?4:0)};
     const b=c.map(x=>[s(x),x]).sort((p,q)=>q[0]-p[0])[0];return b&&b[0]>0?b[1]:null};
   return{ok,async chercher(t,ar){
-    let L=await appel(`artist:"${ar}" track:"${t}"`),x=choisir(L,t,ar);if(!x){const M=await appel(ar+' '+t);if(!L&&!M)return{panne:true};x=choisir(M,t,ar)}
+    let L=await appel(`artist:"${ar}" track:"${t}"`),x=choisir(L,t,ar);if(!x||bof(x)){const M=await appel(ar+' '+t);if(!L&&!M)return{panne:true};x=choisir([...L||[],...M||[]],t,ar)}
     return x?{url:x.preview,img:ok(x.album&&x.album.cover_medium),lien:/^https:\/\/www\.deezer\.com\//.test(x.link)?x.link:'https://www.deezer.com/'}:null}};
 })();
+const maj1=s=>s[0].toUpperCase()+s.slice(1);
 const BT={
   norm:s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/\([^)]*\)/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' et ').replace(/[^a-z0-9]+/g,' ').trim(),
   /* une saisie libre est acceptée malgré quelques fautes de frappe et l'article oublié */
@@ -32,27 +35,30 @@ const BT={
     if(Math.abs(x.length-y.length)>2)return false;let d=Array.from({length:y.length+1},(_,i)=>i);
     for(let i=1;i<=x.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=y.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(x[i-1]!==y[j-1]));p=t}}
     return d[y.length]<=(y.length<5?0:y.length<9?1:2)},
-  liste(k){const T=TITRES[k];return T.l.split('\n').map(l=>{const[a,b,c]=l.split('|');return T.film?{t:a,ar:'',qt:c,qa:b}:{t:a,ar:b,qt:c||a,qa:b}})}
+  liste(k){const T=TITRES[k];return T.l.split('\n').map(l=>{const[a,b,c]=l.split('|');return T.film?{t:a,ar:'',qt:c,qa:b}:{t:a,ar:b,qt:c||a,qa:b}})},
+  cle:x=>x.k+'|'+x.qa+'|'+x.qt
 };
 JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,tous:'ecoute',
   d:'Reconnais le morceau avant les autres.',
   regles:'Un extrait démarre sur tous les écrans. Trouve le titre avant les autres : 100 points pour la bonne réponse, et jusqu’à 100 de plus pour la vitesse.',
   opts:{theme:'tout',n:10,mode:'choix',son:'tous'},
   champs:(o,h)=>champ('theme','Thème',o.theme,[['tout','Tout mélangé'],...Object.entries(TITRES).map(([k,t])=>[k,t.n])],h)+champ('n','Morceaux',o.n,[[5,'5'],[10,'10'],[15,'15'],[20,'20']],h)+champ('mode','Réponses',o.mode,[['choix','Quatre propositions'],['libre','À taper au clavier']],h)+(S.view.tele?'':champ('son','Le son sort',o.son,[['tous','Sur tous les écrans'],['hote','Seulement chez l’hôte']],h)),
-  start(h,o){const themes=o.theme==='tout'?Object.keys(TITRES):[o.theme],vus=h.vuB||[];
-    let L=themes.flatMap(k=>BT.liste(k).map(x=>Object.assign(x,{k})));const neufs=L.filter(x=>!vus.includes(x.k+x.t));if(neufs.length>=o.n+5)L=neufs;else h.vuB=[];
-    h.g={L:shuffle(L),n:Math.min(o.n,L.length),i:0,mode:o.mode,son:o.son,panne:0,id:rid(6)};phase('prepa');this.charger(h);},
+  start(h,o){const themes=TITRES[o.theme]?[o.theme]:Object.keys(TITRES),vus=ld('bt-vus')||[];
+    /* d'abord les morceaux jamais entendus sur cet appareil, puis ceux entendus il y a le plus longtemps */
+    const T=themes.flatMap(k=>BT.liste(k).map(x=>Object.assign(x,{k}))),rang=x=>vus.indexOf(BT.cle(x)),vieux=T.filter(x=>rang(x)>=0).sort((a,b)=>rang(a)-rang(b)),
+      L=[...shuffle(T.filter(x=>rang(x)<0)),...shuffle(vieux.slice(0,o.n+5)),...vieux.slice(o.n+5)];
+    h.g={L,n:Math.min(o.n,L.length),i:0,mode:o.mode,son:o.son,panne:0,id:rid(6)};phase('prepa');this.charger(h);},
   /* cherche le prochain morceau pendant que le précédent se joue */
   async charger(h){const g=h.g;if(g.cherche||g.suite)return;g.cherche=true;
     while(H===h&&h.g===g&&g.L.length){const x=g.L.shift(),r=await DZ.chercher(x.qt,x.qa);
       if(r&&r.panne){if(++g.panne>=3)break;continue}
-      if(r){g.panne=0;const F=BT.liste(x.k).filter(y=>y.t!==x.t&&(x.ar?y.ar!==x.ar:true));const noms=new Set([x.ar]),faux=[];
-        for(const y of shuffle(F)){if(faux.length>2)break;if(x.ar&&noms.has(y.ar))continue;noms.add(y.ar);faux.push(y)}
-        g.suite=Object.assign(r,{t:x.t,ar:x.ar,k:x.k,choix:shuffle([x,...faux]).map(y=>[y.t,y.ar])});break}}
+      if(r){g.panne=0;const F=BT.liste(x.k).filter(y=>y.t!==x.t&&(x.ar?y.ar!==x.ar:true));const noms=new Set([x.ar||x.t]),faux=[];
+        for(const y of shuffle(F)){if(faux.length>2)break;const q=y.ar||y.t;if(noms.has(q))continue;noms.add(q);faux.push(y)}
+        g.suite=Object.assign(r,{t:x.t,ar:x.ar,k:x.k,c:BT.cle(x),choix:shuffle([x,...faux]).map(y=>[y.t,y.ar])});break}}
     g.cherche=false;if(H!==h||h.g!==g)return;if(!g.suite)g.vide=true;if(g.ph==='prepa')this.tour(h),push()},
   tour(h){const g=h.g;if(g.i>=g.n)return phase('fin');
     if(!g.suite){if(g.vide){g.erreur=g.i===0;return phase('fin')}phase('prepa');this.charger(h);return}
-    g.m=g.suite;g.suite=null;g.i++;(h.vuB=h.vuB||[]).push(g.m.k+g.m.t);g.rep={};phase('pret',3000);if(g.i<g.n)this.charger(h)},
+    g.m=g.suite;g.suite=null;g.i++;{const c=g.m.c,V=(ld('bt-vus')||[]).filter(x=>x!==c);V.push(c);sv('bt-vus',V.slice(-2000))}g.rep={};phase('pret',3000);if(g.i<g.n)this.charger(h)},
   next(h){const g=h.g;if(g.ph==='pret')phase('ecoute',g.mode==='libre'?28000:20000);
     else if(g.ph==='ecoute'){for(const id in g.rep)points(hj(id),g.rep[id].pts);phase('reveal',8000)}
     else if(g.ph==='reveal')this.tour(h)},
@@ -69,7 +75,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     if(g.ph==='prepa')return o;
     o.son=h.tele?pid===h.hostId:g.son==='tous'||pid===h.hostId;if(o.son)o.url=m.url;
     if(g.ph==='pret')return o;
-    o.film=!m.ar;if(g.mode==='choix')o.choix=m.choix;const r=g.rep[pid];if(r)o.ma={v:r.v,t:g.mode==='libre'||g.ph==='reveal'?r.t:undefined,a:r.a,rate:r.rate,dit:r.dit,pts:g.ph==='reveal'?r.pts:undefined};
+    o.film=TITRES[m.k].film;if(g.mode==='choix')o.choix=m.choix;const r=g.rep[pid];if(r)o.ma={v:r.v,t:g.mode==='libre'||g.ph==='reveal'?r.t:undefined,a:r.a,rate:r.rate,dit:r.dit,pts:g.ph==='reveal'?r.pts:undefined};
     o.ok=Object.keys(g.rep).filter(id=>this.pret(h,id));
     if(g.ph==='reveal')Object.assign(o,{t:m.t,ar:m.ar,img:m.img,lien:m.lien,ok:[],gain:Object.fromEntries(h.players.filter(p=>g.rep[p.id]&&g.rep[p.id].pts).map(p=>[p.id,g.rep[p.id].pts]))});
     return o},
@@ -82,9 +88,9 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     if(g.ph==='pret')return plateau(titre,`<h1 class="q">Tends l’oreille…</h1>${disque(false)}${son}${vol}`);
     let c='';
     if(rv)c=`<div class="pochette">${DZ.ok(g.img)?`<img src="${esc(g.img)}" alt="" width="180" height="180">`:''}<div><h1>${esc(g.t)}</h1>${g.ar?`<p>${esc(g.ar)}</p>`:''}${/^https:\/\/www\.deezer\.com\//.test(g.lien)?`<a href="${esc(g.lien)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:''}</div></div>`;
-    else c=`<h1 class="q">${g.film?'De quel film vient cette musique ?':g.mode==='libre'?'Quel est ce titre, et par qui ?':'Quel est ce titre ?'}</h1>${disque(true)}`;
+    else c=`<h1 class="q">${g.film?g.film[1]:g.mode==='libre'?'Quel est ce titre, et par qui ?':'Quel est ce titre ?'}</h1>${disque(true)}`;
     if(g.mode==='choix')c+=reponses(g.choix.map(([t,a])=>({t,s:a})),{ma:g.ma?g.ma.v:null,bon:rv?g.choix.findIndex(x=>x[0]===g.t):null,fige:!!g.ma});
-    else if(!rv)c+=saisie('btin',g.film?'Le film':'Titre ou artiste',80)+`<p class="trouve" role="status"><span class="${g.ma&&g.ma.t?'ok':''}">${g.film?'Film':'Titre'}</span>${g.film?'':`<span class="${g.ma&&g.ma.a?'ok':''}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:''}</p>`;
+    else if(!rv)c+=saisie('btin',g.film?maj1(g.film[0]):'Titre ou artiste',80)+`<p class="trouve" role="status"><span class="${g.ma&&g.ma.t?'ok':''}">${g.film?maj1(g.film[0]):'Titre'}</span>${g.film?'':`<span class="${g.ma&&g.ma.a?'ok':''}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:''}</p>`;
     if(rv)c+=verdict(g.ma&&g.ma.pts?'Bien entendu !':g.ma?'Fausse note…':'Trop tard !',g.ma&&g.ma.pts,hote('next',g.i<g.n?'Morceau suivant':'Voir les résultats'));
     return plateau(titre,c+son+vol,{ok:g.ok,gain:g.gain})}
 };

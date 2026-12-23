@@ -1,10 +1,11 @@
 /* ====== La télé ====== s'ajoute à jeux.css, seulement sur tv.html. L'écran fait 1280 × 720, agrandi d'un bloc à la taille de la télé.
    Peu de mouvements à la fois : une télé est lente, et chaque élément qui bouge lui coûte. */
 html{background:var(--no);height:100%;overflow:hidden}
-body{position:absolute;left:0;top:0;width:1280px;height:720px;min-height:0;overflow:hidden;transform-origin:0 0;background:var(--cr);font-size:20px;cursor:none}
+body{position:absolute;left:0;top:0;width:1280px;height:720px;min-height:0;overflow:hidden;transform-origin:0 0;background:var(--cr);font-size:20px}
 body::after{display:none}
 #app{height:720px;overflow:hidden}
-.jeuz button{pointer-events:none}
+.immobile,.immobile *{cursor:none!important}
+.jeuz button:not([data-a=son]){pointer-events:none}
 :focus{outline:6px solid var(--ja);outline-offset:4px}
 .haut{position:absolute;left:0;right:0;top:0}
 /* le temps : la lune cache le soleil, sans mélange d'encres */

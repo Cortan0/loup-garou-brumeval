@@ -3,6 +3,8 @@
    La télé charge tele/tele.js et tele/tele.css, des copies pour vieux navigateurs faites par outils/tele.mjs. */
 const TV=(()=>{
   const L=1280,HT=720;
+  /* l'écran peut aussi être un ordinateur : souris visible, et bouton plein écran */
+  const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   const manche={choix:'Quatre réponses',eclair:'Vrai ou faux',estime:'Au plus près',ordre:'Dans l’ordre'};
   const attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||['question','vote','ecrire'].includes(g.ph))};
   const presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==false||!p.bot));
@@ -34,10 +36,10 @@ const TV=(()=>{
      <div class="tvj"><h2>${j.n}</h2><p>${!c?'Le premier arrivé commande la soirée.':manque?`Il manque ${pl(manque,'joueur')} pour ce jeu.`:`${esc(c.name)} choisit le jeu et lance la partie.`}</p></div>
      <div class="tvt">${v.players.length?`<ul style="--w:${Math.min(210,Math.round(800/v.players.length))}px">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?'':(U.vus[p.id]=1,'nouveau')}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.id===v.chef?'chef':p.on?'prêt':'parti')}</span>`,p.on?'':'off')}</li>`).join('')}</ul>`:duo()}</div></section></div>`}
   const rond=(a,on,l,i)=>`<button class="pastille ico ${on?'':'coupe'}" data-a="${a}" aria-pressed="${on}" aria-label="${l}">${i}</button>`;
-  const barre=v=>`<header class="haut"><span class="vide"></span>${v&&v.g?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${v&&!v.g?rond('voix',SFX.voix,'Voix de Midi et Minuit','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H11l-5 5v-5H3z"/></svg>')+rond('sfx',SFX.on,'Bruitages',ICO.voice)+rond('music',MUSIC.on,'Musique',ICO.music):''}</header>`;
+  const barre=v=>`<header class="haut"><span class="vide"></span>${v&&v.g?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${PC&&!(v&&v.g)?rond('plein',true,'Plein écran','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'):''}${v&&!v.g?rond('voix',SFX.voix,'Voix de Midi et Minuit','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H11l-5 5v-5H3z"/></svg>')+rond('sfx',SFX.on,'Bruitages',ICO.voice)+rond('music',MUSIC.on,'Musique',ICO.music):''}</header>`;
   function accueilTele(){const s=ld(GARDE);
-    return `<main class="tva"><i class="soleil"></i><i class="lune"></i>${duo()}<div class="tvh"><h1 class="logo">${['La','grande','soirée'].map(m=>`<span>${m}</span>`).join('')}</h1><p>La télé montre le jeu, vos téléphones servent de manettes.</p>
-     <button class="btn b2 grand" data-a="tvouvre">Commencer la soirée</button>${s&&s.code&&s.players.length?`<button class="btn" data-a="tvreprend">Reprendre le salon ${esc(s.code)}</button>`:''}<small>Appuie sur OK avec la télécommande.</small></div></main>`}
+    return `<main class="tva"><i class="soleil"></i><i class="lune"></i>${duo()}<div class="tvh"><h1 class="logo">${['La','grande','soirée'].map(m=>`<span>${m}</span>`).join('')}</h1><p>${PC?'Cet écran':'La télé'} montre le jeu, vos téléphones servent de manettes.</p>
+     <button class="btn b2 grand" data-a="tvouvre">Commencer la soirée</button>${s&&s.code&&s.players.length?`<button class="btn" data-a="tvreprend">Reprendre le salon ${esc(s.code)}</button>`:''}<small>${PC?'Clique ici, ou appuie sur Entrée.':'Appuie sur OK avec la télécommande.'}</small></div></main>`}
 
   /* une estimation : la télé ne montre que l'échelle, chacun règle sa réponse sur son téléphone */
   const echelle=(g,f)=>`<p class="reponse tvest">? <small>${g.u}</small></p><div class="regle"><b>${f(g.min)}</b><b>${f(g.max)}</b></div>`;
@@ -76,11 +78,13 @@ const TV=(()=>{
     if(sens&&B.length){e.preventDefault();B[i<0?(sens>0?0:B.length-1):(i+sens+B.length)%B.length].focus()}
     else if(k==='Enter'||c===13){e.preventDefault();if(e.repeat)return;if(i>=0)return B[i].click();if(!v)return B[0]&&B[0].click();if(!v.g){if(v.chef)envoyer({t:'start'})}else if(['intro','annonce','reveal'].includes(v.g.ph))envoyer({t:'next'});else if(B[0])B[0].click()}}
   function demarrer(){mettreAEchelle();addEventListener('resize',mettreAEchelle);document.addEventListener('keydown',touches);
+    /* sans mouvement, la souris s'efface de l'écran */
+    let repos;const bouge=()=>{document.documentElement.classList.remove('immobile');clearTimeout(repos);repos=setTimeout(()=>document.documentElement.classList.add('immobile'),2500)};addEventListener('mousemove',bouge);bouge();
     /* la touche Retour fermerait la soirée : il faut appuyer deux fois */
     history.pushState({},'');addEventListener('popstate',()=>{if(!S.view||Date.now()-sortie<4000)return history.back();sortie=Date.now();history.pushState({},'');notify('Appuie encore sur Retour pour quitter',true,true)});
     render();const b=$('.tvh .btn');if(b)b.focus()}
   const allume=f=>()=>{f();MUSIC.lancer()};
-  Object.assign(ACTIONS,{tvouvre:allume(ouvrirTele),tvreprend:allume(reprendreSalon)});
+  Object.assign(ACTIONS,{tvouvre:allume(ouvrirTele),tvreprend:allume(reprendreSalon),plein(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>notify('Appuie sur F11 pour le plein écran',true,true))}});
 
   return{verdict,echelle,compte,maj,ajuster,barre,accueil:accueilTele,demarrer,
     vue:v=>v.ecran?(!v.g?salonTele(v):v.g.ph==='intro'?generique(v):JEUX[v.jeu].render(v)):manette(v)};
