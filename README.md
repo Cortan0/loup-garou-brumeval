@@ -35,7 +35,9 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 
 ## Blind test
 
-L'appli ne contient que des titres. Les extraits de 30 secondes viennent de l'API publique de Deezer au moment de jouer, pour un usage non commercial.
+L'appli ne contient que des titres. Les extraits de 30 secondes viennent de l'API publique de Deezer au moment de jouer, pour un usage non commercial. Dans `jeux/titres.js`, un thème dont la réponse est une œuvre (film, série, dessin animé, animé, jeu vidéo) porte `film:[nom, question posée]`. L'hôte garde en mémoire les morceaux déjà entendus (`bt-vus`) pour servir d'abord les nouveaux.
+
+Avant d'ajouter un titre, vérifier que la recherche Deezer renvoie la bonne version.
 
 ## Tester
 
