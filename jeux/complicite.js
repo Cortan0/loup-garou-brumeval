@@ -30,9 +30,9 @@ JEUX.connais={n:'Tu me connais ?',qui:'Dès 2 joueurs · 10 min',min:2,tous:'que
     if(g.ph==='fin'){const b=g.duos[0];return finPartie(v,b&&b.a?`<section class="pan duo"><h3>${g.duos.length>1?'Le duo le plus complice':'Votre complicité'}</h3><div class="deux">${pav(jp(b.k[0]),92)}${pav(jp(b.k[1]),92)}</div><p class="gros">${esc(jp(b.k[0]).name)} et ${esc(jp(b.k[1]).name)}</p><p>${b.a} bonne${b.a>1?'s':''} réponse${b.a>1?'s':''} sur ${b.b}</p></section>`:'')}
     const c=lire(Q_CONNAIS.split('\n')[g.q]),s=jp(g.s),toi=g.s===v.moi,rv=g.ph==='reveal',vrai=rv?g.rep[g.s]:null;
     return plateau(`Question ${g.i}`,`<div class="sellette">${pav(s,96)}<p>${toi?'À toi ! Réponds sincèrement, les autres vont deviner.':`${esc(s.name)} répond en secret. À toi de deviner.`}</p></div>
-     <h1 class="q">${esc(dire(c.q,s.name))}</h1>${rv?'':barre()}
+     <h1 class="q">${esc(dire(c.q,s.name))}</h1>
      ${reponses(c.r.map((t,i)=>({t,qui:rv?v.players.filter(p=>p.id!==g.s&&g.rep[p.id]===i):null})),{ma:g.ma,bon:rv?vrai??-1:null})}
-     ${rv?verdict(vrai==null?`${esc(s.name)} n’a pas répondu à temps, la question ne compte pas.`:toi?(g.gain[v.moi]?'On te connaît bien.':'Personne n’a trouvé. Quel mystère !'):g.gain[v.moi]?'Rien ne t’échappe.':'Raté ! Il faut vous revoir plus souvent.',g.gain[v.moi])+hote('next','Suivant'):`<p class="aide">${g.ma!=null?'C’est noté. Tu peux encore changer.':'&nbsp;'}</p>`}`,{ok:g.ok,gain:rv?g.gain:null,actif:g.s})}
+     ${rv?verdict(vrai==null?`${esc(s.name)} n’a pas répondu à temps, la question ne compte pas.`:toi?(g.gain[v.moi]?'On te connaît bien.':'Personne n’a trouvé. Quel mystère !'):g.gain[v.moi]?'Rien ne t’échappe.':'Raté ! Il faut vous revoir plus souvent.',g.gain[v.moi],hote('next','Suivant')):`<p class="aide">${g.ma!=null?'C’est noté. Tu peux encore changer.':'&nbsp;'}</p>`}`,{ok:g.ok,gain:rv?g.gain:null,actif:g.s})}
 };
 
 /* ====== Qui de nous ? ====== tout le monde désigne quelqu'un, la majorité marque */
@@ -57,8 +57,8 @@ JEUX.quidenous={n:'Qui de nous ?',qui:'Dès 3 joueurs · 10 min',min:3,tous:'que
   render(v){const g=v.g,Q=Q_QUI.split('\n'),rv=g.ph==='reveal';
     if(g.ph==='fin'){const T=Object.entries(g.titres).filter(([k])=>v.players.some(p=>p.id===k));return finPartie(v,T.length?`<section class="pan"><h3>Titres de gloire</h3><ul class="titres">${T.map(([k,q])=>`<li>${pav(jp(k),40)}<span><b>${esc(jp(k).name)}</b>${q.map(i=>`<small>${esc(Q[i].replace(/ \?$/,''))}</small>`).join('')}</span></li>`).join('')}</ul></section>`:'')}
     const E=rv?g.elus:[];
-    return plateau(`Question ${g.i}`,`<h1 class="q"><small>Qui de nous</small> ${esc(Q[g.q])}</h1>${rv?'':barre()}
+    return plateau(`Question ${g.i}`,`<h1 class="q"><small>Qui de nous</small> ${esc(Q[g.q])}</h1>
      <div class="gens ${rv?'fini':''}">${v.players.map(p=>{const n=rv?g.c[p.id]||0:0,par=rv&&g.rep?v.players.filter(q=>g.rep[q.id]===p.id):[];return `<button ${rv?'disabled':''} data-a="rep" data-v="${esc(p.id)}" class="${E.includes(p.id)?'bon':''} ${g.ma===p.id?'on':''}" aria-pressed="${g.ma===p.id}">${pav(p,72)}<b>${esc(p.name)}</b>${rv?`<span class="nv">${n?n+' voix':'–'}</span><span class="qui">${par.map(q=>pav(q,26)).join('')}</span>`:''}</button>`}).join('')}</div>
-     ${rv?verdict(E.length===1?(E[0]===v.moi?'C’est toi, à la majorité !':`C’est ${esc(jp(E[0]).name)}, à la majorité.`):E.length?'Égalité : le débat est ouvert.':'Aucune majorité, chacun son avis.',g.gagne?100:0)+hote('next','Suivant'):`<p class="aide">${g.ma?'C’est noté. Tu peux encore changer.':'&nbsp;'}</p>`}`,{ok:g.ok,gain:rv?g.gain:null})}
+     ${rv?verdict(E.length===1?(E[0]===v.moi?'C’est toi, à la majorité !':`C’est ${esc(jp(E[0]).name)}, à la majorité.`):E.length?'Égalité : le débat est ouvert.':'Aucune majorité, chacun son avis.',g.gagne?100:0,hote('next','Suivant')):`<p class="aide">${g.ma?'C’est noté. Tu peux encore changer.':'&nbsp;'}</p>`}`,{ok:g.ok,gain:rv?g.gain:null})}
 };
 })();

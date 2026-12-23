@@ -9,21 +9,21 @@ function copier(t,ok){const f=()=>{S.copie=ok;render();setTimeout(()=>{S.copie=f
 const inviteLien=()=>new URL(lien('./',{rejoindre:S.view.code}),location.href).href;
 
 function barreHaut(){const v=S.view,dedans=S.role||S.page!=='accueil';
-  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maCreature(34)}<span>${esc(ME.name||'Ta créature')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}
+  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ta tête')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}
 const insec=t=>t.replace(/ ([?!:;])/g,'\u00a0$1');
 function carte(k,o={}){const j=JEUX[k]||{},n=insec(o.n||j.n),dans=`<span class="cad">${affiche(o.af||k,o.large)}<b>${n}</b></span><span class="sous"><strong>${o.qui||j.qui}</strong> ${o.d||j.d}</span>`;
   return o.href?`<a class="jeu ${o.cl||''}" href="${o.href}">${dans}</a>`:`<button class="jeu ${o.cl||''}" data-a="${o.a||'ouvrir'}" data-v="${k}">${dans}</button>`}
 function vAccueil(){
   const join=ld('sl-join'),sauve=ld('sl-host'),e=MOT.etat(),r=ld('frise-best');
-  return `<main class="accueil"><section class="entree"><div><h1 class="logo" aria-label="La grande soirée"><span>La grande</span><span>soirée</span></h1>
-    <div class="portes"><form id="joinf"><label for="code">On t’a donné un code ?</label><div><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" value="${esc(S.invite||(join&&join.code)||'')}"><button class="btn b2" type="submit">Rejoindre</button></div></form>
-    <div class="ouvre"><p>C’est toi qui reçois ?</p><button class="btn grand" data-a="ouvrir" data-v="quiz">Ouvrir un salon</button>${sauve&&sauve.code?`<button class="lienb" data-a="reprendre">Reprendre le salon ${esc(sauve.code)}</button>`:''}</div>
+  return `<main class="accueil"><section class="entree"><i class="soleil"></i><i class="lune" style="--r:.62"></i><div class="foule" aria-hidden="true">${[[1,1],[3,3],[4,4],null,[2,2]].map(x=>buste(x?{av:{m:x[0],q:x[1]}}:{av:ME.av,photo:ME.usePhoto?ME.photo:null})).join('')}</div><div class="titre"><h1 class="logo" aria-label="La grande soirée">${['La','grande','soirée'].map((m,i)=>`<span>${[...m].map((c,j)=>`<i style="--k:${i*3+j}">${c}</i>`).join('')}</span>`).join('')}</h1>
+    <div class="portes"><form id="joinf"><label for="code">On t’a donné un code ?</label><div><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" value="${esc(S.invite||(join&&join.code)||'')}"><button class="btn" type="submit">Rejoindre</button></div></form>
+    <div class="ouvre"><p>C’est toi qui reçois ?</p><button class="btn b2 grand" data-a="ouvrir" data-v="quiz">Ouvrir un salon</button>${sauve&&sauve.code?`<button class="lienb" data-a="reprendre">Reprendre le salon ${esc(sauve.code)}</button>`:''}</div>
     ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}</div></div></section>
-  <h2>À plusieurs, chacun son écran</h2>
+  <div class="progr"><h2>À plusieurs, chacun son écran</h2>
   <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['connais','quidenous'].map(k=>carte(k)).join('')}</div>
   <h2>Seul ce soir</h2>
   <div class="jeux solo">${carte('mot',{a:'mot',n:'Le mot du soir',qui:e==='fini'?'Joué aujourd’hui':'3 min',d:e==='fini'?'Revois ton résultat, ou continue en jeu libre.':e==='encours'?'Ta partie du jour t’attend.':'Un mot secret par jour, six essais.'})}${carte('frise',{a:'frise',n:'La frise',qui:r?`Ton record : ${r}`:'5 min',d:'Replace les événements dans l’histoire.'})}${carte('quiz',{a:'solo',n:'Quiz en solo',qui:'5 min',d:'Le grand quiz, face à toi-même.'})}${carte('blindtest',{a:'solo',n:'Blind test en solo',qui:'5 min',d:'Les mêmes extraits, contre la montre.'})}</div>
-  <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p>${CREDIT}</footer></main>`;
+  <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p>${CREDIT}</footer></div></main>`;
 }
 const fenetre=(t,c)=>`<div class="voile"><div class="fen" role="dialog" aria-modal="true" aria-label="${t}">${c}</div></div>`;
 
@@ -32,14 +32,12 @@ function render(){
   /* messages posés par-dessus la page, sans la redessiner */
   let et=$('#etat');if(!et){et=document.createElement('div');et.id='etat';et.setAttribute('role','status');document.body.appendChild(et)}
   et.innerHTML=(v&&S.status?`<p class="alerte">${esc(S.status)}</p>`:'')+S.toasts.map(n=>`<p class="${n.out?'out':''} ${Date.now()-n.ts<400?'new':''}">${esc(n.t)}</p>`).join('');
-  /* la régie : la place de Croc dans le décor, et ses sous-titres */
-  if(!$('#regie')){const z=document.createElement('aside');z.id='regie';z.innerHTML='<div id="croc"></div><canvas id="crocv" width="196" height="196" aria-hidden="true"></canvas><p class="st"><span id="dit" aria-live="polite"></span></p>';document.body.appendChild(z)}
   JEUX.blindtest.son(v);
   const k=[S.role,!!v,S.page,v&&v.phase,g&&g.ph,g&&g.i,g&&g.s].join('|'),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;
   if(!neuf&&!dessus&&!S.dessus&&g&&JEUX[v.jeu].maj&&JEUX[v.jeu].maj(v))return;
   S.dessus=dessus;uKey=k;if(neuf)U={};
   let h,monde='plateau0';
-  if(S.role&&!v)h=`<div class="plateau"><div class="jeuz"><h1 class="q">Un instant…</h1><p role="status">${esc(S.status)}</p></div></div>`;
+  if(S.role&&!v)h=`<div class="plateau simple"><div class="jeuz"><h1 class="q">Un instant…</h1><p role="status">${esc(S.status)}</p></div></div>`;
   else if(v){monde=v.jeu;h=!g?vSalon():g.ph==='intro'?generique(v):JEUX[v.jeu].render(v)}
   else if(S.page==='mot'){monde='mot';h=MOT.vue()}
   else if(S.page==='frise'){monde='frise';h=FRISE.vue()}
@@ -47,8 +45,8 @@ function render(){
   h=barreHaut()+h;
   if(S.sur&&v)h+=fenetre('Fermer le salon','<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>');
   else if(S.nom)h+=fenetre('Ton prénom',`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`);
-  else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${S.portrait?atelier():vCreature()}<button class="btn" data-a="${S.portrait?'portrait':'perso'}">${S.portrait?'Revenir à ma créature':'C’est moi !'}</button></div></div>`;
-  const rac=document.documentElement;rac.dataset.monde=monde;rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';if(window.DECOR)DECOR.monde(monde);
+  else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${S.portrait?atelier():vTete()}<button class="btn" data-a="${S.portrait?'portrait':'perso'}">${S.portrait?'Revenir à ma tête':'C’est moi !'}</button></div></div>`;
+  const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.monde=monde;rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
   /* un nouvel écran repart du haut ; sinon on garde la saisie, le curseur et la position */
   const a=document.activeElement,id=a&&a.id,champs={},f0=$('.fen'),ft=f0&&f0.scrollTop;let sel=null;
   if(!neuf)document.querySelectorAll('#app input:not([type=checkbox]):not([type=file])').forEach(x=>{if(x.id)champs[x.id]=x.value});
@@ -63,7 +61,19 @@ function render(){
   if(neuf){scrollTo(0,0);const f=$('.saisie:not([hidden]) input');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
     document.body.classList.remove('neuf');void document.body.offsetWidth;document.body.classList.add('neuf');clearTimeout(S.fT);S.fT=setTimeout(()=>document.body.classList.remove('neuf'),1400);
     if(g)SFX.jouer(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='reveal'?(g.gain&&g.gain[v.moi]?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):v.jeu==='blindtest'?(g.ph==='pret'?'question':''):'question')}
-  drawCrop();veille();CROC.suivre(v,S.role?'attente':S.page,neuf);
+  if(neuf)mouvement(v,g,avant&&avant!==rac.dataset.scene);
+  drawCrop();veille();
+}
+/* ce qui bouge une seule fois, quand un nouvel écran arrive : le rideau d'encre, les points qui montent, les confettis */
+const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function eclat(cl,html,ms){const z=document.createElement('div');z.className=cl;z.setAttribute('aria-hidden','true');z.innerHTML=html;document.body.appendChild(z);setTimeout(()=>z.remove(),ms)}
+function mouvement(v,g,change){
+  if(calme())return;
+  if(change)eclat('rideau','',900);
+  const L=[...document.querySelectorAll('[data-de]')].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==='fin'?900:250);
+  if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e));if(k<1&&L[0].z.isConnected)requestAnimationFrame(f)};f(performance.now())}
+  const n=!g?0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]?26:0;
+  if(n)eclat('confettis',Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--c:${['#e4472b','#f3b32a','#1d4e89','#1f7a5c','#f2b49c','#1c1b22'][i%6]};--x:${Math.round(Math.random()*160-80)}px;--s:${(.7+Math.random()).toFixed(2)};animation-delay:${(Math.random()*(n>30?1.6:.4)).toFixed(2)}s" class="f${i%4}"></i>`).join(''),n>30?5200:3600);
 }
 function veille(){if(S.wl||!navigator.wakeLock||!S.view)return;S.wl=1;navigator.wakeLock.request('screen').then(l=>{S.wl=l;l.addEventListener('release',()=>{S.wl=null})}).catch(()=>{S.wl=null})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')veille()});
@@ -101,7 +111,6 @@ addEventListener('beforeunload',e=>{if(S.role==='host'&&H&&!H.seul&&H.phase==='j
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(LOCAL)window.__sl={get H(){return H},S,act,DZ,BT,MOT,FRISE};
 
-addEventListener('decor',()=>DECOR.monde(document.documentElement.dataset.monde));
 (()=>{
   const o=(QS.get('ouvrir')||'').toUpperCase(),r=(QS.get('rejoindre')||'').toUpperCase(),s=ld('sl-host'),j=ld('sl-join');
   if(o||r)history.replaceState(null,'',lien('./'));

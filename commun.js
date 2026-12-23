@@ -194,24 +194,15 @@ const NET={
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const BOTS=['Albane','Basile','Céleste','Dorian','Elsa','Firmin','Gaspard','Hortense','Isidore','Jeanne','Léon','Margot','Noé','Octavie','Pia','Quentin','Rose'];
 /* ---------- décor : Brumeval dans la brume ---------- */
-const FOGT={};
-function fogTile(seed,day){
-  const k=seed+(day?'d':'n');if(FOGT[k])return FOGT[k];
-  const c=day?'0 0 0 0 .93 0 0 0 0 .92 0 0 0 0 .88':'0 0 0 0 .78 0 0 0 0 .84 0 0 0 0 .88';
-  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='200'><defs><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.02' numOctaves='4' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='${c} 0 0 0 2.4 -1.05'/></filter><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff' stop-opacity='0'/><stop offset='.4' stop-color='%23fff'/><stop offset='.75' stop-color='%23fff'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></linearGradient><mask id='m'><rect width='1000' height='200' fill='url(%23g)'/></mask></defs><rect width='1000' height='200' filter='url(%23f)' mask='url(%23m)'/></svg>`;
-  return FOGT[k]='data:image/svg+xml,'+svg.replace(/</g,'%3C').replace(/>/g,'%3E').replace(/#/g,'%23');
-}
-/* les animations repartent à chaque rendu : on les recale sur l'horloge pour qu'elles restent continues */
 const lag=d=>`animation-delay:-${((performance.now()/1000)%d).toFixed(2)}s`;
-function fogBand(seed,day,y,h,op,cls,d){const t=fogTile(seed,day);return `<g class="${cls}" style="${lag(d)}" opacity="${op}"><image href="${t}" x="0" y="${y}" width="1000" height="${h}" preserveAspectRatio="none"/><image href="${t}" x="1000" y="${y}" width="1000" height="${h}" preserveAspectRatio="none"/></g>`}
 function pine(x,b,h){const w=h*.42;let d='';for(let i=0;i<4;i++){const t=b-h+i*h*.2,bw=w*(.38+i*.2),by=t+h*.34;d+=`M${x} ${t.toFixed(1)}L${(x+bw*.5).toFixed(1)} ${by.toFixed(1)}L${(x+bw*.18).toFixed(1)} ${(by-1.5).toFixed(1)}L${(x+bw*.62).toFixed(1)} ${(by+h*.06).toFixed(1)}L${(x-bw*.62).toFixed(1)} ${(by+h*.06).toFixed(1)}L${(x-bw*.18).toFixed(1)} ${(by-1.5).toFixed(1)}L${(x-bw*.5).toFixed(1)} ${by.toFixed(1)}Z`}return d+`M${x-1.4} ${b-h*.12}h2.8V${b}h-2.8Z`}
 function ridge(y0,amp,seed,step=18){let d=`M0 260V${y0}`;for(let x=0;x<=1000;x+=step){const y=y0-amp*(Math.sin(x*.006+seed)*.55+Math.sin(x*.017+seed*2.3)*.3+Math.sin(x*.041+seed*5.1)*.15);d+=`L${x} ${y.toFixed(1)}`}return d+'V260Z'}
 function scene(day,sm,tall){
   const id=(tall?'t':sm?'s':'b')+(day?'d':'n'),B=236,Y0=tall?-150:0;
   let stars='';if(!day)for(let i=0;i<(tall?260:110);i++){const x=(i*389+i*i*13)%1000,y=Y0+(i*i*7+i*31)%(150-Y0),r=i%7?.6:1.2;stars+=`<circle cx="${x}" cy="${y}" r="${r}"${i%9===0?` class="tw" style="animation-delay:-${i%4}s"`:''}/>`}
   const mx=day?300:635,my=tall?-20:sm?(day?150:120):(day?118:78),mr=day?44:(sm?20:30);
-  const P=day?{s0:'#2f5fb0',s1:'#f08a5d',s2:'#ffd98a',far:'#b0628a',mid:'#6b4a86',vil:'#33306b',fg:'#1b1f4a',win:'#ffe7a8',fog:.35}
-             :{s0:'#07082a',s1:'#2a1f7a',s2:'#c22a86',far:'#4a2a92',mid:'#241a66',vil:'#120f3e',fg:'#080824',win:'#ffc63d',fog:.2};
+  const P=day?{s0:'#b5d6dc',s1:'#f6d27e',s2:'#f3b32a',far:'#f2b49c',mid:'#e4472b',vil:'#1d4e89',fg:'#1c1b22',win:'#f3b32a'}
+             :{s0:'#1d4e89',s1:'#1d4e89',s2:'#3f78b0',far:'#173f70',mid:'#1f7a5c',vil:'#e4472b',fg:'#1c1b22',win:'#f3b32a'};
   const trees=[];for(let x=-10;x<1010;x+=11){const h=16+((x*7919)%13);trees.push(pine(x+((x*31)%5),B-38+Math.sin(x*.012)*6,h))}
   const fg=[[18,150],[66,112],[112,138],[150,96],[862,104],[902,146],[948,118],[990,156]].map(([x,h])=>pine(x,B+18,h)).join('');
   const house=(x,w,h,r,o={})=>{const b=B-24;let s=`<path d="M${x} ${b}V${b-h}L${x+w/2} ${b-h-r}L${x+w} ${b-h}V${b}Z"/>`;
@@ -222,27 +213,21 @@ function scene(day,sm,tall){
   const vb=B-24,church=`<path d="M470 ${vb}V${vb-40}h34V${vb}Z M478 ${vb-40}V${vb-62}l9-12 9 12V${vb-40}Z M486 ${vb-74}V${vb-96}h2V${vb-74}Z"/><rect x="${483}" y="${vb-90}" width="8" height="2"/><circle cx="487" cy="${vb-54}" r="3.4" fill="${P.win}" opacity=".9"/>`;
   return `<svg class="scene" viewBox="0 ${Y0} 1000 ${260-Y0}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.s0}"/><stop offset=".6" stop-color="${P.s1}"/><stop offset="1" stop-color="${P.s2}"/></linearGradient>
-  <radialGradient id="glow${id}"><stop offset="0" stop-color="${day?'#fff1c9':'#e9dbb2'}" stop-opacity="${day?.75:.42}"/><stop offset="1" stop-color="${day?'#fff1c9':'#e9dbb2'}" stop-opacity="0"/></radialGradient>
-  <filter id="bl${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061c" stop-opacity="0"/><stop offset="1" stop-color="#05061c"/></linearGradient></defs>
+  <filter id="bl${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fade${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1b22" stop-opacity="0"/><stop offset="1" stop-color="#1c1b22"/></linearGradient></defs>
   <rect y="${Y0}" width="1000" height="${260-Y0}" fill="url(#sky${id})"/>
   ${day?'':`<g fill="#ece4d3" opacity=".75">${stars}</g>`}
-  <circle cx="${mx}" cy="${my}" r="${mr*3.2}" fill="url(#glow${id})"/>
-  <circle cx="${mx}" cy="${my}" r="${mr}" fill="${day?'#fff0cc':'#ece0bb'}" opacity="${day?.85:1}"/>
-  ${day?'':`<g fill="#d6c999" opacity=".7"><circle cx="${mx-mr*.3}" cy="${my-mr*.2}" r="${mr*.18}"/><circle cx="${mx+mr*.28}" cy="${my+mr*.3}" r="${mr*.12}"/><circle cx="${mx+mr*.18}" cy="${my-mr*.38}" r="${mr*.08}"/></g>`}
+  <circle cx="${mx}" cy="${my}" r="${mr}" fill="${day?'#e4472b':'#f3b32a'}" />
+  ${day?'':`<g fill="#e4902a"><circle cx="${mx-mr*.3}" cy="${my-mr*.2}" r="${mr*.18}"/><circle cx="${mx+mr*.28}" cy="${my+mr*.3}" r="${mr*.12}"/><circle cx="${mx+mr*.18}" cy="${my-mr*.38}" r="${mr*.08}"/></g>`}
   <path d="${ridge(150,46,1.3,14)}" fill="${P.far}"/>
-  ${fogBand(3,day,110,80,P.fog*.55,'fl',120)}
   <path d="${ridge(188,22,4.1)}" fill="${P.mid}"/>
   <path fill="${P.mid}" d="${trees.join('')}"/>
-  ${fogBand(7,day,150,80,P.fog,'fl fl2',80)}
   <path d="M230 ${B}Q290 ${vb+4} 330 ${vb}Q420 ${vb-26} 520 ${vb-20}T715 ${vb}Q765 ${vb+6} 810 ${B}Z" fill="${P.vil}"/>
   <g fill="${P.vil}">${house(330,36,26,20,{win:1,ch:1})}${house(372,28,20,16)}${house(404,44,32,24,{win:2,ch:1})}${house(452,16,18,12)}${church}${house(512,30,24,18,{win:1})}${house(548,40,30,22,{ch:1,win:1})}${house(594,28,22,16,{win:1})}${house(628,34,24,18,{ch:1})}${house(668,24,18,14,{win:1})}</g>
   <path d="M0 ${B}Q250 ${B-14} 500 ${B-6}T1000 ${B-4}V260H0Z" fill="${P.fg}"/>
   <path fill="${P.fg}" d="${fg}"/>
   ${day?'':`<g class="eyes" style="${lag(7)}" fill="#e2563c"><ellipse cx="128" cy="${B-6}" rx="2.4" ry="1.4"/><ellipse cx="138" cy="${B-6}" rx="2.4" ry="1.4"/></g>`}
-  ${fogBand(11,day,190,70,P.fog*.9,'fl fl3',55)}
   <rect y="200" width="1000" height="60" fill="url(#fade${id})"/></svg>`;
 }
-function mistLayer(){if(document.getElementById('mist'))return;const m=document.createElement('div');m.id='mist';m.setAttribute('aria-hidden','true');m.innerHTML=`<i style="background-image:url(&quot;${fogTile(5,0)}&quot;)"></i><i style="background-image:url(&quot;${fogTile(9,0)}&quot;)"></i>`;document.body.prepend(m)}
 const ICO={music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',voice:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',card:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l2.5 4L12 16l-2.5-4z"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'};
 const TABS=[['visage','Visage'],['cheveux','Cheveux'],['tenue','Tenue'],['acc','Accessoire'],['fond','Fond'],['photo','Photo']];
 function meFace(sz){return ME.usePhoto&&okPhoto(ME.photo)?`<img class="av" src="${ME.photo}" width="${sz}" height="${sz}" alt="Ta photo">`:avatar(ME.av,sz)}
@@ -286,7 +271,7 @@ const ATUI={
   avrnd:()=>{const {m,q}=ME.av;ME.av={...randAv(),m,q};ME.usePhoto=false;sv('bv-me',ME);APP.render()},
   avset:v=>{const [k,i]=v.split(':');const a=cleanAv(ME.av);if(k in AVN){a[k]=+i;ME.av=cleanAv(a);ME.usePhoto=false;sv('bv-me',ME);APP.render()}},
   atab:v=>{APP.S.atab=v;APP.render()},
-  cropok:()=>{ME.photo=exportCrop();ME.usePhoto=true;APP.S.crop=null;sv('bv-me',ME);APP.render()},
+  cropok:()=>{ME.photo=exportCrop();ME.usePhoto=true;ME.av=cleanAv({...ME.av,m:11});APP.S.crop=null;sv('bv-me',ME);APP.render()},
   cropno:()=>{APP.S.crop=null;APP.render()},
   photodel:()=>{ME.photo=null;ME.usePhoto=false;sv('bv-me',ME);APP.render()},
 };
