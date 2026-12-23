@@ -14,15 +14,18 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
       const[id,l]=P[t].pop();vus.add(id);if(t==='choix'){const r=shuffle(l.slice(1));return{t,q:l[0],r,bon:r.indexOf(l[1])}}
       if(t==='eclair')return{t,q:l[0],bon:l[1]==='v'?0:1};return{t,q:l[0],bon:+l[1],min:+l[2],max:+l[3],u:l[4]}});
     h.vuG=[...vus];h.g={Q,i:0};this.tour(h)},
-  tour(h){const g=h.g;if(g.i>=g.Q.length)return phase('fin');g.q=g.Q[g.i++];g.rep={};phase('question',{choix:20000,eclair:9000,estime:28000,ordre:30000}[g.q.t])},
-  next(h){const g=h.g;if(g.ph==='reveal')return this.tour(h);if(g.ph!=='question')return;
+  tour(h){const g=h.g;if(g.i>=g.Q.length)return phase('fin');g.q=g.Q[g.i++];g.rep={};const t=g.q.t,der=g.i===g.Q.length&&g.i>1;g.vuT=g.vuT||{};
+    /* un carton annonce chaque nouvelle manche, et la dernière question */
+    if(der||!g.vuT[t]&&new Set(g.Q.map(q=>q.t)).size>1){g.vuT[t]=1;return phase('annonce',der?5600:3400)}this.poser(h)},
+  poser(h){phase('question',{choix:22000,eclair:11000,estime:30000,ordre:30000}[h.g.q.t])},
+  next(h){const g=h.g;if(g.ph==='reveal')return this.tour(h);if(g.ph==='annonce')return this.poser(h);if(g.ph!=='question')return;
     const q=g.q,k=g.i===g.Q.length&&g.i>1?2:1,vite=r=>Math.round(r.r*10)*10;g.gain={};
     const R=Object.entries(g.rep);
     if(q.t==='estime'){const pr=R.map(([id,r])=>[id,Math.abs(r.v-q.bon)]).sort((a,b)=>a[1]-b[1]);
       pr.forEach(([id,d])=>{let n=Math.round(Math.max(0,1-d/(q.max-q.min)*4)*15)*10;if(d===pr[0][1]&&pr.length>1)n+=50;if(!d)n+=50;if(n)g.gain[id]=n*k})}
     else if(q.t==='ordre')R.forEach(([id,r])=>{const A=r.v.map(i=>q.a[i]);if(A[0]<=A[1]&&A[1]<=A[2])g.gain[id]=(150+vite(r))*k});
     else R.forEach(([id,r])=>{if(r.v===q.bon)g.gain[id]=((q.t==='eclair'?60:100)+vite(r))*k});
-    for(const id in g.gain)points(hj(id),g.gain[id]);phase('reveal',q.t==='eclair'?6000:9000)},
+    for(const id in g.gain)points(hj(id),g.gain[id]);phase('reveal',q.t==='eclair'?8000:10500)},
   pret:(h,id)=>h.g.ph!=='question'||!!h.g.rep[id],
   act(h,p,a){const g=h.g,q=g.q;if(a.t!=='rep'||g.ph!=='question'||g.rep[p.id])return false;let v=a.v;
     if(q.t==='ordre'){if(!Array.isArray(v)||v.length!==3||[0,1,2].some(i=>!v.includes(i)))return false}
@@ -31,9 +34,11 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
   bot(h){const q=h.g.q,b=Math.random()<.5;return{t:'rep',v:q.t==='choix'?(b?q.bon:ri(4)):q.t==='eclair'?(b?q.bon:ri(2)):q.t==='estime'?Math.round(q.bon+(Math.random()-.5)*(q.max-q.min)*.5):shuffle([0,1,2])}},
   view(h,pid){const g=h.g,o={i:g.i,n:g.Q.length};
     if(g.ph==='fin'){o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0]));return o}
+    if(g.ph==='annonce')return Object.assign(o,{t:g.q.t,dbl:g.i===g.Q.length&&g.i>1});
     const q=g.q,m=g.rep[pid];Object.assign(o,{t:q.t,q:q.q,r:q.r,min:q.min,max:q.max,u:q.u,ma:m?m.v:null,ok:Object.keys(g.rep),dbl:g.i===g.Q.length&&g.i>1});
     if(g.ph==='reveal'){o.gain=g.gain;o.bon=q.bon;o.a=q.a;o.ok=[];o.rep=Object.fromEntries(Object.entries(g.rep).map(([k,r])=>[k,r.v]))}return o},
   render(v){const g=v.g,rv=g.ph==='reveal';if(g.ph==='fin'){let rec='';if(v.players.length===1){const s=g.scores[v.moi],k=[v.opts.n,v.opts.niveau].join('-'),b=ld('qz-best')||{};if(!(b[k]>=s)){b[k]=s;sv('qz-best',b)}rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p></section>`}return finPartie(v,rec)}
+    if(g.ph==='annonce')return `<div class="annonce ${g.dbl?'der':''}"><div><p>${g.dbl?'Les points sont doublés':`Question ${g.i} sur ${g.n}`}</p><h1>${g.dbl?'Dernière question':{choix:'Quatre réponses',eclair:'Vrai ou faux',estime:'Au plus près',ordre:'Dans l’ordre'}[g.t]}</h1>${hote('next','On y va')}</div>${duo('large')}</div>`;
     const nom=g.dbl?'Dernière question, points doublés':{choix:'Quatre réponses',eclair:'Vrai ou faux, vite !',estime:'Au plus près',ordre:'Dans l’ordre'}[g.t],qui=i=>rv?v.players.filter(p=>g.rep[p.id]===i):null;
     let c=`<h1 class="q ${g.q.length>70?'long':''}">${esc(g.q)}</h1>`,n=rv&&g.gain[v.moi];
     if(g.t==='choix')c+=reponses(g.r.map((t,i)=>({t,qui:qui(i)})),{ma:g.ma,bon:rv?g.bon:null,fige:g.ma!=null});

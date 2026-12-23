@@ -1,0 +1,3 @@
+Voix de Midi et Minuit
+Voix de synthèse produites par outils/voix.py avec le modèle Kokoro-82M (hexgrad, licence Apache 2.0),
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
