@@ -20,6 +20,7 @@ const MOT=(()=>{
       else if(P.e.includes(P.s)){msg='Déjà essayé.';secoue=true}
       else{P.e.push(P.s);P.s='';neuf=P.e.length-1;const f=fini();
         if(f&&!P.libre){const s=stats();s.joues++;if(f==='gagne'){s.gagnes++;s.rep[P.e.length-1]++;s.serie=s.dernier===P.j-1?s.serie+1:1;s.max=Math.max(s.max,s.serie);s.dernier=P.j}else s.serie=0;sv('mot-stats',s)}
+        CROC.dire(f==='gagne'?'Trouvé ! Je n’ai jamais douté. Enfin, un peu.':f?`C’était « ${P.mot} ». Demain sera un autre mot.`:rnd(['On se rapproche. Ou pas.','Intéressant. Continue.','Les lettres vertes sont tes amies.','Je sais, je sais. Je ne dirai rien.'])+(P.e.length===5?' Dernier essai !':''),f==='gagne'?'joie':f?'triste':'pense');if(f==='gagne'&&window.DECOR)DECOR.fete(true);
         if(f)setTimeout(()=>SFX.jouer(f==='gagne'?'fin':'rate'),700)}
     }else if(/^[a-z]$/.test(k)&&P.s.length<N)P.s+=k;
     if(!P.libre)sv('mot-jour',P);render();secoue=false;neuf=-1}
@@ -39,6 +40,6 @@ const MOT=(()=>{
   document.addEventListener('keydown',e=>{if(S.page!=='mot'||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return;
     if(e.key==='Enter'){if(e.target.closest('button')&&!e.target.closest('.clavier'))return;e.preventDefault();touche('ok')}else if(e.key==='Backspace')touche('eff');else{const k=sans(e.key);if(/^[a-z]$/.test(k))touche(k)}});
   return{vue,touche,partage,libre:()=>ouvrir(true),
-    async aller(){S.page='mot';render();const ok=await loadLib('jeux/mots.js?v=13',()=>typeof MOTS!=='undefined');if(!ok){S.page='accueil';S.err='Impossible de charger le dictionnaire. Vérifie ta connexion.';return render()}if(!P||!P.libre&&P.j!==jour())ouvrir();else render()},
+    async aller(){S.page='mot';render();CROC.dire('Le mot du soir. Six essais, et moi je connais déjà la réponse.','question');const ok=await loadLib('jeux/mots.js?v=14',()=>typeof MOTS!=='undefined');if(!ok){S.page='accueil';S.err='Impossible de charger le dictionnaire. Vérifie ta connexion.';return render()}if(!P||!P.libre&&P.j!==jour())ouvrir();else render()},
     etat(){const s=ld('mot-jour');return s&&s.j===jour()?(s.e.length>=6||s.fini?'fini':s.e.length?'encours':''):''},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}};
 })();

@@ -15,5 +15,7 @@ const SFX=(()=>{
     neutre(){n(494,0,.2,.14);n(494,.16,.3,.12)},
     fin(){[392,392,392,523].forEach((f,i)=>{n(f,i*.15,i===3?1.2:.16,.16,'sawtooth');n(f*1.26,i*.15,i===3?1.2:.16,.12,'sawtooth')});for(let i=0;i<5;i++)souffle(.5+i*.32,.6,.16,1400+i*200,2400)}
   };
-  return{get on(){return on},jouer(k){if(!on||!c||c.state!=='running'||!S[k])return;try{S[k]()}catch(e){}},basculer(){on=!on;sv('sfx',on);if(on)try{init();S.valide()}catch(e){}}};
+  return{get on(){return on},
+    /* la voix de Croc : de petites syllabes graves */
+    parler(){if(!on||!c||c.state!=='running')return;try{const f=120+Math.random()*70;n(f,0,.06,.05,'sawtooth',f*.8);n(f*3.1,0,.045,.02,'square')}catch(e){}},jouer(k){if(!on||!c||c.state!=='running'||!S[k])return;try{S[k]()}catch(e){}},basculer(){on=!on;sv('sfx',on);if(on)try{init();S.valide()}catch(e){}}};
 })();

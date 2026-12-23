@@ -33,7 +33,10 @@ function ecouter(){
           if(H.players.length>=18)return c.send({t:'err',msg:'Le salon est complet.'});
           p={id,name,score:0};H.players.push(p);notify(`${name} a rejoint le salon`)}
         else if(!online(id))notify(`${name} est de retour`);
-        p.name=name;p.av=cleanAv(m.av);p.title=String(m.title||'').trim().slice(0,24);
+        p.name=name;p.av=cleanAv(m.av);
+        /* deux joueurs n'ont jamais la même créature de la même couleur */
+        for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;
+        p.title=String(m.title||'').trim().slice(0,24);
         if(photo)H.photos[id]=photo;else delete H.photos[id];
         pid=id;const old=conns[pid];conns[pid]=c;if(old&&old!==c)try{old.close()}catch(e){}
         for(const k in conns)conns[k].send({t:'photos',p:H.photos});push();
@@ -101,33 +104,32 @@ function rejoindre(code){
     ()=>{if(S.role==='client'){S.send=null;encore('Connexion perdue. Nouvelle tentative…')}},
     e=>{if(S.role!=='client')return;
       if(e==='peer-unavailable'){if(S.view||Date.now()<S.patience)encore('En attente de l’hôte…');else arret('Salon '+code+' introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte.')}
-      else if(e==='lib')arret('Impossible de charger le module réseau. Vérifie ta connexion internet.');
+      else if(e==='lib'&&!window.mqtt)arret('Impossible de charger le module réseau. Vérifie ta connexion internet.');
       else encore('Problème réseau. Nouvelle tentative…')});
 }
 
 /* ====== Affichage du salon ====== */
 const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:'?',av:{}};
-const pav=(p,sz=28)=>p.ph&&okPhoto(S.photos[p.id])?`<img class="av" src="${S.photos[p.id]}" width="${sz}" height="${sz}" alt="">`:avatar(p.av,sz);
+const pav=(p,sz=28)=>creature(p,sz);
 const de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`;
 const pl=(n,m)=>`${n} ${m}${n>1?'s':''}`;
 const hote=(a,l,c='btn')=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:'';
 const barre=()=>S.view.g&&S.view.g.left!=null?`<div class="temps" role="timer" aria-label="Temps restant"><i id="tps" style="transform:scaleX(${S.duree?S.view.g.left/S.duree:0})"></i></div>`:'';
-/* les joueurs derrière leur pupitre, au pied du plateau */
+/* les joueurs sur la rampe lumineuse, au pied du plateau */
 function pupitres(v,o={}){
   const L=v.players.filter(p=>p.on||p.partie);if(L.length<2)return '';
-  return `<div class="pupitres" id="pup" style="--nb:${L.length}">${L.map((p,i)=>{const g=o.gain&&o.gain[p.id];return `<div class="pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g?'gagne':''} ${p.on?'':'off'}" style="--c:${COUL[i%COUL.length]}">${g?`<em>+${g}</em>`:''}${pav(p,64)}<div><b>${esc(p.name)}</b><span>${p.partie}</span></div></div>`}).join('')}</div>`}
-const COUL=['#ff5a3c','#2f7cf6','#18a56b','#f0a81c','#a24bd6','#e23d80','#12a3b4','#7a5cff','#d9702b','#4b9b2c'];
+  return `<div class="pupitres" id="pup" style="--nb:${L.length}">${L.map((p,i)=>{const g=o.gain&&o.gain[p.id];return `<div class="pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g?'gagne':''} ${p.on?'':'off'}" style="--c:${CRC[cleanAv(p.av).q]}">${g?`<em>+${g}</em>`:''}${pav(p,64)}<div><b>${esc(p.name)}</b><span>${p.partie}</span></div></div>`}).join('')}</div>`}
 /* un écran de jeu : en-tête avec l'avancement, le jeu, les pupitres */
 function plateau(titre,corps,o={}){const v=S.view,g=v.g;
-  return `<div class="plateau ${o.cl||''}"><div class="avance"><b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}</div>${v.players.length>1?pupitres(v,o):''}</div>`}
+  return `<div class="plateau ${o.cl||''}"><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}</div>${v.players.length>1?pupitres(v,o):''}</div>`}
 const verdict=(t,n)=>`<p class="verdict ${n?'bon':''}">${n?`<b>+${n}</b> `:''}${t}</p>`;
 function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div></div>`}
 function finPartie(v,extra=''){
   const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1;
   const titre=un?`${t[v.moi]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
-  const pod=[L[1],L[0],L[2]],rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,suite=L.slice(3),soir=v.players.some(p=>p.score!==t[p.id]);
-  return `<div class="plateau final ${un?'seul':''}">${un?pav(L[0],150):''}<h1>${titre}</h1>${un?'':`<div class="podium">${pod.map((p,i)=>p?`<div class="marche m${i} r${rg(p)}">${pav(p,i===1?116:84)}<b>${esc(p.name)}</b><div><strong>${rg(p)}</strong><span>${t[p.id]} points</span></div></div>`:'<div></div>').join('')}</div>`}
-   ${suite.length?`<ol class="suite">${suite.map(p=>`<li><b>${rg(p)}</b>${pav(p,32)}<span>${esc(p.name)}</span><strong>${t[p.id]}</strong></li>`).join('')}</ol>`:''}
+  const rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),col=[];L.slice(0,7).forEach((p,i)=>i%2?col.unshift(p):col.push(p));
+  return `<div class="plateau final ${un?'seul':''}">${un?pav(L[0],150):''}<h1>${titre}</h1>${un?'':`<div class="colonnes" style="--nb:${col.length}">${col.map(p=>`<div class="col r${Math.min(rg(p),4)}" style="--h:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}<sup>${rg(p)===1?'er':'e'}</sup></strong>${pav(p,rg(p)===1?92:68)}<div class="fut"><b>${esc(p.name)}</b><span>${t[p.id]}</span></div></div>`).join('')}</div>`}
+   ${L.length>7?`<ol class="suite">${L.slice(7).map(p=>`<li><b>${rg(p)}</b>${pav(p,32)}<span>${esc(p.name)}</span><strong>${t[p.id]}</strong></li>`).join('')}</ol>`:''}
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join('')}</ol></section>`:''}</div>`:''}
    <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':'<p>L’hôte choisit la suite.</p>'}</div></div>`}
 const ORDRE=['quiz','blindtest','croquis','intrus','menteurs','connais','quidenous','loupgarou'];
@@ -139,7 +141,7 @@ function vSalon(){
   <section class="programme"><h2>${v.host?'À quoi on joue ?':'L’hôte choisit le jeu'}</h2><div class="minis" role="radiogroup" aria-label="Jeu">${ids.map(k=>`<button role="radio" aria-checked="${v.jeu===k}" class="mini ${v.jeu===k?'on':''}" ${v.host?`data-a="jeu" data-v="${k}"`:'disabled'}>${affiche(k)}<b>${JEUX[k].n}</b></button>`).join('')}</div></section>
   <section class="pan choisi"><h2>${j.n}</h2><p class="qui">${j.qui}</p><p>${j.regles}</p>${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:''}
    ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,'joueur')}. ${j.robots===false?'Ce jeu se joue sans robots.':'Attends tes amis ou ajoute un robot.'}</p>`:''}<button class="btn grand" data-a="${j.lien?'loup':'start'}" ${manque?'disabled':''}>${j.lien?'Tout le monde à Brumeval':'Lancer la partie'}</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}</section>
-  <section class="table"><h2>${v.seul?'Sur le plateau':'Autour de la table'}</h2><ul>${v.players.map(p=>`<li class="${p.on?'':'off'}">${pav(p,52)}<span><b>${esc(p.name)}</b><small>${p.on?(p.id===v.moi?'toi':p.bot?'robot':p.title?esc(p.title):'connecté'):'déconnecté'}</small></span>${p.score?`<strong>${p.score}</strong>`:''}${v.host&&p.id!==v.moi?`<button class="rond" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:''}</li>`).join('')}</ul>
+  <section class="table"><h2>Sur le plateau</h2><ul>${v.players.map(p=>`<li class="${p.on?'':'off'}">${pav(p,52)}<span><b>${esc(p.name)}</b><small>${p.on?(p.id===v.moi?'toi':p.bot?'robot':p.title?esc(p.title):'connecté'):'déconnecté'}</small></span>${p.score?`<strong>${p.score}</strong>`:''}${v.host&&p.id!==v.moi?`<button class="rond" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:''}</li>`).join('')}</ul>
    ${v.host?`<div class="row"><button class="btn b2" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="lienb" data-a="zero">Remettre les scores à zéro</button>':''}</div>`:''}</section></div>`;
 }
 const champ=(k,l,val,opts,host)=>`<label><span>${l}</span>${host?`<select id="o-${k}" data-opt="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(val)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`:`<b>${(opts.find(o=>String(o[0])===String(val))||['',''])[1]}</b>`}</label>`;
