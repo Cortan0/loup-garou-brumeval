@@ -34,8 +34,8 @@ const BT={
     return d[y.length]<=(y.length<5?0:y.length<9?1:2)},
   liste(k){const T=TITRES[k];return T.l.split('\n').map(l=>{const[a,b,c]=l.split('|');return T.film?{t:a,ar:'',qt:c,qa:b}:{t:a,ar:b,qt:c||a,qa:b}})}
 };
-JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,teinte:'#d3a24f',tous:'ecoute',
-  d:'Trente secondes de musique, quatre réponses, et le plus rapide rafle la mise. Chanson française, rock, rap, années 80, films…',
+JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,tous:'ecoute',
+  d:'Reconnais le morceau avant les autres.',
   regles:'Un extrait démarre sur tous les écrans. Trouve le titre avant les autres : 100 points pour la bonne réponse, et jusqu’à 100 de plus pour la vitesse.',
   opts:{theme:'tout',n:10,mode:'choix',son:'tous'},
   champs:(o,h)=>champ('theme','Thème',o.theme,[['tout','Tout mélangé'],...Object.entries(TITRES).map(([k,t])=>[k,t.n])],h)+champ('n','Morceaux',o.n,[[5,'5'],[10,'10'],[15,'15'],[20,'20']],h)+champ('mode','Réponses',o.mode,[['choix','Quatre propositions'],['libre','À taper au clavier']],h)+champ('son','Le son sort',o.son,[['tous','Sur tous les écrans'],['hote','Seulement chez l’hôte']],h),
@@ -71,21 +71,24 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     if(g.ph==='pret')return o;
     o.film=!m.ar;if(g.mode==='choix')o.choix=m.choix;const r=g.rep[pid];if(r)o.ma={v:r.v,t:g.mode==='libre'||g.ph==='reveal'?r.t:undefined,a:r.a,rate:r.rate,dit:r.dit,pts:g.ph==='reveal'?r.pts:undefined};
     o.ok=Object.keys(g.rep).filter(id=>this.pret(h,id));
-    if(g.ph==='reveal')Object.assign(o,{t:m.t,ar:m.ar,img:m.img,lien:m.lien,ok:[],top:h.players.filter(p=>g.rep[p.id]&&g.rep[p.id].pts).map(p=>[p.id,g.rep[p.id].pts]).sort((a,b)=>b[1]-a[1])});
+    if(g.ph==='reveal')Object.assign(o,{t:m.t,ar:m.ar,img:m.img,lien:m.lien,ok:[],gain:Object.fromEntries(h.players.filter(p=>g.rep[p.id]&&g.rep[p.id].pts).map(p=>[p.id,g.rep[p.id].pts]))});
     return o},
   son(v){const g=v&&v.phase==='jeu'&&v.jeu==='blindtest'?v.g:null;MUSIC.hold(!!g&&g.ph!=='fin');if(g&&g.url&&DZ.ok(g.url))SON.regler(g.url,g.ph==='ecoute'||g.ph==='reveal');else SON.stop()},
-  render(v){const g=v.g,rv=g.ph==='reveal';
-    if(g.ph==='fin'&&g.erreur)return tete('La musique ne répond pas','Blind test')+`<div class="wrap col"><div class="card center"><p>Impossible de charger les extraits depuis Deezer. Vérifie la connexion de l’hôte, ou un bloqueur de publicité qui arrêterait deezer.com, puis réessaie.</p>${hote('again','Réessayer')} ${hote('lobby','Choisir un autre jeu','')}</div></div>`;
-    if(g.ph==='fin'){const seul=v.players.length===1;let rec='';if(seul){const b=ld('bt-best')||{},k=g.n+g.mode,s=g.scores[v.moi];if(!b[k]||s>b[k]){b[k]=s;sv('bt-best',b)}rec=`<section class="card center"><p class="gros">Ton record : ${b[k]}</p><p class="mut">sur ${g.n} morceaux, ${2*g.n*100} points possibles au mieux</p></section>`}return finPartie(v,rec)}
-    if(g.ph==='prepa')return manche('Blind test','<h2 class="question">On cherche le bon disque…</h2>'+disque(false));
-    const son=SON.bloque&&g.son?'<button class="btn" data-a="son">Activer le son</button>':'',vol=g.son?`<label class="volume"><span>Volume</span><input type="range" id="btvol" min="0" max="1" step="0.05" value="${SON.volume}"></label>`:'<p class="mut">Le son sort chez l’hôte.</p>';
-    if(g.ph==='pret')return manche(`Morceau ${g.i} sur ${g.n}`,`<h2 class="question">Tends l’oreille…</h2>${disque(false)}${barre()}${son}${vol}`);
+  render(v){const g=v.g,rv=g.ph==='reveal',titre=`Morceau ${g.i}`;
+    if(g.ph==='fin'&&g.erreur)return `<div class="plateau"><div class="jeuz"><h1>La musique ne répond pas</h1><p>Impossible de charger les extraits depuis Deezer. Vérifie la connexion de l’hôte, ou un bloqueur de publicité qui arrêterait deezer.com.</p><div class="row fin">${hote('again','Réessayer')}${hote('lobby','Choisir un autre jeu','btn b2')}</div></div></div>`;
+    if(g.ph==='fin'){let rec='';if(v.players.length===1){const b=ld('bt-best')||{},k=g.n+g.mode,s=g.scores[v.moi];if(!b[k]||s>b[k]){b[k]=s;sv('bt-best',b)}rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p><p>sur ${g.n} morceaux</p></section>`}return finPartie(v,rec)}
+    if(g.ph==='prepa')return plateau('Blind test','<h1 class="q">On cherche le bon disque…</h1>'+disque(false));
+    const son=SON.bloque&&g.son?'<button class="btn" data-a="son">Activer le son</button>':'',vol=`<p class="pied">${g.son?`<label class="volume">Volume <input type="range" id="btvol" min="0" max="1" step="0.05" value="${SON.volume}"></label>`:'Le son sort chez l’hôte.'} <span>Extraits fournis par Deezer</span></p>`;
+    if(g.ph==='pret')return plateau(titre,`<h1 class="q">Tends l’oreille…</h1>${disque(false)}${son}${vol}`);
     let c='';
-    if(rv)c=`<div class="pochette">${DZ.ok(g.img)?`<img src="${esc(g.img)}" alt="" width="132" height="132">`:''}<div><h2>${esc(g.t)}</h2>${g.ar?`<p>${esc(g.ar)}</p>`:''}${/^https:\/\/www\.deezer\.com\//.test(g.lien)?`<a href="${esc(g.lien)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:''}</div></div>`;
-    else c=`<h2 class="question">${g.film?'De quel film vient cette musique ?':g.mode==='libre'?'Quel est ce titre, et par qui ?':'Quel est ce titre ?'}</h2>${disque(true)}`;
-    if(g.mode==='choix')c+=barre()+`<div class="reps">${g.choix.map(([t,a],i)=>{const bon=rv&&t===g.t;return `<button data-a="rep" data-v="${i}" ${rv||g.ma?'disabled':''} class="${bon?'bon':g.ma&&g.ma.v===i?(rv?'faux':'on'):''}"><span>${esc(t)}${a?`<small>${esc(a)}</small>`:''}</span></button>`}).join('')}</div>`;
-    else if(!rv)c+=barre()+`<form id="btf" class="row"><input id="btin" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${g.film?'Le film':'Titre ou artiste'}" aria-label="Ta réponse"><button class="btn">Valider</button></form><p class="trouve" role="status"><span class="${g.ma&&g.ma.t?'ok':''}">${g.film?'Film':'Titre'}</span>${g.film?'':`<span class="${g.ma&&g.ma.a?'ok':''}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:''}</p>`;
-    c+=rv?`<p class="verdict">${g.ma&&g.ma.pts?`+${g.ma.pts} pour toi`:'Rien pour toi cette fois'}</p>${v.players.length>1&&g.top.length?`<p class="tops">${g.top.slice(0,6).map(([id,n])=>`<span>${pav(jp(id),28)} ${esc(jp(id).name)} <b>+${n}</b></span>`).join('')}</p>`:''}${hote('next',g.i<g.n?'Morceau suivant':'Voir les résultats')}`:v.players.length>1?attente(g.ok):'';
-    return manche(`Morceau ${g.i} sur ${g.n}`,c+son+vol+'<p class="credit">Extraits fournis par Deezer.</p>')}
+    if(rv)c=`<div class="pochette">${DZ.ok(g.img)?`<img src="${esc(g.img)}" alt="" width="180" height="180">`:''}<div><h1>${esc(g.t)}</h1>${g.ar?`<p>${esc(g.ar)}</p>`:''}${/^https:\/\/www\.deezer\.com\//.test(g.lien)?`<a href="${esc(g.lien)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:''}</div></div>`;
+    else c=`<h1 class="q">${g.film?'De quel film vient cette musique ?':g.mode==='libre'?'Quel est ce titre, et par qui ?':'Quel est ce titre ?'}</h1>${disque(true)}${barre()}`;
+    if(g.mode==='choix')c+=reponses(g.choix.map(([t,a])=>({t,s:a})),{ma:g.ma?g.ma.v:null,bon:rv?g.choix.findIndex(x=>x[0]===g.t):null,fige:!!g.ma});
+    else if(!rv)c+=saisie('btin',g.film?'Le film':'Titre ou artiste',80)+`<p class="trouve" role="status"><span class="${g.ma&&g.ma.t?'ok':''}">${g.film?'Film':'Titre'}</span>${g.film?'':`<span class="${g.ma&&g.ma.a?'ok':''}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:''}</p>`;
+    if(rv)c+=verdict(g.ma&&g.ma.pts?'Bien entendu !':g.ma?'Fausse note…':'Trop tard !',g.ma&&g.ma.pts)+hote('next',g.i<g.n?'Morceau suivant':'Voir les résultats');
+    return plateau(titre,c+son+vol,{ok:g.ok,gain:g.gain})}
 };
+/* éléments communs aux jeux : quatre plaques de réponse, et une saisie */
+const reponses=(L,o)=>`<div class="reps ${o.bon!=null?'fini':''}">${L.map((x,i)=>`<button data-a="rep" data-v="${i}" ${o.bon!=null||o.fige?'disabled':''} class="${o.bon===i?'bon':''} ${o.ma===i?'on':''}" aria-pressed="${o.ma===i}"><i>${'ABCDEFGH'[i]}</i><span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span>${x.qui?`<span class="qui">${x.qui.map(p=>pav(p,30)).join('')}</span>`:''}</button>`).join('')}</div>`;
+const saisie=(id,ph,max,btn='Valider')=>`<form class="saisie" data-f="rep"><input id="${id}" maxlength="${max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" aria-label="${ph}"><button class="btn">${btn}</button></form>`;
 const disque=on=>`<div class="disque ${on?'on':''}" aria-hidden="true"><svg viewBox="0 0 200 200"><g ${on?`style="${lag(4)}"`:''} class="tourne"><circle cx="100" cy="100" r="96" fill="#0a0c0e" stroke="#2b3239"/>${[84,74,64,54,46].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#ffffff12"/>`).join('')}<path d="M100 8a92 92 0 0 1 65 27L122 78a31 31 0 0 0-22-9z" fill="#ffffff0d"/><path d="M100 192a92 92 0 0 1-65-27l43-43a31 31 0 0 0 22 9z" fill="#ffffff0d"/><circle cx="100" cy="100" r="34" fill="#b7442d"/><path d="M100 74l6 20 20 6-20 6-6 20-6-20-20-6 20-6z" fill="#e9dbb2"/><circle cx="100" cy="100" r="3" fill="#0a0c0e"/></g></svg></div>`;

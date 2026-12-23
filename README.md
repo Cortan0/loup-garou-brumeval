@@ -1,4 +1,4 @@
-# Les veillées de Brumeval
+# La grande soirée
 
 Des jeux entre amis (et en solo) dans le navigateur, chacun sur son écran. Aucun compte, aucune installation.
 
@@ -7,16 +7,22 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Jeu | Joueurs | Où |
 | --- | --- | --- |
 | Loup-garou, « La nuit de Brumeval » | 4 et plus | `loup-garou.html` (et `un-ecran.html` autour d'un seul écran) |
+| Le grand quiz | 1 et plus | `jeux/quiz.js`, questions dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
+| Croquis | 2 et plus | `jeux/croquis.js`, mots dans `jeux/mots-jeux.js` |
+| L'intrus | 3 et plus | `jeux/bluff.js`, mots dans `jeux/mots-jeux.js` |
+| Le dico des menteurs | 3 et plus | `jeux/bluff.js`, définitions dans `jeux/mots-jeux.js` |
 | Tu me connais ? | 2 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
 | Qui de nous ? | 3 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
+| La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
 ## Organisation
 
-- `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` / `commun.css` : profil, portraits, musique, connexion et décor, partagés avec le loup-garou.
+- `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` : profil, portraits, musique et connexion, partagés avec le loup-garou.
+- Style : `jeux.css` pour l'accueil et les jeux (une couleur par jeu, `[data-monde]`), `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` fabrique les bruitages.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
-- **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son emblème dans `accueil.js`.
+- **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, sa couleur dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
 ## Blind test

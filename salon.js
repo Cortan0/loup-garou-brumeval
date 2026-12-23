@@ -1,20 +1,19 @@
 /* ====== Le salon : une personne l'ouvre, les autres le rejoignent, et on enchaîne les jeux sans changer de code. ======
    L'hôte détient tout (H) et n'envoie à chacun que ce qu'il a le droit de voir. Chaque jeu s'inscrit dans JEUX :
    {n, min, d, regles, opts, champs(o), start(h), act(h,p,a), tick(h), view(h,p), render(v), bot(h,b)} */
-const JEUX={};
+const JEUX={},ACTIONS={};
 const S={role:null,view:null,photos:{},status:'',send:null,code:'',err:'',inst:null,wl:null,toasts:[],page:'accueil',atelier:false,patience:0,copie:false};
 APP.S=S;APP.render=()=>render();APP.ns='veillee-v1';
 let U={},uKey='',H=null,botT=null;const conns={};
 const hj=id=>H.players.find(p=>p.id===id);
 const isBot=id=>String(id).startsWith('bot-');
 const online=id=>id===H.hostId||isBot(id)||!!conns[id];
-const actifs=()=>H.players.filter(p=>online(p.id));
 const okC=c=>/^[A-Z0-9]{4}$/.test(c);
 const moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||'',score:0});
 const mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};
 
 function ouvrirSalon(jeu,seul){
-  H={code:seul?'':rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:'lobby',jeu:JEUX[jeu]?jeu:'blindtest',opts:{},players:[moi()],g:null};
+  H={code:seul?'':rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:'lobby',jeu:JEUX[jeu]?jeu:'quiz',opts:{},players:[moi()],g:null};
   S.role='host';S.err='';S.photos=H.photos;
   if(seul){S.status='';push()}else{S.status='Ouverture du salon…';render();ecouter()}
 }
@@ -44,22 +43,26 @@ function ecouter(){
   },()=>{S.status='';push()},()=>{S.status='Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.';render()});
 }
 function notify(t,out){const n={t,out,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4);MUSIC.sting(out?'leave':'join');setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n);render()},4500)}
+/* ceux qui jouent : les robots ne savent pas dessiner ni donner des indices */
+const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==false||!isBot(p.id)));
 function vue(pid){
-  const j=JEUX[H.jeu],g=H.phase==='jeu'?H.g:null;
+  const j=JEUX[H.jeu],g=H.phase==='jeu'?H.g:null,sans=g&&j.robots===false;
   return{code:H.code,seul:H.seul,host:pid===H.hostId,moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),
-    players:H.players.map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||'',ph:!!H.photos[q.id],score:q.score,on:online(q.id),bot:isBot(q.id)})),
-    g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},j.view(H,pid)):null};
+    players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||'',ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),
+    g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==='intro'?{}:j.view(H,pid)):null};
 }
 const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);
 function push(){
   if(!H)return;
   for(const id in conns){if(hj(id))conns[id].send({t:'view',v:vue(id)});else{conns[id].send({t:'err',msg:'Tu as été retiré du salon.'});delete conns[id]}}
   recevoir(vue(H.hostId));if(!H.seul)sv('sl-host',H);
-  if(H.phase==='jeu'&&!botT&&H.players.some(q=>isBot(q.id)))botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=='jeu'||!j.bot)return;
-    const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);if(a)act(b.id,a)}},900+Math.random()*1800);
+  if(H.phase==='jeu'&&!botT&&H.players.some(q=>isBot(q.id)))botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=='jeu'||H.g.ph==='intro'||!j.bot)return;
+    const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);if(a)act(b.id,a)}},350+Math.random()*1000);
 }
 function recevoir(v){S.view=v;S.status='';S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null;S.duree=v.g&&v.g.dur||0;render()}
-function lancer(){const j=JEUX[H.jeu];if(j.lien||actifs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};j.start(H,optsDe(H.jeu))}
+function lancer(){const j=JEUX[H.jeu];if(j.lien||joueurs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};phase('intro',3600)}
+/* passe à l'étape suivante, en sortant d'abord du générique */
+function suite(){const j=JEUX[H.jeu];if(H.g.ph==='intro'){H.g={};j.start(H,optsDe(H.jeu))}else j.next(H)}
 /* points : comptés pour la partie en cours et pour la soirée */
 const points=(p,n)=>{if(p){p.partie=(p.partie||0)+n;p.score+=n}};
 function phase(ph,ms){H.g.ph=ph;H.g.dur=ms||0;H.g.end=ms?Date.now()+ms:0}
@@ -75,14 +78,14 @@ function act(pid,a){
     case 'lobby':H.phase='lobby';H.g=null;return push();
     case 'loup':if(H.seul)return;for(const id in conns)conns[id].send({t:'loup'});sv('sl-host',H);
       setTimeout(()=>location.replace(lien('loup-garou.html',{ouvrir:H.code})),700);return;
-    case 'next':if(H.phase==='jeu'&&JEUX[H.jeu].next)JEUX[H.jeu].next(H);return push();
+    case 'next':if(H.phase==='jeu'&&H.g.ph!=='fin')suite();return push();
   }
-  if(H.phase==='jeu'&&JEUX[H.jeu].act(H,p,a)!==false)push();
+  if(H.phase==='jeu'&&H.g.ph!=='intro'&&JEUX[H.jeu].act(H,p,a)!==false)push();
 }
 /* l'horloge de l'hôte fait avancer les jeux */
 setInterval(()=>{if(!H||H.phase!=='jeu')return;const j=JEUX[H.jeu],g=H.g;
-  if(g.end&&Date.now()>=g.end){g.end=0;j.next(H);push()}
-  else if(j.tous&&g.ph===j.tous&&actifs().every(p=>j.pret(H,p.id))){g.end=0;j.next(H);push()}},250);
+  if(g.end&&Date.now()>=g.end){g.end=0;suite();push()}
+  else if(j.tous&&g.ph===j.tous&&joueurs().every(p=>j.pret(H,p.id))){g.end=0;suite();push()}},250);
 
 function envoyer(a){if(S.role==='host')act(H.hostId,a);else if(S.send)S.send({t:'act',a})}
 function rejoindre(code){
@@ -92,6 +95,7 @@ function rejoindre(code){
   NET.join(code,send=>{S.send=send;S.status='';S.patience=0;send({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null})},
     m=>{if(m.t==='photos'){const o={};for(const k in(m.p||{}))if(okPhoto(m.p[k]))o[k]=m.p[k];S.photos=o;render()}
       else if(m.t==='view'&&m.v&&JEUX[m.v.jeu])recevoir(m.v);
+      else if(m.t==='dessin')CROQ.recu(m);
       else if(m.t==='loup'){S.role=null;sv('sl-join',null);location.replace(lien('loup-garou.html',{rejoindre:code}))}
       else if(m.t==='err')arret(m.msg);else if(m.t==='ferme')arret('L’hôte a fermé le salon.')},
     ()=>{if(S.role==='client'){S.send=null;encore('Connexion perdue. Nouvelle tentative…')}},
@@ -108,31 +112,35 @@ const de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`;
 const pl=(n,m)=>`${n} ${m}${n>1?'s':''}`;
 const hote=(a,l,c='btn')=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:'';
 const barre=()=>S.view.g&&S.view.g.left!=null?`<div class="temps" role="timer" aria-label="Temps restant"><i id="tps" style="transform:scaleX(${S.duree?S.view.g.left/S.duree:0})"></i></div>`:'';
-/* qui a déjà répondu, sans dire quoi */
-const attente=ok=>`<div class="presence" aria-label="Réponses reçues">${S.view.players.filter(p=>p.on).map(p=>`<span class="${ok.includes(p.id)?'ok':''}" title="${esc(p.name)}">${pav(p,34)}</span>`).join('')}</div>`;
-function classement(v,pts,titre){
-  const L=v.players.map(p=>({p,n:pts(p)})).sort((a,b)=>b.n-a.n);let rang=0,prev=null;
-  return `<section class="card">${titre?`<h3>${titre}</h3>`:''}<ol class="podium">${L.map((x,i)=>{if(x.n!==prev){rang=i+1;prev=x.n}return `<li class="r${rang}"><b class="rg">${rang}</b>${pav(x.p,38)}<span>${esc(x.p.name)}${x.p.id===v.moi?' (toi)':''}</span><b class="pt">${x.n}</b></li>`}).join('')}</ol></section>`}
+/* les joueurs derrière leur pupitre, au pied du plateau */
+function pupitres(v,o={}){
+  const L=v.players.filter(p=>p.on||p.partie);if(L.length<2)return '';
+  return `<div class="pupitres" id="pup" style="--nb:${L.length}">${L.map((p,i)=>{const g=o.gain&&o.gain[p.id];return `<div class="pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g?'gagne':''} ${p.on?'':'off'}" style="--c:${COUL[i%COUL.length]}">${g?`<em>+${g}</em>`:''}${pav(p,64)}<div><b>${esc(p.name)}</b><span>${p.partie}</span></div></div>`}).join('')}</div>`}
+const COUL=['#ff5a3c','#2f7cf6','#18a56b','#f0a81c','#a24bd6','#e23d80','#12a3b4','#7a5cff','#d9702b','#4b9b2c'];
+/* un écran de jeu : en-tête avec l'avancement, le jeu, les pupitres */
+function plateau(titre,corps,o={}){const v=S.view,g=v.g;
+  return `<div class="plateau ${o.cl||''}"><div class="avance"><b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}</div>${v.players.length>1?pupitres(v,o):''}</div>`}
+const verdict=(t,n)=>`<p class="verdict ${n?'bon':''}">${n?`<b>+${n}</b> `:''}${t}</p>`;
+function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div></div>`}
 function finPartie(v,extra=''){
-  const t=v.g.scores,best=Math.max(...Object.values(t)),win=v.players.filter(p=>t[p.id]===best&&best>0),un=v.players.length===1;
-  const titre=un?`${t[v.moi]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie`):win.length?'Égalité au sommet':'Personne n’a marqué';
-  const cumul=v.players.some(p=>p.score!==t[p.id]);
-  return tete(titre,JEUX[v.jeu].n)+`<div class="wrap"><div class="${extra||cumul?'grid2':'col'}">${un?'':classement(v,p=>t[p.id]||0,'La partie')}${extra}${!un&&cumul?classement(v,p=>p.score,'La soirée'):''}</div>
-  <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','')}${v.host?'':'<p class="mut">L’hôte choisit la suite.</p>'}</div></div>`}
-function tete(titre,kick,sous){return `<div class="top"><div class="scenebox sm">${scene(false,true)}</div><div class="ttl">${kick?`<p class="kick">${kick}</p>`:''}<h2>${titre}</h2><div class="orn"></div>${sous?`<p>${sous}</p>`:''}</div></div>`}
-function manche(kick,corps){return `<div class="manche"><p class="kick">${kick}</p>${corps}</div>`}
+  const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1;
+  const titre=un?`${t[v.moi]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
+  const pod=[L[1],L[0],L[2]],rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,suite=L.slice(3),soir=v.players.some(p=>p.score!==t[p.id]);
+  return `<div class="plateau final ${un?'seul':''}">${un?pav(L[0],150):''}<h1>${titre}</h1>${un?'':`<div class="podium">${pod.map((p,i)=>p?`<div class="marche m${i} r${rg(p)}">${pav(p,i===1?116:84)}<b>${esc(p.name)}</b><div><strong>${rg(p)}</strong><span>${t[p.id]} points</span></div></div>`:'<div></div>').join('')}</div>`}
+   ${suite.length?`<ol class="suite">${suite.map(p=>`<li><b>${rg(p)}</b>${pav(p,32)}<span>${esc(p.name)}</span><strong>${t[p.id]}</strong></li>`).join('')}</ol>`:''}
+   ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join('')}</ol></section>`:''}</div>`:''}
+   <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':'<p>L’hôte choisit la suite.</p>'}</div></div>`}
+const ORDRE=['quiz','blindtest','croquis','intrus','menteurs','connais','quidenous','loupgarou'];
 function vSalon(){
-  const v=S.view,n=v.players.filter(p=>p.on).length,j=JEUX[v.jeu],manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-n);
-  const ids=Object.keys(JEUX).filter(k=>!(v.seul&&JEUX[k].lien));
-  const joueurs=`<section class="card"><h3>${v.seul?'À la table':`Autour de la table (${n})`}</h3><ol class="pl">${v.players.map(p=>`<li>${pav(p,34)}<span>${esc(p.name)}${p.id===v.moi?' (toi)':''}${p.title?` <span class="mut">· ${esc(p.title)}</span>`:''}</span>${p.score?`<b class="pt">${p.score}</b>`:''}${v.seul?'':`<i class="dot ${p.on?'on':''}" title="${p.on?'connecté':'déconnecté'}"></i>`}${v.host&&p.id!==v.moi?`<button class="ghost" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:''}</li>`).join('')}</ol>
-    ${v.host?`<div class="row"><button class="small" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="ghost small" data-a="zero">Remettre les scores à zéro</button>':''}</div>`:''}</section>`;
-  return tete(v.seul?'Sans connexion':'Le salon',v.seul?'Seul ou contre des robots':'Avant de jouer')+`<div class="wrap">
-  ${v.seul?'':`<section class="invite"><div><p class="kick">Code du salon</p><div class="code">${esc(v.code)}</div></div><div><p>Tes amis ouvrent le site et tapent ce code, ou suivent ton lien.</p><button data-a="inviter">${S.copie?'Lien copié':'Envoyer le lien d’invitation'}</button></div></section>`}
-  <div class="salon"><section><h3>${v.host?'Choisis le jeu':'L’hôte choisit le jeu'}</h3><div class="choix" role="radiogroup" aria-label="Jeu">${ids.map(k=>`<button role="radio" aria-checked="${v.jeu===k}" class="cj ${v.jeu===k?'on':''}" style="--t:${JEUX[k].teinte}" ${v.host?`data-a="jeu" data-v="${k}"`:'disabled'}>${embleme(k)}<span><b>${JEUX[k].n}</b><small>${JEUX[k].qui}</small></span></button>`).join('')}</div>
-   <div class="card reglages"><h3>${j.n}</h3><p>${j.regles}</p>${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:''}
-   ${v.host?`${manque?`<p class="note">Il manque ${pl(manque,'joueur')} : attends tes amis ou ajoute un robot.</p>`:''}<button class="btn" data-a="${j.lien?'loup':'start'}" ${manque?'disabled':''}>${j.lien?'Emmener tout le monde à Brumeval':'Commencer'}</button>`:'<p class="mut">La partie démarre dès que l’hôte la lance.</p>'}</div></section>
-  ${joueurs}</div>
-  <p class="center"><button class="ghost small" data-a="quitter">Quitter le salon</button></p></div>`;
+  const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==false||!p.bot)),manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-P.length);
+  const ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo));
+  return `<div class="salon">
+  <div class="stete">${v.seul?'<h1>En solo</h1><p>Seul, ou contre des robots.</p>':`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn b2" data-a="inviter">${S.copie?'Lien copié !':'Envoyer le lien'}</button></div>`}</div>
+  <section class="programme"><h2>${v.host?'À quoi on joue ?':'L’hôte choisit le jeu'}</h2><div class="minis" role="radiogroup" aria-label="Jeu">${ids.map(k=>`<button role="radio" aria-checked="${v.jeu===k}" class="mini ${v.jeu===k?'on':''}" ${v.host?`data-a="jeu" data-v="${k}"`:'disabled'}>${affiche(k)}<b>${JEUX[k].n}</b></button>`).join('')}</div></section>
+  <section class="pan choisi"><h2>${j.n}</h2><p class="qui">${j.qui}</p><p>${j.regles}</p>${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:''}
+   ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,'joueur')}. ${j.robots===false?'Ce jeu se joue sans robots.':'Attends tes amis ou ajoute un robot.'}</p>`:''}<button class="btn grand" data-a="${j.lien?'loup':'start'}" ${manque?'disabled':''}>${j.lien?'Tout le monde à Brumeval':'Lancer la partie'}</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}</section>
+  <section class="table"><h2>${v.seul?'Sur le plateau':'Autour de la table'}</h2><ul>${v.players.map(p=>`<li class="${p.on?'':'off'}">${pav(p,52)}<span><b>${esc(p.name)}</b><small>${p.on?(p.id===v.moi?'toi':p.bot?'robot':p.title?esc(p.title):'connecté'):'déconnecté'}</small></span>${p.score?`<strong>${p.score}</strong>`:''}${v.host&&p.id!==v.moi?`<button class="rond" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:''}</li>`).join('')}</ul>
+   ${v.host?`<div class="row"><button class="btn b2" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="lienb" data-a="zero">Remettre les scores à zéro</button>':''}</div>`:''}</section></div>`;
 }
 const champ=(k,l,val,opts,host)=>`<label><span>${l}</span>${host?`<select id="o-${k}" data-opt="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(val)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`:`<b>${(opts.find(o=>String(o[0])===String(val))||['',''])[1]}</b>`}</label>`;
-setInterval(()=>{const b=$('#tps');if(b&&S.fin&&S.duree)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree))})`},100);
+let ticS=0;setInterval(()=>{const b=$('#tps');if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1000);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle('vite',r<=5);if(r>0&&r<=5&&v&&v.g&&v.g.ph!=='reveal'&&v.g.ph!=='intro'&&v.jeu!=='blindtest'&&v.g.ph!=="pret")SFX.jouer('tic')}b.style.transform=`scaleX(${Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree))})`},100);
