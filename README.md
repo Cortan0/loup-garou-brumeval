@@ -1,14 +1,28 @@
-# La nuit de Brumeval
+# Les veillées de Brumeval
 
-Loup-garou entre amis, dans le navigateur. Aucun compte, aucune installation.
+Des jeux entre amis (et en solo) dans le navigateur, chacun sur son écran. Aucun compte, aucune installation.
 
-- `index.html` : chacun joue sur son propre écran (PC ou téléphone). Une personne crée la partie et donne le code à 4 lettres, les autres rejoignent. La connexion passe par PeerJS (WebRTC).
-- `un-ecran.html` : tout le monde autour d'un seul écran qu'on se passe.
+Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout le monde reste dans le salon et enchaîne les jeux, les scores s'additionnent sur la soirée.
 
-Rôles : Loup-garou, Loup blanc, Villageois, Voyante, Sorcière, Garde, Chasseur, Cupidon, Petite fille, Ancien. Jouable dès 4 joueurs.
+| Jeu | Joueurs | Où |
+| --- | --- | --- |
+| Loup-garou, « La nuit de Brumeval » | 4 et plus | `loup-garou.html` (et `un-ecran.html` autour d'un seul écran) |
+| Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
+| Tu me connais ? | 2 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
+| Qui de nous ? | 3 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
+| Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 
-Dans la version multi-écrans : chat secret des loups, capitaine (vote double), vote à bulletin secret, option « pas d'attaque la première nuit », voix du conteur, musique d'ambiance générée en direct, vibration à ton tour, écran qui reste allumé, appli installable sur téléphone.
+## Organisation
 
-**Partie d'essai** : depuis l'accueil, « Lancer l'essai » pour jouer seul contre des robots (aucune connexion nécessaire).
+- `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` / `commun.css` : profil, portraits, musique, connexion et décor, partagés avec le loup-garou.
+- Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
+- **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son emblème dans `accueil.js`.
+- À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
-Pour tester seul : ouvrir `index.html?local` dans plusieurs onglets.
+## Blind test
+
+L'appli ne contient que des titres. Les extraits de 30 secondes viennent de l'API publique de Deezer au moment de jouer, pour un usage non commercial.
+
+## Tester
+
+Servir le dossier (`python3 -m http.server`) et ouvrir `?local` dans plusieurs onglets : ils jouent ensemble sans réseau.
