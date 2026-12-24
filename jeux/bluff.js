@@ -4,8 +4,10 @@ JEUX.intrus={n:'L’intrus',qui:'Dès 3 joueurs · 10 min',min:3,robots:false,to
   regles:'Tout le monde reçoit le même mot, sauf l’intrus, qui en a un voisin et ne le sait pas. Donnez chacun des indices d’un mot, puis votez. L’intrus démasqué peut encore se sauver en devinant votre mot.',
   opts:{manches:3,tours:2},
   champs:(o,h)=>champ('manches','Manches',o.manches,[[2,'2'],[3,'3'],[5,'5']],h)+champ('tours','Indices par joueur',o.tours,[[1,'1'],[2,'2'],[3,'3']],h),
-  start(h,o){let P=Q_INTRUS.split('\n').filter(x=>!(h.vuI||[]).includes(x));if(P.length<o.manches){P=Q_INTRUS.split('\n');h.vuI=[]}h.g={P:shuffle(P).slice(0,o.manches),i:0,tours:o.tours};this.tour(h)},
-  tour(h){const g=h.g;if(g.i>=g.P.length||joueurs(h).length<3)return phase('fin');const x=g.P[g.i++];(h.vuI=h.vuI||[]).push(x);const m=shuffle(x.split('|')),J=shuffle(joueurs(h).map(p=>p.id));
+  start(h,o){h.g={P:VUS.trier('intrus',Q_INTRUS.split('\n')).slice(0,o.manches),i:0,tours:o.tours};this.tour(h)},
+  /* l'ordre des deux mots de la liste est perdu en route : on note les deux sens */
+  vu:g=>g.ph==='reveal'?[['intrus',g.vrai+'|'+g.faux,g.faux+'|'+g.vrai]]:[],
+  tour(h){const g=h.g;if(g.i>=g.P.length||joueurs(h).length<3)return phase('fin');const x=g.P[g.i++];VUS.noter('intrus',x);const m=shuffle(x.split('|')),J=shuffle(joueurs(h).map(p=>p.id));
     Object.assign(g,{mot:m[0],faux:m[1],J,x:rnd(J),ind:[],rep:{},gain:{},elu:null,sauve:null});g.file=Array.from({length:g.tours},()=>J).flat();g.z=-1;this.pas(h)},
   pas(h){const g=h.g;do g.z++;while(g.z<g.file.length&&!online(g.file[g.z]));if(g.z>=g.file.length){g.rep={};phase('vote',60000)}else phase('indice',40000)},
   next(h){const g=h.g;if(g.ph==='indice'){g.ind.push({p:g.file[g.z],x:'…'});this.pas(h)}
@@ -35,8 +37,9 @@ JEUX.menteurs={n:'Le dico des menteurs',qui:'Dès 3 joueurs · 15 min',min:3,
   d:'Invente la définition la plus crédible.',
   regles:'Un mot rare mais bien réel s’affiche. Chacun invente une définition, puis tout le monde cherche la vraie. 100 points si tu la trouves, 75 par joueur qui tombe dans ton piège.',
   opts:{n:5},champs:(o,h)=>champ('n','Mots',o.n,[[3,'3'],[5,'5'],[8,'8']],h),
-  start(h,o){const T=Q_DICO.split('\n').map((_,i)=>i);let L=T.filter(i=>!(h.vuM||[]).includes(i));if(L.length<o.n){L=T;h.vuM=[]}h.g={L:shuffle(L).slice(0,o.n),i:0};this.tour(h)},
-  tour(h){const g=h.g;if(g.i>=g.L.length)return phase('fin');g.q=g.L[g.i++];(h.vuM=h.vuM||[]).push(g.q);g.def={};g.rep={};g.gain={};g.C=null;phase('ecrire',90000)},
+  start(h,o){h.g={L:VUS.trier('dico',Q_DICO.split('\n').map((_,i)=>i),i=>this.D(i)[0]).slice(0,o.n),i:0};this.tour(h)},
+  tour(h){const g=h.g;if(g.i>=g.L.length)return phase('fin');g.q=g.L[g.i++];g.def={};g.rep={};g.gain={};g.C=null;phase('ecrire',90000)},
+  vu:g=>[['dico',g.mot]],
   D:i=>Q_DICO.split('\n')[i].split('|'),
   next(h){const g=h.g,vrai=this.D(g.q)[1];
     if(g.ph==='ecrire'){const C=[{d:vrai,v:1}];for(const id in g.def){const n=BT.norm(g.def[id]),m=C.find(c=>BT.norm(c.d)===n);if(m){if(!m.v)m.p.push(id)}else C.push({d:g.def[id],p:[id]})}

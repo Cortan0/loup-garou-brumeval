@@ -8,9 +8,9 @@ const MOT=(()=>{
     for(let i=0;i<e.length;i++)if(!r[i]&&reste[e[i]]){r[i]=1;reste[e[i]]--}return r}
   const stats=()=>ld('mot-stats')||{joues:0,gagnes:0,serie:0,max:0,dernier:null,rep:[0,0,0,0,0,0]};
   function ouvrir(libre){const j=jour(),n=MOTS.length;
-    if(libre)P={libre:true,mot:rnd(MOTS),e:[],s:''};
+    if(libre)P={libre:true,mot:VUS.trier('mot',MOTS)[0],e:[],s:''};
     else{const s=ld('mot-jour');P=s&&s.j===j?s:{j,mot:MOTS[((j%n)+n)%n],e:[],s:''}}
-    msg='';neuf=-1;render()}
+    VUS.noter('mot',P.mot);msg='';neuf=-1;render()}
   const but=()=>sans(P.mot),fini=()=>P.e.includes(but())?'gagne':P.e.length>=6?'perdu':'';
   function touche(k){if(!P||fini())return;const N=but().length;neuf=-1;secoue=false;msg='';
     if(k==='eff')P.s=P.s.slice(0,-1);
@@ -39,6 +39,6 @@ const MOT=(()=>{
   document.addEventListener('keydown',e=>{if(S.page!=='mot'||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return;
     if(e.key==='Enter'){if(e.target.closest('button')&&!e.target.closest('.clavier'))return;e.preventDefault();touche('ok')}else if(e.key==='Backspace')touche('eff');else{const k=sans(e.key);if(/^[a-z]$/.test(k))touche(k)}});
   return{vue,touche,partage,libre:()=>ouvrir(true),
-    async aller(){S.page='mot';render();const ok=await loadLib('jeux/mots.js?v=21',()=>typeof MOTS!=='undefined');if(!ok){S.page='accueil';S.err='Impossible de charger le dictionnaire. Vérifie ta connexion.';return render()}if(!P||!P.libre&&P.j!==jour())ouvrir();else render()},
+    async aller(){S.page='mot';render();const ok=await loadLib('jeux/mots.js?v=22',()=>typeof MOTS!=='undefined');if(!ok){S.page='accueil';S.err='Impossible de charger le dictionnaire. Vérifie ta connexion.';return render()}if(!P||!P.libre&&P.j!==jour())ouvrir();else render()},
     etat(){const s=ld('mot-jour');return s&&s.j===jour()?(s.e.length>=6||s.fini?'fini':s.e.length?'encours':''):''},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}};
 })();

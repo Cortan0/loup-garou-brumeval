@@ -7,7 +7,7 @@ Il faut : node, ffmpeg, pip install onnxruntime espeakng-loader phonemizer-fork 
 et le modèle Kokoro (licence Apache 2.0) : archive kokoro-multi-lang-v1_0 des « releases » de k2-fsa/sherpa-onnx.
 Usage : python3 outils/voix.py <dossier du modèle>
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from multiprocessing import Pool
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +26,26 @@ def empreinte(s):
     for c in s.encode('utf-16-le')[::2]:
         h = (h ^ c) * 16777619 & 0xffffffff
     return format(h, '08x')
+
+
+ROMAIN = {'I': 1, 'V': 5, 'X': 10}
+ORDRE = 'premier deuxième troisième quatrième cinquième sixième septième huitième neuvième dixième onzième douzième treizième quatorzième quinzième seizième dix-septième dix-huitième dix-neuvième vingtième vingt-et-unième'.split()
+DIRE = {'2e ': 'deuxième ', '−': 'moins ', 'N° ': 'numéro ', '°C': ' degrés', 'km/h': 'kilomètres heure', ' s 58': ' secondes 58', 'phở': 'feu', 'Bros.': 'Brosse',
+        'du Mans': 'du Ment', 'Sarthe': 'Sarte', 'l\'ISS': 'la station spatiale', 'E.T.': 'Iti', '221B': '221 bé'}
+
+
+def a_dire(t):
+    """Le texte tel qu'il se prononce : le synthétiseur lit mal les chiffres romains et quelques sigles."""
+    t = t.replace('’', "'").replace('«', '').replace('»', '').replace('\u00a0', ' ')
+
+    def nombre(m):
+        v = [ROMAIN[c] for c in m[1]]
+        n = sum(-x if x < y else x for x, y in zip(v, v[1:] + [0]))
+        return ORDRE[n - 1] if m[2] else str(n)
+    t = re.sub(r'\b([IVX]+)(er|e)\b|\b([IVX]{2,})\b', lambda m: nombre(m) if m[1] else nombre([0, m[3], None]), t)
+    for k, v in DIRE.items():
+        t = t.replace(k, v)
+    return t
 
 
 def textes():
@@ -58,7 +78,7 @@ def enregistrer(x):
     qui, texte = x
     f = os.path.join(VOIX, empreinte(qui + '|' + texte) + '.mp3')
     mix, vitesse, hauteur = QUI[qui]
-    t = texte.replace('’', "'").replace('«', '').replace('»', '').replace('\u00a0', ' ').replace('2e ', 'deuxième ')
+    t = a_dire(texte)
     p = phonemes.phonemize([t], strip=True)[0].replace('r', 'ɹ').replace('\u0303', '̃').replace('-', '')
     j = [table[c] for c in p if c in table]
     style = sum(k * voix[i] for i, k in mix)[len(j)][None].astype('f4')

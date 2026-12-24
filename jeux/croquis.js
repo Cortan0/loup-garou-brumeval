@@ -34,10 +34,11 @@ JEUX.croquis={n:'Croquis',qui:'Dès 2 joueurs · 10 min',min:2,robots:false,tous
   regles:'Chacun dessine à son tour un mot secret, au doigt ou à la souris. Plus tu devines vite, plus tu marques, et le dessinateur gagne 50 points par ami qui trouve.',
   opts:{tours:1,temps:80},
   champs:(o,h)=>champ('tours','Dessins par joueur',o.tours,[[1,'1'],[2,'2'],[3,'3']],h)+champ('temps','Temps de dessin',o.temps,[[60,'1 min'],[80,'1 min 20'],[120,'2 min']],h),
-  start(h,o){const J=joueurs(h).map(p=>p.id),L=[];for(let i=0;i<o.tours;i++)L.push(...J);let M=Q_CROQUIS.filter(m=>!(h.vuD||[]).includes(m));if(M.length<L.length*3){M=Q_CROQUIS.slice();h.vuD=[]}h.g={L,M:shuffle(M),i:0,temps:o.temps};this.tour(h)},
+  start(h,o){const J=joueurs(h).map(p=>p.id),L=[];for(let i=0;i<o.tours;i++)L.push(...J);h.g={L,M:VUS.trier('croquis',Q_CROQUIS).slice(0,L.length*3),i:0,temps:o.temps};this.tour(h)},
   tour(h){const g=h.g;while(g.i<g.L.length&&!(hj(g.L[g.i])&&online(g.L[g.i])))g.i++;if(g.i>=g.L.length)return phase('fin');g.s=g.L[g.i++];g.c=g.M.splice(0,3);g.mot=null;g.T=[];g.h=CROQ.H0;g.k=0;g.fil=[];g.rep={};g.gain={};phase('choix',15000)},
+  vu:g=>g.ph==='choix'?[['croquis',...(g.c||[])]]:g.mot?[['croquis',g.mot]]:[],
   next(h){const g=h.g;if(g.ph==='choix')this.va(h,rnd(g.c));else if(g.ph==='dessin')phase('reveal',8000);else if(g.ph==='reveal')this.tour(h)},
-  va(h,m){h.g.mot=m;(h.vuD=h.vuD||[]).push(...h.g.c);phase('dessin',h.g.temps*1000)},
+  va(h,m){h.g.mot=m;VUS.noter('croquis',...h.g.c);phase('dessin',h.g.temps*1000)},
   pret:()=>false,
   relais(h,m,sauf){for(const id in conns)if(id!==sauf)conns[id].send(m);if(sauf!==h.hostId)CROQ.recu(m)},
   act(h,p,a){const g=h.g;
