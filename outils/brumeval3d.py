@@ -9,7 +9,7 @@ Usage : python3 outils/brumeval3d.py roles [nom…]      les cartes des rôles
 Ajouter « brouillon » pour un rendu rapide.
 """
 import bpy, math, os, random, subprocess, sys, tempfile
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(ICI, 'brumeval')
@@ -628,6 +628,7 @@ def reglages(l, h, passes, transparent=False):
     s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.transmission_bounces = 5, 2, 4
     s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
     s.cycles.sample_clamp_indirect = 3
+    s.cycles.use_light_tree = False  # plus rapide, sans différence visible ici
     s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = l, h, 50 if BROUILLON else 100
     s.render.use_persistent_data = True
     s.render.film_transparent = transparent
@@ -707,38 +708,587 @@ def objets():
 
 
 # ---------- le village ----------
+BOISFONCE, PIERRE = '#4a3022', '#8d8a86'
+
+
+def nuance(coul, k=.35, lisse=.62):
+    """la même peinture, un peu différente sur chaque pièce : tuiles, pavés, planches"""
+    m = matiere(coul, lisse=lisse)
+    if not m.get('nuance'):
+        m['nuance'] = True
+        n, l = m.node_tree.nodes, m.node_tree.links
+        g, r, f = n.new('ShaderNodeNewGeometry'), n.new('ShaderNodeMapRange'), n.new('ShaderNodeVectorMath')
+        r.inputs['To Min'].default_value, r.inputs['To Max'].default_value = 1 - k, 1 + k * .45
+        f.operation = 'SCALE'
+        f.inputs[0].default_value = lin(coul)[:3]
+        l.new(g.outputs['Random Per Island'], r.inputs['Value'])
+        l.new(r.outputs[0], f.inputs['Scale'])
+        l.new(f.outputs[0], n['peinture'].inputs['Base Color'])
+    return m
+
+
+class Amas:
+    """beaucoup de petites pièces dans un seul objet"""
+
+    def __init__(self):
+        self.s, self.f = [], []
+
+    def boite(self, c, u, v, w):
+        """une pièce centrée en c, avec ses trois demi-côtés"""
+        c, u, v, w, n = Vector(c), Vector(u), Vector(v), Vector(w), len(self.s)
+        self.s += [c + u * a + v * b + w * d for d in (-1, 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        F = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+        if u.cross(v).dot(w) < 0:
+            F = [q[::-1] for q in F]
+        self.f += [tuple(n + i for i in q) for q in F]
+
+    def bloc(self, x, y, z, l, p, h, rot=0., pente=0.):
+        """posé sur z, tourné autour de la verticale, puis penché dans son plan"""
+        a, b = Vector((math.cos(rot), math.sin(rot), 0)), Vector((-math.sin(rot), math.cos(rot), 0))
+        u, w = a * math.cos(pente) + Vector((0, 0, math.sin(pente))), Vector((0, 0, math.cos(pente))) - a * math.sin(pente)
+        self.boite((x, y, z + h / 2), u * l / 2, b * p / 2, w * h / 2)
+
+    def poutre(self, a, b, e):
+        a, b = Vector(a), Vector(b)
+        d = (b - a) / 2
+        n = d.cross(Vector((0, 1, 0))).normalized()
+        self.boite((a + b) / 2, d, n * e, Vector((0, e * .8, 0)))
+
+    def cone(self, x, y, z, r, h, n=7, dx=0., dy=0.):
+        k = len(self.s)
+        self.s += [Vector((x + r * math.cos(i / n * math.tau), y + r * math.sin(i / n * math.tau), z)) for i in range(n)] + [Vector((x + dx, y + dy, z + h))]
+        self.f += [(k + i, k + (i + 1) % n, k + n) for i in range(n)] + [tuple(k + i for i in reversed(range(n)))]
+
+    def fin(self, coul, b=.012, k=.35, **o):
+        return forme(self.s, self.f, nuance(coul, k), b, **o) if self.s else None
+
+
+def fenetre(X, y, Z, cadre, volets, fleurs, bois):
+    """une croisée avec son cadre, son appui, ses volets et parfois sa jardinière"""
+    bloc(X, y - .02, Z, .36, .08, .48, NO, b=.02)
+    bloc(X, y - .05, Z + .05, .27, .06, .38, VITRE, b=.01)
+    for dx in (-.155, .155):
+        cadre.bloc(X + dx, y - .075, Z + .01, .045, .07, .47)
+    for dz in (.0, .445):
+        cadre.bloc(X, y - .08, Z + dz, .38, .08, .045)
+    cadre.bloc(X, y - .085, Z + .04, .028, .03, .4)
+    cadre.bloc(X, y - .085, Z + .24, .3, .03, .028)
+    cadre.bloc(X, y - .12, Z - .05, .46, .17, .045)
+    if volets is not None:
+        for s in (-1, 1):
+            volets.bloc(X + s * .265, y - .055, Z + .02, .155, .035, .44)
+            for i in range(5):
+                volets.bloc(X + s * .265, y - .08, Z + .055 + i * .08, .115, .03, .05)
+    if fleurs is not None:
+        bois.bloc(X, y - .17, Z - .09, .4, .11, .1)
+        for i in range(9):
+            fleurs[i % 2].cone(X - .17 + i * .042, y - .17 + random.uniform(-.03, .03), Z, .04, random.uniform(.06, .12), 6)
+
+
 def maison(x, y, l, p, h, toit, mur, coul, rot=0., fen=((-.25, .45), (.25, .45)), porte=True, ch=True):
     a = deja()
+    e, F = .16, -p / 2
+    cadre, poutres, pierres, tuiles, volets, bois, rive = (Amas() for _ in range(7))
+    fleurs = (Amas(), Amas())
+    fleuri, croix = random.random() < .6, random.random() < .5
     bloc(0, 0, 0, l, p, h, mur, b=.04)
-    e = .16
-    A = [(-l / 2 - e, -p / 2 - e, h - .02), (l / 2 + e, -p / 2 - e, h - .02), (l / 2 + e, p / 2 + e, h - .02), (-l / 2 - e, p / 2 + e, h - .02), (0, -p / 2 - e, h + toit), (0, p / 2 + e, h + toit)]
-    forme(A, [(0, 1, 4), (2, 3, 5), (1, 2, 5, 4), (3, 0, 4, 5), (3, 2, 1, 0)], coul, .05)
+    # un soubassement de pierres
+    for cote, long in (((0, -1), l), ((1, 0), p), ((-1, 0), p)):
+        for r in range(2):
+            u = -long / 2 - .03
+            while u < long / 2:
+                w = min(random.uniform(.17, .32), long / 2 + .03 - u)
+                if w > .05:
+                    m = u + w / 2
+                    X, Y = (m, F - .02) if cote[1] else (cote[0] * (l / 2 + .02), m)
+                    if not (cote[1] and porte and abs(m) < .3):
+                        pierres.bloc(X, Y, r * .13, (w - .02) if cote[1] else .1, .1 if cote[1] else (w - .02), .12)
+                u += w
+    # les colombages
+    b = .045
+    for s in (-1, 1):
+        poutres.bloc(s * (l / 2 - .03), F - .01, .26, .1, .08, h - .26)
+        poutres.bloc(s * (l / 2 + .01), F + .04, .26, .08, .1, h - .26)
+        poutres.bloc(s * (l / 2 + .01), -F - .05, .26, .08, .1, h - .26)
+        poutres.bloc(s * (l / 2 + .01), 0, .26, .06, .09, h - .26)
+        poutres.bloc(s * (l / 2 + .01), 0, h * .55, .06, p - .1, .08)
+        g, d = l / 2 - .08, l * .25 + .36
+        if g - .02 > d - .1:
+            pass
+        poutres.poutre((s * (l / 2 - .1), F - .012, .3), (s * l * .12 + s * .16, F - .012, h * .43), b * .8) if h > 1.95 else None
+        poutres.poutre((s * (l / 2 - .06), F - .012, h - .5), (s * (l / 2 - .5), F - .012, h - .08), b * .8)
+    poutres.bloc(0, F - .012, h - .11, l, .08, .1)
+    if h > 2.1:
+        poutres.bloc(0, F - .012, h * .4 - .05, l, .07, .08)
     for u, v in fen:
-        X, Z = u * l, v * h
-        bloc(X, -p / 2 - .02, Z, .34, .08, .46, NO, b=.02)
-        bloc(X, -p / 2 - .05, Z + .05, .25, .06, .36, VITRE, b=.01)
-        bloc(X, -p / 2 - .085, Z + .05, .03, .02, .36, NO, b=.0)
-        bloc(X, -p / 2 - .085, Z + .21, .25, .02, .03, NO, b=.0)
+        fenetre(u * l, F, v * h, cadre, volets, fleurs if fleuri else None, bois)
+    if h > 2.15:  # un étage : une petite fenêtre au-dessus de la porte
+        fenetre(0, F, h * .56, cadre, None, None, bois)
+    # sur les côtés, une fenêtre
+    for s in (-1, 1):
+        bloc(s * (l / 2 + .02), -p * .22, h * .47, .08, .34, .44, NO, b=.02)
+        bloc(s * (l / 2 + .05), -p * .22, h * .47 + .05, .06, .25, .34, VITRE, b=.01)
+        for dy in (-.15, 0, .15):
+            cadre.bloc(s * (l / 2 + .08), -p * .22 + dy, h * .47 + .02, .04, .035, .42)
+        for dz in (0, .21, .42):
+            cadre.bloc(s * (l / 2 + .08), -p * .22, h * .47 + dz, .05, .36, .035)
+    # le toit : une charpente, des rangs de tuiles sur les pentes et sur le pignon
+    Z = h - .02
+    A = [(-l / 2 - e, F - e, Z), (l / 2 + e, F - e, Z), (l / 2 + e, -F + e, Z), (-l / 2 - e, -F + e, Z), (0, F - e, h + toit), (0, -F + e, h + toit)]
+    forme(A, [(0, 1, 4), (2, 3, 5), (1, 2, 5, 4), (3, 0, 4, 5), (3, 2, 1, 0)], coul, .03)
+    for s in (-1, 1):
+        bas, haut = Vector((s * (l / 2 + e + .05), 0, Z - .05)), Vector((0, 0, h + toit + .02))
+        pente = haut - bas
+        u, n = pente.normalized(), Vector((s * pente.z, 0, abs(pente.x))).normalized()
+        rangs = int(pente.length / .19)
+        for r in range(rangs):
+            c = bas + u * (pente.length * (r + .5) / rangs) + n * .035
+            k = -(-F + e) - (.09 if r % 2 else 0)
+            while k < -F + e:
+                t = random.uniform(-.006, .012)
+                tuiles.boite(c + Vector((0, k + .09, 0)) + n * t, Vector((0, .083, 0)), u * .135 - n * .022, n * .02)
+                k += .18
+        # la planche de rive, le long du pignon
+        rive.boite((bas + haut) / 2 + Vector((0, F - e - .03, 0)) + n * .01, pente / 2, Vector((0, .035, 0)), n * .055)
+    for r in range(int(toit / .15)):
+        z = h + .06 + r * .15
+        demi = (l / 2 + e) * (1 - (z - h) / toit) - .06
+        k = -demi + (.08 if r % 2 else 0)
+        while k < demi:
+            if not (toit > .9 and abs(k + .07) < .2 and abs(z - (h + toit * .4)) < .2):
+                tuiles.boite((min(k + .07, demi), F - e - .012, z), (.073, 0, 0), (0, -.012, .1), (0, .018, 0))
+            k += .155
+    faite = Amas()
+    k = F - e
+    while k < -F + e:
+        faite.boite((0, k + .11, h + toit + .045), (.075, 0, 0), (0, .115, 0), (0, 0, .045))
+        k += .22
     if toit > .9:
-        tube((0, -p / 2 - e - .02, h + toit * .4), (0, -p / 2 - e + .1, h + toit * .4), .13, VITRE, cotes=24)
+        tube((0, F - e - .02, h + toit * .4), (0, F - e + .1, h + toit * .4), .13, VITRE, cotes=24)
+        anneau(0, F - e - .04, h + toit * .4, .145, .025, BOISFONCE)
+        cadre.bloc(0, F - e - .045, h + toit * .4 - .13, .022, .03, .26)
+        cadre.bloc(0, F - e - .045, h + toit * .4 - .011, .26, .03, .022)
     if porte:
-        bloc(0, -p / 2 - .02, 0, .44, .1, .82, NO, b=.03)
-        boule(.13, -p / 2 - .09, .4, .03, JA)
+        bloc(0, F - .02, 0, .44, .1, .82, NO, b=.03)
+        planches = Amas()
+        for i in range(4):
+            planches.bloc(-.141 + i * .094, F - .075, .05, .086, .04, .76)
+        planches.fin(BOISFONCE if coul == RO else '#5f2f22', .008, .4)
+        for s in (-1, 1):
+            cadre.bloc(s * .245, F - .06, 0, .07, .13, .86)
+        cadre.bloc(0, F - .06, .84, .6, .14, .08)
+        for z in (.2, .6):
+            bloc(-.02, F - .1, z, .3, .02, .035, NO, b=.0)
+        boule(.13, F - .12, .42, .03, JA, lisse=.25)
+        pierres.bloc(0, F - .2, -.04, .66, .34, .1)
+        pierres.bloc(0, F - .38, -.06, .5, .2, .08)
+        # une petite lanterne à côté de la porte
+        fil([(.36, F, .86), (.36, F - .12, .92), (.36, F - .16, .84)], .012, NO)
+        bloc(.36, F - .16, .68, .08, .08, .12, VITRE, b=.01)
+        tube((.36, F - .16, .8), (.36, F - .16, .86), .07, NO, .01, 4)
     if ch:
-        bloc(l * .27, p * .15, h + toit * .25, .26, .26, toit * .7, mur, b=.03)
+        X, Y, z0, H = l * .27, p * .15, h + toit * .25, toit * .7
+        bloc(X, Y, z0, .24, .24, H, mur, b=.03)
+        for r in range(int(H / .085)):
+            for s, (dx, dy, lx, ly) in enumerate(((-.07, -.13, .125, .03), (.07, -.13, .125, .03), (-.13, -.07, .03, .125), (-.13, .07, .03, .125), (.13, -.07, .03, .125), (.13, .07, .03, .125))):
+                pierres.bloc(X + dx + (.015 if r % 2 else -.015) * (lx > .1), Y + dy, z0 + r * .085, lx, ly, .072)
+        pierres.bloc(X, Y, z0 + H - .02, .36, .36, .07)
+        for s in (-1, 1):
+            tube((X + s * .07, Y, z0 + H + .04), (X + s * .07, Y, z0 + H + .17), .045, '#a5553a', .038, 14)
+    cadre.fin(CR if mur != CR else '#d8c6a0', .006, .15)
+    poutres.fin(BOISFONCE, .012, .4)
+    pierres.fin(PIERRE, .018, .4)
+    tuiles.fin(coul, .01, .42)
+    faite.fin(coul, .02, .3)
+    rive.fin(BOISFONCE, .012, .2)
+    volets.fin(BL if coul == RO else '#8c2f22' if coul in (BL, VE) else VE, .006, .25)
+    bois.fin(BOIS, .008, .3)
+    fleurs[0].fin(RO, 0, .3)
+    fleurs[1].fin('#2f8a62', 0, .3)
     return deplace(a, x, y, 0, 1, rot)
 
 
+def anneau(x, y, z, r, e, coul, **k):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=e, location=(x, y, z), rotation=(math.pi / 2, 0, 0), major_segments=40, minor_segments=10)
+    return fini(bpy.context.object, coul, **k)
+
+
+SAPINS = {}
+
+
 def sapin(x, y, h, coul, z=0.):
-    a = deja()
-    tube((0, 0, 0), (0, 0, h * .2), h * .045, BOIS)
-    for i in range(4):
-        r = h * (.27 - i * .055)
-        tube((0, 0, h * (.14 + i * .19)), (0, 0, h * (.48 + i * .173)), r, coul, .01, 22)
-    return deplace(a, x, y, z, 1, random.random() * 6)
+    """des étages de branches dentelées ; quatre modèles par couleur, posés autant de fois qu'il faut"""
+    i = random.randrange(4)
+    cle = (coul, i)
+    if cle not in SAPINS or SAPINS[cle].name not in bpy.data.meshes:
+        n, S, F = 30, [], []
+        for e in range(6):
+            r, bas = .27 - e * .04, .13 + e * .125
+            k = len(S)
+            for j in range(n):
+                a, d = j / n * math.tau + e * .5, random.uniform(.94, 1.06)
+                q = r * d * (1 if j % 2 else .76)
+                S.append((q * math.cos(a), q * math.sin(a), bas - (.03 if j % 2 else -.012) * d))
+            S += [(0, 0, bas + .28 - e * .012), (0, 0, bas + .05)]
+            F += [(k + j, k + (j + 1) % n, k + n) for j in range(n)] + [(k + (j + 1) % n, k + j, k + n + 1) for j in range(n)]
+        o = forme(S, F, nuance(coul, .3), 0)
+        SAPINS[cle] = o.data
+        bpy.data.objects.remove(o)
+    o = bpy.data.objects.new('sapin', SAPINS[cle])
+    bpy.context.collection.objects.link(o)
+    o.location, o.scale, o.rotation_euler = (x, y, z), (h, h, h), (random.uniform(-.03, .03), random.uniform(-.03, .03), random.random() * 6)
+    tube((x, y, z), (x, y, z + h * .2), h * .045, BOISFONCE, h * .035, 12)
+    return o
+
+
+def arbre_mort(x, y, h, graine):
+    """un tronc nu et des branches crochues"""
+    q = random.Random(graine)
+
+    def branche(p, d, long, r, reste):
+        P = [p]
+        for i in range(3):
+            d = (d + Vector((q.uniform(-.45, .45), q.uniform(-.3, .3), q.uniform(-.1, .35)))).normalized()
+            P.append(P[-1] + d * long / 3)
+        fil(P, r, '#2c211f')
+        if reste:
+            for i in range(3 if reste > 1 else 2):
+                s = -1 if i % 2 else 1
+                branche(P[min(3, 1 + i)], (d + Vector((s * q.uniform(.7, 1.3), q.uniform(-.5, .5), q.uniform(-.1, .5)))).normalized(), long * q.uniform(.55, .75), r * .55, reste - 1)
+    branche(Vector((x, y, -.05)), Vector((q.uniform(-.2, .2), 0, 1)), h * .6, h * .035, 3)
 
 
 VITRE = None
+
+
+def paver():
+    """des pavés en rond, comme au cordeau, et le chemin qui descend vers nous"""
+    clair, fonce = Amas(), Amas()
+    r = .2
+    while r < 7.5:
+        n = max(5, int(math.tau * r / .46))
+        d = random.random()
+        for i in range(n):
+            if random.random() < .012:
+                continue
+            a = (i + d) / n * math.tau
+            R = r + random.uniform(-.015, .015)
+            (clair if r < 2.9 else fonce).bloc(R * math.cos(a), 2.4 + R * math.sin(a), -.08 + random.uniform(-.012, .008), math.tau * r / n - .035, .36, .08, a + math.pi / 2)
+        r += .4
+    bordure = Amas()
+    for i in range(62):
+        a = i / 62 * math.tau
+        bordure.bloc(3.12 * math.cos(a), 2.4 + 3.12 * math.sin(a), -.07, .29, .1, .085, a + math.pi / 2)
+    for k in range(24):
+        y = -5.4 - k * .4
+        for i in range(8):
+            fonce.bloc(-1.5 + i * .43 + (.2 if k % 2 else 0) + random.uniform(-.02, .02), y, -.08 + random.uniform(-.01, .01), .39, .36, .08, random.uniform(-.04, .04))
+    clair.fin('#dcc596', .022, .24)
+    fonce.fin('#cbab74', .022, .3)
+    bordure.fin(PIERRE, .02, .3)
+
+
+def eglise():
+    X, F = .3, 13.6 - 1.7
+    pierres, tuiles, bois, cadre = (Amas() for _ in range(4))
+    bloc(X, 13.6, 0, 2.6, 3.4, 2.6, CR)
+    e = [(-1.15, 11.75, 2.55), (1.75, 11.75, 2.55), (1.75, 15.5, 2.55), (-1.15, 15.5, 2.55), (X, 11.75, 4.2), (X, 15.5, 4.2)]
+    forme(e, [(0, 1, 4), (2, 3, 5), (1, 2, 5, 4), (3, 0, 4, 5), (3, 2, 1, 0)], BL, .05)
+    for r in range(11):
+        z = 2.62 + r * .145
+        demi = 1.45 * (1 - (z - 2.55) / 1.65) - .05
+        k = -demi + (.08 if r % 2 else 0)
+        while k < demi:
+            tuiles.boite((X + min(k + .07, demi), 11.735, z), (.075, 0, 0), (0, -.012, .1), (0, .018, 0))
+            k += .16
+    # la tour, ses chaînages de pierre et ses contreforts
+    T, y0, d = 11.6, 10.85, .75
+    bloc(X, T, 0, 1.5, 1.5, 5., CR)
+    for i in range(24):
+        for s in (-1, 1):
+            w = .3 if i % 2 else .2
+            pierres.bloc(X + s * (d - w / 2 + .02), y0 - .005, i * .205, w, .08, .185)
+            pierres.bloc(X + s * (d + .005), y0 + w / 2 - .02, i * .205, .08, w, .185)
+    for s in (-1, 1):
+        for r, (w, h) in enumerate(((.34, .9), (.26, 1.5), (.18, 2.))):
+            pierres.bloc(X + s * (d - .02), y0 - .04, 0, w, .5 - r * .13, h)
+    for z, w in ((2.75, 1.62), (4.86, 1.72), (4.98, 1.84)):
+        pierres.bloc(X, T, z, w, w, .11)
+    # le beffroi : une baie, et la cloche derrière
+    plaque([(-.27, 0), (.27, 0), (.27, .42)] + [(.27 * math.cos(a), .42 + .27 * math.sin(a)) for a in [i / 10 * math.pi for i in range(1, 10)]] + [(-.27, .42)], .12, '#1a1720', X, y0 - .005, 2.98, .0)
+    tour([(0, .3), (.05, .3), (.08, .26), (.1, .12), (.16, .02), (.16, 0), (0, 0)], JA, X, y0 - .07, 3.08, lisse=.25)
+    for i in range(9):
+        a = i / 8 * math.pi
+        pierres.boite((X + .32 * math.cos(a), y0 - .03, 3.4 + .32 * math.sin(a)), (.055 * math.cos(a), 0, .055 * math.sin(a)), (0, .06, 0), (-.055 * math.sin(a), 0, .055 * math.cos(a)))
+    for s in (-1, 1):
+        for i in range(3):
+            pierres.bloc(X + s * .32, y0 - .03, 2.98 + i * .14, .1, .12, .13)
+    # l'horloge et ses douze heures
+    Z = 4.25
+    tube((X, 10.86, Z), (X, 10.78, Z), .48, NO)
+    tube((X, 10.8, Z), (X, 10.74, Z), .4, VITRE)
+    anneau(X, 10.75, Z, .44, .045, BOISFONCE)
+    for i in range(12):
+        a = i / 12 * math.tau
+        cadre.boite((X + .335 * math.sin(a), 10.73, Z + .335 * math.cos(a)), (.011 * math.cos(a), 0, -.011 * math.sin(a)), (0, .01, 0), (.036 * math.sin(a), 0, .036 * math.cos(a)))
+    cadre.fin(NO, 0)
+    fil([(X, 10.7, Z), (X, 10.7, Z + .28)], .025, NO)
+    fil([(X, 10.7, Z), (X + .07, 10.7, Z + .17)], .025, NO)
+    boule(X, 10.7, Z, .04, NO)
+    # la flèche couverte de bardeaux, et le coq
+    tube((X, T, 5.08), (X, T, 8.1), 1.2, RO, .02, 4).rotation_euler.z += math.pi / 4
+    for r in range(19):
+        k = 1 - (r + .2) / 19.6
+        demi, z = 1.2 * .7071 * k + .02, 5.08 + 3.02 * (r + .3) / 19.6
+        n = max(1, round(2 * demi / .17))
+        w = demi / n
+        for i in range(n):
+            u = -demi + w * (2 * i + 1)
+            for a, b, c in (((X + u, T - demi, z), (w * .94, 0, 0), (0, .034, .12)), ((X - demi, T + u, z), (0, w * .94, 0), (.034, 0, .12)), ((X + demi, T + u, z), (0, w * .94, 0), (-.034, 0, .12))):
+                q = Vector(b).cross(Vector(c)).normalized() * .018
+                bois.boite(a, b, c, q)
+    bois.fin(RO, .008, .42)
+    boule(X, T, 8.13, .09, JA, lisse=.25)
+    fil([(X, T, 8.1), (X, T, 8.75)], .018, NO)
+    fil([(X - .22, T, 8.45), (X + .22, T, 8.45)], .015, NO)
+    plaque([(-.2, 0), (-.02, -.05), (.1, 0), (.16, .13), (.22, .15), (.16, .19), (.1, .2), (.04, .08), (-.06, .06), (-.14, .2), (-.24, .16)], .03, NO, X, T, 8.72, .004)
+    # le portail
+    arc = lambda r, h: [(-r, 0), (r, 0), (r, h)] + [(r * math.cos(i / 12 * math.pi), h + r * math.sin(i / 12 * math.pi)) for i in range(1, 12)] + [(-r, h)]
+    plaque(arc(.44, .95), .08, PIERRE, X, 10.83, 0, .02)
+    plaque(arc(.35, .95), .1, '#6e241b', X, 10.8, 0, .01)
+    fer = Amas()
+    for z in (.3, .85):
+        for s in (-1, 1):
+            fer.bloc(X + s * .19, 10.74, z, .28, .02, .035)
+    fer.bloc(X, 10.74, .02, .02, .03, 1.24)
+    fer.fin(NO, .004)
+    for i in range(3):
+        pierres.bloc(X, 10.66 - i * .17, -.05, 1.1 + i * .28, .3, .16 - i * .05)
+    # deux vitraux sur la nef
+    for s in (-1, 1):
+        plaque([(x * .55, z * .7) for x, z in arc(.35, .95)], .08, NO, X + s * 1.02, 11.88, 1., .01)
+        plaque([(x * .42, z * .62) for x, z in arc(.35, .95)], .06, VITRE, X + s * 1.02, 11.84, 1.04, .0)
+    pierres.fin(PIERRE, .014, .35)
+    tuiles.fin(BL, .01, .4)
+
+
+def puits():
+    a = deja()
+    tour([(.0, 0), (.58, 0), (.58, .5), (.5, .52), (.5, .2), (0, .2)], '#5f5d60')
+    p = Amas()
+    for r in range(4):
+        for i in range(14):
+            t = (i + r % 2 / 2) / 14 * math.tau
+            p.bloc(.6 * math.cos(t), .6 * math.sin(t), r * .135, .25, .14, .125, t + math.pi / 2)
+    for i in range(12):
+        t = i / 12 * math.tau
+        p.bloc(.6 * math.cos(t), .6 * math.sin(t), .54, .3, .24, .09, t + math.pi / 2)
+    p.fin(PIERRE, .022, .4)
+    b, t = Amas(), Amas()
+    for s in (-1, 1):
+        b.bloc(s * .6, 0, .5, .1, .1, 1.02)
+        b.poutre((s * .6, 0, 1.12), (s * .32, 0, 1.44), .035)
+    b.fin(BOISFONCE, .012)
+    tube((-.72, 0, 1.3), (.72, 0, 1.3), .055, BOIS)
+    fil([(.72, 0, 1.3), (.84, 0, 1.3), (.84, -.16, 1.2), (.94, -.16, 1.2)], .02, NO)
+    for i in range(6):
+        anneau(0, 0, 0, .062, .016, '#c9b48a').matrix_world = Matrix.Translation((-.1 + i * .035, 0, 1.3)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')
+    tube((.06, -.05, 1.3), (.06, -.05, .92), .012, '#c9b48a')
+    tour([(0, 0), (.1, 0), (.13, .2), (.11, .2), (.09, .03), (0, .03)], BOIS, .06, -.05, .68)
+    fil([(-.07, -.05, .86), (.06, -.05, .97), (.19, -.05, .86)], .01, NO)
+    forme([(-.85, -.55, 1.45), (.85, -.55, 1.45), (.85, .55, 1.45), (-.85, .55, 1.45), (-.85, 0, 1.95), (.85, 0, 1.95)], [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (3, 2, 1, 0)], RO, .02)
+    for s in (-1, 1):
+        n = Vector((0, s * .5, .55)).normalized()
+        u = Vector((0, -s * .55, .5)).normalized()
+        for r in range(5):
+            for i in range(10):
+                t.boite(Vector((-.86 + i * .185 + (.06 if r % 2 else 0), s * .56, 1.44)) + u * (.07 + r * .15) + n * .03, (.085, 0, 0), u * .1 - n * .018, n * .017)
+    t.fin(RO, .01, .42)
+    deplace(a, -3.4, 4.6, 0, 1, .4)
+
+
+def lanterne(x, y):
+    tour([(0, 0), (.17, 0), (.17, .07), (.12, .1), (.1, .24), (.06, .3), (0, .3)], NO, x, y)
+    tube((x, y, 0), (x, y, 1.92), .045, NO)
+    boule(x, y, 1.1, .065, NO, (1, 1, .6))
+    fil([(x - .2, y, 1.72), (x, y, 1.78), (x + .2, y, 1.72)], .018, NO)
+    tour([(0, 0), (.09, 0), (.17, .07), (.17, .1), (0, .1)], NO, x, y, 1.9)
+    bloc(x, y, 2., .24, .24, .32, VITRE, b=.03)
+    b = Amas()
+    for s in (-1, 1):
+        for t in (-1, 1):
+            b.bloc(x + s * .125, y + t * .125, 1.98, .03, .03, .36)
+    b.fin(NO, .004)
+    tube((x, y, 2.33), (x, y, 2.55), .24, NO, .03, 4)
+    boule(x, y, 2.58, .04, NO)
+    ampoule(x, y - .1, 2.1, 1, '#ffb43c', .15).name = 'lanterne'
+
+
+def alentours():
+    """ce qui fait qu'on y vit : des tonneaux, du bois, une charrette, un petit cimetière, des clôtures"""
+    r = random.Random(5)
+    bois, fer, pierre, paille, herbe, feuille = (Amas() for _ in range(6))
+
+    def tonneau(x, y, z=0., e=1.):
+        tour([(0, 0), (.2 * e, 0), (.25 * e, .2 * e), (.25 * e, .34 * e), (.2 * e, .54 * e), (.18 * e, .54 * e), (.18 * e, .51 * e), (0, .51 * e)], '#8a5a34', x, y, z, 24)
+        for h in (.1, .43):
+            tour([(.228 * e, h * e - .025), (.245 * e, h * e - .025), (.245 * e, h * e + .025), (.228 * e, h * e + .025)], '#3b3a40', x, y, z, 24)
+
+    def caisse(x, y, c, rot, z=0.):
+        bloc(x, y, z, c * .94, c * .94, c * .94, BOIS, rot)
+        for k in range(4):
+            a = rot + k * math.pi / 2
+            for h in (0, c * .8):
+                bois.bloc(x + math.sin(a) * c / 2, y - math.cos(a) * c / 2, z + h, c, .04, c * .2, a)
+            for s in (-1, 1):
+                bois.bloc(x + math.sin(a) * c / 2 + s * math.cos(a) * c * .42, y - math.cos(a) * c / 2 + s * math.sin(a) * c * .42, z, c * .16, .045, c, a)
+
+    def citrouille(x, y, t):
+        for i in range(9):
+            a = i / 9 * math.tau
+            boule(x + t * .42 * math.cos(a), y + t * .42 * math.sin(a), t * .62, t * .62, '#d0661f', (.75, .75, 1))
+        fil([(x, y, t * 1.1), (x + .02, y, t * 1.4), (x + t * .3, y, t * 1.55)], t * .1, '#3f5a2c')
+
+    def cloture(x, y, x2, y2):
+        a, b = Vector((x, y, 0)), Vector((x2, y2, 0))
+        d, n = b - a, max(1, int((b - a).length / .32))
+        t = math.atan2(d.y, d.x)
+        for i in range(n + 1):
+            p = a + d * i / n
+            h = r.uniform(.55, .72)
+            bois.bloc(p.x, p.y, -.05, .13, .05, h, t, r.uniform(-.07, .07))
+        for h in (.18, .42):
+            m = (a + b) / 2
+            bois.bloc(m.x, m.y + .04, h, d.length, .04, .07, t, r.uniform(-.01, .01))
+
+    tonneau(-5.35, 5.15)
+    tonneau(-5.75, 4.75, 0, .85)
+    caisse(5.05, 5.35, .5, .3)
+    caisse(5.5, 4.95, .4, -.2)
+    caisse(5.12, 5.3, .32, .7, .47)
+    tonneau(5.9, 5.3)
+    # le tas de bûches
+    for k, (n, z) in enumerate(((6, .09), (5, .25), (4, .41), (3, .57))):
+        for i in range(n):
+            x = -2. + (i - n / 2) * .19 - .1
+            tube((x, 7.65 + r.uniform(-.03, .03), z), (x, 8.3, z), .09, '#7a5232', cotes=12)
+            tube((x, 7.6, z), (x, 7.66, z), .072, '#d3aa74', cotes=12)
+    # la charrette de foin
+    a = deja()
+    c = Amas()
+    for i in range(7):
+        c.bloc(-.62 + i * .207, 0, .5, .19, 1., .06)
+    for s in (-1, 1):
+        for h in (.58, .78):
+            c.bloc(0, s * .5, h, 1.45, .05, .12)
+        for i in range(4):
+            c.bloc(-.66 + i * .44, s * .53, .5, .06, .05, .48)
+        c.boite((1.25, s * .28, .42), (.62, 0, -.1), (0, .035, 0), (.01, 0, .035))
+    c.fin(BOIS, .01, .4)
+    for s in (-1, 1):
+        anneau(-.1, s * .64, .42, .38, .045, BOISFONCE)
+        for i in range(8):
+            t = i / 8 * math.pi
+            fil([(-.1 - .36 * math.cos(t), s * .64, .42 - .36 * math.sin(t)), (-.1 + .36 * math.cos(t), s * .64, .42 + .36 * math.sin(t))], .02, BOIS)
+        boule(-.1, s * .67, .42, .07, NO)
+    f = Amas()
+    for i in range(420):
+        x, y = r.uniform(-.66, .6), r.uniform(-.42, .42)
+        h = .62 + .5 * max(0, 1 - (x / .85) ** 2 - (y / .6) ** 2) * r.uniform(.8, 1)
+        q = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.35, .5))).normalized()
+        n = q.cross(Vector((0, 0, 1))).normalized()
+        f.boite((x, y, h), q * .15, n * .011, q.cross(n) * .011)
+    f.fin('#d9ab4a', 0, .45)
+    boule(0, 0, .55, .5, '#a97f30', (1.25, .85, .95))
+    deplace(a, -6.35, .15, 0, .95, -.45)
+    for x, y, t in ((6.15, .2, .3), (6.6, -.15, .22), (6.35, -.5, .17), (-3.95, 3.55, .16)):
+        citrouille(x, y, t)
+    # le banc
+    for i in range(3):
+        bois.bloc(4.35, 7.02 + i * .1, .34, 1.1, .085, .045, -.35)
+    for s in (-1, 1):
+        bois.bloc(4.35 + s * .42, 7.12 - s * .15, 0, .08, .3, .35, -.35)
+    # le cimetière, au pied de l'église
+    for i, (x, y, h, k) in enumerate(((-1.15, 10.35, .55, 0), (-1.75, 10.75, .48, 1), (-1.05, 11.05, .42, 0), (-2.05, 11.4, .5, 1), (1.75, 10.4, .5, 1), (2.15, 10.95, .55, 0), (1.55, 11.15, .4, 1))):
+        t = r.uniform(-.13, .13)
+        if k:
+            q = deja()
+            m = Amas()
+            m.bloc(0, 0, 0, .1, .08, h * 1.35)
+            m.bloc(0, 0, h * .85, .42, .08, .1)
+            m.fin(BOISFONCE, .012)
+            deplace(q, x, y, 0, 1, t).rotation_euler.y = t
+        else:
+            q = deja()
+            plaque([(-.2, 0), (.2, 0), (.2, h * .7)] + [(.2 * math.cos(j / 10 * math.pi), h * .7 + .2 * math.sin(j / 10 * math.pi)) for j in range(1, 10)] + [(-.2, h * .7)], .11, PIERRE, 0, 0, 0, .02)
+            bloc(0, -.06, h * .55, .2, .02, .03, '#4f4d50', b=0)
+            bloc(0, -.06, h * .65, .03, .02, .16, '#4f4d50', b=0)
+            deplace(q, x, y, 0, 1, t).rotation_euler.y = t
+        herbe.cone(x + .15, y - .1, 0, .05, .16)
+    for x0, x1 in ((-2.35, -.75), (1.35, 2.5)):
+        n = int((x1 - x0) / .14)
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n
+            fer.bloc(x, 9.95, 0, .022, .022, .52)
+            fer.cone(x, 9.95, .52, .026, .08, 4)
+        for h in (.1, .42):
+            fer.bloc((x0 + x1) / 2, 9.95, h, x1 - x0, .02, .025)
+    # les clôtures et l'entrée du village
+    for q in ((-8.6, -.9, -6.3, -3.1), (8.7, -.9, 6.4, -3.1), (-9.3, 5.7, -8.3, 7.6), (9.4, 5.7, 8.5, 7.5)):
+        cloture(*q)
+    a = deja()
+    m = Amas()
+    m.bloc(-.72, 0, -.1, .11, .11, 1.35)
+    m.bloc(.72, 0, -.1, .11, .11, 1.3)
+    for i in range(3):
+        m.bloc(0, -.06, .66 + i * .165, 1.75 - .08 * (i % 2), .05, .155, 0, .012 * (i - 1))
+    m.fin('#7a5232', .012, .4)
+    t = bpy.data.curves.new('nom', 'FONT')
+    t.body, t.size, t.extrude, t.align_x, t.align_y = 'BRUMEVAL', .3, .012, 'CENTER', 'CENTER'
+    t.materials.append(matiere(CR))
+    o = bpy.data.objects.new('nom', t)
+    bpy.context.collection.objects.link(o)
+    o.location, o.rotation_euler = (0, -.1, .905), (math.pi / 2, 0, 0)
+    corneille(.55, 0, 1.16, .9)
+    deplace(a, 4.75, -4.3, 0, 1, -.28)
+    corneille(-3.1, 4.6, 1.97, 1., .5)
+    corneille(5., 1.2, 2.6, .8, -.6)
+    # l'herbe, les cailloux, les buissons
+    for i in range(1500):
+        t, d = r.uniform(0, math.tau), 7.75 + abs(r.gauss(0, 2.6))
+        x, y = d * math.cos(t), 2.2 + d * math.sin(t)
+        if abs(x) < 2.1 and y < -4:
+            continue
+        for j in range(3):
+            herbe.cone(x + r.uniform(-.08, .08), y + r.uniform(-.08, .08), -.05, .03, r.uniform(.12, .32), 4, r.uniform(-.09, .09), r.uniform(-.06, .06))
+    for i in range(70):
+        t, d = r.uniform(0, math.tau), r.uniform(7.7, 10)
+        k = r.uniform(.06, .2)
+        x, y = d * math.cos(t), 2.2 + d * math.sin(t)
+        if abs(x) > 2.1 or y > -4:
+            pierre.bloc(x, y, -.05, k * 1.5, k, k * .9, r.uniform(0, 3), r.uniform(-.2, .2))
+    for x, y in ((-9.4, 3.8), (9.6, 3.7), (-4.75, 8.9), (4.95, 9.), (-8.2, -2.2), (8.4, -2.4), (-1.9, 9.2)):
+        for i in range(5):
+            k = r.uniform(.18, .34)
+            boule(x + r.uniform(-.4, .4), y + r.uniform(-.25, .25), k * .6, k, r.choice(('#1f6b4e', '#28785a', '#1b5c4a')))
+    bois.fin('#8a5f3c', .008, .4)
+    fer.fin(NO, 0, .1)
+    pierre.fin(PIERRE, .03, .4)
+    herbe.fin('#2f8055', 0, .45)
+    for x, y, h, g in ((-10.2, -.6, 5.2, 3), (10.4, -.9, 5., 8), (-2.75, 12.4, 3.4, 5), (3.3, 12.9, 3.8, 11)):
+        arbre_mort(x, y, h, g)
+
+
+def corneille(x, y, z, e=1., rot=0.):
+    a = deja()
+    boule(0, 0, .1, .1, NO, (.8, 1.35, .85), (.35, 0, 0))
+    boule(0, -.12, .21, .065, NO)
+    tube((0, -.17, .21), (0, -.27, .19), .024, '#7d7468', .003, 8)
+    plaque([(-.045, 0), (.045, 0), (.06, -.2), (-.06, -.2)][::-1], .03, NO, 0, .16, .12, .005).rotation_euler.x = 0
+    for s in (-1, 1):
+        boule(s * .045, -.165, .23, .011, JA, brille=1.6)
+        tube((s * .035, 0, 0), (s * .035, 0, .05), .008, NO, cotes=6)
+    return deplace(a, x, y, z, e, rot)
 
 
 def village():
@@ -749,9 +1299,8 @@ def village():
     random.seed(11)
     # la place et les collines
     tour([(0, -.3), (60, -.3), (60, -.04), (0, -.04)], '#3f8a5c', 0, 14, n=96)
-    tour([(0, -.05), (7.6, -.05), (7.5, .0), (0, .0)], '#e8c98e', 0, 2.2, n=96)
-    tour([(0, -.05), (3.1, -.05), (3.0, .03), (0, .03)], '#f2dfb4', 0, 2.6, n=80)
-    forme([(-1.7, -13, -.02), (1.7, -13, -.02), (1.5, -4, -.02), (-1.5, -4, -.02)], [(0, 1, 2, 3)], '#e8c98e', 0)
+    tour([(0, -.09), (7.7, -.09), (7.6, -.035), (0, -.035)], '#8a7350', 0, 2.2, n=96)
+    paver()
     for x, y, r, h, c in ((-24, 44, 20, 9, '#1f7a5c'), (6, 58, 26, 13, '#2a6b78'), (32, 46, 21, 10, '#1f7a5c'), (-8, 34, 13, 3.4, '#2f8a62'), (17, 33, 13, 3.6, '#2f8a62')):
         boule(x, y, -.2, 1, c, (r, r * .5, h))
     # les maisons, en demi-cercle
@@ -765,32 +1314,12 @@ def village():
     maison(8.9, 11.6, 2.4, 2, 2.3, 1.4, ROSE, VE, -.4)
     maison(-5.2, 14.5, 2.2, 2, 2.4, 1.5, CR, BL, .15)
     maison(5.4, 14.6, 2.2, 2, 2.2, 1.6, BEURRE, RO, -.15)
-    # l'église
-    bloc(.3, 13.6, 0, 2.6, 3.4, 2.6, CR)
-    e = [(-1.15, 11.75, 2.55), (1.75, 11.75, 2.55), (1.75, 15.5, 2.55), (-1.15, 15.5, 2.55), (.3, 11.75, 4.2), (.3, 15.5, 4.2)]
-    forme(e, [(0, 1, 4), (2, 3, 5), (1, 2, 5, 4), (3, 0, 4, 5), (3, 2, 1, 0)], BL, .05)
-    bloc(.3, 11.6, 0, 1.5, 1.5, 5., CR)
-    tube((.3, 11.6, 5.), (.3, 11.6, 8.1), 1.25, RO, .02, 4).rotation_euler.z += math.pi / 4
-    tube((.3, 10.86, 4.1), (.3, 10.78, 4.1), .48, NO)
-    tube((.3, 10.8, 4.1), (.3, 10.74, 4.1), .4, VITRE)
-    fil([(.3, 10.7, 4.1), (.3, 10.7, 4.38)], .025, NO)
-    fil([(.3, 10.7, 4.1), (.37, 10.7, 4.27)], .025, NO)
-    bloc(.3, 10.83, 0, .8, .1, 1.4, '#8c2f22')
-    boule(.3, 11.6, 8.15, .1, JA)
-    # le puits
-    a = deja()
-    tour([(.0, 0), (.62, 0), (.62, .5), (.7, .52), (.7, .62), (.5, .62), (.5, .2), (0, .2)], '#a9aab4')
-    for s in (-1, 1):
-        tube((s * .58, 0, .5), (s * .58, 0, 1.5), .05, BOIS)
-    tube((-.62, 0, 1.32), (.62, 0, 1.32), .04, BOIS)
-    forme([(-.85, -.55, 1.45), (.85, -.55, 1.45), (.85, .55, 1.45), (-.85, .55, 1.45), (-.85, 0, 1.95), (.85, 0, 1.95)], [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (3, 2, 1, 0)], RO, .04)
-    deplace(a, -3.4, 4.6, 0, 1, .4)
+    eglise()
+    puits()
     # les lanternes de la place
     for x, y in ((-4.9, 1.2), (5., 1.2), (3.2, 5.6)):
-        tube((x, y, 0), (x, y, 2.), .05, NO)
-        bloc(x, y, 2., .26, .26, .34, VITRE, b=.03)
-        tube((x, y, 2.34), (x, y, 2.55), .24, NO, .02, 4)
-        ampoule(x, y - .1, 2.1, 1, '#ffb43c', .15).name = 'lanterne'
+        lanterne(x, y)
+    alentours()
     # les fenêtres éclairent la place
     for x, y in ((-6.4, 2.2), (-5, 5.6), (-2.7, 7.9), (3, 8), (5.3, 5.6), (6.7, 2.2)):
         ampoule(x, y, 1.1, .7, '#ffa03c', .3).name = 'lanterne'
@@ -809,6 +1338,25 @@ def village():
         o.visible_diffuse = o.visible_shadow = o.visible_glossy = False
         for m in o.data.materials:
             m.node_tree.links.new(m.node_tree.nodes['peinture'].outputs[0], m.node_tree.nodes['Material Output'].inputs[0])
+            if nom == 'lune':  # ses mers, à peine plus sombres
+                q, l = m.node_tree.nodes, m.node_tree.links
+                t, b, r, v = q.new('ShaderNodeTexCoord'), q.new('ShaderNodeTexNoise'), q.new('ShaderNodeMapRange'), q.new('ShaderNodeVectorMath')
+                b.inputs['Scale'].default_value, b.inputs['Detail'].default_value = .19, 5
+                r.inputs['From Min'].default_value, r.inputs['From Max'].default_value, r.inputs['To Min'].default_value, r.inputs['To Max'].default_value = .4, .56, .68, 1.1
+                v.operation = 'SCALE'
+                v.inputs[0].default_value = lin(coul)[:3]
+                l.new(t.outputs['Object'], b.inputs['Vector']); l.new(b.outputs[0], r.inputs['Value']); l.new(r.outputs[0], v.inputs['Scale']); l.new(v.outputs[0], q['peinture'].inputs[0])
+    # des nuages en lames de papier, de la couleur de la brume
+    t = bpy.data.materials.new('nuage')
+    t.use_nodes = True
+    t.node_tree.nodes.clear()
+    e = t.node_tree.nodes.new('ShaderNodeEmission')
+    e.name = 'nuage'
+    t.node_tree.links.new(e.outputs[0], t.node_tree.nodes.new('ShaderNodeOutputMaterial').inputs[0])
+    for x, z, l, h in ((9, 25, 13, .75), (28, 31, 15, .9), (17, 22, 8, .5), (-28, 34, 17, 1.), (-44, 27, 12, .8), (52, 38, 16, 1.), (-14, 41, 10, .6), (44, 21, 9, .6)):
+        for dx, dz, k in ((0, 0, 1), (l * .3, h * 1.1, .6), (-l * .35, -h * 1., .55)):
+            o = boule(x + dx, 112, z + dz, 1, t, (l * k, .2, h * k))
+            o.visible_diffuse = o.visible_shadow = o.visible_glossy = False
     # les étoiles
     for i in range(130):
         x, z = random.uniform(-85, 85), random.uniform(16, 74)
@@ -858,6 +1406,9 @@ def heure(t):
         if e:
             e.inputs[0].default_value = c('brume')
             m.node_tree.nodes['epaisseur'].inputs['To Max'].default_value = v('ep')
+        e = m.node_tree.nodes.get('nuage')
+        if e:
+            e.inputs[0].default_value = tuple(x * .55 + y * .45 for x, y in zip(c('brume'), c('haut')))
         d = m.node_tree.nodes.get('degrade')
         if d:
             d.color_ramp.elements[0].position, d.color_ramp.elements[1].position = .08, .72
@@ -896,7 +1447,7 @@ def films(noms):
     """de courtes scènes qui finissent exactement sur l'image du lieu"""
     d = lambda x: x * x * (3 - 2 * x)
     village()
-    reglages(1280, 720, 16)
+    reglages(1280, 720, 12)
     for nom in noms or ('soir', 'intro'):
         n = {'soir': 36, 'intro': 96}[nom]  # 12 images par seconde, comme des figurines animées à la main
         pas = 4 if BROUILLON else 1

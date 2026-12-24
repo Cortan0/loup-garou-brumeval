@@ -2,21 +2,37 @@
    Le village (#brume) est une image 3D posée derrière la page ; entre le soir et la nuit, un petit film la remplace.
    Pendant une étape, maj() ne retouche que ce qui a changé : rien ne clignote et on peut écrire tranquillement. */
 const BRUME=(()=>{
-  const V='?v=30',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
+  const V='?v=31',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
   const E=id=>S.view.g.J.find(p=>p.id===id),nom=id=>esc(jp(id).name),et=L=>AMB.et(L.map(nom)),toi=id=>id===S.view.moi;
   const carteRole=(r,cl='')=>`<figure class="lgc c-${LG_ROLES[r].camp} ${cl}">${img(r,'',LG_ROLES[r].n)}<figcaption>${LG_ROLES[r].n}</figcaption></figure>`;
   const pastille=r=>`<i class="lgp c-${LG_ROLES[r].camp}">${img(r)}</i>`;
   const bouton=(a,l,o={})=>`<button class="btn ${o.cl||''}" data-a="lg" data-v="${a}" ${o.non?'disabled':''}>${l}</button>`;
 
   /* ---------- le village derrière la page ---------- */
-  let heure='',film=null,prologue=false;const FILMS={};
+  let heure='',film=null,prologue=false,cine=null;const FILMS={};
   function precharger(){if(FILMS.fait)return;FILMS.fait=1;for(const n of ['lieu-jour','lieu-soir','lieu-nuit']){new Image().src='brumeval/'+n+'.webp'+V}}
+  /* les deux cinématiques de fin : l'écran attend, puis se pose sur leur dernière image */
+  const CINE={loups:'nuit',village:'jour'};
+  function prevoir(){if(FILMS.cine||calme())return;FILMS.cine={};for(const n in CINE){new Image().src=`brumeval/fin-${n}.webp${V}`;fetch(`brumeval/fin-${n}.mp4${V}`).then(r=>r.ok?r.blob():null).then(b=>{if(b)FILMS.cine[n]=URL.createObjectURL(b)}).catch(()=>{})}}
+  function cinema(z,n){
+    const R=document.documentElement,x=film=document.createElement('video'),c=cine={n,suite:[]};R.dataset.cine=n;
+    x.muted=true;x.playsInline=true;x.setAttribute('playsinline','');x.preload='auto';x.src=FILMS.cine&&FILMS.cine[n]||`brumeval/fin-${n}.mp4${V}`;
+    const p=document.createElement('button');p.className='lgpasser';p.textContent='Passer';document.body.appendChild(p);
+    c.fini=tot=>{if(cine!==c)return;cine=null;if(film===x)film=null;clearTimeout(c.garde);p.remove();delete R.dataset.cine;x.classList.add('fini');setTimeout(()=>x.remove(),700);if(tot!=='parti')c.suite.forEach(f=>f(tot))};
+    c.garde=setTimeout(()=>c.fini(true),4000);p.addEventListener('click',()=>c.fini(true));
+    x.addEventListener('playing',()=>{x.classList.add('va');clearTimeout(c.garde);c.garde=setTimeout(()=>c.fini(true),14000)});x.addEventListener('ended',()=>c.fini(false));x.addEventListener('error',()=>c.fini(true));
+    z.insertBefore(x,z.lastChild);const q=x.play();if(q)q.catch(()=>c.fini(true))}
+  /* ce qui attend la fin du film : les confettis, les voix */
+  const apresFilm=f=>cine?cine.suite.push(f):f(false);
   function decor(v){
     const g=v&&v.g,ici=g&&v.jeu==='loupgarou'&&g.ph!=='intro';let z=$('#brume');
+    if(cine&&!(ici&&g.ph==='fin'))cine.fini('parti');
     if(!ici){const avant=v&&v.jeu==='loupgarou'&&g;if(z){z.remove();heure='';film=null}/* l’inquiétude commence dès la présentation du jeu */if(avant){precharger();MUSIC.setMode('prologue')}else if(z||prologue)MUSIC.setMode('accueil');prologue=!!avant;return}prologue=true;
     if(!z){z=document.createElement('div');z.id='brume';z.setAttribute('aria-hidden','true');z.innerHTML=['jour','soir','nuit'].map(h=>img('lieu-'+h,'h-'+h)).join('')+'<b></b>';document.body.insertBefore(z,document.body.firstChild)}
     const h=['conte','role','nuit','sorciere'].includes(g.ph)?'nuit':g.ph==='fin'?(['village','amoureux'].includes(g.w)?'jour':'nuit'):['vote','verdict','chasseur','tir','succession'].includes(g.ph)?'soir':'jour';
-    z.className='ph-'+g.ph;if(h===heure)return;const avant=heure;heure=h;z.dataset.h=h;
+    if(ici&&g.ph==='vote')prevoir();
+    const fin=g.ph==='fin'&&CINE[g.w]?g.w:'';z.className='ph-'+g.ph+(fin?' f-'+fin:'');const cle=h+fin;if(cle===heure)return;const avant=heure;heure=cle;z.dataset.h=h;
+    if(fin){if(!z.querySelector('.h-f'+fin))z.insertBefore(Object.assign(new Image(),{className:'h-f'+fin,alt:'',src:`brumeval/fin-${fin}.webp${V}`}),z.lastChild);if(film){film.remove();film=null}if(avant&&!calme())cinema(z,fin);return}
     const f=g.ph==='conte'?'intro':avant&&avant!=='nuit'&&h==='nuit'?'soir':avant==='nuit'&&g.ph==='aube'?'aube':'';
     if(film){film.remove();film=null}
     if(!f||calme())return;
@@ -28,7 +44,13 @@ const BRUME=(()=>{
     z.insertBefore(x,z.lastChild);const p=x.play();if(p)p.catch(fini)}
 
   /* ---------- les voix, les sons, la musique ---------- */
+  /* le son des cinématiques, calé sur les images : [son, volume, seconde] */
+  const BANDE={loups:[['glas',.6,.3],['nuit',.5,2.4],['loups',1,5.3]],village:[['feu',.45,0],['glas',.4,1.5],['aube',.8,3.7],['victoire',.7,5.9]]};
+  function bandeSon(v,g){const n=cine.n,[L]=raconter(v);MUSIC.hold(false);if(n==='loups')MUSIC.setMode('loups');else DUO.plusTard(()=>MUSIC.setMode('victoire'),3300);
+    BANDE[n].forEach(([s,f,t])=>DUO.plusTard(()=>SFX.village(s,f),t*1000));
+    cine.suite.push(tot=>{if(tot)DUO.silence();MUSIC.setMode(n==='loups'?'loups':'victoire');DUO.plusTard(()=>DUO.dire(L),500)})}
   function ecran(v,g){
+    if(cine)return bandeSon(v,g);
     MUSIC.hold(false);MUSIC.setMode(g.ph==='fin'?(['loups','loupblanc','personne'].includes(g.w)?'loups':'victoire'):['conte','role'].includes(g.ph)?'prologue':['nuit','sorciere'].includes(g.ph)?'nuit':['vote','capitaine','chasseur','succession'].includes(g.ph)?'vote':'jour');
     const [L,son,t]=raconter(v)||[[]];if(son)SFX.village(son,son==='tir'?.95:.7);if(g.ph==='aube'&&g.ours)SFX.village('ours',.8,3.2);
     DUO.plusTard(()=>DUO.dire(L),t||200)}
@@ -241,7 +263,7 @@ const BRUME=(()=>{
     dessus:v=>U.fiche?fiche(U.fiche,compo(v.opts).nb,v.host):'',
     opts:{c:'',temps:'auto',montre:'oui',calme:'auto',cap:'non',secret:'non',intro:'oui'},champs,
     start:(h,o)=>LG.debut(h,o),next:h=>LG.suivant(h),act:(h,p,a)=>LG.agir(h,p,a),view:(h,id)=>LG.voir(h,id),tick:h=>LG.ROBOT.tic(h),pret:()=>true,
-    render,maj,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true,
+    render,maj,apresFilm,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true,
     /* un joueur revient avec un autre appareil : il reprend sa place */
     remplace(h,de,a){h.g=JSON.parse(JSON.stringify(h.g).split(JSON.stringify(de)).join(JSON.stringify(a)))}}});
   return{decor,carteRole,pastille}

@@ -256,7 +256,7 @@ def main():
     mots = [x for x in sys.argv[1:] if x != 'brouillon']
     nom, choix = mots[0], [int(x) for x in mots[1:]]
     n, image = {'loups': film_loups, 'village': film_village}[nom]()
-    B.reglages(1280, 720, 16)
+    B.reglages(1280, 720, 12)
     dos = os.path.join(tempfile.gettempdir(), ('essai-' if B.BROUILLON else 'film-') + nom)
     os.makedirs(dos, exist_ok=True)
     for i in choix or range(n):
