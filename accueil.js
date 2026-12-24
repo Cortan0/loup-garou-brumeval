@@ -9,13 +9,13 @@ function copier(t,ok){const f=()=>{S.copie=ok;render();setTimeout(()=>{S.copie=f
 const inviteLien=()=>new URL(lien('./',{rejoindre:S.view.code}),location.href).href;
 
 function barreHaut(){const v=S.view,dedans=S.role||S.page!=='accueil';
-  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ta tête')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}${v&&v.tele?'</header>':`<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?'':'coupe'}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}`}
+  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ton personnage')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}${v&&v.tele?'</header>':`<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?'':'coupe'}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}`}
 const insec=t=>t.replace(/ ([?!:;])/g,'\u00a0$1');
 function carte(k,o={}){const j=JEUX[k]||{},n=insec(o.n||j.n),dans=`<span class="cad">${affiche(o.af||k,o.large)}<b>${n}</b></span><span class="sous"><strong>${o.qui||j.qui}</strong> ${o.d||j.d}</span>`;
   return o.href?`<a class="jeu ${o.cl||''}" href="${o.href}">${dans}</a>`:`<button class="jeu ${o.cl||''}" data-a="${o.a||'ouvrir'}" data-v="${k}">${dans}</button>`}
 function vAccueil(){
   const join=ld('sl-join'),sauve=ld('sl-host'),e=MOT.etat(),r=ld('frise-best');
-  return `<main class="accueil"><section class="entree"><i class="soleil"></i><i class="lune" style="--r:.62"></i><div class="foule" aria-hidden="true">${[[1,1],[3,3],[4,4],null,[2,2]].map(x=>buste(x?{av:{m:x[0],q:x[1]}}:{av:ME.av,photo:ME.usePhoto?ME.photo:null})).join('')}</div><div class="titre"><h1 class="logo" aria-label="La grande soirée">${['La','grande','soirée'].map((m,i)=>`<span>${[...m].map((c,j)=>`<i style="--k:${i*3+j}">${c}</i>`).join('')}</span>`).join('')}</h1>
+  return `<main class="accueil"><section class="entree"><i class="soleil"></i><i class="lune" style="--r:.62"></i><div class="foule" aria-hidden="true">${[MODELES[0],MODELES[3],MODELES[2],null,MODELES[12]].map((n,i)=>buste(n?{id:'f'+i,av:{n}}:moiP())).join('')}</div><button class="cesttoi" data-a="perso" aria-label="Créer ou changer ton personnage"><span>${ME.name?'C’est toi':'Crée ton personnage'}</span></button><div class="titre"><h1 class="logo" aria-label="La grande soirée">${['La','grande','soirée'].map((m,i)=>`<span>${[...m].map((c,j)=>`<i style="--k:${i*3+j}">${c}</i>`).join('')}</span>`).join('')}</h1>
     <div class="portes"><form id="joinf"><label for="code">On t’a donné un code ?</label><div><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" value="${esc(S.invite||(join&&join.code)||'')}"><button class="btn" type="submit">Rejoindre</button></div></form>
     <div class="ouvre"><p>C’est toi qui reçois ?</p><button class="btn b2 grand" data-a="ouvrir" data-v="quiz">Ouvrir un salon</button>${sauve&&sauve.code?`<button class="lienb" data-a="reprendre">Reprendre le salon ${esc(sauve.code)}</button>`:''}</div>
     ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}</div></div></section>
@@ -52,10 +52,10 @@ function render(){
   h=(window.TELE?TV.barre(v):barreHaut())+h;
   if(S.sur&&v)h+=fenetre('Fermer le salon','<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>');
   else if(S.nom)h+=fenetre('Ton prénom',`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`);
-  else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${S.portrait?atelier():vTete()}<button class="btn" data-a="${S.portrait?'portrait':'perso'}">${S.portrait?'Revenir à ma tête':'C’est moi !'}</button></div></div>`;
+  else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${vTete('<button class="btn" data-a="perso">C’est moi !</button>')}</div></div>`;
   const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.tele=!v||!v.tele?'':v.ecran?'ecran':'manette';rac.dataset.ph=g?g.ph+(g.s===v.moi?' moi':''):'';rac.dataset.monde=monde;rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='annonce'?'annonce':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
   /* un nouvel écran repart du haut ; sinon on garde la saisie, le curseur et la position */
-  const a=document.activeElement,id=a&&a.id,champs={},f0=$('.fen'),ft=f0&&f0.scrollTop;let sel=null;
+  const a=document.activeElement,id=a&&a.id,champs={},f0=$('.fen'),ft=f0&&f0.scrollTop,ch0=$('#at-choix'),ct=ch0&&ch0.scrollTop,og0=$('.at-onglets'),ot=og0&&og0.scrollLeft;let sel=null;
   if(!neuf)document.querySelectorAll('#app input:not([type=checkbox]):not([type=file])').forEach(x=>{if(x.id)champs[x.id]=x.value});
   try{if(id&&a.selectionStart!=null)sel=[a.selectionStart,a.selectionEnd]}catch(e){}
   const bt=a&&a.dataset&&a.dataset.a?`[data-a="${a.dataset.a}"]${a.dataset.v!=null?`[data-v="${CSS.escape(a.dataset.v)}"]`:''}`:'';
@@ -63,7 +63,7 @@ function render(){
   for(const c in champs){const x=document.getElementById(c);if(x&&c!=='ttl'&&(c!=='nm'||S.nom))x.value=champs[c]}
   if(id&&$('#'+id)){const x=$('#'+id);x.focus({preventScroll:true});try{if(sel)x.setSelectionRange(...sel)}catch(e){}}
   else if(bt&&!neuf&&$(bt))$(bt).focus({preventScroll:true});
-  if($('.fen')&&f0)$('.fen').scrollTop=ft;
+  if($('.fen')&&f0){$('.fen').scrollTop=ft;$('.fen').classList.add('deja')}if($('#at-choix')&&ch0){$('#at-choix').scrollTop=ct;$('.at-onglets').scrollLeft=ot}
   estAff();if(window.TELE)TV.ajuster();if(g&&g.ph!=='intro'&&JEUX[v.jeu].apres)JEUX[v.jeu].apres(v);
   if(neuf){finSuspense();scrollTo(0,0);const f=$('.saisie:not([hidden]) input');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
     document.body.classList.remove('neuf');void document.body.offsetWidth;document.body.classList.add('neuf');clearTimeout(S.fT);S.fT=setTimeout(()=>document.body.classList.remove('neuf'),1400);
@@ -104,9 +104,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* sans prénom, on le demande puis on reprend l'action */
 const avecNom=f=>{if(ME.name)return f();S.nom=f;render();$('#nm')?.focus()};
 const UI={...ATUI,...ACTIONS,
-  perso:()=>{if(S.atelier)saveName();S.atelier=!S.atelier;S.portrait=false;render();
+  perso:()=>{if(S.atelier)saveName();S.atelier=!S.atelier;S.crop=null;S.atavant=[];render();
     /* déjà dans un salon : l'hôte reçoit la nouvelle tête */
-    if(!S.atelier&&S.role==='client'&&S.send)S.send(bonjour())},
+    if(!S.atelier&&S.role==='client'&&S.send)S.send(bonjour());
+    if(!S.atelier&&S.role==='host'&&H){const p=H.players.find(q=>q.id===ME.id);if(p){p.av=cleanAv(ME.av);p.name=ME.name||p.name;p.title=ME.title||'';delete H.photos[ME.id];Object.assign(H.photos,mesPhotos());S.photos=H.photos;for(const k in conns)conns[k].send({t:'photos',p:H.photos});push()}}},
   ouvrir:v=>avecNom(()=>ouvrirSalon(v)),
   solo:v=>avecNom(()=>ouvrirSalon(v,true)),
   nomnon:()=>{S.nom=null;render()},frise:()=>{history.replaceState(null,'','#frise');FRISE.aller()},sfx:()=>{SFX.basculer();render()},voix:()=>{SFX.basculerVoix();if(!SFX.voix)DUO.silence();render()},ecouter:()=>DUO.dire(REPLIQUES.bienvenue[S.duoN=((S.duoN??-1)+1)%3]),

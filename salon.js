@@ -51,7 +51,8 @@ function ecouter(){
         else if(!online(id))notify(`${name} est de retour`);
         p.name=name;p.av=cleanAv(m.av);
         /* deux joueurs n'ont jamais la même tête dans les mêmes couleurs */
-        for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;
+        const sosie=()=>H.players.some(q=>q!==p&&q.av&&(p.av.n?q.av.n&&q.av.n.join()===p.av.n.join():!q.av.n&&q.av.m===p.av.m&&q.av.q===p.av.q)),kI=PIECES.findIndex(x=>x[0]==='K');
+        for(let i=0;i<8&&sosie();i++)if(p.av.n)p.av.n[kI]=(p.av.n[kI]+1)%TISSU.length;else p.av.q=(p.av.q+1)%8;
         p.title=String(m.title||'').trim().slice(0,24);
         if(photo)H.photos[id]=photo;else delete H.photos[id];
         pid=id;const old=conns[pid];conns[pid]=c;if(old&&old!==c)try{old.close()}catch(e){}
@@ -163,7 +164,7 @@ function vSalon(){
   return `<div class="salon">
   <div class="stete"><div class="invit">${v.tele?'<h1>À toi de jouer</h1><p>C’est toi qui commandes la télé.</p>':v.seul?'<h1>En solo</h1><p>Seul, ou contre des robots.</p>':`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn" data-a="inviter">${S.copie?'Lien copié !':'Envoyer le lien'}</button></div>`}</div>
    <div class="table"><ul style="--nb:${v.players.length}">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?'':(U.vus[p.id]=1,'nouveau')}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.on?(p.id===v.moi?'toi':p.bot?'robot':p.title?esc(p.title):'prêt'):'parti')}</span>`,p.on?'':'off')}${v.host&&p.id!==v.moi?`<button class="rond" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:''}</li>`).join('')}</ul></div>
-   ${v.host?`<div class="row outilsal"><button class="lienb" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="lienb" data-a="zero">Remettre les scores à zéro</button>':''}</div>`:''}</div>
+   <div class="row outilsal"><button class="lienb" data-a="perso">Changer mon personnage</button>${v.host?`<button class="lienb" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="lienb" data-a="zero">Remettre les scores à zéro</button>':''}`:''}</div></div>
   <section class="programme"><h2>${v.host?'À quoi on joue ?':'L’hôte choisit le jeu'}</h2><div class="minis" role="radiogroup" aria-label="Jeu">${ids.map(k=>`<button role="radio" aria-checked="${v.jeu===k}" class="mini ${v.jeu===k?'on':''}" ${v.host?`data-a="jeu" data-v="${k}"`:'disabled'}>${affiche(k)}<b>${insec(JEUX[k].n)}</b></button>`).join('')}</div></section>
   <section class="pan choisi"><h2>${j.n}</h2><p class="qui">${j.qui}</p><p>${j.regles}</p>
    ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,'joueur')}. ${j.robots===false?'Ce jeu se joue sans robots.':'Attends tes amis ou ajoute un robot.'}</p>`:''}<button class="btn grand" data-a="${j.lien?'loup':'start'}" ${manque?'disabled':''}>${j.lien?'Tout le monde à Brumeval':'Lancer la partie'}</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:''}</section></div>`;

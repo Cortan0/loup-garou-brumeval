@@ -13,18 +13,19 @@ const ST=(()=>{try{return LOCAL?sessionStorage:localStorage}catch(e){return null
 const ld=k=>{try{return JSON.parse(ST.getItem(k)||'null')}catch(e){return null}};
 const sv=(k,v)=>{try{v==null?ST.removeItem(k):ST.setItem(k,JSON.stringify(v))}catch(e){}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
-/* ====== Personnage : portrait illustré, composé de pièces dessinées ====== */
+/* ====== Personnage ====== av = m et q (l'allure et les couleurs d'avant), n (le personnage composé pièce par pièce, voir tetes.js), et l'ancien portrait dessiné de face, qui ne sert plus qu'à ceux qui l'ont gardé */
 const AVN={s:6,e:5,f:4,h:9,c:8,o:6,k:8,a:9,g:8,m:12,q:8};
 const SK=['#f9dcc4','#efc39f','#d9a278','#b67a52','#8a5636','#5e3a24'];
 const HC=['#1f1712','#4a2c1a','#7a4a26','#b27a3e','#e3c27a','#c9c4bd','#a2342a','#3b4b7a'];
 const OC=['#7a2e3a','#2e5a7a','#4f6e2e','#8a6a2e','#4a2e7a','#2e7a6a','#3a3a44','#c9b48a'];
 const BGC=[['#4a3566','#1d1429'],['#6a3858','#2a1322'],['#2c5260','#0f2026'],['#5c4824','#22190b'],['#3a5c3a','#132213'],['#5c2434','#220b12'],['#34416a','#11172a'],['#6a5844','#2a2018']];
-const AVOPT={e:['Doux','Rieur','Sévère','Mi-clos','Grands yeux'],f:['Rasé','Moustache','Barbe courte','Grande barbe'],h:['Courts','Longs','Chignon','Hérissés','Chauve','Frange','Tresses','Bouclés','Queue de cheval'],o:['Tunique','Cape','Tablier','Manteau','Armure','Robe lacée'],a:['Aucun','Chapeau','Capuche','Lunettes','Foulard','Fleur','Bonnet','Couronne de feuilles','Boucles d’oreilles']};
 const TITLES=['le meunier','la forgeronne','le boulanger','la tisserande','le berger','la guérisseuse','le tavernier','la bûcheronne','le colporteur','la sonneuse de cloches','le pêcheur','la fermière'];
 const ri=n=>Math.floor(Math.random()*n);
-const randAv=()=>{const o={};for(const k in AVN)o[k]=ri(AVN[k]);if(Math.random()<.6)o.f=0;if(Math.random()<.4)o.a=0;o.m=ri(11);return o};
+const avBase=()=>{const o={};for(const k in AVN)o[k]=ri(AVN[k]);if(Math.random()<.6)o.f=0;if(Math.random()<.4)o.a=0;o.m=ri(11);return o};
+const randAv=()=>({...avBase(),n:hasard()});
 function cleanAv(a){a=a||{};const o={};for(const k in AVN){const n=Math.floor(+a[k]);o[k]=n>=0&&n<AVN[k]?n:0}
-  if(a.g==null&&a.b!=null){o.g=(+a.b||0)%8;o.k=(+a.b||0)%8}return o}
+  if(a.g==null&&a.b!=null){o.g=(+a.b||0)%8;o.k=(+a.b||0)%8}
+  if(Array.isArray(a.n))o.n=cleanN(a.n);return o}
 function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(x+(p>0?(255-x)*p:x*p))));return '#'+[f(r),f(g),f(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 let AVID=0;
 function avatar(a,sz=28){
@@ -76,7 +77,7 @@ function avatar(a,sz=28){
 }
 const okPhoto=x=>typeof x==='string'&&x.length<32000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 
-const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=randAv();if(ME.av.m==null){ME.av.m=ri(11);ME.av.q=ri(8)}if(ME.title==null)ME.title='';sv('bv-me',ME);
+const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=avBase();if(ME.av.m==null){ME.av.m=ri(11);ME.av.q=ri(8)}if(ME.title==null)ME.title='';sv('bv-me',ME);
 /* ====== Musique d'ambiance originale, générée en direct (Web Audio) ====== */
 const MUSIC=(()=>{
   /* Vraies pistes orchestrales (Tanner Helland, CC BY 4.0), en fondu enchaîné, plus quelques effets courts synthétisés. */
@@ -296,34 +297,18 @@ function scene(day,sm,tall){
   <rect y="200" width="1000" height="60" fill="url(#fade${id})"/></svg>`;
 }
 const ICO={music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',voice:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',card:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l2.5 4L12 16l-2.5-4z"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'};
-const TABS=[['visage','Visage'],['cheveux','Cheveux'],['tenue','Tenue'],['acc','Accessoire'],['fond','Fond'],['photo','Photo']];
-function meFace(sz){return ME.usePhoto&&okPhoto(ME.photo)?`<img class="av" src="${ME.photo}" width="${sz}" height="${sz}" alt="Ta photo">`:avatar(ME.av,sz)}
-function tiles(k){const a=cleanAv(ME.av);return `<div class="tiles">${AVOPT[k].map((l,i)=>`<button class="tile ${a[k]===i?'on':''}" data-a="avset" data-v="${k}:${i}" aria-pressed="${a[k]===i}">${avatar(Object.assign({},a,{[k]:i}),64)}<span>${l}</span></button>`).join('')}</div>`}
-function sw(k,cols){const a=cleanAv(ME.av);return `<div class="swatches">${cols.map((c,i)=>`<button class="sw ${a[k]===i?'on':''}" data-a="avset" data-v="${k}:${i}" style="background:${Array.isArray(c)?`radial-gradient(circle at 35% 30%,${c[0]},${c[1]})`:c}" aria-label="Couleur ${i+1}" aria-pressed="${a[k]===i}"></button>`).join('')}</div>`}
-function atelier(){
-  const t=APP.S.atab||'visage';let body='';
-  if(t==='visage')body=`<h4>Teint</h4>${sw('s',SK)}<h4>Regard</h4>${tiles('e')}<h4>Barbe</h4>${tiles('f')}`;
-  else if(t==='cheveux')body=`<h4>Couleur</h4>${sw('c',HC)}<h4>Coiffure</h4>${tiles('h')}`;
-  else if(t==='tenue')body=`<h4>Couleur</h4>${sw('k',OC)}<h4>Vêtement</h4>${tiles('o')}`;
-  else if(t==='acc')body=`<h4>Accessoire</h4>${tiles('a')}`;
-  else if(t==='fond')body=`<h4>Ciel derrière toi</h4>${sw('g',BGC)}`;
-  else body=`<h4>Ta photo</h4><p class="note">Choisis une image sur ton ordinateur ou ton téléphone, puis cadre ton visage. Elle reste sur ton appareil et n’est envoyée qu’aux joueurs de ta partie, en petite taille.</p>
-    <label class="btn filebtn"><input type="file" id="photoin" accept="image/*" hidden>Choisir une photo</label>
-    ${APP.S.crop?`<div class="cropwrap"><canvas id="cropc" width="480" height="480" aria-label="Recadrage : fais glisser pour déplacer"></canvas><label class="row" style="margin-top:10px"><span>Zoom</span><input type="range" id="cropz" min="1" max="4" step="0.01" value="${APP.S.crop.z}" style="flex:1"></label><p class="note">Fais glisser l’image pour placer ton visage dans le cercle.</p><div class="row"><button class="btn" data-a="cropok">Utiliser cette photo</button><button class="ghost" data-a="cropno">Annuler</button></div></div>`:''}
-    ${ME.photo&&!APP.S.crop?`<div class="row" style="margin-top:12px">${`<img class="av" src="${ME.photo}" width="64" height="64" alt="">`}<label class="tg"><input type="checkbox" id="usephoto" ${ME.usePhoto?'checked':''}> Utiliser ma photo comme portrait</label><button class="ghost small" data-a="photodel">Supprimer la photo</button></div>`:''}`;
-  return `<section class="card atelier"><div class="atl"><div class="avstage">${meFace(176)}</div><div class="avname"><b>${esc(ME.name||'Ton prénom')}</b><span class="mut">${esc(ME.title||'')}</span></div>
-   <label for="nm">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
-   <label for="ttl">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||'')}" placeholder="ex : la boulangère" autocomplete="off">
-   <button class="ghost" data-a="avrnd" style="margin-top:10px">Portrait au hasard</button></div>
-   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?'on':''}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join('')}</div><div class="tabbody">${body}</div></div></section>`;
-}
+/* la photo en quatre encres, du noir au papier, selon les clairs et les sombres de l'image */
+function imprimer(x,W){const im=x.getImageData(0,0,W,W),d=im.data,N=W*W,g=new Uint8ClampedArray(N),h=new Uint32Array(256);
+  for(let i=0;i<N;i++){g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];h[g[i]]++}
+  const seuil=p=>{let s=0,k=0;while(k<255&&(s+=h[k])<N*p)k++;return k},S=[seuil(.27),seuil(.52),seuil(.76)],E=[[28,27,34],[228,71,43],[243,179,42],[242,230,205]];
+  for(let i=0;i<N;i++){const v=g[i],e=E[v<=S[0]?0:v<=S[1]?1:v<=S[2]?2:3];d[i*4]=e[0];d[i*4+1]=e[1];d[i*4+2]=e[2]}x.putImageData(im,0,0)}
 /* recadrage de photo */
 function drawCrop(){const c=$('#cropc');if(!c||!APP.S.crop)return;const x=c.getContext('2d'),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;
-  x.fillStyle='#0c0f12';x.fillRect(0,0,W,W);x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);
+  x.fillStyle='#0c0f12';x.fillRect(0,0,W,W);x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);if(C.encre)imprimer(x,W);
   x.save();x.fillStyle='rgba(10,6,14,.62)';x.beginPath();x.rect(0,0,W,W);x.arc(W/2,W/2,W*.42,0,Math.PI*2,true);x.fill('evenodd');x.restore();
   x.strokeStyle='#c9a45e';x.lineWidth=3;x.beginPath();x.arc(W/2,W/2,W*.42,0,Math.PI*2);x.stroke()}
 function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement('canvas');o.width=o.height=144;const x=o.getContext('2d'),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;
-  x.fillStyle='#0c0f12';x.fillRect(0,0,144,144);x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f);x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);
+  x.fillStyle='#0c0f12';x.fillRect(0,0,144,144);x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f);x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);if(C.encre){const g=document.createElement('canvas');g.width=g.height=432;const y=g.getContext('2d'),k=432/(2*R);y.setTransform(k,0,0,k,-(W/2-R)*k,-(W/2-R)*k);y.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);y.setTransform(1,0,0,1,0,0);imprimer(y,432);x.setTransform(1,0,0,1,0,0);x.imageSmoothingQuality='high';x.drawImage(g,0,0,144,144)}
   let q=.85,d=o.toDataURL('image/jpeg',q);while(d.length>30000&&q>.3){q-=.15;d=o.toDataURL('image/jpeg',q)}return d}
 document.addEventListener('change',e=>{if(e.target.id!=='photoin')return;const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0};APP.render()};im.onerror=()=>{APP.S.err='Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.';APP.render()};im.src=r.result};r.readAsDataURL(f)});
@@ -334,15 +319,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.id!=='cropc'||!APP.S.cro
 const CREDIT=`<p class="credit">Musique du loup-garou : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>`;
 function saveName(){const el=$('#nm');if(el){ME.name=el.value.trim().slice(0,18);sv('bv-me',ME)}return ME.name}
 /* ====== Actions du personnage, communes aux pages ====== */
-const ATUI={
-  avrnd:()=>{const {m,q}=ME.av;ME.av={...randAv(),m,q};ME.usePhoto=false;sv('bv-me',ME);APP.render()},
-  avset:v=>{const [k,i]=v.split(':');const a=cleanAv(ME.av);if(k in AVN){a[k]=+i;ME.av=cleanAv(a);ME.usePhoto=false;sv('bv-me',ME);APP.render()}},
-  atab:v=>{APP.S.atab=v;APP.render()},
-  cropok:()=>{ME.photo=exportCrop();ME.usePhoto=true;ME.av=cleanAv({...ME.av,m:11});APP.S.crop=null;sv('bv-me',ME);APP.render()},
-  cropno:()=>{APP.S.crop=null;APP.render()},
-  photodel:()=>{ME.photo=null;ME.usePhoto=false;sv('bv-me',ME);APP.render()},
-};
+const ATUI={};
 document.addEventListener('input',e=>{
-  if(e.target.id==='ttl'){ME.title=e.target.value.slice(0,24);sv('bv-me',ME);const t=$('.avname span');if(t)t.textContent=ME.title}
-  if(e.target.id==='nm'){const t=$('.avname b');if(t)t.textContent=e.target.value.trim()||'Ton prénom'}});
-document.addEventListener('change',e=>{if(e.target.id==='nm')saveName();else if(e.target.id==='usephoto'){ME.usePhoto=e.target.checked&&okPhoto(ME.photo);sv('bv-me',ME);APP.render()}});
+  if(e.target.id==='ttl'){ME.title=e.target.value.slice(0,24);sv('bv-me',ME)}});
+document.addEventListener('change',e=>{if(e.target.id==='nm')saveName();else if(e.target.id==='cropencre'&&APP.S.crop){APP.S.crop.encre=e.target.checked;drawCrop()}});
