@@ -30,7 +30,7 @@ const TV=(()=>{
   const lienJoindre=v=>new URL(lien('./',{rejoindre:v.code}),location.href).href;
   function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;
     return `<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}
-  function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);
+  function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE,n=presents(v).length,manque=Math.max(0,j.min-n);
     return `<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL('./',location.href).pathname.replace(/\/$/,''))}</b></p><strong>${esc(v.code)}</strong></section>
     <section class="tvp"><div class="tvm">${ids.map(k=>`<div class="mini ${k===v.jeu?'on':''}" data-v="${k}">${affiche(k)}</div>`).join('')}</div>
      <div class="tvj"><h2>${j.n}</h2><p>${!c?'Le premier arrivé commande la soirée.':manque?`Il manque ${pl(manque,'joueur')} pour ce jeu.`:`${esc(c.name)} choisit le jeu et lance la partie.`}</p></div>
@@ -57,6 +57,7 @@ const TV=(()=>{
     if(g.ph==='intro')return attente(v,j.n,'Regarde la télé, ça commence.',hote('next','C’est parti'));
     if(g.ph==='annonce')return attente(v,g.dbl?'Dernière question':manche[g.t],g.dbl?'Les points sont doublés.':'Prépare tes doigts.',hote('next','On y va'));
     if(g.ph==='prepa'||g.ph==='pret')return attente(v,'Tends l’oreille','La musique sort de la télé.');
+    if(v.jeu==='loupgarou')return j.render(v);
     if(g.ph==='fin'){if(g.erreur)return attente(v,'La musique ne répond pas','La télé n’arrive pas à charger les extraits.',hote('again','Réessayer')+hote('lobby','Autre jeu','btn b2'));
       const t=g.scores,r=rang(v,q=>t[q.id]);return ecranM(`res ${r===1&&t[v.moi]?'oui':'fin'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${t[v.moi]}</span>`,r===1&&t[v.moi]?'gagne':'')}<div>${v.players.length>1?`<strong>${ieme(r)}</strong>`:''}<h1>${v.players.length>1&&r===1&&t[v.moi]?'Tu gagnes la partie !':'C’est fini !'}</h1><p>${t[v.moi]} points${v.host?'':`. ${c||'Le chef'} choisit la suite.`}</p></div>`,hote('again','Rejouer')+hote('lobby','Autre jeu','btn b2'))}
     if(g.ph==='reveal')return resultat(v);

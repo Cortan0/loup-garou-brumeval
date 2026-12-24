@@ -1,5 +1,5 @@
 /* Fabrique la version télé dans tele/ : tele.js et tele.css, lisibles par un navigateur de 2017 (Chromium 63).
-   À relancer après tout changement d'un .js, de jeux.css ou de tele/source.css.
+   À relancer après tout changement d'un .js, de jeux.css, de brumeval.css ou de tele/source.css.
 
    Il faut : npm i esbuild postcss mqtt@5.10.1 qrcode-generator (dans n'importe quel dossier)
    Usage : NODE_PATH=<ce dossier>/node_modules node outils/tele.mjs */
@@ -38,7 +38,7 @@ function fixer(v){
     v=v.slice(0,m.index)+(+(m[1]==='clamp'?Math.max(N[0],Math.min(N[1],N[2])):Math[m[1]](...N)).toFixed(2))+'px'+v.slice(i)}
   return null}
 const deplier=s=>{const m=s.match(/:is\(/);if(!m)return[s];let i=m.index+4,n=1;while(n)n+={'(':1,')':-1}[s[i++]]||0;return args(s.slice(m.index+4,i-1)).flatMap(x=>deplier(s.slice(0,m.index)+x.trim()+s.slice(i)))};
-const css=postcss.parse(lire(f('jeux.css'),'utf8')+lire(f('tele/source.css'),'utf8'));
+const css=postcss.parse(lire(f('jeux.css'),'utf8')+lire(f('brumeval.css'),'utf8')+lire(f('tele/source.css'),'utf8'));
 css.walkAtRules('media',r=>{const q=r.params,ok=[...q.matchAll(/\((min|max)-(width|height):(\d+)px\)/g)];
   if(ok.length&&!/hover|orientation|motion/.test(q)&&ok.every(([,s,d,n])=>s==='min'?(d==='width'?W:H)>=n:(d==='width'?W:H)<=n))r.replaceWith(r.nodes);else r.remove()});
 css.walkRules(r=>{if(r.parent.type==='atrule'&&/keyframes/.test(r.parent.name))return;
@@ -50,5 +50,5 @@ css.walkDecls(d=>{const v=fixer(d.value);if(v==null){oublis.push(d.parent.select
 css.walkRules(r=>{const g=r.nodes.find(d=>d.prop==='gap');if(!g)return;const flex=r.nodes.some(d=>d.prop==='display'&&/flex/.test(d.value))||/\.jeuz|\.salon/.test(r.selector),col=r.nodes.some(d=>d.prop==='flex-direction'&&d.value==='column')||/\.jeuz/.test(r.selector);
   if(!flex)return g.cloneBefore({prop:'grid-gap'});
   const p=g.value.split(' '),e=col?p[0]:p[1]||p[0];g.remove();r.after(postcss.rule({selectors:r.selectors.map(s=>s+'>*+*'),nodes:[postcss.decl({prop:col?'margin-top':'margin-left',value:e})]}))});
-ecrire(f('tele/tele.css'),'/* Fichier fabriqué par outils/tele.mjs, ne pas modifier : changer jeux.css ou tele/source.css. */\n'+(await esbuild.transform(css.toString(),{loader:'css',target:CIBLE,minify:true})).code);
+ecrire(f('tele/tele.css'),'/* Fichier fabriqué par outils/tele.mjs, ne pas modifier : changer jeux.css, brumeval.css ou tele/source.css. */\n'+(await esbuild.transform(css.toString(),{loader:'css',target:CIBLE,minify:true})).code);
 console.log('Règles à prévoir dans tele/source.css (calcul impossible d’avance) :\n'+oublis.join('\n'));

@@ -6,7 +6,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 
 | Jeu | Joueurs | Où |
 | --- | --- | --- |
-| Loup-garou, « La nuit de Brumeval » | 4 et plus | `loup-garou.html` (et `un-ecran.html` autour d'un seul écran) |
+| Loup-garou, « La nuit de Brumeval » | 4 et plus | `jeux/brumeval.js` (règles, robots) et `jeux/brumeval-vues.js` (écrans) ; `un-ecran.html` est l'ancienne version autour d'un seul écran |
 | Le grand quiz | 1 et plus | `jeux/quiz.js`, questions et explications dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
 | Croquis | 2 et plus | `jeux/croquis.js`, mots dans `jeux/mots-jeux.js` |
@@ -26,16 +26,19 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 
 ## Organisation
 
-- `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` : profil, portraits, musique et connexion, partagés avec le loup-garou.
+- `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` : profil, portraits, musique et connexion.
 - Style « affiche imprimée » : encres plates, grain (`grain.png`), disques superposés. Les couleurs de chaque jeu sont dans `jeux.css` sous `[data-monde]`, les animations à la fin du même fichier et dans `mouvement()` (`accueil.js`).
-- `tetes.js` et `tetes.css` : les personnages de profil et l'atelier qui les compose, communs au salon et au loup-garou. Un personnage est une liste de nombres (`av.n`), dans l'ordre de `PIECES` : ajouter une pièce ou un choix **toujours à la fin** de sa liste, sinon les personnages déjà créés changent. Les têtes d'avant l'atelier sont traduites par `ANCIENNES`.
-- Style : `jeux.css` pour l'accueil et les jeux, `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` joue les bruitages et les voix.
+- `tetes.js` et `tetes.css` : les personnages de profil et l'atelier qui les compose. Un personnage est une liste de nombres (`av.n`), dans l'ordre de `PIECES` : ajouter une pièce ou un choix **toujours à la fin** de sa liste, sinon les personnages déjà créés changent. Les têtes d'avant l'atelier sont traduites par `ANCIENNES`.
+- Style : `jeux.css` pour l'accueil et les jeux, `brumeval.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` joue les bruitages et les voix.
 - Midi et Minuit, les deux présentateurs : dessin et réactions dans `presentateurs.js`, textes dans `repliques.js`. Leurs têtes servent de chrono pendant les jeux.
 - `voix/` : une piste par réplique et par question, faite par `outils/voix.py`. **Après avoir changé une réplique ou une question du quiz, relancer ce script**, sinon le texte s'affiche mais reste muet.
+- Loup-garou : `LG` (`jeux/brumeval.js`) tient la partie. `LG.voir` décide de ce que chaque joueur reçoit : **un secret ne doit jamais partir vers un écran qui ne doit pas le voir**. Les cartes conseillées par nombre de joueurs sont dans `PAR_NOMBRE`. Après un changement de règle ou de carte, `node outils/equilibre.mjs` joue des centaines de parties entre robots et donne les victoires de chaque camp.
+- `brumeval/` : le village, les cartes et les petits films, calculés en 3D par `outils/brumeval3d.py` (Blender). Les joueurs restent des personnages en papier découpé, posés sur la place.
+- `loup-garou.html` ne fait que renvoyer vers le salon, pour les anciens liens.
 - Loup-garou : le Conteur, la Veilleuse et les loups racontent la partie. Leurs phrases sont dans `conteur.js` (même règle : relancer `outils/voix.py` après un changement), les sons du village dans `sons/brumeval/`, montés par `outils/bruits-brumeval.py`.
 - Croquis : la feuille fait toujours 800 unités de large. Sa hauteur suit l'écran du téléphone qui dessine, tant qu'elle est blanche, et les autres écrans prennent le même format.
 - `sons/` : de vrais instruments et un vrai public (CC0), montés par `outils/bruitages.py`. Sources dans `sons/CREDITS.txt` et `voix/CREDITS.txt`.
-- **Mode télé** : `tv.html` ouvre le salon, affiche les jeux et un QR code. La télé tient la partie sans y jouer, le premier téléphone connecté commande, et passe la main s'il s'en va. Les écrans de la télé et de la manette sont dans `tele.js`, le style de la manette dans `jeux.css` (`[data-tele=manette]`), celui de la télé dans `tele/source.css`. Le loup-garou n'y est pas.
+- **Mode télé** : `tv.html` ouvre le salon, affiche les jeux et un QR code. La télé tient la partie sans y jouer, le premier téléphone connecté commande, et passe la main s'il s'en va. Les écrans de la télé et de la manette sont dans `tele.js`, le style de la manette dans `jeux.css` (`[data-tele=manette]`), celui de la télé dans `tele/source.css`.
 - `tele/tele.js` et `tele/tele.css` sont **fabriqués** par `outils/tele.mjs`, pour des navigateurs de télé de 2017 et plus. **À refaire après tout changement d'un script ou d'un style**, sinon la télé et les téléphones n'ont plus la même version.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
 - Chiffrement (`CHIF` dans `commun.js`) : tout ce que s'envoient l'hôte et les joueurs est chiffré de bout en bout, et le code n'apparaît pas sur le relais. Il faut donc une page en https (ou localhost). Une personne qui connaît le code peut toujours rejoindre, elle apparaît alors dans la liste des joueurs.
