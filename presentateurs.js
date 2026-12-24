@@ -55,6 +55,8 @@ const DUO=(()=>{
       else if(v.jeu==='croquis'&&g.ph==='choix')repondre('crayon',v,i,500);
       else if(v.jeu==='intrus'&&g.ph==='vote')repondre('soupcon',v,i,300);
       else if(v.jeu==='menteurs'&&g.ph!=='reveal')repondre(g.ph==='ecrire'?'plume':'mensonge',v,i,500);
+      const J=JEUX[v.jeu],lu=J.lit&&J.lit(v,g);
+      if(lu)plusTard(()=>dire([[quiLit(lu),lu]],true),350);else if(J.dit&&g.ph!=='reveal'){const k=J.dit(v,g);if(k)repondre(k,v,i,500)}
       if(g.ph!=='reveal')return;
       const G=g.gain||{},b=Object.keys(G).length;let k='';
       if(v.jeu==='quiz')k=n===1?(b?'seulbon':'seulrate'):!b?'personne':g.t==='estime'?'partage':b===n?'tous':b===1?'un':'partage';
@@ -63,6 +65,7 @@ const DUO=(()=>{
       else if(v.jeu==='croquis')k='chefdoeuvre';
       else if(v.jeu==='intrus')k=g.elu===g.x?'demasque':'echappe';
       else if(v.jeu==='menteurs')k=b?'partage':'personne';
+      else if(J.dit)k=J.dit(v,g);
       /* ils ne commentent pas tout : deux fois sur trois, et toujours quand il se passe quelque chose */
       if(!k||(k==='partage'||k==='debat'||k==='complices')&&i%3===2)return;
       const L=repondre(k,v,i,avance+1100);
