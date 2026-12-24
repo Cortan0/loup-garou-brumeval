@@ -10,11 +10,11 @@ JEUX.connais={n:'Tu me connais ?',qui:'Dès 2 joueurs · 10 min',min:2,tous:'que
   start(h,o){const J=joueurs(h).map(p=>p.id),file=[];for(let i=0;i<o.tours;i++)file.push(...shuffle(J.slice()));
     // jamais deux fois de suite la même personne
     for(let i=1;i<file.length;i++)if(file[i]===file[i-1]&&i+1<file.length)[file[i],file[i+1]]=[file[i+1],file[i]];
-    const dit=new Set(h.vuC||[]);let Q=Q_CONNAIS.split('\n').map((_,i)=>i).filter(i=>!dit.has(i));if(Q.length<file.length){Q=Q_CONNAIS.split('\n').map((_,i)=>i);h.vuC=[]}
-    shuffle(Q);h.g={file,Q,i:-1,duo:{},temps:o.temps};this.tour(h)},
+    const L=Q_CONNAIS.split('\n'),Q=VUS.trier('connais',L.map((_,i)=>i),i=>L[i]);h.g={file,Q,i:-1,duo:{},temps:o.temps};this.tour(h)},
+  vu:g=>[['connais',Q_CONNAIS.split('\n')[g.q]]],
   tour(h){const g=h.g;do g.i++;while(g.i<g.file.length&&!(hj(g.file[g.i])&&online(g.file[g.i])));
     if(g.i>=g.file.length)return phase('fin');
-    g.q=g.Q[g.i%g.Q.length];(h.vuC=h.vuC||[]).push(g.q);g.rep={};phase('question',g.temps*1000)},
+    g.q=g.Q[g.i%g.Q.length];g.rep={};phase('question',g.temps*1000)},
   next(h){const g=h.g;if(g.ph==='question'){const s=g.file[g.i],vrai=g.rep[s];g.gain={};
       if(vrai!=null&&hj(s))for(const p of h.players)if(p.id!==s&&g.rep[p.id]!=null){const k=[p.id,s].sort().join('+'),d=g.duo[k]=g.duo[k]||[0,0];d[1]++;
         if(g.rep[p.id]===vrai){d[0]++;points(p,100);points(hj(s),50);g.gain[p.id]=100;g.gain[s]=(g.gain[s]||0)+50}}
@@ -41,9 +41,10 @@ JEUX.quidenous={n:'Qui de nous ?',qui:'Dès 3 joueurs · 10 min',min:3,tous:'que
   regles:'Une question, et chacun désigne en secret un joueur (toi compris). Ceux qui ont voté comme la majorité gagnent 100 points. À la fin, chacun repart avec ses titres de gloire.',
   opts:{n:10,qui:'oui'},
   champs:(o,h)=>champ('n','Questions',o.n,[[6,'6'],[10,'10'],[15,'15'],[20,'20']],h)+champ('qui','Montrer qui a voté pour qui',o.qui,[['oui','Oui'],['non','Non, garder le secret']],h),
-  start(h,o){const T=Q_QUI.split('\n').map((_,i)=>i);let Q=T.filter(i=>!(h.vuQ||[]).includes(i));if(Q.length<o.n){Q=T;h.vuQ=[]}
-    h.g={Q:shuffle(Q).slice(0,o.n),i:-1,montre:o.qui==='oui',titres:{}};this.tour(h)},
-  tour(h){const g=h.g;if(++g.i>=g.Q.length)return phase('fin');(h.vuQ=h.vuQ||[]).push(g.Q[g.i]);g.rep={};phase('question',40000)},
+  start(h,o){const L=Q_QUI.split('\n');
+    h.g={Q:VUS.trier('qui',L.map((_,i)=>i),i=>L[i]).slice(0,o.n),i:-1,montre:o.qui==='oui',titres:{}};this.tour(h)},
+  vu:g=>[['qui',Q_QUI.split('\n')[g.q]]],
+  tour(h){const g=h.g;if(++g.i>=g.Q.length)return phase('fin');g.rep={};phase('question',40000)},
   next(h){const g=h.g;if(g.ph==='question'){const c={};Object.values(g.rep).forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(0,...Object.values(c));
       g.c=c;g.elus=m>=2?Object.keys(c).filter(k=>c[k]===m):[];g.gain=Object.keys(g.rep).filter(p=>g.elus.includes(g.rep[p]));g.gain.forEach(p=>points(hj(p),100));
       if(g.elus.length===1)(g.titres[g.elus[0]]=g.titres[g.elus[0]]||[]).push(g.Q[g.i]);phase('reveal',12000)}

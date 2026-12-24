@@ -5,6 +5,18 @@ const JEUX={},ACTIONS={};
 const S={role:null,view:null,photos:{},status:'',send:null,code:'',err:'',inst:null,wl:null,toasts:[],page:'accueil',atelier:false,patience:0,copie:false};
 APP.S=S;APP.render=()=>render();APP.ns='veillee-v1';
 let U={},uKey='',H=null,botT=null;const conns={};
+/* ce que cet appareil a déjà vu passer, jeu par jeu, du plus ancien au plus récent. Chacun le note chez soi, même sans être
+   l'hôte : on ne retombe donc pas sur les mêmes questions quand un autre ouvre le salon. */
+const VUS=(()=>{
+  const M={},dernier={},emp=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)};
+  const lire=k=>ld('vus-'+k)||M[k]||[];
+  return{
+    noter(k,...T){const C=T.map(emp),j=C.join();if(dernier[k]===j)return;dernier[k]=j;sv('vus-'+k,M[k]=lire(k).filter(x=>!C.includes(x)).concat(C).slice(-2000))},
+    /* d'abord le jamais vu, au hasard, puis le vu il y a le plus longtemps, un peu mélangé */
+    trier(k,L,texte=x=>x){const R=new Map(lire(k).map((x,i)=>[x,i])),A=L.map(x=>[R.get(emp(texte(x)))??-1,x]),
+      vieux=A.filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),r=shuffle(A.filter(a=>a[0]<0).map(a=>a[1]));
+      while(vieux.length)r.push(...shuffle(vieux.splice(0,25)));return r}};
+})();
 const hj=id=>H.players.find(p=>p.id===id);
 const isBot=id=>String(id).startsWith('bot-');
 /* le salon ouvert sur une télé (H.tele) : la télé tient la partie sans y jouer, et le premier téléphone connecté commande */
@@ -66,7 +78,7 @@ function push(){
   if(H.phase==='jeu'&&!botT&&H.players.some(q=>isBot(q.id)))botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=='jeu'||H.g.ph==='intro'||!j.bot)return;
     const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);if(a)act(b.id,a)}},350+Math.random()*1000);
 }
-function recevoir(v){S.view=v;S.status='';S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null;S.duree=v.g&&v.g.dur||0;render()}
+function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=='intro'&&g.ph!=='fin')for(const x of j.vu(g))VUS.noter(...x)}S.status='';S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null;S.duree=v.g&&v.g.dur||0;render()}
 function lancer(){const j=JEUX[H.jeu];if(j.lien||joueurs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};phase('intro',7600)}
 /* passe à l'étape suivante, en sortant d'abord du générique */
 function suite(){const j=JEUX[H.jeu];if(H.g.ph==='intro'){H.g={};j.start(H,optsDe(H.jeu))}else j.next(H)}

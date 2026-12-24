@@ -8,9 +8,9 @@ const MOT=(()=>{
     for(let i=0;i<e.length;i++)if(!r[i]&&reste[e[i]]){r[i]=1;reste[e[i]]--}return r}
   const stats=()=>ld('mot-stats')||{joues:0,gagnes:0,serie:0,max:0,dernier:null,rep:[0,0,0,0,0,0]};
   function ouvrir(libre){const j=jour(),n=MOTS.length;
-    if(libre)P={libre:true,mot:rnd(MOTS),e:[],s:''};
+    if(libre)P={libre:true,mot:VUS.trier('mot',MOTS)[0],e:[],s:''};
     else{const s=ld('mot-jour');P=s&&s.j===j?s:{j,mot:MOTS[((j%n)+n)%n],e:[],s:''}}
-    msg='';neuf=-1;render()}
+    VUS.noter('mot',P.mot);msg='';neuf=-1;render()}
   const but=()=>sans(P.mot),fini=()=>P.e.includes(but())?'gagne':P.e.length>=6?'perdu':'';
   function touche(k){if(!P||fini())return;const N=but().length;neuf=-1;secoue=false;msg='';
     if(k==='eff')P.s=P.s.slice(0,-1);

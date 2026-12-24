@@ -30,6 +30,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - `tele/tele.js` et `tele/tele.css` sont **fabriqués** par `outils/tele.mjs`, pour des navigateurs de télé de 2017 et plus. **À refaire après tout changement d'un script ou d'un style**, sinon la télé et les téléphones n'ont plus la même version.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
 - Chiffrement (`CHIF` dans `commun.js`) : tout ce que s'envoient l'hôte et les joueurs est chiffré de bout en bout, et le code n'apparaît pas sur le relais. Il faut donc une page en https (ou localhost). Une personne qui connaît le code peut toujours rejoindre, elle apparaît alors dans la liste des joueurs.
+- **Pas de répétitions** : `VUS` (`salon.js`) retient sur chaque appareil, joueur ou hôte, ce qu'il a déjà vu passer. `VUS.trier` sert d'abord ce qui n'a jamais été vu, puis le plus ancien. Un jeu qui tire un contenu déclare `vu(g)`, la liste `[clé, texte…]` de ce qui est à l'écran.
+- **Ajouter des questions ou des mots** : une ligne de plus dans le bon fichier, au format indiqué en tête. Les questions à quatre réponses sont rangées par thème (`QZ_THEMES`), et une partie pioche dans le plus de thèmes possible. Dans `jeux/mots.js`, ajouter les nouveaux mots à la fin, sinon le mot du jour change pour tout le monde.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
