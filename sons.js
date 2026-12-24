@@ -5,7 +5,7 @@ const SFX=(()=>{
     VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},
     B={},tour={};
   const charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>{delete B[u];return null});
-  const piste=n=>charger('sons/'+n+'.mp3?v=20');
+  const piste=n=>charger('sons/'+n+'.mp3?v=21');
   const init=()=>{if(!c){c=new (window.AudioContext||window.webkitAudioContext)();const k=c.createDynamicsCompressor();k.threshold.value=-14;k.connect(c.destination);
       bus=c.createGain();bus.connect(k);lit=c.createGain();lit.connect(k);parole=c.createGain();parole.gain.value=1.15;parole.connect(k);if(on)NOMS.forEach(piste)}
     if(c.state==='suspended')c.resume()};
