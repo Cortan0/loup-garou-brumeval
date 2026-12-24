@@ -10,4 +10,4 @@ Sons du loup-garou (sons/brumeval/), montés par outils/bruits-brumeval.py, tous
 - Cloches tubulaires et grosse caisse : Versilian Community Sample Library.
 - Sons de freesound.org repris dans ESC-50 : dwareing 187769, icuttv 181362, klangfabrik 117504, cocoricosound 208021,
   Ohrwurm 87936, UncleSigmund 132839, Q.K. 56233, aroth4 133889, chrscrwfrd18 156999, conleec 173865, LanDub 182839,
-  Adam_N 166326, polipa 117271, Everard 17808.
+  Adam_N 166326, polipa 117271, Everard 17808, sirplus 20545, felix.blume 158746.

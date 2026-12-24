@@ -4,6 +4,10 @@ const VISAGE={
   M:`<g class="yeuxh"><circle cx="68" cy="84" r="9"/><circle cx="126" cy="84" r="9"/></g><path class="sourcil" d="M50 62q16-14 32-4M112 58q18-10 32 4" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><g class="bouche"><path class="ferme" d="M64 118q33 34 66 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="ouvre" d="M62 114H132Q130 158 97 158T62 114Z"/></g>`,
   N:`<g class="yeuxh"><path d="M52 86H90A19 19 0 0 1 52 86ZM112 86H150A19 19 0 0 1 112 86Z"/></g><path class="sourcil" d="M50 66l38 4M114 70l36-12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="131" cy="90" r="29" fill="none" stroke="#f3b32a" stroke-width="7"/><path d="M158 102q12 30 4 62" fill="none" stroke="#f3b32a" stroke-width="4"/><g class="bouche"><path class="ferme" d="M78 138h42l8-7" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="ouvre" d="M78 132H124Q122 156 100 156T78 132Z"/></g>`
 };
+/* le loup-garou a ses propres voix : le Conteur (un feu), la Veilleuse (une lanterne), les loups (deux yeux) */
+const CONTEURS={C:'<svg viewBox="0 0 100 100"><path fill="#e4472b" d="M50 10Q80 40 76 64A26 26 0 0 1 24 64Q24 48 38 38 40 50 48 50 40 30 50 10Z"/><path fill="#f6d27e" d="M50 48Q66 62 62 74A12 12 0 0 1 38 74Q38 62 50 48Z"/></svg>',
+  V:'<svg viewBox="0 0 100 100"><path fill="none" stroke="#1c1b22" stroke-width="6" d="M34 34Q50 4 66 34"/><path fill="#1c1b22" d="M28 32H72V42H28ZM28 80H72V90H28Z"/><path fill="#f6d27e" d="M32 42H68V80H32Z"/><path fill="#e4472b" d="M50 48Q62 62 57 72A8 8 0 0 1 43 72Q38 62 50 48Z"/></svg>',
+  W:'<svg viewBox="0 0 100 100"><path fill="#f3b32a" d="M14 40L46 54Q26 72 14 40ZM86 40L54 54Q74 72 86 40Z"/></svg>'};
 const visage=q=>`<svg class="vis ${q==='M'?'midi':'minuit'}" viewBox="0 0 200 200" aria-hidden="true">${VISAGE[q]}</svg>`;
 /* en pied : une première passe élargie, couleur papier, puis le personnage, comme une figure découpée et collée */
 const enPied=(()=>{
@@ -27,13 +31,13 @@ const DUO=(()=>{
   const id=(q,t)=>empreinte(q+'|'+t),R=document.documentElement;
   const plusTard=(f,ms)=>attente.push(setTimeout(f,ms)),dormir=ms=>new Promise(r=>setTimeout(r,ms));
   function bulle(q,t){let b=$('#dit');if(!b){b=document.createElement('div');b.id='dit';b.setAttribute('role','status');document.body.appendChild(b)}
-    b.className=q?(q==='M'?'dm':'dn')+' la':'';if(q)b.innerHTML=`<i>${visage(q)}</i><p>${esc(t.replace(/ ([?!:;])/g,'\u00a0$1'))}</p>`}
+    b.className=q?'d'+q.toLowerCase()+' la':'';if(q)b.innerHTML=`<i>${VISAGE[q]?visage(q):CONTEURS[q]}</i><p>${esc(t.replace(/ ([?!:;])/g,'\u00a0$1'))}</p>`}
   function silence(){jeton++;attente.forEach(clearTimeout);attente=[];SFX.taire();delete R.dataset.dit;bulle()}
   /* joue une réplique : L = [[qui, texte], …]. lu : le texte est déjà à l'écran, on ne le répète pas */
   async function dire(L,lu){const j=++jeton;SFX.taire();L.forEach(x=>SFX.prevoir(id(...x)));
     for(const[q,t]of L){if(lu)bulle();else bulle(q,t);
       const d=await SFX.parler(id(q,t));if(j!==jeton)return;
-      if(d||!lu)R.dataset.dit=q==='M'?'midi':'minuit';
+      if(d||!lu)R.dataset.dit={M:'midi',N:'minuit'}[q]||'conte';
       await dormir(d||(lu?0:900+t.length*48));if(j!==jeton)return;delete R.dataset.dit;await dormir(d?140:300);if(j!==jeton)return}
     await dormir(650);if(j===jeton)bulle()}
   /* même réplique sur tous les écrans : elle dépend du salon, du score de la soirée et du moment */
@@ -41,12 +45,14 @@ const DUO=(()=>{
   const repondre=(k,v,n,ms)=>{const L=choisir(k,v,n);if(L)plusTard(()=>dire(L),ms);return L};
   const quiLit=q=>'MN'[parseInt(empreinte(q),16)%2];
 
-  return{silence,dire,empreinte,quiLit,
+  return{silence,dire,plusTard,empreinte,quiLit,
     /* un nouvel écran de jeu ; avance : le temps du suspense, en ms */
     ecran(v,g,avance=0){silence();const i=g.i||0,n=v.players.filter(p=>p.on||p.partie).length;
       SFX.fond(['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
       MUSIC.hold(true);
       if(g.ph==='intro')return repondre(v.jeu,v,0,1500);
+      /* un jeu peut avoir son propre récit (loup-garou) */
+      if(JEUX[v.jeu].ecran)return JEUX[v.jeu].ecran(v,g);
       if(g.ph==='annonce')return repondre(g.dbl?'finale':g.t,v,i,500);
       if(g.ph==='fin'){const s=Object.values(g.scores),m=Math.max(...s);return repondre(g.erreur?'':n===1?'seul':m<=0?'bredouille':s.filter(x=>x===m).length>1?'egalite':'victoire',v,0,2600)}
       if(g.ph==='question'&&v.jeu==='quiz'){if(g.t!=='ordre')plusTard(()=>dire([[quiLit(g.q),g.q]],true),350)}

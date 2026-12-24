@@ -76,3 +76,6 @@ scene('potion', 4.5, [(esc('4-182839-A', demi=-6, bande=[120, 3000]), 0, .6, -.2
 scene('loups', 6, [(vent, 0, .45, 0, .5, 2.), (esc('2-117271-A', demi=-7), .5, .8, -.2, .5, 2.), (cloche('C3', -9, 'f'), .2, .6, .2, 0, 1.)], .5, .85, 1.8)
 scene('victoire', 8, [(esc('3-87936-A'), 0, .8, -.3, .1, 1.), (esc('3-87936-B'), 3.2, .8, .3, 1., 1.5), (esc('4-187769-A'), .5, .2, 0, 1., 2.)], .35, .8, 2.5)
 scene('feu', 4.9, [(esc('1-17808-A'), 0, .8, 0, .3, .8)], .1, .6, .8)
+# un ours grogne : un ronflement et un grognement de cochon, ralentis et assourdis
+ronfle, grogne = esc('1-20545-A', demi=-6, bande=[45, 1100]), esc('2-158746-A', demi=-10, bande=[45, 1400])
+scene('ours', 4, [(ronfle, .1, 1, -.1, .25, 1.), (grogne, .3, .7, .2, .2, 1.)], .35, .9, 1.)

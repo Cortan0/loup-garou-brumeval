@@ -88,9 +88,7 @@ const LG=(()=>{
     if(!V.length)return 'personne';
     if(V.length===2&&g.couple&&V.every(p=>g.couple.includes(p.id)))return 'amoureux';
     if(!L.length)return 'village';
-    if(L.length*2>=V.length){
-      /* un chasseur encore debout, face au dernier loup, l'emporterait avec lui : la partie continue */
-      if(meute)return 'loups';return 'loupblanc'}
+    if(L.length*2>=V.length)return meute?'loups':'loupblanc';
     return null}
   /* après des morts : d'abord le chasseur, puis la fin éventuelle, puis le capitaine */
   function apres(h,vers){const g=h.g;if(vers)g.vers=vers;
@@ -124,9 +122,9 @@ const LG=(()=>{
     const T=[],k1=haut(flair,2,p=>!loup(p)),k2=haut(contre,3),k3=haut(g.parole||{},3),disc=g.J.filter(p=>loup(p)&&p.v&&!contre[p.id]);
     if(k1)T.push({id:k1,t:'Le meilleur flair',d:`${flair[k1]} fois sur la piste d’un loup`});
     if(disc.length===1&&g.histoire&&g.histoire.length>1)T.push({id:disc[0].id,t:'Le parfait innocent',d:'un loup que personne n’a accusé au vote'});
-    if(k2)T.push({id:k2,t:'Le bouc émissaire',d:`${contre[k2]} voix contre lui dans la partie`.replace('contre lui','reçues')});
+    if(k2)T.push({id:k2,t:'Le bouc émissaire',d:`${contre[k2]} voix reçues dans la partie`});
     if(k3)T.push({id:k3,t:'La grande voix',d:'personne n’a autant parlé'});
-    const m=g.recit.find(r=>r.mort);g.titres=T.filter((t,i)=>T.findIndex(x=>x.id===t.id)===i).slice(0,3);phase('fin')}
+    g.titres=T.filter((t,i)=>T.findIndex(x=>x.id===t.id)===i).slice(0,3);phase('fin')}
 
   /* ---------- ce que font les joueurs ---------- */
   function agir(h,p0,a){
