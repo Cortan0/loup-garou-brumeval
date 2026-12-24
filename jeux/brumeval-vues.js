@@ -216,14 +216,29 @@ const BRUME=(()=>{
   /* ---------- les réglages, dans le salon ---------- */
   ACTIONS.lgc=x=>{const v=S.view,n=Math.max(4,v.players.filter(p=>p.on).length),c=x==='auto'?null:LG.composition(v.opts,n);if(!c)return envoyer({t:'opt',k:'c',v:''});
     const [r,d]=x.split(':');c[r]=d?Math.max(0,Math.min(6,(c[r]||0)+ +d)):c[r]?0:1;envoyer({t:'opt',k:'c',v:LG.ecrire(c)||'aucun'})};
-  function champs(o,host){const v=S.view,n=v.players.filter(p=>p.on).length,m=Math.max(4,n),perso=o.c?LG.lire(o.c):null,c=perso||LG.conseil(m),er=perso?LG.faute(m,perso):'',vil=m-LG.total(c);
-    return `<div class="lgcomp"><h3>Les cartes, à ${m}</h3><ul>${Object.keys(LG_ROLES).map(r=>{const k=r==='villageois'?Math.max(0,vil):c[r]||0;return `<li class="${k?'on':''} c-${LG_ROLES[r].camp}"><button ${host&&r!=='villageois'?`data-a="lgc" data-v="${r}${r==='loup'?':1':''}"`:'disabled'} aria-pressed="${!!k}" title="${esc(LG_ROLES[r].d)}">${img(r)}<b>${LG_ROLES[r].n}</b>${k>1||r==='loup'||r==='villageois'?`<strong>${k}</strong>`:''}</button>${host&&r==='loup'&&k>1?'<button class="moins" data-a="lgc" data-v="loup:-1" aria-label="Un loup de moins">−</button>':''}</li>`}).join('')}</ul>
-      ${er?`<p class="manque">${er} La composition conseillée sera utilisée.</p>`:''}${host?`<p class="aidec">${perso?'<button type="button" class="lienb" data-a="lgc" data-v="auto">Revenir aux cartes conseillées</button>':'Cartes conseillées pour votre nombre. Touche-les pour changer.'}</p>`:''}</div>
+  /* ce que fait chaque carte : une seule en grand, ou toutes à la suite */
+  const CAMPS={loups:'Camp des loups',seul:'Joue seul',village:'Camp du village'};
+  ACTIONS.lgf=x=>{U.fiche=x||null;SFX.jouer('tac');APP.render();const b=$('.lgfiche .btn');if(b)b.focus({preventScroll:true})};
+  document.addEventListener('keydown',e=>{if(!$('.lgfiche'))return;const p=$(e.key==='Escape'?'.lgfiche [data-v=""]':e.key==='ArrowLeft'?'.lgfiche .avant':e.key==='ArrowRight'?'.lgfiche .apres':'.lgfiche .aucune');if(p)p.click()});
+  const reglage=(r,k,host)=>!host||r==='villageois'?`<span class="lgnb">${k?`Dans la partie${k>1?` : ${k}`:''}`:'Pas dans la partie'}</span>`
+    :r==='loup'?`<span class="lgnb"><button class="btn b3" data-a="lgc" data-v="loup:-1" aria-label="Un loup de moins" ${k?'':'disabled'}>−</button><b>${k}</b><button class="btn b3" data-a="lgc" data-v="loup:1" aria-label="Un loup de plus">+</button></span>`
+    :`<button class="btn ${k?'b3':''}" data-a="lgc" data-v="${r}">${k?'Retirer':'Ajouter'}</button>`;
+  function fiche(x,nb,host){const L=Object.keys(LG_ROLES),i=L.indexOf(x),va=d=>L[(i+d+L.length)%L.length],fermer='<button class="btn lgfermer" data-a="lgf" data-v="">Fermer</button>';
+    if(i<0)return `<div class="voile lgvoile lgfiche"><div class="fen lgfen" role="dialog" aria-modal="true" aria-label="Toutes les cartes"><h2>Qui fait quoi ?</h2><ul class="lgliste">${L.map(r=>`<li>${pastille(r)}<div><b>${LG_ROLES[r].n}</b><p>${LG_ROLES[r].d}</p>${reglage(r,nb(r),host)}</div></li>`).join('')}</ul>${fermer}</div></div>`;
+    const R=LG_ROLES[x];
+    return `<div class="voile lgvoile lgfiche"><div class="fen lgfen" role="dialog" aria-modal="true" aria-label="${esc(R.n)}"><div class="lgma">${carteRole(x)}<div><h2>${R.n}</h2><span class="lgcamp c-${R.camp}">${CAMPS[R.camp]}</span><p>${R.d}</p>${reglage(x,nb(x),host)}</div></div>
+      <div class="lgnav"><button class="lienb avant" data-a="lgf" data-v="${va(-1)}">‹ ${LG_ROLES[va(-1)].n}</button><button class="lienb apres" data-a="lgf" data-v="${va(1)}">${LG_ROLES[va(1)].n} ›</button></div>${fermer}</div></div>`}
+  function compo(o){const m=Math.max(4,S.view.players.filter(p=>p.on).length),perso=o.c?LG.lire(o.c):null,c=perso||LG.conseil(m);
+    return{m,perso,nb:r=>r==='villageois'?Math.max(0,m-LG.total(c)):c[r]||0}}
+  function champs(o,host){const{m,perso,nb}=compo(o),er=perso?LG.faute(m,perso):'';
+    return `<div class="lgcomp"><h3>Les cartes, à ${m}</h3><ul>${Object.keys(LG_ROLES).map(r=>{const k=nb(r);return `<li class="${k?'on':''} c-${LG_ROLES[r].camp}"><button data-a="lgf" data-v="${r}" aria-label="${esc(LG_ROLES[r].n)}, ${k?'dans la partie':'pas dans la partie'}. Voir ce que fait cette carte">${img(r)}<b>${LG_ROLES[r].n}</b>${k>1||r==='loup'||r==='villageois'?`<strong>${k}</strong>`:''}</button></li>`}).join('')}</ul>
+      ${er?`<p class="manque">${er} La composition conseillée sera utilisée.</p>`:''}<p class="aidec">Touche une carte pour savoir ce qu’elle fait${host?', l’ajouter ou la retirer':''}.</p><button type="button" class="lienb" data-a="lgf" data-v="tout">Lire toutes les cartes</button>${host&&perso?'<button type="button" class="lienb" data-a="lgc" data-v="auto">Revenir aux cartes conseillées</button>':''}</div>
       ${champ('temps','Débat',o.temps,[['auto','Selon le nombre'],['60','1 min'],['120','2 min'],['180','3 min'],['300','5 min']],host)}${champ('montre','Cartes des morts',o.montre,[['oui','Révélées'],['non','Cachées']],host)}${champ('calme','Première nuit',o.calme,[['auto','Calme à 4 ou 5'],['oui','Sans attaque'],['non','Avec attaque']],host)}${champ('cap','Capitaine',o.cap,[['non','Sans'],['oui','Élu le premier jour']],host)}${champ('secret','Votes',o.secret,[['non','Visibles'],['oui','Secrets']],host)}${champ('intro','Histoire du début',o.intro,[['oui','Racontée'],['non','Passée']],host)}`}
 
   Object.assign(JEUX,{loupgarou:{n:'Loup-garou',qui:'De 4 à 18 joueurs · 15 à 40 min',min:4,brut:true,
     d:'Des rôles secrets, et des loups parmi vous.',
     regles:'La nuit, les loups dévorent. Le jour, le village débat et vote. Chacun reçoit une carte secrète sur son écran, et l’appli mène le jeu.',
+    dessus:v=>U.fiche?fiche(U.fiche,compo(v.opts).nb,v.host):'',
     opts:{c:'',temps:'auto',montre:'oui',calme:'auto',cap:'non',secret:'non',intro:'oui'},champs,
     start:(h,o)=>LG.debut(h,o),next:h=>LG.suivant(h),act:(h,p,a)=>LG.agir(h,p,a),view:(h,id)=>LG.voir(h,id),tick:h=>LG.ROBOT.tic(h),pret:()=>true,
     render,maj,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true,
