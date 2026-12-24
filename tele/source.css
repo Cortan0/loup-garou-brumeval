@@ -19,7 +19,7 @@ body::after{display:none}
 .tvest{line-height:1}.tvest small{font:800 44px/1 var(--ti)}[data-ph=question] .regle{height:60px;margin-bottom:70px}.regle b{position:absolute;top:80px;left:0;font-size:32px}.regle b+b{left:auto;right:0;margin:0}
 .compte{order:3;font-weight:800;font-size:26px;line-height:1;padding:4px 0 22px;margin-top:0}.compte strong{display:inline-block;background:var(--no);color:var(--cr);padding:6px 14px 8px;margin-right:10px}
 .reps button,.vf button{font-size:38px}.reps button{padding:22px 28px}.qui .te{width:44px;height:44px;margin:0 4px 4px 0}
-.atelierd{grid-template-columns:555px 1fr}.toile{height:388px}.fil{max-height:388px;font-size:20px;overflow:hidden}
+.atelierd{grid-template-columns:555px 1fr}.toile{width:auto;height:auto;max-width:100%;max-height:440px}.fil{max-height:440px;font-size:20px;overflow:hidden}
 .avance{font-size:24px}.sellette p{font-size:30px}.sellette .te{width:120px;height:120px}.pochette a{display:none}.pochette p{font-size:32px}
 .gens{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));grid-auto-rows:minmax(270px,auto)}.gens>*{justify-content:center;font-size:30px;padding:16px 8px 18px}.gens>*>.te{width:140px;height:140px}.gens .nv{font-size:34px}.gens .qui .te{width:40px;height:40px}.secret{font-size:26px}.secret strong{font-size:40px}
 .consigne{font-weight:600;font-size:38px;line-height:1.2;max-width:18ch}.q.motrare{font-size:100px}.defs button{font-size:30px;line-height:1.15}.defs small{font-size:21px}

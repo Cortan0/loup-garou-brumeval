@@ -271,3 +271,5 @@ input,select{background:#fffaf0;color:#1c1b22;border:0;border-radius:0;min-heigh
 .fresh .picks button{animation:presse .4s .5s cubic-bezier(.2,1.3,.4,1) backwards}.fresh .picks button:nth-child(2n){animation-delay:.58s}.fresh .picks button:nth-child(3n){animation-delay:.66s}@keyframes presse{from{transform:translateY(30%) scale(.8);opacity:0}}
 .hero h1{animation:monte .7s cubic-bezier(.2,.9,.2,1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ccap[data-qui=V]{color:#f3c95a}.ccap[data-qui=W]{color:#f0705a}
