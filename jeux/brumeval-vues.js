@@ -2,7 +2,7 @@
    Le village (#brume) est une image 3D posée derrière la page ; entre le soir et la nuit, un petit film la remplace.
    Pendant une étape, maj() ne retouche que ce qui a changé : rien ne clignote et on peut écrire tranquillement. */
 const BRUME=(()=>{
-  const V='?v=31',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
+  const V='?v=32',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
   const E=id=>S.view.g.J.find(p=>p.id===id),nom=id=>esc(jp(id).name),et=L=>AMB.et(L.map(nom)),toi=id=>id===S.view.moi;
   const carteRole=(r,cl='')=>`<figure class="lgc c-${LG_ROLES[r].camp} ${cl}">${img(r,'',LG_ROLES[r].n)}<figcaption>${LG_ROLES[r].n}</figcaption></figure>`;
   const pastille=r=>`<i class="lgp c-${LG_ROLES[r].camp}">${img(r)}</i>`;
@@ -12,7 +12,7 @@ const BRUME=(()=>{
   let heure='',film=null,prologue=false,cine=null;const FILMS={};
   function precharger(){if(FILMS.fait)return;FILMS.fait=1;for(const n of ['lieu-jour','lieu-soir','lieu-nuit']){new Image().src='brumeval/'+n+'.webp'+V}}
   /* les deux cinématiques de fin : l'écran attend, puis se pose sur leur dernière image */
-  const CINE={};
+  const CINE={loups:'nuit',village:'jour'};
   function prevoir(){if(FILMS.cine||calme())return;FILMS.cine={};for(const n in CINE){new Image().src=`brumeval/fin-${n}.webp${V}`;fetch(`brumeval/fin-${n}.mp4${V}`).then(r=>r.ok?r.blob():null).then(b=>{if(b)FILMS.cine[n]=URL.createObjectURL(b)}).catch(()=>{})}}
   function cinema(z,n){
     const R=document.documentElement,x=film=document.createElement('video'),c=cine={n,suite:[]};R.dataset.cine=n;
