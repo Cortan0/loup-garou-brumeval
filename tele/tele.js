@@ -40,25 +40,25 @@ const APP={S:{},render(){},status(t){APP.S.status=t,APP.render()},ns:"veillee-v1
    <label for="nm">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
    <label for="ttl">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||"")}" placeholder="ex : la boulangère" autocomplete="off">
    <button class="ghost" data-a="avrnd" style="margin-top:10px">Portrait au hasard</button></div>
-   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?"on":""}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join("")}</div><div class="tabbody">${body}</div></div></section>`}function drawCrop(){const c=$("#cropc");if(!c||!APP.S.crop)return;const x=c.getContext("2d"),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,W,W),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc),x.save(),x.fillStyle="rgba(10,6,14,.62)",x.beginPath(),x.rect(0,0,W,W),x.arc(W/2,W/2,W*.42,0,Math.PI*2,!0),x.fill("evenodd"),x.restore(),x.strokeStyle="#c9a45e",x.lineWidth=3,x.beginPath(),x.arc(W/2,W/2,W*.42,0,Math.PI*2),x.stroke()}function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement("canvas");o.width=o.height=144;const x=o.getContext("2d"),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,144,144),x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);let q=.85,d=o.toDataURL("image/jpeg",q);for(;d.length>3e4&&q>.3;)q-=.15,d=o.toDataURL("image/jpeg",q);return d}document.addEventListener("change",e=>{if(e.target.id!=="photoin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0},APP.render()},im.onerror=()=>{APP.S.err="Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.",APP.render()},im.src=r.result},r.readAsDataURL(f)}),document.addEventListener("input",e=>{e.target.id==="cropz"&&APP.S.crop&&(APP.S.crop.z=+e.target.value,drawCrop())}),document.addEventListener("pointerdown",e=>{if(e.target.id!=="cropc"||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k,APP.S.crop.oy+=(ev.clientY-ly)*k,lx=ev.clientX,ly=ev.clientY,drawCrop()},up=()=>{c.removeEventListener("pointermove",mv),c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mv),c.addEventListener("pointerup",up)});const CREDIT='<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>';function saveName(){const el=$("#nm");return el&&(ME.name=el.value.trim().slice(0,18),sv("bv-me",ME)),ME.name}const ATUI={avrnd:()=>{const{m,q}=ME.av;ME.av={...randAv(),m,q},ME.usePhoto=!1,sv("bv-me",ME),APP.render()},avset:v=>{const[k,i]=v.split(":"),a=cleanAv(ME.av);k in AVN&&(a[k]=+i,ME.av=cleanAv(a),ME.usePhoto=!1,sv("bv-me",ME),APP.render())},atab:v=>{APP.S.atab=v,APP.render()},cropok:()=>{ME.photo=exportCrop(),ME.usePhoto=!0,ME.av=cleanAv({...ME.av,m:11}),APP.S.crop=null,sv("bv-me",ME),APP.render()},cropno:()=>{APP.S.crop=null,APP.render()},photodel:()=>{ME.photo=null,ME.usePhoto=!1,sv("bv-me",ME),APP.render()}};document.addEventListener("input",e=>{if(e.target.id==="ttl"){ME.title=e.target.value.slice(0,24),sv("bv-me",ME);const t=$(".avname span");t&&(t.textContent=ME.title)}if(e.target.id==="nm"){const t=$(".avname b");t&&(t.textContent=e.target.value.trim()||"Ton prénom")}}),document.addEventListener("change",e=>{e.target.id==="nm"?saveName():e.target.id==="usephoto"&&(ME.usePhoto=e.target.checked&&okPhoto(ME.photo),sv("bv-me",ME),APP.render())});const SFX=(()=>{let c=null,bus=null,lit=null,parole=null,on=ld("sfx")!==!1,voix=ld("voix")!==!1,fondS=null,fondG=null,enVoix=null;const NOMS=["intro","fin","annonce","question","valide","tic","tac","roulement","elimine","bon1","bon2","bon3","rate1","rate2","rate3","neutre","arrive","rideau","rires","bravos","blague","reflexion"],VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},B={},tour={},charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>(delete B[u],null)),piste=n=>charger("sons/"+n+".mp3?v=24"),init=()=>{if(!c){c=new(window.AudioContext||window.webkitAudioContext);const k=c.createDynamicsCompressor();k.threshold.value=-14,k.connect(c.destination),bus=c.createGain(),bus.connect(k),lit=c.createGain(),lit.connect(k),parole=c.createGain(),parole.gain.value=1.15,parole.connect(k),on&&NOMS.forEach(piste)}c.state==="suspended"&&c.resume()};document.addEventListener("pointerdown",()=>{if(on||voix)try{init()}catch(e){}},{capture:!0}),document.addEventListener("keydown",()=>{if(window.TELE&&(on||voix)||c&&c.state==="suspended")try{init()}catch(e){}},{capture:!0});const pret=()=>c&&c.state==="running",sourdine=x=>{if(c)for(const g of[bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};return{muet:!1,get on(){return on},get voix(){return voix},jouer(k,dans=0){var _a;if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=(((_a=tour[k])!=null?_a:-1)+1)%VAR[k])):k,t0=c.currentTime;piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b,(k==="valide"||k==="elimine")&&(s.playbackRate.value=.94+Math.random()*.12),g.gain.value=FORCE[k],s.connect(g),g.connect(bus),s.start(Math.max(t,c.currentTime))})},fond(x){if(x&&(!on||this.muet||!pret())&&(x=!1),!!x==!!fondG)return;if(!x){const s=fondS,g2=fondG;fondS=fondG=null,g2.gain.cancelScheduledValues(c.currentTime),g2.gain.setTargetAtTime(0,c.currentTime,.12),s&&s.stop(c.currentTime+.8);return}const g=fondG=c.createGain();g.gain.value=0,g.gain.setTargetAtTime(.26,c.currentTime+.2,.5),g.connect(lit),piste("reflexion").then(b=>{if(!b||fondG!==g)return;const s=fondS=c.createBufferSource();s.buffer=b,s.loop=!0,s.loopEnd=Math.min(b.duration,3840/116),s.connect(g),s.start()})},async parler(id){if(this.taire(),!voix||this.muet||!pret())return 0;const jeton=enVoix={},b=await charger("voix/"+id+".mp3");if(!b||enVoix!==jeton)return 0;const s=c.createBufferSource();return s.buffer=b,s.connect(parole),jeton.s=s,sourdine(!0),s.onended=()=>{enVoix===jeton&&(enVoix=null,sourdine(!1))},s.start(),b.duration*1e3},taire(){const j=enVoix;if(enVoix=null,j&&j.s)try{j.s.stop()}catch(e){}sourdine(!1)},prevoir(id){voix&&c&&charger("voix/"+id+".mp3")},basculer(){if(on=!on,sv("sfx",on),on)try{init(),NOMS.forEach(piste),this.jouer("valide")}catch(e){}else this.fond(!1)},basculerVoix(){if(voix=!voix,sv("voix",voix),voix)try{init()}catch(e){}else this.taire()}}})(),affiche=(k,large)=>{const P="#f2e6cd",R="#e4472b",B="#1d4e89",J="#f3b32a",N="#1c1b22",V="#1f7a5c",O="#f2b49c",C="#b5d6dc",M='style="mix-blend-mode:multiply"',fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`,profil=(c,x,f,nez="L236 150 ")=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`,loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;return`<svg class="affiche" viewBox="${large?"-160 0 620 400":"0 0 300 400"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${{quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,intrus:()=>{let o="";for(let y=0;y<4;y++)for(let x=-3;x<7;x++){const X=x*82+27+(y%2?41:0),Y=y*80+40;x===2&&y===2||(o+=`<circle cx="${X}" cy="${Y}" r="34" fill="${B}"/><g class="a-regard" style="--k:${(x*7+y*3+40)%5}" fill="${P}"><circle cx="${X+9}" cy="${Y-4}" r="5"/><circle cx="${X-9}" cy="${Y-4}" r="5"/></g>`)}return fond(C)+o+`<g class="a-guette"><g transform="translate(191 204) scale(.52)">${loup(R,P)}</g></g>`},menteurs:()=>fond(R)+`<circle cx="236" cy="96" r="94" fill="${J}"/>${profil(N,-96,0)}<path class="a-nez" d="M150 176L600 184V226L150 232Z" fill="${N}"/><circle cx="106" cy="178" r="12" fill="${P}"/><path d="M100 262h46" stroke="${P}" stroke-width="10"/>`,connais:()=>fond(O)+`<g class="a-vers b">${profil("#3f78b0",428,1)}<path d="M196 180q18-19 36 0" fill="none" stroke="${N}" stroke-width="9"/></g><g class="a-vers" ${M}>${profil("#ea5a3c",-128,0)}</g><g class="a-vers"><circle cx="80" cy="180" r="11" fill="${P}"/></g>`,quidenous:()=>{const b=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle r="40"/><path d="M-62 300V110Q-62 54 0 54T62 110V300Z"/></g>`;return fond("#bcd9c0")+[-160,-60,40,140,240,340,440].map(x=>b(x,120,V)).join("")+[-110,-10,310,410].map(x=>b(x,190,N)).join("")+b(150,196,R,1.35)+`<path class="a-couronne" d="M108 156L98 88 128 114 150 74 172 114 202 88 192 156Z" fill="${J}"/>`},loupgarou:()=>fond(N)+`<circle cx="150" cy="150" r="136" fill="${J}"/><circle class="a-flotte" cx="210" cy="112" r="120" fill="${O}" ${M}/><path d="M-200 330L-150 210-100 330-60 190-10 330 M310 330L356 200 404 330 446 220 500 330" fill="${V}"/><g transform="translate(150 196) scale(1.36)">${loup(B,R)}</g>`,mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond("#f6d27e")+t(92,78,-7,P,B,"M")+t(208,152,6,P,R,"O")+t(98,250,-3,P,V,"T")},frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`}[k]()}</svg>`},JEUX={},ACTIONS={},S={role:null,view:null,photos:{},status:"",send:null,code:"",err:"",inst:null,wl:null,toasts:[],page:"accueil",atelier:!1,patience:0,copie:!1};APP.S=S,APP.render=()=>render(),APP.ns="veillee-v1";let U={},uKey="",H=null,botT=null;const conns={},VUS=(()=>{const M={},dernier={},emp=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)},lire=k=>ld("vus-"+k)||M[k]||[];return{noter(k,...T){const C=T.map(emp),j=C.join();dernier[k]!==j&&(dernier[k]=j,sv("vus-"+k,M[k]=lire(k).filter(x=>!C.includes(x)).concat(C).slice(-2e3)))},trier(k,L,texte=x=>x){const R=new Map(lire(k).map((x,i)=>[x,i])),A=L.map(x=>{var _a;return[(_a=R.get(emp(texte(x))))!=null?_a:-1,x]}),vieux=A.filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),r=shuffle(A.filter(a=>a[0]<0).map(a=>a[1]));for(;vieux.length;)r.push(...shuffle(vieux.splice(0,25)));return r}}})(),hj=id=>H.players.find(p=>p.id===id),isBot=id=>String(id).startsWith("bot-"),GARDE=window.TELE?"tl-host":"sl-host",chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id},online=id=>id===H.hostId||isBot(id)||!!conns[id],okC=c=>/^[A-Z0-9]{4}$/.test(c),moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||"",score:0}),mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};function ouvrirSalon(jeu,seul){H={code:seul?"":rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:"lobby",jeu:JEUX[jeu]?jeu:"quiz",opts:{},players:[moi()],g:null},S.role="host",S.err="",S.photos=H.photos,seul?(S.status="",push()):(S.status="Ouverture du salon…",render(),ecouter())}function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:!0,hostId:"ecran",photos:{},phase:"lobby",jeu:"quiz",opts:{},players:[],g:null},S.role="host",S.err="",S.photos=H.photos,S.status="Ouverture du salon…",render(),ecouter()}function reprendreSalon(){H=ld(GARDE),H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos()),S.role="host",S.photos=H.photos,S.status="Réouverture du salon…",render(),ecouter()}function ecouter(){NET.host(H.code,c=>{let pid=null;c.on("data",m=>{if(!(!m||typeof m!="object"))if(m.t==="hello"){const id=String(m.id||"").slice(0,20),name=String(m.name||"").trim().slice(0,18),photo=okPhoto(m.photo)?m.photo:null;if(!id||!name)return c.send({t:"err",msg:"Prénom manquant."});if(id===H.hostId||isBot(id))return c.send({t:"err",msg:"Cet appareil a déjà ouvert le salon."});let p=hj(id);if(p)online(id)||notify(`${name} est de retour`);else{const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());if(same&&online(same.id))return c.send({t:"err",msg:"Ce prénom est déjà pris dans le salon."});if(H.players.length>=18)return c.send({t:"err",msg:"Le salon est complet."});p={id,name,score:0},H.players.push(p),notify(`${name} a rejoint le salon`)}p.name=name,p.av=cleanAv(m.av);for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;p.title=String(m.title||"").trim().slice(0,24),photo?H.photos[id]=photo:delete H.photos[id],pid=id;const old=conns[pid];if(conns[pid]=c,old&&old!==c)try{old.close()}catch(e){}for(const k in conns)conns[k].send({t:"photos",p:H.photos});push()}else m.t==="act"&&pid&&conns[pid]===c&&hj(pid)&&act(pid,m.a||{})}),c.on("close",()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);q&&notify(`${q.name} s’est déconnecté`,!0),push()}})},()=>{S.status="",push()},()=>{S.status="Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.",render()})}function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4),MUSIC.sting(out?"leave":"join"),setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n),render()},4500)}const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==!1||!isBot(p.id)));function vue(pid){const j=JEUX[H.jeu],g=H.phase==="jeu"?H.g:null,sans=g&&j.robots===!1;return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||"",ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==="intro"?{}:j.view(H,pid)):null}}const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);function push(){if(H){for(const id in conns)hj(id)?conns[id].send({t:"view",v:vue(id)}):(conns[id].send({t:"err",msg:"Tu as été retiré du salon."}),delete conns[id]);recevoir(vue(H.hostId)),H.seul||sv(GARDE,H),H.phase==="jeu"&&!botT&&H.players.some(q=>isBot(q.id))&&(botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=="jeu"||H.g.ph==="intro"||!j.bot)return;const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);a&&act(b.id,a)}},350+Math.random()*1e3))}}function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=="intro"&&g.ph!=="fin")for(const x of j.vu(g))VUS.noter(...x)}S.status="",S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null,S.duree=v.g&&v.g.dur||0,render()}function lancer(){const j=JEUX[H.jeu];j.lien||joueurs().length<j.min&&!(H.seul&&j.solo)||(H.players.forEach(p=>p.partie=0),H.phase="jeu",H.g={},phase("intro",7600))}function suite(){const j=JEUX[H.jeu];H.g.ph==="intro"?(H.g={},j.start(H,optsDe(H.jeu))):j.next(H)}const points=(p,n)=>{p&&(p.partie=(p.partie||0)+n,p.score+=n)};function phase(ph,ms){H.g.ph=ph,H.g.dur=ms||0,H.g.end=ms?Date.now()+ms:0}function act(pid,a){const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(p){if(tv||pid===chef())switch(a.t){case"jeu":return H.phase==="lobby"&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien)&&(H.jeu=a.v),push();case"opt":{const o=JEUX[H.jeu].opts;return H.phase==="lobby"&&a.k in o&&(H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]=="number"?+a.v:a.v})),push()}case"bot":{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);return H.players.push({id:"bot-"+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:"robot",score:0}),push()}case"kick":return a.v!==chef()&&(H.players=H.players.filter(q=>q.id!==a.v)),push();case"zero":return H.players.forEach(q=>q.score=0),push();case"start":case"again":return(H.phase==="lobby"||H.g.ph==="fin")&&lancer(),push();case"lobby":return H.phase="lobby",H.g=null,push();case"loup":if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:"loup"});sv("sl-host",H),setTimeout(()=>location.replace(lien("loup-garou.html",{ouvrir:H.code})),700);return;case"next":return H.phase==="jeu"&&H.g.ph!=="fin"&&suite(),push()}tv&&a.t!=="tout"||H.phase==="jeu"&&H.g.ph!=="intro"&&JEUX[H.jeu].act(H,p,a)!==!1&&push()}}setInterval(()=>{if(!H||H.phase!=="jeu")return;const j=JEUX[H.jeu],g=H.g;(g.end&&Date.now()>=g.end||j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id)))&&(g.end=0,suite(),push())},250);function envoyer(a){S.role==="host"?act(H.hostId,a):S.send&&S.send({t:"act",a})}const bonjour=()=>({t:"hello",id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});function rejoindre(code){S.role="client",S.code=code,S.status="Connexion au salon "+code+"…",S.err="",render(),sv("sl-join",{code});const encore=t=>{S.status=t,render(),setTimeout(()=>{S.role==="client"&&rejoindre(S.code)},2500)},arret=t=>{S.role=null,S.view=null,S.send=null,S.err=t,S.status="",sv("sl-join",null),render()};NET.join(code,send=>{S.send=send,S.status="",S.patience=0,send(bonjour())},m=>{if(m.t==="photos"){const o={};for(const k in m.p||{})okPhoto(m.p[k])&&(o[k]=m.p[k]);S.photos=o,render()}else m.t==="view"&&m.v&&JEUX[m.v.jeu]?recevoir(m.v):m.t==="dessin"?CROQ.recu(m):m.t==="loup"?(S.role=null,sv("sl-join",null),location.replace(lien("loup-garou.html",{rejoindre:code}))):m.t==="err"?arret(m.msg):m.t==="ferme"&&arret("L’hôte a fermé le salon.")},()=>{S.role==="client"&&(S.send=null,encore("Connexion perdue. Nouvelle tentative…"))},e=>{S.role==="client"&&(e==="peer-unavailable"?S.view||Date.now()<S.patience?encore("En attente de l’hôte…"):arret("Salon "+code+" introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte."):e==="lib"&&!window.mqtt?arret("Impossible de charger le module réseau. Vérifie ta connexion internet."):encore("Problème réseau. Nouvelle tentative…"))})}const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:"?",av:{}},pav=(p,sz=28)=>tete(p,sz),de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`,pl=(n,m)=>`${n} ${m}${n>1?"s":""}`,hote=(a,l,c="btn")=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:"",eclipse=g=>{const t=g.left!=null&&g.ph!=="reveal";return`<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':""} style="--r:${t?S.duree?g.left/S.duree:0:1.18}"><i class="soleil">${visage("M")}</i><i class="lune">${visage("N")}</i></div>`};function pupitres(v,o={}){const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;return`<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:""}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:""}>${p.partie}</span>${g?`<em>+${g}</em>`:""}`,`pup ${o.ok&&o.ok.includes(p.id)?"ok":""} ${o.actif===p.id?"actif":""} ${g?"gagne":o.gain&&!o.actif?"perdu":""} ${p.on?"":"off"}`)}).join("")}</div>`}function plateau(titre,corps,o={}){const v=S.view,g=v.g;return`<div class="plateau ${o.cl||""}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:""}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?"fait":i+1===g.i?"la":""}"></i>`).join("")}</span>`:""}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):""}</div></div>`}const verdict=(t,n,suivant="")=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?"bon":""}">${n?`<b>+${n}</b> `:""}${t}</p>${suivant}</div>`;function generique(v){const j=JEUX[v.jeu];return`<div class="generique"><div class="gaff">${affiche(v.jeu,!0)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote("next","C’est parti")}</div>${duo()}</div>`}function finPartie(v,extra=""){const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1,titre=un?`${t[L[0].id]} points`:win.length===1?win[0].id===v.moi?"Tu gagnes la partie !":`${esc(win[0].name)} gagne la partie !`:win.length?"Égalité au sommet !":"Personne n’a marqué",rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);return`<div class="plateau final ${un?"seul":""}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:""}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,"pup")).join("")}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?"":`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join("")}</ol>`}
+   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?"on":""}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join("")}</div><div class="tabbody">${body}</div></div></section>`}function drawCrop(){const c=$("#cropc");if(!c||!APP.S.crop)return;const x=c.getContext("2d"),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,W,W),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc),x.save(),x.fillStyle="rgba(10,6,14,.62)",x.beginPath(),x.rect(0,0,W,W),x.arc(W/2,W/2,W*.42,0,Math.PI*2,!0),x.fill("evenodd"),x.restore(),x.strokeStyle="#c9a45e",x.lineWidth=3,x.beginPath(),x.arc(W/2,W/2,W*.42,0,Math.PI*2),x.stroke()}function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement("canvas");o.width=o.height=144;const x=o.getContext("2d"),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,144,144),x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);let q=.85,d=o.toDataURL("image/jpeg",q);for(;d.length>3e4&&q>.3;)q-=.15,d=o.toDataURL("image/jpeg",q);return d}document.addEventListener("change",e=>{if(e.target.id!=="photoin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0},APP.render()},im.onerror=()=>{APP.S.err="Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.",APP.render()},im.src=r.result},r.readAsDataURL(f)}),document.addEventListener("input",e=>{e.target.id==="cropz"&&APP.S.crop&&(APP.S.crop.z=+e.target.value,drawCrop())}),document.addEventListener("pointerdown",e=>{if(e.target.id!=="cropc"||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k,APP.S.crop.oy+=(ev.clientY-ly)*k,lx=ev.clientX,ly=ev.clientY,drawCrop()},up=()=>{c.removeEventListener("pointermove",mv),c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mv),c.addEventListener("pointerup",up)});const CREDIT='<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>';function saveName(){const el=$("#nm");return el&&(ME.name=el.value.trim().slice(0,18),sv("bv-me",ME)),ME.name}const ATUI={avrnd:()=>{const{m,q}=ME.av;ME.av={...randAv(),m,q},ME.usePhoto=!1,sv("bv-me",ME),APP.render()},avset:v=>{const[k,i]=v.split(":"),a=cleanAv(ME.av);k in AVN&&(a[k]=+i,ME.av=cleanAv(a),ME.usePhoto=!1,sv("bv-me",ME),APP.render())},atab:v=>{APP.S.atab=v,APP.render()},cropok:()=>{ME.photo=exportCrop(),ME.usePhoto=!0,ME.av=cleanAv({...ME.av,m:11}),APP.S.crop=null,sv("bv-me",ME),APP.render()},cropno:()=>{APP.S.crop=null,APP.render()},photodel:()=>{ME.photo=null,ME.usePhoto=!1,sv("bv-me",ME),APP.render()}};document.addEventListener("input",e=>{if(e.target.id==="ttl"){ME.title=e.target.value.slice(0,24),sv("bv-me",ME);const t=$(".avname span");t&&(t.textContent=ME.title)}if(e.target.id==="nm"){const t=$(".avname b");t&&(t.textContent=e.target.value.trim()||"Ton prénom")}}),document.addEventListener("change",e=>{e.target.id==="nm"?saveName():e.target.id==="usephoto"&&(ME.usePhoto=e.target.checked&&okPhoto(ME.photo),sv("bv-me",ME),APP.render())});const SFX=(()=>{let c=null,bus=null,lit=null,parole=null,on=ld("sfx")!==!1,voix=ld("voix")!==!1,fondS=null,fondG=null,enVoix=null;const NOMS=["intro","fin","annonce","question","valide","tic","tac","roulement","elimine","bon1","bon2","bon3","rate1","rate2","rate3","neutre","arrive","rideau","rires","bravos","blague","reflexion"],VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},B={},tour={},charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>(delete B[u],null)),piste=n=>charger("sons/"+n+".mp3?v=25"),init=()=>{if(!c){c=new(window.AudioContext||window.webkitAudioContext);const k=c.createDynamicsCompressor();k.threshold.value=-14,k.connect(c.destination),bus=c.createGain(),bus.connect(k),lit=c.createGain(),lit.connect(k),parole=c.createGain(),parole.gain.value=1.15,parole.connect(k),on&&NOMS.forEach(piste)}c.state==="suspended"&&c.resume()};document.addEventListener("pointerdown",()=>{if(on||voix)try{init()}catch(e){}},{capture:!0}),document.addEventListener("keydown",()=>{if(window.TELE&&(on||voix)||c&&c.state==="suspended")try{init()}catch(e){}},{capture:!0});const pret=()=>c&&c.state==="running",sourdine=x=>{if(c)for(const g of[bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};return{muet:!1,get on(){return on},get voix(){return voix},jouer(k,dans=0){var _a;if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=(((_a=tour[k])!=null?_a:-1)+1)%VAR[k])):k,t0=c.currentTime;piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b,(k==="valide"||k==="elimine")&&(s.playbackRate.value=.94+Math.random()*.12),g.gain.value=FORCE[k],s.connect(g),g.connect(bus),s.start(Math.max(t,c.currentTime))})},fond(x){if(x&&(!on||this.muet||!pret())&&(x=!1),!!x==!!fondG)return;if(!x){const s=fondS,g2=fondG;fondS=fondG=null,g2.gain.cancelScheduledValues(c.currentTime),g2.gain.setTargetAtTime(0,c.currentTime,.12),s&&s.stop(c.currentTime+.8);return}const g=fondG=c.createGain();g.gain.value=0,g.gain.setTargetAtTime(.26,c.currentTime+.2,.5),g.connect(lit),piste("reflexion").then(b=>{if(!b||fondG!==g)return;const s=fondS=c.createBufferSource();s.buffer=b,s.loop=!0,s.loopEnd=Math.min(b.duration,3840/116),s.connect(g),s.start()})},async parler(id){if(this.taire(),!voix||this.muet||!pret())return 0;const jeton=enVoix={},b=await charger("voix/"+id+".mp3");if(!b||enVoix!==jeton)return 0;const s=c.createBufferSource();return s.buffer=b,s.connect(parole),jeton.s=s,sourdine(!0),s.onended=()=>{enVoix===jeton&&(enVoix=null,sourdine(!1))},s.start(),b.duration*1e3},taire(){const j=enVoix;if(enVoix=null,j&&j.s)try{j.s.stop()}catch(e){}sourdine(!1)},prevoir(id){voix&&c&&charger("voix/"+id+".mp3")},basculer(){if(on=!on,sv("sfx",on),on)try{init(),NOMS.forEach(piste),this.jouer("valide")}catch(e){}else this.fond(!1)},basculerVoix(){if(voix=!voix,sv("voix",voix),voix)try{init()}catch(e){}else this.taire()}}})(),affiche=(k,large)=>{const P="#f2e6cd",R="#e4472b",B="#1d4e89",J="#f3b32a",N="#1c1b22",V="#1f7a5c",O="#f2b49c",C="#b5d6dc",M='style="mix-blend-mode:multiply"',fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`,profil=(c,x,f,nez="L236 150 ")=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`,loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;return`<svg class="affiche" viewBox="${large?"-160 0 620 400":"0 0 300 400"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${{quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,intrus:()=>{let o="";for(let y=0;y<4;y++)for(let x=-3;x<7;x++){const X=x*82+27+(y%2?41:0),Y=y*80+40;x===2&&y===2||(o+=`<circle cx="${X}" cy="${Y}" r="34" fill="${B}"/><g class="a-regard" style="--k:${(x*7+y*3+40)%5}" fill="${P}"><circle cx="${X+9}" cy="${Y-4}" r="5"/><circle cx="${X-9}" cy="${Y-4}" r="5"/></g>`)}return fond(C)+o+`<g class="a-guette"><g transform="translate(191 204) scale(.52)">${loup(R,P)}</g></g>`},menteurs:()=>fond(R)+`<circle cx="236" cy="96" r="94" fill="${J}"/>${profil(N,-96,0)}<path class="a-nez" d="M150 176L600 184V226L150 232Z" fill="${N}"/><circle cx="106" cy="178" r="12" fill="${P}"/><path d="M100 262h46" stroke="${P}" stroke-width="10"/>`,connais:()=>fond(O)+`<g class="a-vers b">${profil("#3f78b0",428,1)}<path d="M196 180q18-19 36 0" fill="none" stroke="${N}" stroke-width="9"/></g><g class="a-vers" ${M}>${profil("#ea5a3c",-128,0)}</g><g class="a-vers"><circle cx="80" cy="180" r="11" fill="${P}"/></g>`,quidenous:()=>{const b=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle r="40"/><path d="M-62 300V110Q-62 54 0 54T62 110V300Z"/></g>`;return fond("#bcd9c0")+[-160,-60,40,140,240,340,440].map(x=>b(x,120,V)).join("")+[-110,-10,310,410].map(x=>b(x,190,N)).join("")+b(150,196,R,1.35)+`<path class="a-couronne" d="M108 156L98 88 128 114 150 74 172 114 202 88 192 156Z" fill="${J}"/>`},bac:()=>fond(J)+`<g fill="none" stroke="#d99412" stroke-width="5"><path d="M-200 70H500M-200 140H500M-200 210H500M-200 280H500"/></g><circle class="a-flotte" cx="216" cy="96" r="104" fill="${R}"/>${["A","M","S"].map((l,i)=>`<g class="a-lettre" style="--k:${i}"><text x="136" y="282" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="318" fill="${N}">${l}</text></g>`).join("")}`,interdit:()=>fond(B)+`<path fill="${P}" d="M16 40H284V226H150L84 296V226H16Z"/><path d="M44 82H196M44 132H252M44 182H160" stroke="${N}" stroke-width="28"/><g class="a-barre"><path d="M-14 240L304 44" stroke="${R}" stroke-width="40"/></g>`,mimes:()=>fond(O)+`<circle cx="150" cy="170" r="150" fill="${R}"/><path d="M36 400V316Q44 262 116 256H184Q256 262 264 316V400Z" fill="${N}"/><path d="M116 256H184L150 308Z" fill="${P}"/><circle cx="150" cy="156" r="92" fill="${P}"/><path d="M62 128Q74 40 150 40T238 128Q150 88 62 128Z" fill="${N}"/><path d="M112 128V178M188 128V178" stroke="${N}" stroke-width="9"/><circle cx="112" cy="153" r="11" fill="${N}"/><circle cx="188" cy="153" r="11" fill="${N}"/><path d="M124 206Q150 190 176 206 150 226 124 206Z" fill="${R}"/>${[[34,214,0],[266,214,1]].map(([x,y,k2])=>`<g class="a-paume" style="--k:${k2}"><path d="M-6 74V20" stroke="${N}" stroke-width="40"/><g stroke="#fffdf6" stroke-width="17" stroke-linecap="round" transform="translate(-6 0)"><path d="M-24-4L-32-40M-8-10L-10-54M8-10L12-54M24-4L34-38M${k2?-26:26} 18L${k2?-48:48} 0"/></g><circle cx="-6" cy="10" r="34" fill="#fffdf6"/></g>`.replace('style="','transform="translate('+x+" "+y+')" style="')).join("")}`,defis:()=>fond(V)+`<path d="M-200 400V322H70V252H230V322H500V400Z" fill="${N}"/><circle cx="150" cy="116" r="112" fill="${J}"/><g class="a-saut"><path d="M150 142V204M150 204L104 250M150 204L200 246M150 156L88 104M150 156L212 104" fill="none" stroke="${N}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="92" r="32" fill="${R}"/></g>`,ecrit:()=>fond(R)+`<g class="a-lettre2"><path d="M-6 96H306V300H-6Z" fill="${P}"/><path d="M-6 300L118 186H182L306 300Z" fill="#dcc9a0"/><path d="M-6 96H306L150 230Z" fill="${O}"/><circle cx="150" cy="212" r="46" fill="${B}"/><path d="M134 200a17 17 0 1 1 26 14q-10 6-10 14" fill="none" stroke="${P}" stroke-width="10"/><circle cx="150" cy="240" r="6" fill="${P}"/></g>`,telepathie:()=>fond(B)+[190,150,110].map((r,i)=>`<circle class="a-onde" style="--k:${i}" cx="150" cy="160" r="${r}" fill="none" stroke="#3f78b0" stroke-width="16"/>`).join("")+`<circle cx="62" cy="170" r="96" fill="${J}"/><circle cx="238" cy="170" r="96" fill="${R}"/><path d="M150 131.600A96 96 0 0 1 150 208.400 96 96 0 0 1 150 131.600Z" fill="${N}"/><path d="M14 168q18 18 36 0M78 168q16 16 32 0M190 168q16 16 32 0M250 168q18 18 36 0" fill="none" stroke="${N}" stroke-width="9" stroke-linecap="round"/><path d="M44 212q18 14 36 0M220 212q18 14 36 0" fill="none" stroke="${N}" stroke-width="9" stroke-linecap="round"/><path class="a-eclair" d="M150 14L128 66H146L136 108 176 52H156L172 14Z" fill="${P}"/>`,entre:()=>{const q=(a,b,c)=>{const p=d=>[150+170*Math.cos(d*Math.PI/180),250-170*Math.sin(d*Math.PI/180)].map(x=>x.toFixed(1)).join(" ");return`<path d="M150 250L${p(a)}A170 170 0 0 1 ${p(b)}Z" fill="${c}"/>`};return fond(N)+q(180,144,B)+q(144,108,C)+q(108,72,P)+q(72,36,J)+q(36,0,R)+`<circle cx="150" cy="250" r="66" fill="${N}"/><g class="a-aiguille"><path d="M138 250L150 66 162 250Z" fill="${O}" stroke="${N}" stroke-width="5"/></g><circle cx="150" cy="250" r="24" fill="${O}"/>`},loupgarou:()=>fond(N)+`<circle cx="150" cy="150" r="136" fill="${J}"/><circle class="a-flotte" cx="210" cy="112" r="120" fill="${O}" ${M}/><path d="M-200 330L-150 210-100 330-60 190-10 330 M310 330L356 200 404 330 446 220 500 330" fill="${V}"/><g transform="translate(150 196) scale(1.36)">${loup(B,R)}</g>`,mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond("#f6d27e")+t(92,78,-7,P,B,"M")+t(208,152,6,P,R,"O")+t(98,250,-3,P,V,"T")},frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`}[k]()}</svg>`},JEUX={},ACTIONS={},S={role:null,view:null,photos:{},status:"",send:null,code:"",err:"",inst:null,wl:null,toasts:[],page:"accueil",atelier:!1,patience:0,copie:!1};APP.S=S,APP.render=()=>render(),APP.ns="veillee-v1";let U={},uKey="",H=null,botT=null;const conns={},VUS=(()=>{const M={},dernier={},emp=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)},lire=k=>ld("vus-"+k)||M[k]||[];return{noter(k,...T){const C=T.map(emp),j=C.join();dernier[k]!==j&&(dernier[k]=j,sv("vus-"+k,M[k]=lire(k).filter(x=>!C.includes(x)).concat(C).slice(-2e3)))},trier(k,L,texte=x=>x){const R=new Map(lire(k).map((x,i)=>[x,i])),A=L.map(x=>{var _a;return[(_a=R.get(emp(texte(x))))!=null?_a:-1,x]}),vieux=A.filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),r=shuffle(A.filter(a=>a[0]<0).map(a=>a[1]));for(;vieux.length;)r.push(...shuffle(vieux.splice(0,25)));return r}}})(),hj=id=>H.players.find(p=>p.id===id),isBot=id=>String(id).startsWith("bot-"),GARDE=window.TELE?"tl-host":"sl-host",chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id},online=id=>id===H.hostId||isBot(id)||!!conns[id],okC=c=>/^[A-Z0-9]{4}$/.test(c),moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||"",score:0}),mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};function ouvrirSalon(jeu,seul){H={code:seul?"":rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:"lobby",jeu:JEUX[jeu]?jeu:"quiz",opts:{},players:[moi()],g:null},S.role="host",S.err="",S.photos=H.photos,seul?(S.status="",push()):(S.status="Ouverture du salon…",render(),ecouter())}function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:!0,hostId:"ecran",photos:{},phase:"lobby",jeu:"quiz",opts:{},players:[],g:null},S.role="host",S.err="",S.photos=H.photos,S.status="Ouverture du salon…",render(),ecouter()}function reprendreSalon(){H=ld(GARDE),H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos()),S.role="host",S.photos=H.photos,S.status="Réouverture du salon…",render(),ecouter()}function ecouter(){NET.host(H.code,c=>{let pid=null;c.on("data",m=>{if(!(!m||typeof m!="object"))if(m.t==="hello"){const id=String(m.id||"").slice(0,20),name=String(m.name||"").trim().slice(0,18),photo=okPhoto(m.photo)?m.photo:null;if(!id||!name)return c.send({t:"err",msg:"Prénom manquant."});if(id===H.hostId||isBot(id))return c.send({t:"err",msg:"Cet appareil a déjà ouvert le salon."});let p=hj(id);if(p)online(id)||notify(`${name} est de retour`);else{const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());if(same&&online(same.id))return c.send({t:"err",msg:"Ce prénom est déjà pris dans le salon."});if(H.players.length>=18)return c.send({t:"err",msg:"Le salon est complet."});p={id,name,score:0},H.players.push(p),notify(`${name} a rejoint le salon`)}p.name=name,p.av=cleanAv(m.av);for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;p.title=String(m.title||"").trim().slice(0,24),photo?H.photos[id]=photo:delete H.photos[id],pid=id;const old=conns[pid];if(conns[pid]=c,old&&old!==c)try{old.close()}catch(e){}for(const k in conns)conns[k].send({t:"photos",p:H.photos});push()}else m.t==="act"&&pid&&conns[pid]===c&&hj(pid)&&act(pid,m.a||{})}),c.on("close",()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);q&&notify(`${q.name} s’est déconnecté`,!0),push()}})},()=>{S.status="",push()},()=>{S.status="Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.",render()})}function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4),MUSIC.sting(out?"leave":"join"),setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n),render()},4500)}const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==!1||!isBot(p.id)));function vue(pid){const j=JEUX[H.jeu],g=H.phase==="jeu"?H.g:null,sans=g&&j.robots===!1;return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||"",ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==="intro"?{}:j.view(H,pid)):null}}const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);function push(){if(H){for(const id in conns)hj(id)?conns[id].send({t:"view",v:vue(id)}):(conns[id].send({t:"err",msg:"Tu as été retiré du salon."}),delete conns[id]);recevoir(vue(H.hostId)),H.seul||sv(GARDE,H),H.phase==="jeu"&&!botT&&H.players.some(q=>isBot(q.id))&&(botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=="jeu"||H.g.ph==="intro"||!j.bot)return;const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);a&&act(b.id,a)}},350+Math.random()*1e3))}}function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=="intro"&&g.ph!=="fin")for(const x of j.vu(g))VUS.noter(...x)}S.status="",S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null,S.duree=v.g&&v.g.dur||0,render()}function lancer(){const j=JEUX[H.jeu];j.lien||joueurs().length<j.min&&!(H.seul&&j.solo)||(H.players.forEach(p=>p.partie=0),H.phase="jeu",H.g={},phase("intro",7600))}function suite(){const j=JEUX[H.jeu];H.g.ph==="intro"?(H.g={},j.start(H,optsDe(H.jeu))):j.next(H)}const points=(p,n)=>{p&&(p.partie=(p.partie||0)+n,p.score+=n)};function phase(ph,ms){H.g.ph=ph,H.g.dur=ms||0,H.g.end=ms?Date.now()+ms:0}function act(pid,a){const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(p){if(tv||pid===chef())switch(a.t){case"jeu":return H.phase==="lobby"&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien)&&(H.jeu=a.v),push();case"opt":{const o=JEUX[H.jeu].opts;return H.phase==="lobby"&&a.k in o&&(H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]=="number"?+a.v:a.v})),push()}case"bot":{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);return H.players.push({id:"bot-"+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:"robot",score:0}),push()}case"kick":return a.v!==chef()&&(H.players=H.players.filter(q=>q.id!==a.v)),push();case"zero":return H.players.forEach(q=>q.score=0),push();case"start":case"again":return(H.phase==="lobby"||H.g.ph==="fin")&&lancer(),push();case"lobby":return H.phase="lobby",H.g=null,push();case"loup":if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:"loup"});sv("sl-host",H),setTimeout(()=>location.replace(lien("loup-garou.html",{ouvrir:H.code})),700);return;case"next":return H.phase==="jeu"&&H.g.ph!=="fin"&&suite(),push()}tv&&a.t!=="tout"||H.phase==="jeu"&&H.g.ph!=="intro"&&JEUX[H.jeu].act(H,p,a)!==!1&&push()}}setInterval(()=>{if(!H||H.phase!=="jeu")return;const j=JEUX[H.jeu],g=H.g;(g.end&&Date.now()>=g.end||j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id)))&&(g.end=0,suite(),push())},250);function envoyer(a){S.role==="host"?act(H.hostId,a):S.send&&S.send({t:"act",a})}const bonjour=()=>({t:"hello",id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});function rejoindre(code){S.role="client",S.code=code,S.status="Connexion au salon "+code+"…",S.err="",render(),sv("sl-join",{code});const encore=t=>{S.status=t,render(),setTimeout(()=>{S.role==="client"&&rejoindre(S.code)},2500)},arret=t=>{S.role=null,S.view=null,S.send=null,S.err=t,S.status="",sv("sl-join",null),render()};NET.join(code,send=>{S.send=send,S.status="",S.patience=0,send(bonjour())},m=>{if(m.t==="photos"){const o={};for(const k in m.p||{})okPhoto(m.p[k])&&(o[k]=m.p[k]);S.photos=o,render()}else m.t==="view"&&m.v&&JEUX[m.v.jeu]?recevoir(m.v):m.t==="dessin"?CROQ.recu(m):m.t==="loup"?(S.role=null,sv("sl-join",null),location.replace(lien("loup-garou.html",{rejoindre:code}))):m.t==="err"?arret(m.msg):m.t==="ferme"&&arret("L’hôte a fermé le salon.")},()=>{S.role==="client"&&(S.send=null,encore("Connexion perdue. Nouvelle tentative…"))},e=>{S.role==="client"&&(e==="peer-unavailable"?S.view||Date.now()<S.patience?encore("En attente de l’hôte…"):arret("Salon "+code+" introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte."):e==="lib"&&!window.mqtt?arret("Impossible de charger le module réseau. Vérifie ta connexion internet."):encore("Problème réseau. Nouvelle tentative…"))})}const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:"?",av:{}},pav=(p,sz=28)=>tete(p,sz),de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`,pl=(n,m)=>`${n} ${m}${n>1?"s":""}`,hote=(a,l,c="btn")=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:"",eclipse=g=>{const t=g.left!=null&&g.ph!=="reveal";return`<div class="ciel" ${t?'id="tps" aria-hidden="true"':""} style="--r:${t?S.duree?g.left/S.duree:0:1.18}"><i class="soleil">${visage("M")}</i><i class="lune">${visage("N")}</i></div>`};function pupitres(v,o={}){const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;return`<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:""}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:""}>${p.partie}</span>${g?`<em>+${g}</em>`:""}`,`pup ${o.ok&&o.ok.includes(p.id)?"ok":""} ${o.actif===p.id?"actif":""} ${g?"gagne":o.gain&&!o.actif?"perdu":""} ${p.on?"":"off"}`)}).join("")}</div>`}const chronoTexte=()=>{const r=S.fin?Math.max(0,Math.ceil((S.fin-Date.now())/1e3)):0;return r<60?String(r):fmt(r)},chrono=v=>{const g=v&&v.g;return g&&g.left!=null&&!["intro","annonce","pret","reveal","fin"].includes(g.ph)?`<span class="chrono" role="timer" aria-label="Temps restant">${chronoTexte()}</span>`:""};function plateau(titre,corps,o={}){const v=S.view,g=v.g;return`<div class="plateau ${o.cl||""}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${chrono(v)}${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:""}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?"fait":i+1===g.i?"la":""}"></i>`).join("")}</span>`:""}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):""}</div></div>`}const verdict=(t,n,suivant="")=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?"bon":""}">${n?`<b>+${n}</b> `:""}${t}</p>${suivant}</div>`;function generique(v){const j=JEUX[v.jeu];return`<div class="generique"><div class="gaff">${affiche(v.jeu,!0)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote("next","C’est parti")}</div>${duo()}</div>`}function finPartie(v,extra=""){const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1,titre=un?`${t[L[0].id]} points`:win.length===1?win[0].id===v.moi?"Tu gagnes la partie !":`${esc(win[0].name)} gagne la partie !`:win.length?"Égalité au sommet !":"Personne n’a marqué",rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);return`<div class="plateau final ${un?"seul":""}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:""}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,"pup")).join("")}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?"":`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join("")}</ol>`}
    <div class="row fin">${hote("again","Rejouer")}${hote("lobby","Choisir un autre jeu","btn b2")}${v.host?"":`<p>${v.tele&&v.chef?esc(jp(v.chef).name):"L’hôte"} choisit la suite${v.ecran?" sur son téléphone":""}.</p>`}</div>
-   ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join("")}</ol></section>`:""}</div>`:""}</div></div>`}const ORDRE=["quiz","blindtest","croquis","intrus","menteurs","connais","quidenous","loupgarou"];function vSalon(){const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==!1||!p.bot)),manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-P.length),ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo)&&!(v.tele&&JEUX[k].lien));return`<div class="salon">
+   ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join("")}</ol></section>`:""}</div>`:""}</div></div>`}const ORDRE=["quiz","blindtest","croquis","intrus","menteurs","bac","interdit","mimes","defis","ecrit","telepathie","entre","connais","quidenous","loupgarou"];function vSalon(){const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==!1||!p.bot)),manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-P.length),ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo)&&!(v.tele&&JEUX[k].lien));return`<div class="salon">
   <div class="stete"><div class="invit">${v.tele?"<h1>À toi de jouer</h1><p>C’est toi qui commandes la télé.</p>":v.seul?"<h1>En solo</h1><p>Seul, ou contre des robots.</p>":`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn" data-a="inviter">${S.copie?"Lien copié !":"Envoyer le lien"}</button></div>`}</div>
    <div class="table"><ul style="--nb:${v.players.length}">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?"":(U.vus[p.id]=1,"nouveau")}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.on?p.id===v.moi?"toi":p.bot?"robot":p.title?esc(p.title):"prêt":"parti")}</span>`,p.on?"":"off")}${v.host&&p.id!==v.moi?`<button class="rond" data-a="kick" data-v="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">✕</button>`:""}</li>`).join("")}</ul></div>
    ${v.host?`<div class="row outilsal"><button class="lienb" data-a="bot">Ajouter un robot</button>${v.players.some(p=>p.score)?'<button class="lienb" data-a="zero">Remettre les scores à zéro</button>':""}</div>`:""}</div>
   <section class="programme"><h2>${v.host?"À quoi on joue ?":"L’hôte choisit le jeu"}</h2><div class="minis" role="radiogroup" aria-label="Jeu">${ids.map(k=>`<button role="radio" aria-checked="${v.jeu===k}" class="mini ${v.jeu===k?"on":""}" ${v.host?`data-a="jeu" data-v="${k}"`:"disabled"}>${affiche(k)}<b>${insec(JEUX[k].n)}</b></button>`).join("")}</div></section>
   <section class="pan choisi"><h2>${j.n}</h2><p class="qui">${j.qui}</p><p>${j.regles}</p>
-   ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,"joueur")}. ${j.robots===!1?"Ce jeu se joue sans robots.":"Attends tes amis ou ajoute un robot."}</p>`:""}<button class="btn grand" data-a="${j.lien?"loup":"start"}" ${manque?"disabled":""}>${j.lien?"Tout le monde à Brumeval":"Lancer la partie"}</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:""}</section></div>`}const champ=(k,l,val,opts,host)=>`<label><span>${l}</span>${host?`<select id="o-${k}" data-opt="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(val)===String(v)?"selected":""}>${t}</option>`).join("")}</select>`:`<b>${(opts.find(o=>String(o[0])===String(val))||["",""])[1]}</b>`}</label>`;let ticS=0;setInterval(()=>{const b=$("#tps");if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1e3);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle("vite",r<=5),r>0&&r<=5&&v&&v.g&&v.g.ph!=="reveal"&&v.g.ph!=="intro"&&v.jeu!=="blindtest"&&v.g.ph!=="pret"&&(SFX.jouer(r%2?"tic":"tac"),r===5&&v.g.i%3===1&&DUO.presse(v))}b.style.setProperty("--r",Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree)))},100);const TEN=["Coupe courte","Chignon","Melon","Barbe et lunettes","Boucles","Carré","Casquette","Afro","Béret","Natte","Crâne lisse","Ta photo"],TEC=[{p:"#e4472b",c:"#1c1b22",a:"#f3b32a",t:"#f2e6cd"},{p:"#f3b32a",c:"#1d4e89",a:"#e4472b",t:"#1c1b22"},{p:"#1f7a5c",c:"#1c1b22",a:"#e4472b",t:"#f2e6cd"},{p:"#1d4e89",c:"#1c1b22",a:"#f3b32a",t:"#f2e6cd"},{p:"#f08a6b",c:"#f3b32a",a:"#1d4e89",t:"#1c1b22"},{p:"#1c1b22",c:"#e4472b",a:"#f3b32a",t:"#f2e6cd"},{p:"#c4834f",c:"#1c1b22",a:"#1f7a5c",t:"#1c1b22"},{p:"#7a3558",c:"#f3b32a",a:"#e4472b",t:"#f2e6cd"}],encre=p=>TEC[cleanAv(p.av).q],TE=(()=>{const nez=["L228 144 ","L220 150 ","L234 148 ","Q236 122 222 150L"],tronc=f=>`<path fill="${f}" d="M12 760V292Q18 242 84 236H154Q212 242 218 292V760Z"/>`,face=(k,f)=>`<path fill="${f}" d="M84 262V204Q22 182 22 104 22 16 112 16T202 104${nez[k]}203 153Q204 214 154 217V262Z"/>`,oeil=(k,x,y,t)=>[`<circle cx="${x}" cy="${y}" r="9.500" fill="${t}"/>`,`<path d="M${x-14} ${y+3}q14-15 28 0" stroke="${t}" stroke-width="7" fill="none"/>`,`<path d="M${x-14} ${y}h28" stroke="${t}" stroke-width="7"/>`][k],bouche=(k,t)=>`<path d="${["M160 174q18 14 38 1","M166 178h34","M160 180q20-3 36-14"][k]}" stroke="${t}" stroke-width="7" fill="none"/>`,oreille=o=>`<path d="M76 122a19 19 0 1 1 6 34z" fill="${o.t}" opacity=".28"/>`,A=[o=>[0,0,1,"",`<path d="M20 124Q4-2 112-2 200-2 208 76 126 80 106 130 86 102 68 130 78 160 42 180 20 154 20 124Z" fill="${o.c}"/>`],o=>[1,1,0,`<circle cx="50" cy="8" r="47" fill="${o.c}"/>`,`<path d="M12 142Q0 6 112 6 192 6 206 78 134 68 98 100 94 192 42 204 16 184 12 142Z" fill="${o.c}"/><circle cx="82" cy="184" r="15" fill="${o.a}"/>`],o=>[2,0,0,"",`<path d="M24 96Q30 140 58 158 66 120 62 76H24Z" fill="${o.c}"/><path d="M-8 78H240L198 58Q192-36 112-36T30 58Z" fill="${o.a}"/><path d="M31 40H195V60H29Z" fill="${o.a==="#1c1b22"?o.t:"#1c1b22"}"/>`],o=>[1,-1,-1,"",`<path d="M62 126Q58 250 146 264 216 254 208 162 172 150 150 172 102 172 98 120Z" fill="${o.c}"/><path d="M22 96Q26 0 112 0T202 80Q110 58 22 96Z" fill="${o.c}"/><g fill="none" stroke="${o.t}" stroke-width="7"><circle cx="166" cy="112" r="21"/><path d="M145 110H86"/></g><circle class="oeil" cx="168" cy="112" r="7" fill="${o.t}"/>`],o=>[2,0,2,"",`<path d="M24 122Q-16 72 26 34 34-14 86-10 126-38 164 0 212 8 202 68 174 82 150 60 114 82 98 62 92 104 62 106 62 156 36 152 24 142 24 122Z" fill="${o.c}"/>`],o=>[3,1,0,`<path d="M6 226Q-24 2 112-2 212-4 210 90L150 120 104 226Z" fill="${o.c}"/>`,`<path d="M6 226Q-24 2 112-2 212-4 210 90 150 60 122 88 128 160 104 226Z" fill="${o.c}"/>`],o=>[0,0,2,"",`<path d="M24 92Q26 140 54 162 70 126 66 88Z" fill="${o.c}"/><path d="M18 92Q18-6 112-6T206 66L268 78Q270 96 244 96Z" fill="${o.a}"/><circle cx="112" cy="-6" r="10" fill="${o.a}"/>`],o=>[3,0,0,`<circle cx="92" cy="62" r="116" fill="${o.c}"/>`,`<path d="M20 130Q8 4 112 0 208 2 206 74 156 66 124 88 104 104 100 146 62 176 28 168Z" fill="${o.c}"/><path d="M84 164v26" stroke="${o.a}" stroke-width="13"/>`],o=>[2,2,-1,"",`<path d="M24 92Q26 144 56 164 70 126 64 76Z" fill="${o.c}"/><path d="M0 66Q0-32 116-32 220-30 222 38 190 58 108 56 42 60 20 96 0 90 0 66Z" fill="${o.a}"/><path d="M106-32l6-20" stroke="${o.a}" stroke-width="11"/><path d="M152 172Q176 146 222 162 204 188 152 184Z" fill="${o.c}"/>`],o=>[1,1,0,"",`<path d="M18 112Q12-2 112-2 200 0 206 78 124 70 94 122 74 148 52 152L46 232 58 330Q30 372 4 330L10 232Z" fill="${o.c}"/><path d="M8 306H56V326H6Z" fill="${o.a}"/>`],o=>[2,0,2,"",`${oreille(o)}<path d="M76 206H160V252Q120 272 70 252Z" fill="${o.a}"/><path d="M78 178a11 11 0 1 0 .1 0z" fill="${o.a}"/>`]];return(m,q)=>{const o=TEC[q],[n,e,b,ar,av]=A[m](o);return`${tronc(o.p)}<g class="tt">${ar}${face(n,o.p)}${av}${e<0?"":`<g class="oeil">${oeil(e,162,112,o.t)}</g>`}${b<0?"":bouche(b,o.t)}</g>`}})(),tephoto=(p,o)=>{const ph=p.photo||p.ph&&S.photos[p.id];return`<path fill="${o.p}" d="M12 760V292Q18 242 84 236V190H154V236Q212 242 218 292V760Z"/><circle cx="116" cy="104" r="116" fill="${o.a}"/>${okPhoto(ph)?`<image href="${ph}" x="12" y="0" width="208" height="208" style="clip-path:circle(50%)" preserveAspectRatio="xMidYMid slice"/>`:avatar(p.av,100).replace(/^<svg class="av" width="100" height="100"/,'<svg x="12" y="0" width="208" height="208"')}`},dessin=p=>{const a=cleanAv(p.av);return a.m===11?tephoto(p,TEC[a.q]):TE(a.m,a.q)},tete=(p,sz=64)=>`<svg class="te" width="${sz}" height="${sz}" viewBox="-22 -58 290 290" aria-hidden="true">${dessin(p)}</svg>`,buste=(p,t="",cl="")=>{const o=encre(p),a=cleanAv(p.av),d=[...String(p.id||a.m+"."+a.q)].reduce((s,c)=>s*31+c.charCodeAt(0)&65535,7)%97/8;return`<div class="bu ${cl}" style="--p:${o.p};--t:${o.t};--t0:-${(performance.now()/1e3+d).toFixed(2)}s"><svg viewBox="-24 -62 296 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${dessin(p)}</svg><div class="nom">${t}</div></div>`},maTete=sz=>tete({av:ME.av,photo:ME.usePhoto?ME.photo:null},sz),choixCouleurs=()=>{const q=cleanAv(ME.av).q;return`<div class="coult">${TEC.map((c,i)=>`<button data-a="teset" data-v="q:${i}" class="${q===i?"on":""}" style="background:linear-gradient(135deg,${c.c} 50%,${c.p} 0)" aria-label="Couleurs ${i+1}" aria-pressed="${q===i}"></button>`).join("")}</div>`},choixTete=()=>{const a=cleanAv(ME.av),ph=ME.usePhoto?ME.photo:null;return`<div class="tast">${TEN.map((n,i)=>`<button data-a="teset" data-v="m:${i}" class="${a.m===i?"on":""}" aria-pressed="${a.m===i}">${tete({av:{...a,m:i},photo:ph},72)}<span>${n}</span></button>`).join("")}</div>
+   ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,"joueur")}. ${j.robots===!1?"Ce jeu se joue sans robots.":"Attends tes amis ou ajoute un robot."}</p>`:""}<button class="btn grand" data-a="${j.lien?"loup":"start"}" ${manque?"disabled":""}>${j.lien?"Tout le monde à Brumeval":"Lancer la partie"}</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:""}</section></div>`}const champ=(k,l,val,opts,host)=>`<label><span>${l}</span>${host?`<select id="o-${k}" data-opt="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(val)===String(v)?"selected":""}>${t}</option>`).join("")}</select>`:`<b>${(opts.find(o=>String(o[0])===String(val))||["",""])[1]}</b>`}</label>`;let ticS=0;setInterval(()=>{document.querySelectorAll(".chrono").forEach(c=>{const t=chronoTexte();c.textContent!==t&&(c.textContent=t,c.classList.toggle("vite",S.fin-Date.now()<=1e4))});const b=$("#tps");if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1e3);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle("vite",r<=5),r>0&&r<=5&&v&&v.g&&v.g.ph!=="reveal"&&v.g.ph!=="intro"&&v.jeu!=="blindtest"&&v.g.ph!=="pret"&&(SFX.jouer(r%2?"tic":"tac"),r===5&&v.g.i%3===1&&DUO.presse(v))}b.style.setProperty("--r",Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree)))},100);const TEN=["Coupe courte","Chignon","Melon","Barbe et lunettes","Boucles","Carré","Casquette","Afro","Béret","Natte","Crâne lisse","Ta photo"],TEC=[{p:"#e4472b",c:"#1c1b22",a:"#f3b32a",t:"#f2e6cd"},{p:"#f3b32a",c:"#1d4e89",a:"#e4472b",t:"#1c1b22"},{p:"#1f7a5c",c:"#1c1b22",a:"#e4472b",t:"#f2e6cd"},{p:"#1d4e89",c:"#1c1b22",a:"#f3b32a",t:"#f2e6cd"},{p:"#f08a6b",c:"#f3b32a",a:"#1d4e89",t:"#1c1b22"},{p:"#1c1b22",c:"#e4472b",a:"#f3b32a",t:"#f2e6cd"},{p:"#c4834f",c:"#1c1b22",a:"#1f7a5c",t:"#1c1b22"},{p:"#7a3558",c:"#f3b32a",a:"#e4472b",t:"#f2e6cd"}],encre=p=>TEC[cleanAv(p.av).q],TE=(()=>{const nez=["L228 144 ","L220 150 ","L234 148 ","Q236 122 222 150L"],tronc=f=>`<path fill="${f}" d="M12 760V292Q18 242 84 236H154Q212 242 218 292V760Z"/>`,face=(k,f)=>`<path fill="${f}" d="M84 262V204Q22 182 22 104 22 16 112 16T202 104${nez[k]}203 153Q204 214 154 217V262Z"/>`,oeil=(k,x,y,t)=>[`<circle cx="${x}" cy="${y}" r="9.500" fill="${t}"/>`,`<path d="M${x-14} ${y+3}q14-15 28 0" stroke="${t}" stroke-width="7" fill="none"/>`,`<path d="M${x-14} ${y}h28" stroke="${t}" stroke-width="7"/>`][k],bouche=(k,t)=>`<path d="${["M160 174q18 14 38 1","M166 178h34","M160 180q20-3 36-14"][k]}" stroke="${t}" stroke-width="7" fill="none"/>`,oreille=o=>`<path d="M76 122a19 19 0 1 1 6 34z" fill="${o.t}" opacity=".28"/>`,A=[o=>[0,0,1,"",`<path d="M20 124Q4-2 112-2 200-2 208 76 126 80 106 130 86 102 68 130 78 160 42 180 20 154 20 124Z" fill="${o.c}"/>`],o=>[1,1,0,`<circle cx="50" cy="8" r="47" fill="${o.c}"/>`,`<path d="M12 142Q0 6 112 6 192 6 206 78 134 68 98 100 94 192 42 204 16 184 12 142Z" fill="${o.c}"/><circle cx="82" cy="184" r="15" fill="${o.a}"/>`],o=>[2,0,0,"",`<path d="M24 96Q30 140 58 158 66 120 62 76H24Z" fill="${o.c}"/><path d="M-8 78H240L198 58Q192-36 112-36T30 58Z" fill="${o.a}"/><path d="M31 40H195V60H29Z" fill="${o.a==="#1c1b22"?o.t:"#1c1b22"}"/>`],o=>[1,-1,-1,"",`<path d="M62 126Q58 250 146 264 216 254 208 162 172 150 150 172 102 172 98 120Z" fill="${o.c}"/><path d="M22 96Q26 0 112 0T202 80Q110 58 22 96Z" fill="${o.c}"/><g fill="none" stroke="${o.t}" stroke-width="7"><circle cx="166" cy="112" r="21"/><path d="M145 110H86"/></g><circle class="oeil" cx="168" cy="112" r="7" fill="${o.t}"/>`],o=>[2,0,2,"",`<path d="M24 122Q-16 72 26 34 34-14 86-10 126-38 164 0 212 8 202 68 174 82 150 60 114 82 98 62 92 104 62 106 62 156 36 152 24 142 24 122Z" fill="${o.c}"/>`],o=>[3,1,0,`<path d="M6 226Q-24 2 112-2 212-4 210 90L150 120 104 226Z" fill="${o.c}"/>`,`<path d="M6 226Q-24 2 112-2 212-4 210 90 150 60 122 88 128 160 104 226Z" fill="${o.c}"/>`],o=>[0,0,2,"",`<path d="M24 92Q26 140 54 162 70 126 66 88Z" fill="${o.c}"/><path d="M18 92Q18-6 112-6T206 66L268 78Q270 96 244 96Z" fill="${o.a}"/><circle cx="112" cy="-6" r="10" fill="${o.a}"/>`],o=>[3,0,0,`<circle cx="92" cy="62" r="116" fill="${o.c}"/>`,`<path d="M20 130Q8 4 112 0 208 2 206 74 156 66 124 88 104 104 100 146 62 176 28 168Z" fill="${o.c}"/><path d="M84 164v26" stroke="${o.a}" stroke-width="13"/>`],o=>[2,2,-1,"",`<path d="M24 92Q26 144 56 164 70 126 64 76Z" fill="${o.c}"/><path d="M0 66Q0-32 116-32 220-30 222 38 190 58 108 56 42 60 20 96 0 90 0 66Z" fill="${o.a}"/><path d="M106-32l6-20" stroke="${o.a}" stroke-width="11"/><path d="M152 172Q176 146 222 162 204 188 152 184Z" fill="${o.c}"/>`],o=>[1,1,0,"",`<path d="M18 112Q12-2 112-2 200 0 206 78 124 70 94 122 74 148 52 152L46 232 58 330Q30 372 4 330L10 232Z" fill="${o.c}"/><path d="M8 306H56V326H6Z" fill="${o.a}"/>`],o=>[2,0,2,"",`${oreille(o)}<path d="M76 206H160V252Q120 272 70 252Z" fill="${o.a}"/><path d="M78 178a11 11 0 1 0 .1 0z" fill="${o.a}"/>`]];return(m,q)=>{const o=TEC[q],[n,e,b,ar,av]=A[m](o);return`${tronc(o.p)}<g class="tt">${ar}${face(n,o.p)}${av}${e<0?"":`<g class="oeil">${oeil(e,162,112,o.t)}</g>`}${b<0?"":bouche(b,o.t)}</g>`}})(),tephoto=(p,o)=>{const ph=p.photo||p.ph&&S.photos[p.id];return`<path fill="${o.p}" d="M12 760V292Q18 242 84 236V190H154V236Q212 242 218 292V760Z"/><circle cx="116" cy="104" r="116" fill="${o.a}"/>${okPhoto(ph)?`<image href="${ph}" x="12" y="0" width="208" height="208" style="clip-path:circle(50%)" preserveAspectRatio="xMidYMid slice"/>`:avatar(p.av,100).replace(/^<svg class="av" width="100" height="100"/,'<svg x="12" y="0" width="208" height="208"')}`},dessin=p=>{const a=cleanAv(p.av);return a.m===11?tephoto(p,TEC[a.q]):TE(a.m,a.q)},tete=(p,sz=64)=>`<svg class="te" width="${sz}" height="${sz}" viewBox="-22 -58 290 290" aria-hidden="true">${dessin(p)}</svg>`,buste=(p,t="",cl="")=>{const o=encre(p),a=cleanAv(p.av),d=[...String(p.id||a.m+"."+a.q)].reduce((s,c)=>s*31+c.charCodeAt(0)&65535,7)%97/8;return`<div class="bu ${cl}" style="--p:${o.p};--t:${o.t};--t0:-${(performance.now()/1e3+d).toFixed(2)}s"><svg viewBox="-24 -62 296 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${dessin(p)}</svg><div class="nom">${t}</div></div>`},maTete=sz=>tete({av:ME.av,photo:ME.usePhoto?ME.photo:null},sz),choixCouleurs=()=>{const q=cleanAv(ME.av).q;return`<div class="coult">${TEC.map((c,i)=>`<button data-a="teset" data-v="q:${i}" class="${q===i?"on":""}" style="background:linear-gradient(135deg,${c.c} 50%,${c.p} 0)" aria-label="Couleurs ${i+1}" aria-pressed="${q===i}"></button>`).join("")}</div>`},choixTete=()=>{const a=cleanAv(ME.av),ph=ME.usePhoto?ME.photo:null;return`<div class="tast">${TEN.map((n,i)=>`<button data-a="teset" data-v="m:${i}" class="${a.m===i?"on":""}" aria-pressed="${a.m===i}">${tete({av:{...a,m:i},photo:ph},72)}<span>${n}</span></button>`).join("")}</div>
   ${a.m===11?'<button class="lienb" data-a="portrait">Choisir ma photo ou dessiner mon portrait</button>':""}`};function vTete(){return`<div class="choixt"><div class="scenet">${buste({av:ME.av,photo:ME.usePhoto?ME.photo:null},`<b>${esc(ME.name||"Toi")}</b>`)}</div><div><label for="nm">Ton prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
   <h3>Tes couleurs</h3>${choixCouleurs()}</div></div>
-  <h3>Ta tête</h3>${choixTete()}`}Object.assign(ATUI,{teset:v=>{const[k,i]=v.split(":");ME.av=cleanAv({...ME.av,[k]:+i}),sv("bv-me",ME),typeof SFX<"u"&&SFX.jouer("valide"),APP.render()},portrait:()=>{APP.S.portrait=!APP.S.portrait,APP.render()}});const REPLIQUES={bienvenue:[[["M","Bonsoir ! Moi, c’est Midi."],["N","Et moi, Minuit. Il fallait bien équilibrer."]],[["M","Le salon est ouvert ! Entrez, entrez !"],["N","Essuyez vos pieds, tout de même."]],[["N","Bonsoir. Je vois que vous avez du temps à perdre."],["M","Il veut dire : bienvenue !"]]],arrivee:[[["M","Quelqu’un arrive ! On se serre !"]],[["N","Tiens. Une nouvelle victime."]],[["M","Et un de plus ! J’adore quand il y a du monde."]],[["N","Encore du monde. Je vais chercher une chaise."]]],quiz:[[["M","Le grand quiz ! Les plus rapides marquent plus de points."],["N","Les autres auront au moins appris quelque chose."]],[["M","C’est l’heure du grand quiz ! Doigts prêts ?"],["N","Le cerveau aussi, si possible."]]],blindtest:[[["M","Blind test ! Montez le son, ça va chanter !"],["N","Pas trop fort. Je me lève tout juste."]],[["N","Blind test. Midi, interdiction de fredonner."],["M","Je ne promets rien !"]]],croquis:[[["M","Croquis ! Un dessine, les autres devinent."],["N","Le talent est facultatif. Je dirais même absent."]],[["N","Sortez les crayons. Et les excuses."],["M","Moi, je suis sûr que ce sera magnifique !"]]],intrus:[[["N","Parmi vous se cache un intrus. Et il ne le sait même pas."],["M","Oh, j’en ai des frissons !"]],[["M","Un mot pour tout le monde, sauf un ! Ouvrez l’œil."],["N","Et méfiez-vous des gens trop sûrs d’eux."]]],menteurs:[[["M","Le dico des menteurs ! Inventez, brodez, trompez vos amis !"],["N","Enfin un jeu honnête."]],[["N","Ce soir, le mensonge rapporte des points."],["M","Mais seulement ce soir !"]]],connais:[[["M","Tu me connais ? On va voir qui sont les vrais amis !"],["N","Préparez les mouchoirs."]],[["N","On croit connaître les gens. Et puis on joue à ça."],["M","Allez, un peu de confiance !"]]],quidenous:[[["M","Qui de nous ? On vote, et on assume !"],["N","Je prépare les réconciliations."]],[["N","Le jeu où l’on apprend ce que pensent les autres."],["M","Rien que des compliments, j’en suis sûr !"]]],choix:[[["M","Quatre réponses, une seule est bonne !"]],[["N","Quatre réponses. Trois vont vous décevoir."]]],eclair:[[["M","Vrai ou faux, et que ça saute !"]],[["N","Vrai ou faux. Une chance sur deux, ne gâchez rien."]]],estime:[[["M","Au plus près ! Visez juste !"]],[["N","Au plus près. Le pifomètre est autorisé."]]],ordre:[[["M","Remettez-moi tout ça dans l’ordre !"]],[["N","Du plus ancien au plus récent. Je me souviens de tout, moi."]]],finale:[[["M","Dernière question, et elle compte double !"],["N","Tout peut basculer. C’est cruel. J’adore."]],[["N","Dernière question. Les points sont doublés."],["M","Respirez un grand coup !"]]],presse:[[["M","Vite, vite, vite !"]],[["N","Je vais bientôt tout recouvrir."]],[["M","Plus que quelques secondes !"]],[["N","Le temps passe. C’est mon passe-temps."]],[["M","Allez, on se décide !"]]],tous:[[["M","Tout le monde a trouvé ! Mais vous êtes brillants !"]],[["N","Carton plein. C’était donc trop facile."]],[["M","C’est un sans faute !"],["N","Je vais demander des questions plus dures."]],[["M","Cent pour cent de réussite, je rayonne !"]]],personne:[[["N","Personne. Absolument personne."],["M","Ce n’est rien, on se reprend !"]],[["M","Oh non, personne n’a trouvé !"]],[["N","Un silence d’éclipse."]],[["N","Je note : zéro. C’est rond, c’est joli."]],[["M","Aïe, elle était coriace, celle-là !"]]],seulbon:[[["M","Exact ! Continuez comme ça !"]],[["N","C’est correct. Je m’incline."]],[["M","Et voilà, bien joué !"]],[["N","Bonne réponse. Je suis presque ému."]]],seulrate:[[["N","Raté. Mais avec élégance."]],[["M","Oh, pas cette fois !"]],[["N","Ce n’était pas ça. Du tout."]],[["M","Aïe ! La prochaine sera la bonne !"]]],un:[[["M","Une seule bonne réponse ! Chapeau !"]],[["N","Un seul cerveau allumé. On progresse."]],[["M","Seul contre tous, et ça passe !"]],[["N","Quelqu’un révise la nuit. J’ai des noms."]]],partage:[[["M","Joli ! Ça se resserre au score !"]],[["N","Pas mal. J’ai vu pire. J’ai vu mieux aussi."]],[["M","Bravo à ceux qui ont trouvé !"],["N","Et courage aux familles des autres."]],[["N","Certains savent. D’autres espèrent."]],[["M","Quel match, mais quel match !"]],[["N","Intéressant."],["M","Il est très enthousiaste, là."]],[["M","On ne lâche rien, tout est encore possible !"]]],oreille:[[["M","Tendez l’oreille…"]],[["N","Silence. On écoute."]],[["M","Celle-là, je l’adore !"]],[["N","Celle-ci, vous la connaissez."]],[["M","Attention, ça part !"]]],crayon:[[["M","Un nouvel artiste entre en scène !"]],[["N","À qui le crayon ? Bon courage à tous."]],[["M","On choisit son mot, et on se lance !"]]],chefdoeuvre:[[["M","Magnifique ! À encadrer !"]],[["N","C’était donc ça. Si vous le dites."]],[["N","L’art contemporain, sans doute."]],[["M","Quel coup de crayon !"]]],soupcon:[[["N","C’est l’heure de voter. Regardez-vous bien dans les yeux."]],[["M","Alors, qui est l’intrus ? Votez !"]]],demasque:[[["M","Démasqué ! Bien joué !"]],[["N","L’intrus est pris. Belle enquête."]]],echappe:[[["N","L’intrus vous a bien eus."]],[["M","Raté ! L’intrus court toujours !"]]],plume:[[["N","Un mot rare. Mentez bien."]],[["M","À vos plumes ! Soyez crédibles !"]],[["N","Je connais la réponse. Je ne dirai rien."]]],mensonge:[[["M","Laquelle est la vraie ? Méfiance !"]],[["N","Une seule dit vrai. Les autres sont de vos amis."]]],debat:[[["N","Voilà. C’est dit."]],[["M","Oh là là, ça va discuter !"]],[["N","Assumez, maintenant."]],[["M","La majorité a parlé !"]]],complices:[[["M","Comme vous vous connaissez bien !"]],[["N","Voilà une amitié solide."]]],mystere:[[["N","Il faudrait vous parler, parfois."]],[["M","Quel mystère, celui-là !"]]],victoire:[[["M","Et voilà notre grand gagnant ! Quel talent !"],["N","La gloire dure une nuit. Profitez-en."]],[["M","C’est la victoire ! Un tonnerre d’applaudissements !"],["N","Les autres, vous avez bien participé."]],[["N","Le verdict est tombé."],["M","Bravo, bravo, bravo ! On en refait une ?"]]],egalite:[[["M","Égalité au sommet ! Incroyable !"],["N","Tant d’efforts pour un match nul."]]],bredouille:[[["N","Aucun point. C’est une performance."],["M","On va dire que c’était un échauffement !"]]],seul:[[["M","Partie terminée ! Beau score !"],["N","Vous étiez seul en lice, mais tout de même."]],[["N","C’est fini. Vous pouvez faire mieux."],["M","Moi, je suis déjà fier de vous !"]]]},VISAGE={M:'<g class="yeuxh"><circle cx="68" cy="84" r="9"/><circle cx="126" cy="84" r="9"/></g><path class="sourcil" d="M50 62q16-14 32-4M112 58q18-10 32 4" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><g class="bouche"><path class="ferme" d="M64 118q33 34 66 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="ouvre" d="M62 114H132Q130 158 97 158T62 114Z"/></g>',N:'<g class="yeuxh"><path d="M52 86H90A19 19 0 0 1 52 86ZM112 86H150A19 19 0 0 1 112 86Z"/></g><path class="sourcil" d="M50 66l38 4M114 70l36-12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="131" cy="90" r="29" fill="none" stroke="#f3b32a" stroke-width="7"/><path d="M158 102q12 30 4 62" fill="none" stroke="#f3b32a" stroke-width="4"/><g class="bouche"><path class="ferme" d="M78 138h42l8-7" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="ouvre" d="M78 132H124Q122 156 100 156T78 132Z"/></g>'},visage=q=>`<svg class="vis ${q==="M"?"midi":"minuit"}" viewBox="0 0 200 200" aria-hidden="true">${VISAGE[q]}</svg>`,enPied=(()=>{const F={M:`<g class="corps"><path d="M62 620V352Q66 282 132 274H188Q254 282 258 352V620Z" fill="#e4472b"/><path d="M130 274H190L160 372Z" fill="#fffaf0"/><path d="M160 292L122 272V316ZM160 292L198 272V316Z" fill="#1c1b22"/><path d="M130 274L160 372 112 344 104 290ZM190 274L160 372 208 344 216 290Z" fill="#b93620"/><circle cx="160" cy="420" r="8" fill="#f3b32a"/><circle cx="160" cy="466" r="8" fill="#f3b32a"/></g>
+  <h3>Ta tête</h3>${choixTete()}`}Object.assign(ATUI,{teset:v=>{const[k,i]=v.split(":");ME.av=cleanAv({...ME.av,[k]:+i}),sv("bv-me",ME),typeof SFX<"u"&&SFX.jouer("valide"),APP.render()},portrait:()=>{APP.S.portrait=!APP.S.portrait,APP.render()}});const REPLIQUES={bienvenue:[[["M","Bonsoir ! Moi, c’est Midi."],["N","Et moi, Minuit. Il fallait bien équilibrer."]],[["M","Le salon est ouvert ! Entrez, entrez !"],["N","Essuyez vos pieds, tout de même."]],[["N","Bonsoir. Je vois que vous avez du temps à perdre."],["M","Il veut dire : bienvenue !"]]],arrivee:[[["M","Quelqu’un arrive ! On se serre !"]],[["N","Tiens. Une nouvelle victime."]],[["M","Et un de plus ! J’adore quand il y a du monde."]],[["N","Encore du monde. Je vais chercher une chaise."]]],quiz:[[["M","Le grand quiz ! Les plus rapides marquent plus de points."],["N","Les autres auront au moins appris quelque chose."]],[["M","C’est l’heure du grand quiz ! Doigts prêts ?"],["N","Le cerveau aussi, si possible."]]],blindtest:[[["M","Blind test ! Montez le son, ça va chanter !"],["N","Pas trop fort. Je me lève tout juste."]],[["N","Blind test. Midi, interdiction de fredonner."],["M","Je ne promets rien !"]]],croquis:[[["M","Croquis ! Un dessine, les autres devinent."],["N","Le talent est facultatif. Je dirais même absent."]],[["N","Sortez les crayons. Et les excuses."],["M","Moi, je suis sûr que ce sera magnifique !"]]],intrus:[[["N","Parmi vous se cache un intrus. Et il ne le sait même pas."],["M","Oh, j’en ai des frissons !"]],[["M","Un mot pour tout le monde, sauf un ! Ouvrez l’œil."],["N","Et méfiez-vous des gens trop sûrs d’eux."]]],menteurs:[[["M","Le dico des menteurs ! Inventez, brodez, trompez vos amis !"],["N","Enfin un jeu honnête."]],[["N","Ce soir, le mensonge rapporte des points."],["M","Mais seulement ce soir !"]]],connais:[[["M","Tu me connais ? On va voir qui sont les vrais amis !"],["N","Préparez les mouchoirs."]],[["N","On croit connaître les gens. Et puis on joue à ça."],["M","Allez, un peu de confiance !"]]],quidenous:[[["M","Qui de nous ? On vote, et on assume !"],["N","Je prépare les réconciliations."]],[["N","Le jeu où l’on apprend ce que pensent les autres."],["M","Rien que des compliments, j’en suis sûr !"]]],bac:[[["M","Petit bac ! Une lettre, cinq mots, et on court !"],["N","Les mots inventés seront jugés."]],[["N","Petit bac. Le jeu où l’on oublie tous les prénoms."],["M","Moi, j’en connais plein !"]]],interdit:[[["M","Le mot interdit ! Parlez, parlez, mais pas n’importe comment !"],["N","Pour Midi, ce sera l’enfer."]],[["N","Quatre mots à ne pas dire. Le reste est permis."],["M","Je sens que je vais craquer !"]]],mimes:[[["M","Mimes ! Debout tout le monde, on pousse la table !"],["N","Et on se tait. Enfin."]],[["N","Le corps parle, la bouche se tait."],["M","C’est le jeu le plus dur de ma vie !"]]],defis:[[["M","Cap ou pas cap ? On pose les téléphones et on se lève !"],["N","Je reste assis. Je juge."]],[["N","Des défis, dans la vraie vie. Vous vous souvenez d’elle ?"],["M","Allez, tout le monde debout !"]]],ecrit:[[["M","Qui a écrit ça ? Soyez drôles, soyez vous-mêmes !"],["N","Ou faites semblant d’être quelqu’un d’autre."]],[["N","Écrivez en secret. J’écrirai peut-être aussi."],["M","Il triche, je vous préviens !"]]],telepathie:[[["M","Télépathie ! Pensez tous à la même chose !"],["N","Je pense à une sieste."]],[["N","Ce soir, l’originalité ne rapporte rien."],["M","Tous ensemble, on se concentre !"]]],entre:[[["M","Entre les deux ! Un indice, et on vise juste !"],["N","Entre le jour et la nuit, par exemple. Je connais bien."]],[["N","Rien n’est tout noir ni tout blanc."],["M","Tout est une question de curseur !"]]],baclettre:[[["M","Voilà la lettre ! C’est parti !"]],[["N","Cinq mots. Prenez une belle écriture."]],[["M","Vite, vite, un mot par ligne !"]]],baccontrole:[[["N","Passons au contrôle. Je ne laisserai rien passer."]],[["M","Alors, on accepte tout ça ?"]]],interditavant:[[["M","Qui se lance ? Attention à ta langue !"]],[["N","Quatre mots interdits. Un seul suffit à tout perdre."]]],mimesavant:[[["M","En scène ! Et pas un mot !"]],[["N","Silence. L’artiste se concentre."]],[["M","On fait de la place, ça va bouger !"]]],bravoequipe:[[["M","Quelle équipe ! Magnifique !"]],[["N","Vous vous comprenez. C’est presque inquiétant."]],[["M","Et on applaudit bien fort !"]]],ecritvote:[[["N","Quelqu’un ici a vraiment écrit cela."]],[["M","Alors, c’est de qui ? Regardez les sourires !"]],[["N","Observez qui évite votre regard."]]],ecritminuit:[[["N","C’était de moi. Je vous en prie."]],[["M","C’était Minuit ! Je le savais !"]]],telepathes:[[["M","Tous pareil ! Vous lisez dans les pensées !"]],[["N","Un seul cerveau pour tout le monde. C’est économique."]]],chacunsoi:[[["N","Aucun point commun. Restez amis quand même."]],[["M","Que d’originalité ! Un peu trop, même !"]]],entreindice:[[["N","Un seul indice. Choisis-le bien."]],[["M","Trouve l’indice parfait !"]]],defisolo:[[["M","Un défi pour toi tout seul ! Cap ?"]],[["N","Tout le monde te regarde. Aucune pression."]]],defiduo:[[["M","À deux, c’est encore mieux !"]],[["N","Il va falloir s’entendre, tous les deux."]]],defitous:[[["M","Tout le monde joue ! Personne ne se cache !"]],[["N","Un défi collectif. Le ridicule sera partagé."]]],defireussi:[[["M","Défi relevé ! Quel panache !"]],[["N","Réussi. Je ne l’aurais pas parié."]],[["M","Un tonnerre d’applaudissements !"]]],defirate:[[["N","Raté. Mais quel courage."]],[["M","Oh, c’était si près !"]]],choix:[[["M","Quatre réponses, une seule est bonne !"]],[["N","Quatre réponses. Trois vont vous décevoir."]]],eclair:[[["M","Vrai ou faux, et que ça saute !"]],[["N","Vrai ou faux. Une chance sur deux, ne gâchez rien."]]],estime:[[["M","Au plus près ! Visez juste !"]],[["N","Au plus près. Le pifomètre est autorisé."]]],ordre:[[["M","Remettez-moi tout ça dans l’ordre !"]],[["N","Du plus ancien au plus récent. Je me souviens de tout, moi."]]],finale:[[["M","Dernière question, et elle compte double !"],["N","Tout peut basculer. C’est cruel. J’adore."]],[["N","Dernière question. Les points sont doublés."],["M","Respirez un grand coup !"]]],presse:[[["M","Vite, vite, vite !"]],[["N","Je vais bientôt tout recouvrir."]],[["M","Plus que quelques secondes !"]],[["N","Le temps passe. C’est mon passe-temps."]],[["M","Allez, on se décide !"]]],tous:[[["M","Tout le monde a trouvé ! Mais vous êtes brillants !"]],[["N","Carton plein. C’était donc trop facile."]],[["M","C’est un sans faute !"],["N","Je vais demander des questions plus dures."]],[["M","Cent pour cent de réussite, je rayonne !"]]],personne:[[["N","Personne. Absolument personne."],["M","Ce n’est rien, on se reprend !"]],[["M","Oh non, personne n’a trouvé !"]],[["N","Un silence d’éclipse."]],[["N","Je note : zéro. C’est rond, c’est joli."]],[["M","Aïe, elle était coriace, celle-là !"]]],seulbon:[[["M","Exact ! Continuez comme ça !"]],[["N","C’est correct. Je m’incline."]],[["M","Et voilà, bien joué !"]],[["N","Bonne réponse. Je suis presque ému."]]],seulrate:[[["N","Raté. Mais avec élégance."]],[["M","Oh, pas cette fois !"]],[["N","Ce n’était pas ça. Du tout."]],[["M","Aïe ! La prochaine sera la bonne !"]]],un:[[["M","Une seule bonne réponse ! Chapeau !"]],[["N","Un seul cerveau allumé. On progresse."]],[["M","Seul contre tous, et ça passe !"]],[["N","Quelqu’un révise la nuit. J’ai des noms."]]],partage:[[["M","Joli ! Ça se resserre au score !"]],[["N","Pas mal. J’ai vu pire. J’ai vu mieux aussi."]],[["M","Bravo à ceux qui ont trouvé !"],["N","Et courage aux familles des autres."]],[["N","Certains savent. D’autres espèrent."]],[["M","Quel match, mais quel match !"]],[["N","Intéressant."],["M","Il est très enthousiaste, là."]],[["M","On ne lâche rien, tout est encore possible !"]]],oreille:[[["M","Tendez l’oreille…"]],[["N","Silence. On écoute."]],[["M","Celle-là, je l’adore !"]],[["N","Celle-ci, vous la connaissez."]],[["M","Attention, ça part !"]]],crayon:[[["M","Un nouvel artiste entre en scène !"]],[["N","À qui le crayon ? Bon courage à tous."]],[["M","On choisit son mot, et on se lance !"]]],chefdoeuvre:[[["M","Magnifique ! À encadrer !"]],[["N","C’était donc ça. Si vous le dites."]],[["N","L’art contemporain, sans doute."]],[["M","Quel coup de crayon !"]]],soupcon:[[["N","C’est l’heure de voter. Regardez-vous bien dans les yeux."]],[["M","Alors, qui est l’intrus ? Votez !"]]],demasque:[[["M","Démasqué ! Bien joué !"]],[["N","L’intrus est pris. Belle enquête."]]],echappe:[[["N","L’intrus vous a bien eus."]],[["M","Raté ! L’intrus court toujours !"]]],plume:[[["N","Un mot rare. Mentez bien."]],[["M","À vos plumes ! Soyez crédibles !"]],[["N","Je connais la réponse. Je ne dirai rien."]]],mensonge:[[["M","Laquelle est la vraie ? Méfiance !"]],[["N","Une seule dit vrai. Les autres sont de vos amis."]]],debat:[[["N","Voilà. C’est dit."]],[["M","Oh là là, ça va discuter !"]],[["N","Assumez, maintenant."]],[["M","La majorité a parlé !"]]],complices:[[["M","Comme vous vous connaissez bien !"]],[["N","Voilà une amitié solide."]]],mystere:[[["N","Il faudrait vous parler, parfois."]],[["M","Quel mystère, celui-là !"]]],victoire:[[["M","Et voilà notre grand gagnant ! Quel talent !"],["N","La gloire dure une nuit. Profitez-en."]],[["M","C’est la victoire ! Un tonnerre d’applaudissements !"],["N","Les autres, vous avez bien participé."]],[["N","Le verdict est tombé."],["M","Bravo, bravo, bravo ! On en refait une ?"]]],egalite:[[["M","Égalité au sommet ! Incroyable !"],["N","Tant d’efforts pour un match nul."]]],bredouille:[[["N","Aucun point. C’est une performance."],["M","On va dire que c’était un échauffement !"]]],seul:[[["M","Partie terminée ! Beau score !"],["N","Vous étiez seul en lice, mais tout de même."]],[["N","C’est fini. Vous pouvez faire mieux."],["M","Moi, je suis déjà fier de vous !"]]]},VISAGE={M:'<g class="yeuxh"><circle cx="68" cy="84" r="9"/><circle cx="126" cy="84" r="9"/></g><path class="sourcil" d="M50 62q16-14 32-4M112 58q18-10 32 4" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><g class="bouche"><path class="ferme" d="M64 118q33 34 66 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="ouvre" d="M62 114H132Q130 158 97 158T62 114Z"/></g>',N:'<g class="yeuxh"><path d="M52 86H90A19 19 0 0 1 52 86ZM112 86H150A19 19 0 0 1 112 86Z"/></g><path class="sourcil" d="M50 66l38 4M114 70l36-12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="131" cy="90" r="29" fill="none" stroke="#f3b32a" stroke-width="7"/><path d="M158 102q12 30 4 62" fill="none" stroke="#f3b32a" stroke-width="4"/><g class="bouche"><path class="ferme" d="M78 138h42l8-7" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path class="ouvre" d="M78 132H124Q122 156 100 156T78 132Z"/></g>'},visage=q=>`<svg class="vis ${q==="M"?"midi":"minuit"}" viewBox="0 0 200 200" aria-hidden="true">${VISAGE[q]}</svg>`,enPied=(()=>{const F={M:`<g class="corps"><path d="M62 620V352Q66 282 132 274H188Q254 282 258 352V620Z" fill="#e4472b"/><path d="M130 274H190L160 372Z" fill="#fffaf0"/><path d="M160 292L122 272V316ZM160 292L198 272V316Z" fill="#1c1b22"/><path d="M130 274L160 372 112 344 104 290ZM190 274L160 372 208 344 216 290Z" fill="#b93620"/><circle cx="160" cy="420" r="8" fill="#f3b32a"/><circle cx="160" cy="466" r="8" fill="#f3b32a"/></g>
       <g class="bras g"><path d="M84 334Q30 400 34 480" fill="none" stroke="#e4472b" stroke-width="48" stroke-linecap="round"/><circle cx="34" cy="496" r="26" fill="#f3b32a"/></g>
       <g class="bras d"><path d="M236 334Q306 380 276 330 L250 296" fill="none" stroke="#e4472b" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 300L228 236" stroke="#1c1b22" stroke-width="18"/><circle cx="224" cy="218" r="25" fill="#5a5964"/><circle cx="246" cy="288" r="26" fill="#f3b32a"/></g>
       <g class="chef"><g class="rayons">${Array.from({length:12},(_,i)=>`<path d="M146 34L160-8 174 34Z" transform="rotate(${i*30} 160 150)" fill="#e4472b"/>`).join("")}</g><circle cx="160" cy="150" r="108" fill="#f3b32a"/><g transform="translate(62 50)" class="vis midi" color="#1c1b22" fill="#1c1b22">${VISAGE.M}</g></g>`,N:`<g class="corps"><path d="M58 620V356Q62 284 132 276H188Q258 284 262 356V620Z" fill="#1c1b22"/><path d="M128 276H192L160 392Z" fill="#fffaf0"/><path d="M160 296L124 278V318ZM160 296L196 278V318Z" fill="#1d4e89"/><path d="M128 276L160 392 106 350 100 294ZM192 276L160 392 214 350 220 294Z" fill="#3b3a47"/><path d="M196 398h36l-6 16h-28z" fill="#e4472b"/></g>
       <g class="bras g"><path d="M84 344Q24 420 96 458" fill="none" stroke="#1c1b22" stroke-width="48" stroke-linecap="round"/><g transform="rotate(-14 130 440)"><path d="M96 402h84v56H96z" fill="#f3b32a"/><path d="M96 402h84v14H96z" fill="#e4472b"/></g><circle cx="112" cy="462" r="25" fill="#b5d6dc"/></g>
       <g class="bras d"><path d="M238 344Q290 410 282 490" fill="none" stroke="#1c1b22" stroke-width="48" stroke-linecap="round"/><circle cx="282" cy="506" r="26" fill="#b5d6dc"/></g>
       <g class="chef"><circle cx="160" cy="156" r="108" fill="#b5d6dc"/><path d="M190 52A108 108 0 1 1 82 231 122 122 0 0 0 190 52Z" fill="#5c93c4"/><g transform="translate(58 62)" class="vis minuit" color="#1c1b22" fill="#1c1b22">${VISAGE.N}</g><path d="M56 78H264V96H56Z" fill="#1c1b22"/><path d="M92 80L84-46H236L228 80Z" fill="#1c1b22"/><path d="M90 46H230L228 80H92Z" fill="#e4472b"/></g>`};return q=>`<svg class="pied-${q} ${q==="M"?"midi":"minuit"} hote" viewBox="-20 -80 370 640" aria-hidden="true"><g class="ct">${F[q]}</g>${F[q]}</svg>`})(),duo=(cl="")=>`<div class="duo2 ${cl}" aria-hidden="true">${enPied("M")}${enPied("N")}</div>`,DUO=(()=>{let jeton=0,attente=[];const dits={},empreinte=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i)&255,16777619)>>>0;return h.toString(16).padStart(8,"0")},id=(q,t)=>empreinte(q+"|"+t),R=document.documentElement,plusTard=(f,ms)=>attente.push(setTimeout(f,ms)),dormir=ms=>new Promise(r=>setTimeout(r,ms));function bulle(q,t){let b=$("#dit");b||(b=document.createElement("div"),b.id="dit",b.setAttribute("role","status"),document.body.appendChild(b)),b.className=q?(q==="M"?"dm":"dn")+" la":"",q&&(b.innerHTML=`<i>${visage(q)}</i><p>${esc(t.replace(/ ([?!:;])/g," $1"))}</p>`)}function silence(){jeton++,attente.forEach(clearTimeout),attente=[],SFX.taire(),delete R.dataset.dit,bulle()}async function dire(L,lu){const j=++jeton;SFX.taire(),L.forEach(x=>SFX.prevoir(id(...x)));for(const[q,t]of L){lu?bulle():bulle(q,t);const d=await SFX.parler(id(q,t));if(j!==jeton||((d||!lu)&&(R.dataset.dit=q==="M"?"midi":"minuit"),await dormir(d||(lu?0:900+t.length*48)),j!==jeton)||(delete R.dataset.dit,await dormir(d?140:300),j!==jeton))return}await dormir(650),j===jeton&&bulle()}const choisir=(k,v,n=0)=>{const L=REPLIQUES[k];if(!L)return null;const g=parseInt(empreinte(k+(v&&v.code||"")+(v?v.players.reduce((s,p)=>s+p.score-(p.partie||0),0):"")),16);return L[(g+n)%L.length]},repondre=(k,v,n,ms)=>{const L=choisir(k,v,n);return L&&plusTard(()=>dire(L),ms),L},quiLit=q=>"MN"[parseInt(empreinte(q),16)%2];return{silence,dire,empreinte,quiLit,ecran(v,g,avance=0){silence();const i=g.i||0,n=v.players.filter(p=>p.on||p.partie).length;if(SFX.fond(["question","ecrire","vote","indice","dessin"].includes(g.ph)&&v.jeu!=="blindtest"),MUSIC.hold(!0),g.ph==="intro")return repondre(v.jeu,v,0,1500);if(g.ph==="annonce")return repondre(g.dbl?"finale":g.t,v,i,500);if(g.ph==="fin"){const s=Object.values(g.scores),m=Math.max(...s);return repondre(g.erreur?"":n===1?"seul":m<=0?"bredouille":s.filter(x=>x===m).length>1?"egalite":"victoire",v,0,2600)}if(g.ph==="question"&&v.jeu==="quiz")g.t!=="ordre"&&plusTard(()=>dire([[quiLit(g.q),g.q]],!0),350);else if(g.ph==="question"&&v.jeu==="quidenous"){const q="Qui de nous "+Q_QUI.split(`
-`)[g.q];plusTard(()=>dire([[quiLit(q),q]],!0),350)}else g.ph==="pret"?repondre("oreille",v,i,150):v.jeu==="croquis"&&g.ph==="choix"?repondre("crayon",v,i,500):v.jeu==="intrus"&&g.ph==="vote"?repondre("soupcon",v,i,300):v.jeu==="menteurs"&&g.ph!=="reveal"&&repondre(g.ph==="ecrire"?"plume":"mensonge",v,i,500);if(g.ph!=="reveal")return;const G=g.gain||{},b=Object.keys(G).length;let k="";if(v.jeu==="quiz"?k=n===1?b?"seulbon":"seulrate":b?g.t==="estime"?"partage":b===n?"tous":b===1?"un":"partage":"personne":v.jeu==="connais"?k=g.rep[g.s]==null?"":b?"complices":"mystere":v.jeu==="quidenous"?k="debat":v.jeu==="croquis"?k="chefdoeuvre":v.jeu==="intrus"?k=g.elu===g.x?"demasque":"echappe":v.jeu==="menteurs"&&(k=b?"partage":"personne"),!k||(k==="partage"||k==="debat"||k==="complices")&&i%3===2)return;const L=repondre(k,v,i,avance+1100);L&&L.length===1&&L[0][0]==="N"&&i%2&&plusTard(()=>SFX.jouer("blague"),avance+1300+L[0][1].length*62)},presse(v){jetonOccupe()||repondre("presse",v,v.g.i||0,0)},accueil(v){dits[v.code||"solo"]||(dits[v.code||"solo"]=1,repondre("bienvenue",v,ri(3),700))},arrivee(v){jetonOccupe()||Date.now()-(dits.t||0)<9e3||(dits.t=Date.now(),repondre("arrivee",v,v.players.length,350))}};function jetonOccupe(){return!!R.dataset.dit||!!($("#dit")&&$("#dit").className)}})(),TITRES={variete:{n:"Chanson française",l:`La Bohème|Charles Aznavour
+`)[g.q];plusTard(()=>dire([[quiLit(q),q]],!0),350)}else g.ph==="pret"?repondre("oreille",v,i,150):v.jeu==="croquis"&&g.ph==="choix"?repondre("crayon",v,i,500):v.jeu==="intrus"&&g.ph==="vote"?repondre("soupcon",v,i,300):v.jeu==="menteurs"&&g.ph!=="reveal"&&repondre(g.ph==="ecrire"?"plume":"mensonge",v,i,500);const J=JEUX[v.jeu],lu=J.lit&&J.lit(v,g);if(lu)plusTard(()=>dire([[quiLit(lu),lu]],!0),350);else if(J.dit&&g.ph!=="reveal"){const k2=J.dit(v,g);k2&&repondre(k2,v,i,500)}if(g.ph!=="reveal")return;const G=g.gain||{},b=Object.keys(G).length;let k="";if(v.jeu==="quiz"?k=n===1?b?"seulbon":"seulrate":b?g.t==="estime"?"partage":b===n?"tous":b===1?"un":"partage":"personne":v.jeu==="connais"?k=g.rep[g.s]==null?"":b?"complices":"mystere":v.jeu==="quidenous"?k="debat":v.jeu==="croquis"?k="chefdoeuvre":v.jeu==="intrus"?k=g.elu===g.x?"demasque":"echappe":v.jeu==="menteurs"?k=b?"partage":"personne":J.dit&&(k=J.dit(v,g)),!k||(k==="partage"||k==="debat"||k==="complices")&&i%3===2)return;const L=repondre(k,v,i,avance+1100);L&&L.length===1&&L[0][0]==="N"&&i%2&&plusTard(()=>SFX.jouer("blague"),avance+1300+L[0][1].length*62)},presse(v){jetonOccupe()||repondre("presse",v,v.g.i||0,0)},accueil(v){dits[v.code||"solo"]||(dits[v.code||"solo"]=1,repondre("bienvenue",v,ri(3),700))},arrivee(v){jetonOccupe()||Date.now()-(dits.t||0)<9e3||(dits.t=Date.now(),repondre("arrivee",v,v.players.length,350))}};function jetonOccupe(){return!!R.dataset.dit||!!($("#dit")&&$("#dit").className)}})(),TITRES={variete:{n:"Chanson française",l:`La Bohème|Charles Aznavour
 Emmenez-moi|Charles Aznavour
 Ne me quitte pas|Jacques Brel
 Amsterdam|Jacques Brel
@@ -8708,7 +8708,1432 @@ Zythum|Bière de l’Égypte antique`,Q_CROQUIS="abeille,ananas,ancre,araignée,
 `)[i].split("|"),next(h){const g=h.g,vrai=this.D(g.q)[1];if(g.ph==="ecrire"){const C=[{d:vrai,v:1}];for(const id in g.def){const n=BT.norm(g.def[id]),m=C.find(c=>BT.norm(c.d)===n);m?m.v||m.p.push(id):C.push({d:g.def[id],p:[id]})}const F=shuffle(Q_DICO.split(`
 `).map((_,i)=>i).filter(i=>i!==g.q));for(;C.length<4;)C.push({d:this.D(F.pop())[1],p:[]});g.C=shuffle(C),phase("vote",5e4)}else if(g.ph==="vote"){const plus=(id,n)=>{points(hj(id),n),g.gain[id]=(g.gain[id]||0)+n};for(const id in g.rep){const c=g.C[g.rep[id]];c.v?plus(id,100):c.p.forEach(a=>a!==id&&plus(a,75))}phase("reveal",16e3)}else g.ph==="reveal"&&this.tour(h)},avance(h){const g=h.g,o=g.ph==="ecrire"?g.def:g.ph==="vote"?g.rep:null;o&&joueurs(h).every(p=>o[p.id]!=null)&&this.next(h)},pret:(h,id)=>{const g=h.g;return g.ph==="ecrire"?g.def[id]!=null:g.ph==="vote"?g.rep[id]!=null:!0},act(h,p,a){const g=h.g;if(a.t!=="rep")return!1;if(g.ph==="ecrire"){let x=String(a.v||"").trim().replace(/\s+/g," ").replace(/\.$/,"").slice(0,110);if(!x)return!1;g.def[p.id]=x[0].toUpperCase()+x.slice(1)}else if(g.ph==="vote"){const c=g.C[+a.v];if(!c||!c.v&&c.p.includes(p.id)||g.rep[p.id]!=null)return!1;g.rep[p.id]=+a.v}else return!1;this.avance(h)},bot(h,b){const g=h.g;if(g.ph==="ecrire"){let i;do i=ri(Q_DICO.split(`
 `).length);while(i===g.q);return{t:"rep",v:this.D(i)[1]}}if(g.ph==="vote"){const L=g.C.map((c,i)=>i).filter(i=>g.C[i].v||!g.C[i].p.includes(b.id));return{t:"rep",v:rnd(L)}}return null},view(h,pid){var _a;const g=h.g,o={i:g.i,n:g.L.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o):(o.mot=this.D(g.q)[0],g.ph==="ecrire"?(o.ma=g.def[pid]||null,o.ok=Object.keys(g.def),o):(o.C=g.C.map(c=>Object.assign({d:c.d,moi:!c.v&&c.p.includes(pid)},g.ph==="reveal"?{v:!!c.v,p:c.p||[]}:{})),o.ma=(_a=g.rep[pid])!=null?_a:null,o.ok=g.ph==="vote"?Object.keys(g.rep):[],g.ph==="reveal"&&(o.rep=g.rep,o.gain=g.gain),o))},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const rv=g.ph==="reveal",mot=`<h1 class="q motrare">${esc(g.mot)}</h1>`;return g.ph==="ecrire"?plateau(`Mot ${g.i}`,`${mot}${g.ma?`<p class="secret">Ta définition <strong>${esc(g.ma)}</strong></p><p class="aide">Les autres écrivent encore…</p>`:v.ecran?'<p class="consigne">Que veut dire ce mot ? Inventez une définition crédible.</p>':'<p class="aide">Que veut dire ce mot ? Invente une définition crédible.</p>'+saisie("defin","Ta fausse définition",110)}`,{ok:g.ok}):plateau(`Mot ${g.i}`,`${mot}<div class="defs ${rv?"fini":""}">${g.C.map((c,i)=>`<button data-a="rep" data-v="${i}" ${rv||g.ma!=null||c.moi?"disabled":""} class="${rv&&c.v?"bon":""} ${g.ma===i?"on":""} ${c.moi?"mien":""}"><span>${esc(c.d)}</span>${c.moi&&!rv?"<small>la tienne</small>":""}${rv?`<small>${c.v?"La vraie définition":c.p.length?"Inventée par "+c.p.map(p=>esc(jp(p).name)).join(" et "):"Un piège du dico"}</small><span class="qui">${v.players.filter(p=>g.rep[p.id]===i).map(p=>pav(p,30)).join("")}</span>`:""}</button>`).join("")}</div>
-      ${rv?verdict(g.gain[v.moi]>=100?"On ne te la fait pas.":g.gain[v.moi]?"Beau mensonge !":"Tu t’es fait avoir.",g.gain[v.moi],hote("next",g.i<g.n?"Mot suivant":"Voir les résultats")):`<p class="aide">${g.ma!=null?"C’est noté. On attend les autres.":"Laquelle est la vraie ?"}</p>`}`,{ok:g.ok,gain:g.gain})}};const FRISE=(()=>{let P=null;const neuf=()=>{const L=VUS.trier("dates",DATER,x=>x.t).reverse();P={L,F:[L.pop()],c:null,v:3,s:0,msg:""},VUS.noter("dates",P.F[0].t),suivant()},suivant=()=>{P.c=P.L.pop()||null,P.c&&VUS.noter("dates",P.c.t)},best=()=>ld("frise-best")||0;function placer(i){if(!P||!P.c||!P.v)return;const F=P.F,a=P.c.a,ok=(!i||F[i-1].a<=a)&&(i===F.length||a<=F[i].a);let z=i;ok?P.s++:(z=F.findIndex(x=>x.a>a),z<0&&(z=F.length),P.v--),F.splice(z,0,Object.assign({},P.c,{ok,neuf:!0})),F.forEach((x,k)=>{k!==z&&(x.neuf=!1)}),P.msg=ok?"Bien placé !":`Raté : c’était en ${enAnnee(a)}.`,SFX.jouer(ok?"bon":"rate"),P.v?suivant():P.c=null,P.c||(P.rec=P.s>best(),P.rec&&sv("frise-best",P.s),setTimeout(()=>SFX.jouer("fin"),600)),render();const n=$(".ev.neuf");n&&n.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}function vue2(){const fin=!P.c;return`<div class="plateau friseg"><div class="avance"><b>La frise</b><span class="vies" aria-label="${P.v} vies">${[0,1,2].map(i=>`<i class="${i<P.v?"":"non"}">♥</i>`).join("")}</span><b>${P.s} placé${P.s>1?"s":""}</b></div>
+      ${rv?verdict(g.gain[v.moi]>=100?"On ne te la fait pas.":g.gain[v.moi]?"Beau mensonge !":"Tu t’es fait avoir.",g.gain[v.moi],hote("next",g.i<g.n?"Mot suivant":"Voir les résultats")):`<p class="aide">${g.ma!=null?"C’est noté. On attend les autres.":"Laquelle est la vraie ?"}</p>`}`,{ok:g.ok,gain:g.gain})}};const Q_INTERDIT=`Plage|Sable|Mer|Vacances|Serviette
+Parapluie|Pluie|Mouillé|Ouvrir|Protéger
+Girafe|Cou|Animal|Afrique|Grand
+Boulanger|Pain|Baguette|Farine|Magasin
+Anniversaire|Gâteau|Bougies|Âge|Cadeau
+Volcan|Lave|Éruption|Montagne|Feu
+Dentiste|Dents|Bouche|Carie|Fauteuil
+Fantôme|Drap|Hanter|Mort|Peur
+Piano|Touches|Musique|Noir|Blanc
+Bibliothèque|Livres|Lire|Silence|Étagère
+Pompier|Feu|Camion|Rouge|Échelle
+Escargot|Lent|Coquille|Baver|Pluie
+Ascenseur|Monter|Étage|Bouton|Immeuble
+Moustique|Piquer|Insecte|Été|Sang
+Réveil|Matin|Sonner|Dormir|Heure
+Pirate|Bateau|Trésor|Œil|Drapeau
+Chaussette|Pied|Tiroir|Paire|Trou
+Sorcière|Balai|Chapeau|Magie|Potion
+Fromage|Lait|Raclette|Souris|Trou
+Mariage|Robe|Église|Bague|Couple
+Pyramide|Égypte|Triangle|Pharaon|Désert
+Aspirateur|Ménage|Poussière|Bruit|Sol
+Pingouin|Banquise|Froid|Noir|Oiseau
+Espion|Secret|Agent|Mission|James Bond
+Croissant|Beurre|Matin|Lune|Boulangerie
+Tatouage|Encre|Peau|Aiguille|Dessin
+Cauchemar|Rêve|Nuit|Peur|Dormir
+Kangourou|Australie|Poche|Sauter|Bébé
+Embouteillage|Voiture|Route|Bouchon|Klaxon
+Coiffeur|Cheveux|Ciseaux|Couper|Salon
+Cactus|Désert|Piquer|Plante|Épine
+Vampire|Sang|Dents|Dracula|Ail
+Lessive|Linge|Machine|Laver|Propre
+Allergie|Pollen|Éternuer|Printemps|Réaction
+Miroir|Reflet|Regarder|Salle de bains|Glace
+Bronzer|Soleil|Peau|Plage|Crème
+Fourmi|Insecte|Petit|Travailler|Colonie
+Trottinette|Rouler|Roues|Électrique|Debout
+Clown|Nez|Cirque|Rire|Maquillage
+Chewing-gum|Mâcher|Bulle|Coller|Menthe
+Astronaute|Espace|Fusée|Lune|Combinaison
+Pyjama|Dormir|Lit|Nuit|Vêtement
+Champagne|Bulles|Fête|Bouchon|Bouteille
+Grenouille|Vert|Sauter|Mare|Cuisses
+Passeport|Voyage|Photo|Frontière|Papiers
+Bûcheron|Arbre|Hache|Forêt|Chemise
+Selfie|Photo|Téléphone|Soi-même|Perche
+Barbecue|Viande|Grillade|Été|Charbon
+Loterie|Gagner|Numéros|Argent|Ticket
+Caméléon|Couleur|Changer|Langue|Animal
+Dictionnaire|Mots|Définition|Livre|Alphabet
+Autruche|Oiseau|Courir|Sable|Œuf
+Skieur|Neige|Montagne|Piste|Bâtons
+Raclette|Fromage|Pommes de terre|Fondre|Hiver
+Phare|Mer|Lumière|Bateau|Breton
+Hoquet|Respirer|Boire|Peur|Bruit
+Labyrinthe|Perdu|Sortie|Chemin|Minotaure
+Boomerang|Lancer|Revenir|Australie|Bois
+Déménagement|Cartons|Maison|Camion|Meubles
+Licorne|Corne|Cheval|Arc-en-ciel|Magique
+Taupe|Terre|Jardin|Aveugle|Trou
+Ballerine|Danse|Chaussons|Tutu|Opéra
+Igloo|Neige|Glace|Inuit|Maison
+Perroquet|Oiseau|Répéter|Parler|Plumes
+Horoscope|Signe|Astrologie|Avenir|Zodiaque
+Tracteur|Ferme|Agriculteur|Champ|Roues
+Karaoké|Chanter|Micro|Paroles|Écran
+Hamac|Arbre|Dormir|Se balancer|Sieste
+Momie|Bandelettes|Égypte|Mort|Pyramide
+Éclipse|Soleil|Lune|Cacher|Lunettes
+Somnambule|Dormir|Marcher|Nuit|Réveiller
+Valise|Voyage|Vêtements|Roulettes|Aéroport
+Harpe|Cordes|Instrument|Ange|Musique
+Fondue|Fromage|Pain|Suisse|Savoie
+Méduse|Mer|Piquer|Plage|Transparent
+Magicien|Lapin|Chapeau|Tour|Baguette
+Canapé|Salon|S’asseoir|Télévision|Coussin
+Judo|Kimono|Ceinture|Japon|Tatami
+Escalier|Marche|Monter|Descendre|Étage
+Hérisson|Piquant|Boule|Animal|Jardin
+Régime|Manger|Maigrir|Poids|Bananes
+Tournesol|Fleur|Jaune|Huile|Van Gogh
+Fossile|Dinosaure|Pierre|Os|Ancien
+Sirène|Poisson|Queue|Mer|Pompier
+Bowling|Quilles|Boule|Strike|Piste
+Parachute|Avion|Sauter|Tomber|Toile
+Nid|Oiseau|Œufs|Arbre|Branches
+Télécommande|Télévision|Bouton|Chaîne|Piles
+Garagiste|Voiture|Réparer|Moteur|Panne
+Avalanche|Neige|Montagne|Ski|Danger
+Koala|Australie|Arbre|Eucalyptus|Animal
+Judas|Traître|Porte|Jésus|Regarder
+Chef d’orchestre|Musique|Baguette|Concert|Diriger
+Cadenas|Clé|Fermer|Vélo|Code
+Marathon|Courir|Kilomètres|Grèce|Longtemps
+Épouvantail|Champ|Oiseaux|Paille|Corbeau
+Poubelle|Déchets|Jeter|Sac|Odeur
+Sauna|Chaud|Transpirer|Finlande|Vapeur
+Tortue|Lent|Carapace|Lièvre|Animal
+Puzzle|Pièces|Assembler|Image|Morceaux
+Moulin|Vent|Farine|Ailes|Eau
+Dromadaire|Bosse|Désert|Chameau|Animal
+Sous-marin|Eau|Profond|Bateau|Jaune
+Jumeaux|Frères|Pareil|Naissance|Deux
+Coccinelle|Rouge|Points|Insecte|Voiture
+Requin|Dents|Mer|Dangereux|Aileron
+Sushi|Japon|Poisson|Riz|Baguettes
+Tango|Danse|Argentine|Couple|Rose
+Détective|Enquête|Loupe|Sherlock|Privé
+Bretelles|Pantalon|Tenir|Ceinture|Élastique
+Aquarium|Poisson|Eau|Verre|Bocal
+Mime|Parler|Gestes|Silence|Blanc
+Trampoline|Sauter|Rebondir|Toile|Haut
+Mayonnaise|Sauce|Œuf|Frites|Moutarde
+Facteur|Lettre|Courrier|Vélo|Boîte
+Feu d’artifice|Ciel|14 juillet|Exploser|Couleurs
+Kidnapping|Enlever|Rançon|Otage|Police
+Cascade|Eau|Tomber|Rivière|Film
+Paresseux|Lent|Travailler|Arbre|Dormir
+Sac à dos|Porter|Randonnée|École|Épaules
+Tondeuse|Herbe|Jardin|Couper|Pelouse
+Podium|Premier|Médaille|Marches|Gagner
+Spaghettis|Pâtes|Italie|Bolognaise|Long
+Gondole|Venise|Bateau|Italie|Canal
+Cimetière|Mort|Tombe|Fleurs|Enterrer
+Zèbre|Rayures|Cheval|Noir|Blanc
+Imprimante|Papier|Encre|Ordinateur|Bureau
+Camouflage|Militaire|Cacher|Couleurs|Vert
+Échecs|Roi|Pion|Plateau|Mat
+Taxi|Voiture|Payer|Chauffeur|Jaune
+Bisou|Joue|Lèvres|Embrasser|Amour
+Guirlande|Sapin|Noël|Lumières|Décorer
+Rhume|Nez|Mouchoir|Malade|Éternuer
+Funambule|Fil|Équilibre|Cirque|Marcher
+Glaçon|Froid|Eau|Verre|Fondre
+Bulldozer|Chantier|Engin|Pousser|Jaune
+Majordome|Servir|Maison|Riche|Gants
+Yoga|Tapis|Posture|Respirer|Souplesse
+Popcorn|Maïs|Cinéma|Éclater|Sucré
+Arc|Flèche|Robin des Bois|Tirer|Cible
+Chauve-souris|Nuit|Voler|Grotte|Batman
+Banquier|Argent|Compte|Prêt|Guichet
+Menottes|Police|Poignets|Arrêter|Prison
+Bonhomme de neige|Hiver|Carotte|Froid|Boule
+Tsunami|Vague|Mer|Catastrophe|Japon
+Stylo|Écrire|Encre|Papier|Bille
+Punaise|Mur|Piquer|Lit|Affiche
+Rollers|Patins|Roues|Pieds|Glisser
+Orage|Éclair|Tonnerre|Pluie|Foudre
+Bouée|Nager|Flotter|Gonfler|Eau
+Castor|Barrage|Dents|Bois|Queue
+Tour Eiffel|Paris|Fer|Monument|Haut
+Interview|Questions|Journaliste|Micro|Répondre
+Pickpocket|Voler|Poche|Métro|Portefeuille
+Ventriloque|Marionnette|Voix|Bouche|Parler
+Tarte Tatin|Pommes|Dessert|Envers|Sœurs
+Crampe|Muscle|Mal|Jambe|Sport
+Grasse matinée|Dormir|Dimanche|Lit|Tard
+Cour de récréation|École|Enfants|Jouer|Pause
+Coup de foudre|Amour|Tomber|Regard|Orage
+Poisson d’avril|Blague|Papier|Dos|Premier
+Belle-mère|Famille|Mari|Femme|Parents
+Coup de soleil|Rouge|Brûler|Plage|Crème
+Gueule de bois|Alcool|Lendemain|Tête|Soirée
+Pique-nique|Manger|Panier|Herbe|Nappe
+Salle d’attente|Médecin|Magazine|Chaise|Patient
+Marchand de glaces|Cornet|Boule|Été|Parfum
+Contrôleur|Ticket|Train|Amende|Billet
+Mot de passe|Code|Ordinateur|Secret|Oublier
+Heures de pointe|Métro|Travail|Monde|Bouchon
+Chasse au trésor|Carte|Indice|Chercher|Pirate
+Bataille navale|Bateau|Couler|Toucher|Jeu
+Cache-cache|Compter|Trouver|Jeu|Enfants
+Feu rouge|Voiture|Arrêter|Vert|Couleur
+Permis de conduire|Voiture|Examen|Code|Auto-école
+Machine à café|Tasse|Bureau|Expresso|Boire
+Nain de jardin|Barbe|Bonnet|Pelouse|Petit
+Boîte de nuit|Danser|Musique|Soirée|DJ
+Bande dessinée|Bulles|Tintin|Lire|Images
+Fer à repasser|Vêtements|Chaud|Plis|Vapeur
+Maître-nageur|Piscine|Sauver|Eau|Sifflet
+Chien-guide|Aveugle|Animal|Aider|Labrador
+Montagnes russes|Manège|Parc|Vitesse|Wagon
+Crème solaire|Peau|Plage|Indice|Protéger
+Pâte à modeler|Enfant|Couleurs|Mains|Forme
+Fauteuil roulant|Handicap|Pousser|Assis|Roues
+Jour férié|Travail|Congé|Repos|Mai
+Brosse à dents|Dentifrice|Matin|Bouche|Laver
+Hôtesse de l’air|Avion|Ceinture|Uniforme|Vol
+Homme-grenouille|Plongée|Palmes|Eau|Bouteille
+Fermeture éclair|Pantalon|Braguette|Bouton|Remonter
+Lune de miel|Mariage|Voyage|Couple|Amoureux
+Sac de couchage|Camping|Tente|Dormir|Duvet
+Œuf à la coque|Mouillettes|Cuire|Jaune|Minutes
+Abeille|Miel|Ruche|Piquer|Insecte
+Accordéon|Musette|Musique|Bretelles|Souffler
+Aéroport|Avion|Valise|Voyage|Décoller
+Aimant|Métal|Attirer|Frigo|Pôle
+Ampoule|Lumière|Électricité|Pied|Lampe
+Ancre|Bateau|Port|Mer|Lourd
+Araignée|Toile|Pattes|Peur|Insecte
+Arbitre|Match|Sifflet|Carton|Football
+Armoire|Vêtements|Ranger|Meuble|Porte
+Artichaut|Légume|Feuilles|Cœur|Breton
+Autographe|Signature|Star|Écrire|Fan
+Avocat|Tribunal|Fruit|Défendre|Vert
+Bagarre|Coups|Poings|Violence|Se battre
+Baignoire|Eau|Bain|Laver|Douche
+Balançoire|Enfant|Pousser|Jardin|Corde
+Baleine|Mer|Gros|Mammifère|Jet
+Banc|S’asseoir|Parc|Bois|Public
+Barbe|Poils|Raser|Menton|Homme
+Béret|Tête|Français|Chapeau|Basque
+Biberon|Bébé|Lait|Boire|Tétine
+Bikini|Maillot|Plage|Femme|Deux pièces
+Billard|Boules|Queue|Table|Trou
+Biscotte|Pain|Petit-déjeuner|Casser|Beurre
+Boxe|Gants|Ring|Frapper|Combat
+Brocoli|Légume|Vert|Chou|Arbre
+Brouillard|Voir|Route|Blanc|Nuage
+Cafard|Insecte|Triste|Cuisine|Noir
+Calendrier|Jour|Mois|Date|Avent
+Camembert|Fromage|Normandie|Odeur|Rond
+Canard|Mare|Oiseau|Magret|Coin-coin
+Caravane|Camping|Vacances|Voiture|Remorque
+Casque|Tête|Moto|Protéger|Écouter
+Cavalier|Cheval|Selle|Monter|Seul
+Cercueil|Mort|Bois|Enterrement|Boîte
+Cerf-volant|Vent|Ficelle|Ciel|Plage
+Chapelle|Église|Prier|Petit|Religion
+Charades|Premier|Tout|Deviner|Syllabe
+Cheminée|Feu|Bois|Toit|Père Noël
+Chirurgien|Opérer|Hôpital|Bistouri|Médecin
+Choucroute|Alsace|Chou|Saucisse|Plat
+Cicatrice|Peau|Blessure|Marque|Couture
+Cigale|Fourmi|Chanter|Provence|Insecte
+Cigogne|Bébé|Oiseau|Alsace|Nid
+Cirque|Clown|Chapiteau|Acrobate|Lion
+Citrouille|Halloween|Orange|Soupe|Carrosse
+Cocktail|Alcool|Bar|Mélanger|Verre
+Coffre-fort|Argent|Banque|Code|Voler
+Colle|Attacher|Papier|Tube|Punition
+Concierge|Immeuble|Loge|Clés|Gardien
+Confettis|Papier|Lancer|Fête|Carnaval
+Corbeau|Oiseau|Noir|Renard|Fromage
+Corde à sauter|Bondir|Tourner|Boxeur|Récréation
+Cravate|Costume|Cou|Nœud|Homme
+Crêpe|Bretagne|Poêle|Sucre|Chandeleur
+Crocodile|Dents|Mâchoire|Nil|Sac
+Cupidon|Amour|Flèche|Ange|Valentin
+Cyclope|Œil|Géant|Ulysse|Un
+Déguisement|Costume|Carnaval|Halloween|Masque
+Dentifrice|Dents|Brosse|Tube|Menthe
+Dinosaure|Disparu|Jurassique|Préhistoire|Géant
+Diplôme|École|Études|Examen|Papier
+Divorce|Mariage|Séparer|Avocat|Couple
+Dragon|Feu|Voler|Chevalier|Créature
+Drone|Voler|Télécommande|Caméra|Hélices
+Écharpe|Cou|Hiver|Laine|Froid
+Éléphant|Trompe|Gros|Défenses|Mémoire
+Élection|Voter|Président|Urne|Politique
+Éponge|Vaisselle|Eau|Absorber|Bob
+Escalade|Grimper|Mur|Corde|Montagne
+Escrime|Épée|Masque|Combat|Touché
+Évier|Cuisine|Vaisselle|Robinet|Eau
+Farine|Moulin|Blé|Pain|Blanc
+Fée|Baguette|Ailes|Magie|Clochette
+Fermier|Vache|Campagne|Animaux|Tracteur
+Flamant rose|Oiseau|Patte|Camargue|Couleur
+Flûte|Instrument|Souffler|École|Champagne
+Fou rire|S’arrêter|Pleurer|Drôle|Nerveux
+Frisson|Froid|Peur|Trembler|Peau
+Frites|Pommes de terre|Belgique|Huile|Ketchup
+Galaxie|Étoiles|Voie lactée|Espace|Univers
+Gant|Main|Froid|Doigts|Hiver
+Gaufre|Belgique|Sucre|Pâte|Carrés
+Gendarme|Police|Voleur|Uniforme|Contrôle
+Gorille|Singe|Poils|Gros|King Kong
+Grève|Travail|Manifester|Train|Syndicat
+Grue|Chantier|Oiseau|Soulever|Haut
+Guitare|Cordes|Musique|Instrument|Gratter
+Hélicoptère|Voler|Tourner|Pilote|Avion
+Hibou|Nuit|Oiseau|Yeux|Chouette
+Hippopotame|Gros|Afrique|Rivière|Animal
+Huître|Perle|Coquille|Noël|Citron
+Hypnose|Dormir|Pendule|Esprit|Yeux
+Île déserte|Palmier|Naufragé|Seul|Mer
+Infirmière|Hôpital|Piqûre|Soigner|Blouse
+Jardinier|Fleurs|Plantes|Arroser|Pelouse
+Jongleur|Balles|Lancer|Cirque|Mains
+Jumelles|Voir|Loin|Sœurs|Yeux
+Kiwi|Fruit|Vert|Oiseau|Nouvelle-Zélande
+Klaxon|Voiture|Bruit|Volant|Énervé
+Lasagnes|Pâtes|Italie|Four|Couches
+Limace|Lent|Baver|Salade|Escargot
+Loup-garou|Pleine lune|Village|Poils|Transformer
+Lunettes|Voir|Nez|Yeux|Opticien
+Lustre|Plafond|Lumière|Cristal|Salon
+Marionnette|Fils|Main|Guignol|Spectacle
+Marmotte|Dormir|Montagne|Chocolat|Hiver
+Marteau|Clou|Taper|Outil|Requin
+Masque|Visage|Cacher|Carnaval|Zorro
+Météo|Temps|Pluie|Soleil|Prévoir
+Métro|Paris|Train|Souterrain|Station
+Microscope|Voir|Petit|Laboratoire|Cellule
+Millionnaire|Riche|Argent|Loto|Euros
+Minijupe|Court|Jambes|Femme|Vêtement
+Moine|Religion|Prier|Abbaye|Bière
+Mouton|Laine|Compter|Berger|Animal
+Moutarde|Dijon|Piquer|Jaune|Sauce
+Mouche|Insecte|Voler|Bateau|Vinaigre
+Moustache|Poils|Nez|Lèvre|Homme
+Narine|Nez|Trou|Respirer|Deux
+Naufrage|Bateau|Couler|Titanic|Mer
+Ninja|Japon|Noir|Tortue|Combattant
+Nombril|Ventre|Trou|Corps|Piercing
+Notaire|Maison|Héritage|Signer|Testament
+Oignon|Pleurer|Couper|Légume|Cuisine
+Olive|Huile|Popeye|Pizza|Provence
+Oreiller|Tête|Lit|Dormir|Plumes
+Orthographe|Écrire|Faute|Dictée|Mots
+Panda|Chine|Bambou|Noir|Blanc
+Pansement|Blessure|Coller|Sang|Plaie
+Paon|Plumes|Roue|Oiseau|Fier
+Papillon|Chenille|Ailes|Voler|Fleur
+Paparazzi|Photo|Star|Célèbre|Magazine
+Parfum|Odeur|Sentir|Flacon|Grasse
+Patinoire|Glace|Glisser|Froid|Hockey
+Péage|Autoroute|Payer|Voiture|Barrière
+Pêcheur|Poisson|Canne|Hameçon|Rivière
+Perruque|Cheveux|Faux|Chauve|Tête
+Pharmacie|Médicament|Croix|Ordonnance|Vert
+Pieuvre|Bras|Tentacules|Mer|Encre
+Pigeon|Oiseau|Ville|Voyageur|Fiente
+Pissenlit|Fleur|Souffler|Racine|Jaune
+Piscine|Nager|Eau|Chlore|Bassin
+Plombier|Tuyau|Fuite|Mario|Eau
+Pomme de pin|Arbre|Forêt|Écureuil|Résine
+Poney|Cheval|Petit|Monter|Enfant
+Poussette|Bébé|Roues|Promener|Enfant
+Prison|Barreaux|Voleur|Cellule|Enfermer
+Puce|Chien|Gratter|Téléphone|Sauter
+Pull|Laine|Hiver|Chaud|Tricoter
+Radar|Vitesse|Voiture|Amende|Flash
+Ratatouille|Légumes|Rat|Courgette|Provence
+Renard|Rusé|Roux|Animal|Corbeau
+Robinson Crusoé|Île|Vendredi|Naufragé|Seul
+Robot|Machine|Métal|Humain|Programme
+Ronfler|Dormir|Bruit|Nuit|Nez
+Rugby|Ballon|Ovale|Essai|Mêlée
+Sandwich|Pain|Jambon|Manger|Midi
+Sapin|Noël|Arbre|Vert|Boules
+Scorpion|Queue|Piquer|Désert|Signe
+Serpent|Venin|Ramper|Langue|Siffler
+Sieste|Dormir|Après-midi|Canapé|Repos
+Sifflet|Arbitre|Souffler|Bruit|Bouche
+Skateboard|Planche|Roues|Figure|Rampe
+Squelette|Os|Corps|Mort|Crâne
+Statue|Pierre|Immobile|Liberté|Sculpteur
+Surf|Vague|Planche|Mer|Hawaï
+Tambour|Taper|Baguettes|Bruit|Lessive
+Taureau|Corrida|Cornes|Rouge|Vache
+Télescope|Étoiles|Voir|Loin|Espace
+Tennis|Raquette|Balle|Filet|Roland-Garros
+Thermomètre|Température|Fièvre|Mercure|Mesurer
+Tire-bouchon|Vin|Bouteille|Ouvrir|Cochon
+Tiramisu|Dessert|Café|Italie|Mascarpone
+Toilettes|Papier|Besoin|Chasse|Pipi
+Tornade|Vent|Tourner|Tempête|Détruire
+Tour de magie|Lapin|Carte|Truc|Disparaître
+Toast|Pain|Griller|Beurre|Verre
+Trombone|Papier|Instrument|Attacher|Coulisse
+Tunnel|Trou|Montagne|Train|Manche
+Vacciner|Piqûre|Médecin|Virus|Maladie
+Vache|Lait|Pré|Meuh|Animal
+Ventilateur|Air|Chaud|Tourner|Été
+Vernis|Ongles|Couleur|Pinceau|Mains
+Vétérinaire|Animaux|Soigner|Chien|Médecin
+Violon|Archet|Cordes|Musique|Instrument
+Voisin|Habiter|Bruit|Côté|Immeuble
+Wagon|Train|Rails|Voyageur|Locomotive
+Yaourt|Lait|Pot|Dessert|Cuillère
+Zombie|Mort|Vivant|Manger|Cerveau`,Q_BAC=`Un prénom
+Un animal
+Un métier
+Un pays
+Une ville
+Un fruit ou un légume
+Un plat
+Une boisson
+Un vêtement ou un accessoire
+Une partie du corps
+Un sport
+Un objet de la cuisine
+Un objet de la salle de bains
+Un film ou une série
+Une chanson
+Un chanteur ou une chanteuse
+Un acteur ou une actrice
+Un personnage de fiction
+Un personnage de dessin animé
+Une marque
+Un gros mot acceptable
+Un compliment
+Une insulte démodée
+Un défaut
+Une qualité
+Un cadeau raté
+Un objet qui fait du bruit
+Quelque chose qui sent mauvais
+Quelque chose qui colle
+Quelque chose de rond
+Quelque chose de froid
+Quelque chose qui fait peur
+Quelque chose qui coûte cher
+Quelque chose de minuscule
+Quelque chose qu’on perd tout le temps
+Quelque chose qu’on cache aux invités
+Quelque chose qu’on trouve à la plage
+Quelque chose qu’on trouve dans un sac
+Quelque chose qu’on trouve sous un lit
+Quelque chose qu’on trouve à l’école
+Quelque chose qu’on trouve dans une voiture
+Quelque chose qu’on trouve dans le ciel
+Quelque chose qu’on trouve dans un grenier
+Quelque chose qu’on trouve à la ferme
+Quelque chose qu’on emporte en vacances
+Quelque chose qu’on fait le dimanche
+Quelque chose qu’on fait en cachette
+Quelque chose qu’on dit à un bébé
+Quelque chose qu’on dit au téléphone
+Quelque chose qui se casse
+Quelque chose qui se plie
+Quelque chose qui roule
+Quelque chose qui vole
+Quelque chose qui flotte
+Quelque chose qui brille
+Quelque chose qui pique
+Quelque chose qui rend heureux
+Quelque chose qui énerve
+Quelque chose qui se mange avec les doigts
+Une excuse pour arriver en retard
+Une raison de se disputer
+Une raison de quitter une soirée
+Une phobie, vraie ou inventée
+Un super-pouvoir
+Un nom de chien
+Un nom de chat
+Un nom de groupe de rock inventé
+Un surnom d’amoureux
+Une garniture de pizza
+Un parfum de glace
+Un dessert
+Un fromage
+Un ingrédient de potion magique
+Un instrument de musique
+Un outil
+Un meuble
+Un jouet
+Un moyen de transport
+Une couleur ou une nuance
+Une fleur ou un arbre
+Un insecte ou une petite bête
+Un animal marin
+Un oiseau
+Un monument ou un lieu célèbre
+Un personnage historique
+Un héros ou une héroïne
+Un méchant célèbre
+Un jeu
+Une danse
+Un loisir
+Une matière qu’on étudie
+Une maladie ou un bobo
+Un mot anglais utilisé en français
+Un mot qu’on entend à la télé
+Un mot de la mer
+Un mot de l’hiver
+Un mot de l’été
+Un mot de Noël
+Un mot de l’amour
+Un mot du travail
+Un verbe
+Un adjectif pour décrire un ami
+Un titre de livre
+Un magasin ou une enseigne
+Un objet qu’on offre à sa grand-mère
+Un objet d’il y a cent ans
+Un objet qui n’existe pas encore
+Une bêtise d’enfant
+Une chose à ne pas faire au restaurant
+Une chose à ne pas dire à son patron
+Une chose qu’on ferait si on était invisible`,L_BAC="AABBCCDDEEFFGGHIJLLMMNOPPRRSSTTV",Q_ECRIT=`La pire phrase à dire à un premier rendez-vous|Ma mère nous rejoint pour le dessert
+Le titre de mon autobiographie|J’avais dit cinq minutes
+Ce que je ferais avec une journée d’invisibilité|Déplacer les clés de tout le monde
+La chose la plus inutile que j’ai achetée|Un appareil à couper les bananes
+Mon excuse préférée pour annuler une soirée|Je dois attendre un colis
+Ce que mon chien dirait de moi s’il parlait|Il fait semblant de lancer la balle
+La règle que j’imposerais si j’étais président|La sieste obligatoire à quatorze heures
+Le nom de mon groupe de rock|Les Chaussettes Orphelines
+La pire idée de cadeau pour un anniversaire|Une balance qui parle
+Ce que je crie quand je me cogne l’orteil|Un mot que ma grand-mère ne connaît pas
+Mon talent caché|Retrouver la télécommande à l’oreille
+La dernière chose que j’ai cherchée sur Internet|Comment enlever une tache de tomate
+Ce qu’on trouverait au fond de mon sac|Un ticket de caisse illisible et de l’espoir
+Un sport qui devrait être olympique|Le portage de courses en un seul trajet
+Ce que j’emporterais sur une île déserte|Un bateau
+La phrase que je dis trop souvent|J’arrive, je suis en route
+Le pire surnom qu’on pourrait me donner|Wi-Fi faible
+Ce que je pense vraiment du lundi|Il devrait s’excuser
+La raison pour laquelle je serais arrêté|Vol de frites dans l’assiette d’autrui
+Mon plan en cas d’invasion de zombies|Leur proposer un café et négocier
+Ce que je dirais à un extraterrestre|Vous êtes garé en double file
+Le nom d’un parfum à mon image|Lessive oubliée, pour homme et femme
+La chose que je ne sais toujours pas faire|Plier un drap-housse
+Un musée que j’aimerais ouvrir|Le musée des couvercles sans boîte
+Ma devise dans la vie|On verra demain
+Ce que je mange quand personne ne regarde|Du fromage râpé, à la main, dans le sachet
+La pire phrase à entendre chez le dentiste|Tiens, je n’avais jamais vu ça
+La pire phrase à entendre dans un avion|Quelqu’un a déjà piloté ?
+La pire phrase à entendre chez le coiffeur|Oups. Vous aimez les chapeaux ?
+La pire phrase à entendre au réveil|Tu as vu l’heure ?
+Ce que je ferais avec un million d’euros|Racheter la cantine de mon école
+Un nouveau jour férié, et pourquoi|Le jour des miettes, pour ne pas les ramasser
+Le sujet sur lequel je peux parler une heure|La bonne façon de remplir un lave-vaisselle
+Ce que cache vraiment la Joconde|Un fou rire
+La vraie raison de la disparition des dinosaures|Ils ont cliqué sur le lien
+Ce que font mes plantes quand je pars|Elles rédigent leur testament
+Une nouvelle excuse pour un devoir non rendu|Il était trop bon, on me l’a pris
+Le nom de mon bateau|Le Coule-Doucement
+Le message que je laisserais dans une bouteille|Pensez au tri sélectif
+Mon épitaphe|Je vous avais dit que j’avais mal au ventre
+Un service que je rendrais seulement à mon meilleur ami|L’aider à déménager, sans ascenseur
+Le plat que je rate à chaque fois|Le riz, avec une régularité admirable
+Ce que je raconte à un policier qui m’arrête|Je suivais l’odeur du pain
+Ma plus grande victoire inutile|Avoir fini un rouleau de scotch
+Un métier que je ferais très mal|Goûteur de piments
+Un métier qui n’existe pas mais qui devrait|Presseur de gens lents sur les trottoirs
+Ce que je ferais si je devenais roi ou reine|Nommer un ministre du goûter
+La chanson que j’ai honte d’aimer|Celle du supermarché, rayon surgelés
+Le film de ma vie s’appellerait|Presque à l’heure
+L’acteur ou l’actrice qui jouerait mon rôle|Un pigeon, bien coiffé
+Ce que je dirais au moi de dix ans|Garde ces cartes, ça vaudra cher
+Ce que me dirait le moi de quatre-vingts ans|Assieds-toi droit
+Un nouveau commandement|Tu ne parleras point pendant le film
+Mon dernier mensonge|J’ai lu les conditions d’utilisation
+La chose la plus courageuse que j’ai faite|Répondre à un numéro inconnu
+La chose la plus bête que j’ai faite|Tester si le plat était chaud
+Une loi de la nature que j’ai découverte|La file d’à côté avance toujours plus vite
+Un remède de grand-mère inventé|Une rondelle d’oignon dans chaque chaussette
+Un slogan pour vendre du brocoli|Mangez un arbre, sentez-vous géant
+Un slogan pour vendre de l’eau du robinet|Elle vient à vous
+Un slogan pour ma ville|Vous alliez ailleurs, mais bon
+Une question à poser pour finir un rendez-vous|Et tes impôts, ça va ?
+La pire chose à dire à un mariage|Moi, je le trouvais mieux que celui-ci, l’autre
+La pire chose à dire en entretien d’embauche|Je serai honnête : j’avais faim et il y avait de la lumière
+La pire chose à crier dans une bibliothèque|Le coupable, c’est le majordome !
+La pire chose à oublier en voyage|L’enfant
+La pire musique pour un mariage|La sonnerie de mon réveil
+La pire tenue pour un entretien|Un peignoir, mais avec une cravate
+Le pire endroit pour s’endormir|Le premier rang, au théâtre
+Le pire moment pour éternuer|En portant un château de cartes
+Ce que je ferais pendant une panne mondiale d’Internet|Rencontrer ma famille. Des gens bien, paraît-il
+Ce que je regarde en premier chez quelqu’un|S’il tient la porte
+Ce qui me fait rire à coup sûr|Quelqu’un qui pousse une porte à tirer
+Ce qui me rend fou en moins de dix secondes|Un sachet qui dit « ouverture facile »
+Une odeur que j’adore sans oser le dire|La station-service
+Mon rituel secret|Dire merci à l’ascenseur
+Ce que je ferais si je restais bloqué dans un ascenseur|Fonder une petite société
+Ce que je mettrais dans une capsule temporelle|Un câble dont personne ne connaît l’usage
+Le nom d’une appli que je pourrais inventer|Où-Est-Mon-Autre-Chaussette
+Une recette avec seulement ce que j’ai dans mon frigo|Moutarde en croûte de moutarde
+Un conseil que je donne mais que je ne suis pas|Couche-toi tôt
+Ce que je dirais si je gagnais un Oscar|Je remercie la sieste
+Un défi que je lancerais à mes amis|Une soirée sans dire « du coup »
+Ce que je ferais avec une machine à remonter le temps|Relire le message avant de l’envoyer
+La vérité sur le Père Noël|Il sous-traite
+Ce que pense le chat en nous regardant|Celui-là ouvre les boîtes, on le garde
+Un nom pour une nouvelle couleur|Gris rendez-vous administratif
+Un nom pour une nouvelle planète|Dimanche
+Une chose que je ferais mieux que tout le monde ici|Ne rien faire, avec style
+La première chose que je sauverais d’un incendie|Le chargeur
+La dernière chose que je prêterais|Mon oreiller
+Le mot que je prononce toujours mal|Anticonstitutionnel quelque chose
+Un mot qui devrait exister|La frustrite : attendre qu’un plat refroidisse
+Un proverbe complètement inventé|Qui dort à midi dîne en pyjama
+Un conseil de survie en forêt|Suivez l’écureuil, il a l’air sûr de lui
+Un conseil de séduction catastrophique|Apportez vos relevés de compte
+Ce qu’on ne devrait jamais dire à sa belle-mère|C’est le chien qui a tout mangé, il a adoré
+Une raison valable de réveiller quelqu’un la nuit|Il reste du gâteau
+Mon pouvoir de super-héros raté|Voler, mais à dix centimètres du sol
+Mon point faible de super-héros|Les soldes
+Le nom de mon personnage de méchant|Docteur Courant d’Air
+Mon plan pour devenir célèbre|Tomber très élégamment, une seule fois
+Ce que disent les gens quand je quitte la pièce|Il a encore oublié sa veste
+Une chose que mes parents ignorent encore|Le vase n’est pas tombé tout seul
+Ce que je faisais pendant les cours ennuyeux|Compter les carreaux du plafond
+Le cours que je pourrais donner à l’université|Introduction à la mauvaise foi
+Mon record personnel|Onze sacs de courses en un voyage
+Ce que je commanderais pour mon dernier repas|Quelque chose de très long à cuire
+Ce que je chante sous la douche|Uniquement les refrains, et faux
+Le pire colocataire possible|Un trompettiste débutant et matinal
+La règle numéro un de ma colocation idéale|Qui finit le café en refait
+Le titre d’un article de presse sur moi|Il affirme avoir vu un parking gratuit
+Le commentaire que laisserait un client déçu de moi|Très joli, mais ne démarre pas le matin
+Une bonne raison de partir vivre dans une cabane|Les groupes de discussion
+Ce que je ferais si j’étais très, très riche|Payer quelqu’un pour choisir le film
+Un achat que je referais sans hésiter|Le grand modèle de couverture à manches
+La phrase qui me met tout de suite de bonne humeur|C’est la maison qui offre
+La phrase qui me met tout de suite de mauvaise humeur|Il faut qu’on parle
+Une chose à faire avant de mourir|Finir un tube de baume à lèvres
+Une chose à ne surtout pas faire avant de mourir|L’inventaire du grenier
+Ce que je vois dans une boule de cristal|Des traces de doigts
+Le secret d’une amitié qui dure|Ne jamais partir en camping ensemble
+Le secret d’un couple qui dure|Deux couettes
+La vraie utilité des belles-sœurs|Confirmer que la famille est bizarre
+Une activité à éviter le premier jour des vacances|Comparer les coups de soleil
+Un souvenir de vacances dont je me serais passé|Le coquillage encore habité
+Un nouvel emoji indispensable|Le sourire poli de celui qui n’a pas compris
+Un message à ne jamais envoyer après minuit|Tu dors ?
+Le pire groupe de discussion possible|Copropriété, bâtiment B, urgent
+Un cri de guerre pour notre bande|À table !
+Ce que nous ferons tous dans trente ans|La même chose, avec des lunettes
+La première loi de notre futur pays|Le dernier levé fait le café
+Le surnom que mérite cette soirée|La nuit des mauvais perdants
+Ce que Midi fait quand Minuit travaille|Il ronfle. Très fort
+Ce que je dirais pour vendre ma voiture|Le bruit est d’origine
+Ce que je dirais pour vendre mon lit|Très peu servi avant dix heures
+La chose la plus étrange que j’ai mangée|Un biscuit pour chien, par politesse
+Ma pire coupe de cheveux, en quelques mots|Un champignon, après l’orage
+Mon pire souvenir de sport|Le ballon, et mon nez qui l’attendait
+Un cadeau que j’ai fait semblant d’aimer|Un pull avec mon propre visage
+Ce que je fais quand je m’ennuie en réunion|Je hoche la tête en pensant au goûter
+Le bruit le plus agaçant du monde|Une chips, dans le silence
+Le bruit le plus rassurant du monde|La pluie quand on n’a pas à sortir
+Un nouveau goût de chips|Cantine du jeudi
+Le nom d’un cocktail à mon image|Le Dernier Métro
+Ce que je ferais si je pouvais parler aux animaux|M’excuser auprès des moustiques, puis non
+Une croyance que j’avais enfant|Le petit bonhomme vert vivait dans le feu
+Ce que je voulais devenir à cinq ans|Camion
+Ce que je réponds à « ça va ? » quand ça ne va pas|Ça va, et toi ?`,Q_TELEPATHIE=`Un fruit rouge
+Un animal de la ferme
+Une chose qu’on trouve dans un frigo
+Une ville d’Italie
+Un superhéros
+Un prénom de grand-père
+Un prénom de grand-mère
+Une couleur de voiture
+Un légume que les enfants détestent
+Une garniture de pizza
+Un parfum de glace
+Un sport avec un ballon
+Un instrument de musique
+Une chose jaune
+Une chose qu’on emporte à la plage
+Un film que tout le monde a vu
+Une chanson de mariage
+Un métier dangereux
+Un métier en uniforme
+Une excuse pour arriver en retard
+Un animal qui fait peur
+Un animal d’Afrique
+Un nom de chien
+Un nom de chat
+Un pays où il fait chaud
+Un pays où il fait froid
+Un monument de Paris
+Une ville au bord de la mer
+Un dessert au chocolat
+Un fromage qui sent fort
+Une boisson du matin
+Une boisson de fête
+Un objet qu’on perd tout le temps
+Une chose qu’on fait le dimanche
+Une chose qu’on fait avant de dormir
+Une chose qu’on fait en se levant
+Un cadeau de Noël pour un enfant
+Un cadeau pour la fête des mères
+Un personnage de conte
+Un méchant de dessin animé
+Une princesse
+Un roi de France
+Un président français
+Un peintre célèbre
+Un chanteur français
+Une chanteuse internationale
+Un acteur américain
+Un footballeur
+Une marque de voiture
+Une marque de vêtements
+Un jeu de société
+Un jeu de cour de récréation
+Un jeu vidéo
+Une chose ronde
+Une chose qui pique
+Une chose qui brille
+Une chose qui sent bon
+Une chose qui sent mauvais
+Une chose qui coûte cher
+Une chose qu’on trouve dans une trousse
+Une chose qu’on trouve dans une salle de bains
+Une chose qu’on trouve dans un jardin
+Une chose qu’on trouve dans la mer
+Une chose qu’on trouve dans le ciel
+Une chose qu’on trouve à l’hôpital
+Une chose qu’on trouve au cirque
+Une chose qu’on trouve sur un bureau
+Une chose qu’on trouve dans une boîte à gants
+Un mot qui rime avec « maison »
+Un mot qui rime avec « chapeau »
+Un mot qui rime avec « amour »
+Un mot qui rime avec « soirée »
+Un mot associé à « lune »
+Un mot associé à « rouge »
+Un mot associé à « pirate »
+Un mot associé à « vacances »
+Un mot associé à « sorcière »
+Un mot associé à « Japon »
+Un mot associé à « bébé »
+Un mot associé à « neige »
+Un mot associé à « camping »
+Un mot associé à « détective »
+Un mot associé à « cinéma »
+Un mot associé à « Bretagne »
+Un mot associé à « école »
+Un mot associé à « forêt »
+Un mot associé à « musique »
+Un mot associé à « désert »
+Un mot associé à « lundi »
+Un mot associé à « château »
+Un chiffre entre 1 et 10
+Un nombre entre 1 et 20
+Une lettre de l’alphabet
+Un mois de l’année
+Un jour de la semaine
+Une saison
+Un signe du zodiaque
+Une planète
+Un doigt de la main
+Une partie du visage
+Un vêtement d’hiver
+Un vêtement d’été
+Un accessoire de magicien
+Un accessoire de cow-boy
+Un outil de bricolage
+Un meuble du salon
+Un appareil de la cuisine
+Un plat italien
+Un plat japonais
+Un plat de fête
+Un plat d’hiver
+Un sandwich
+Un petit-déjeuner
+Une épice
+Une sauce
+Un bonbon
+Un biscuit
+Une fleur
+Un arbre
+Un insecte
+Un oiseau
+Un poisson
+Un dinosaure
+Un animal disparu ou imaginaire
+Un animal domestique
+Le bruit d’un animal
+Un sport d’hiver
+Un sport olympique
+Un sport de combat
+Une danse
+Une phobie
+Un superpouvoir
+Un gros mot acceptable
+Une insulte démodée
+Un compliment
+Un mot doux
+Un mot pour dire bonjour
+Un mot anglais que tout le monde connaît
+Un mot espagnol que tout le monde connaît
+Un mot italien que tout le monde connaît
+Une langue étrangère
+Une capitale
+Une île
+Un fleuve ou une rivière
+Une montagne
+Un désert
+Une région de France
+Une ville où il pleut
+Une ville de fête
+Une chose à faire à New York
+Une chose à voir à Londres
+Un moyen de transport
+Un endroit où l’on fait la queue
+Un endroit où il faut se taire
+Un endroit pour un premier rendez-vous
+Un endroit qui fait peur
+Un endroit où l’on s’ennuie
+Une raison de pleurer
+Une raison de faire la fête
+Une raison de se disputer en couple
+Une chose qui énerve en voiture
+Une chose qui énerve au restaurant
+Une chose qui énerve au cinéma
+Une chose qui énerve chez les voisins
+Une chose à ne pas oublier en voyage
+Une chose qu’on demande au Père Noël
+Une chose qu’on dit quand on se cogne
+Une chose qu’on dit à un bébé
+Une chose qu’on dit en décrochant le téléphone
+Une chose qu’on dit pour ne pas venir
+Une chose que font tous les chats
+Une chose que font tous les parents
+Une chose que font tous les touristes
+Une chose qui n’existait pas en 1950
+Une chose qu’on trouve chez une grand-mère
+Une chose qu’on ne prête pas
+Une chose qu’on achète trop souvent
+Une chose qu’on trouve dans une soirée
+Une chose qui se casse facilement
+Une chose qui fait du bruit la nuit
+Une chose qu’on collectionne
+Une chose qu’on fait à deux
+Une chose qu’on fait mieux seul
+Un inventeur ou un savant
+Un écrivain
+Un personnage de bande dessinée
+Un héros de série
+Un détective célèbre
+Un couple célèbre
+Un robot célèbre
+Un chien célèbre
+Un vampire, un monstre ou une créature
+Un film qui fait pleurer
+Un film qui fait peur
+Un film d’animation
+Une série que tout le monde connaît
+Une émission de télévision
+Une chanson pour enfants
+Une chanson de Noël
+Un groupe de musique
+Un titre de livre
+Un réseau social
+Une appli de téléphone
+Un objet rouge
+Un objet vert
+Un objet qui tient dans la poche
+Un objet plus grand qu’une voiture
+Une matière à l’école
+Un souvenir d’école
+Un bobo d’enfant
+Un légume vert
+Un ingrédient des crêpes
+Ce qu’on met dans une salade
+Ce qu’on fait un jour de pluie
+Ce qu’on fait un 31 décembre
+Ce qu’on emporterait sur une île déserte
+Ce qu’on ferait en gagnant au loto`,Q_ENTRE=`Froid|Brûlant
+Petit|Gigantesque
+Inutile|Indispensable
+Triste|Joyeux
+Ringard|À la mode
+Facile à faire|Impossible à faire
+Bon marché|Hors de prix
+Mou|Dur
+Silencieux|Assourdissant
+Pas dangereux|Mortel
+Moche|Magnifique
+Mauvais pour la santé|Bon pour la santé
+Sent mauvais|Sent très bon
+Lent|Rapide
+Léger|Lourd
+Pour les enfants|Pour les adultes
+Ennuyeux|Passionnant
+Inconnu|Célèbre dans le monde entier
+Rare|Partout
+Ancien|Moderne
+Sec|Trempé
+Pas romantique|Très romantique
+Se mange sans faim|Il faut vraiment avoir faim
+Sous-estimé|Surestimé
+Méchant|Gentil
+Plat|Pointu
+Pas drôle|Hilarant
+Normal|Bizarre
+Mauvais film|Chef-d’œuvre
+Mauvaise habitude|Bonne habitude
+Mauvais cadeau|Cadeau parfait
+Animal mignon|Animal effrayant
+Métier tranquille|Métier stressant
+Métier mal payé|Métier très bien payé
+Sport de canapé|Sport extrême
+Repas de pauvre|Repas de luxe
+Un peu sucré|Beaucoup trop sucré
+Doux|Très épicé
+Fragile|Incassable
+Se fait seul|Se fait à plusieurs
+Se fait le matin|Se fait la nuit
+Dure une seconde|Dure toute une vie
+Honteux|Glorieux
+Petit mensonge|Trahison
+Simple bêtise|Crime
+Politesse|Grossièreté
+Besoin|Caprice
+Raisonnable|Complètement fou
+Naturel|Artificiel
+Banal|Extraordinaire
+Calme|Énervant
+Rassurant|Terrifiant
+Sale|Propre
+Superhéros faible|Superhéros surpuissant
+Méchant raté|Méchant légendaire
+Plat de tous les jours|Plat de fête
+Pour la ville|Pour la campagne
+Pour l’été|Pour l’hiver
+Vacances ratées|Vacances de rêve
+Musique pour dormir|Musique pour danser
+Chanson oubliée|Tube éternel
+Chanson triste|Chanson de fête
+Série à éviter|Série à voir absolument
+Se dit à son patron|Se dit à son meilleur ami
+Se dit tout bas|Se crie très fort
+Tenue de canapé|Tenue de gala
+Ne sert qu’une fois|Sert tous les jours
+Tient dans la poche|Ne rentre pas dans une maison
+Ami d’un soir|Ami pour la vie
+Petit chagrin|Drame absolu
+Premier rendez-vous raté|Premier rendez-vous parfait
+Vieux jeu|Futuriste
+Pas intelligent|Génial
+Paresseux|Hyperactif
+Timide|Extraverti
+Avare|Généreux
+Prudent|Tête brûlée
+Désordonné|Maniaque
+Naïf|Rusé
+Laid mais pratique|Beau mais inutile
+Se refuse poliment|Ne se refuse jamais
+Pas bruyant à manger|Très bruyant à manger
+Facile à dessiner|Impossible à dessiner
+Facile à perdre|Impossible à perdre
+Facile à cacher|Impossible à cacher
+Facile à pardonner|Impardonnable
+Facile à apprendre|Une vie pour le maîtriser
+Vite oublié|Inoubliable
+Collant|Glissant
+Rugueux|Lisse
+Transparent|Opaque
+Terne|Éclatant
+Fade|Plein de goût
+Liquide|Solide
+Très loin d’ici|Tout près d’ici
+Pas confortable|Très confortable
+Mal vu en public|Bien vu en public
+Permis|Interdit
+Plaisir coupable|Plaisir assumé
+Mauvaise excuse|Excellente excuse
+Mauvais conseil|Sage conseil
+Mauvais surnom|Surnom parfait
+Pire superpouvoir|Meilleur superpouvoir
+Pire invention|Meilleure invention
+Pire endroit pour dormir|Meilleur endroit pour dormir
+Pire endroit pour un mariage|Meilleur endroit pour un mariage
+Pire moment pour rire|Meilleur moment pour rire
+Pire animal de compagnie|Meilleur animal de compagnie
+Pire colocataire célèbre|Meilleur colocataire célèbre
+Pire garniture de pizza|Meilleure garniture de pizza
+Pire compagnon sur une île|Meilleur compagnon sur une île
+Pire matière à l’école|Meilleure matière à l’école
+Pas utile contre des zombies|Très utile contre des zombies
+Fait maigrir|Fait grossir
+Fait dormir|Réveille d’un coup
+Fait pleurer|Fait rire
+Fait plaisir à un enfant|Fait plaisir à une grand-mère
+Plutôt chat|Plutôt chien
+Plutôt mer|Plutôt montagne
+Plutôt salé|Plutôt sucré
+Plutôt science|Plutôt magie
+Plutôt film|Plutôt livre
+Plutôt pyjama|Plutôt cravate
+Plutôt Midi, le soleil|Plutôt Minuit, la lune
+Tradition à oublier|Tradition à garder
+On s’en lasse vite|On ne s’en lasse jamais
+Légal mais louche|Tout à fait honnête
+Se prête sans problème|Ne se prête jamais
+Bruit agréable|Bruit insupportable
+Petit bobo|Direction l’hôpital
+Pas français du tout|Très français
+Existait déjà au Moyen Âge|N’existe pas encore
+Un robot le ferait mieux|Seul un humain sait le faire
+Coûte du temps|Coûte de l’argent
+Discret|Tape-à-l’œil
+Bon à dire à sa mère|À ne jamais dire à sa mère
+Pour amateurs|Pour professionnels`,Q_MIMES=`Un kangourou
+Un gorille
+Une poule
+Un flamant rose
+Un crabe
+Un serpent
+Un pingouin
+Un chat qui se lave
+Un chien qui attend sa balle
+Un paresseux
+Un taureau furieux
+Une girafe qui mange
+Un éléphant
+Une autruche
+Un moustique
+Un poisson rouge
+Un escargot
+Une abeille
+Un singe qui s’épouille
+Un ours qui se gratte le dos
+Un papillon
+Un requin
+Un coq au lever du soleil
+Un cheval au galop
+Une araignée
+Un caméléon
+Une tortue sur le dos
+Un écureuil
+Un dinosaure
+Un aigle
+Faire du ski
+Jouer au tennis
+Nager le crawl
+Jouer au golf
+Faire du surf
+Jouer au bowling
+Faire de l’escrime
+Tirer à l’arc
+Faire du vélo en montée
+Soulever des poids
+Monter à cheval
+Ramer
+Jouer au basket
+Faire du patin à glace
+Tirer un penalty
+Faire du karaté
+Sauter à la corde
+Courir un marathon
+Faire du parachute
+Escalader une montagne
+Faire du yoga
+Jouer au ping-pong
+Lancer le poids
+Arbitrer un match de foot
+Danser le tango
+Danser le rock
+Danser la valse
+Danser un ballet
+Jouer de la batterie
+Jouer du violon
+Jouer du piano
+Jouer de la guitare électrique
+Jouer de l’accordéon
+Jouer de la trompette
+Diriger un orchestre
+Mixer dans une boîte de nuit
+Un pompier
+Un dentiste
+Un coiffeur
+Un chirurgien
+Un policier qui fait la circulation
+Un serveur trop chargé
+Un peintre devant son modèle
+Un jardinier
+Un pilote d’avion
+Un magicien
+Un funambule
+Un jongleur
+Un mannequin qui défile
+Un astronaute sur la Lune
+Un photographe de mariage
+Un cow-boy
+Un ninja
+Un pirate
+Un vampire
+Un zombie
+Une momie
+Un robot
+Un fantôme
+Un super-héros qui s’envole
+Une sirène
+Une sorcière qui prépare une potion
+Un chevalier
+Un détective qui cherche des indices
+Un cambrioleur
+Un roi capricieux
+Un bébé qui apprend à marcher
+Une personne très âgée qui traverse
+Un touriste
+Une star et ses fans
+Un clown triste
+Une statue qui prend vie
+Changer une couche
+Faire une crêpe
+Éplucher un oignon
+Manger des spaghettis
+Manger une pizza trop chaude
+Manger quelque chose de trop épicé
+Boire un café brûlant
+Ouvrir un bocal impossible
+Déboucher une bouteille
+Pétrir une pâte à pain
+Décorer un gâteau
+Manger un artichaut
+Manger une glace qui fond
+Casser un œuf
+Faire la vaisselle
+Passer l’aspirateur
+Repasser une chemise
+Plier un drap-housse
+Étendre le linge
+Nettoyer les vitres
+Changer une ampoule
+Planter un clou et se taper le doigt
+Monter un meuble en kit
+Peindre un plafond
+Déboucher des toilettes
+Tondre la pelouse
+Sortir les poubelles
+Chasser une mouche
+Chercher ses clés
+Se brosser les dents
+Prendre une douche trop froide
+Se raser
+Se maquiller
+Mettre des lentilles
+Enfiler un jean trop serré
+Enfiler un collant
+Nouer une cravate
+Lacer ses chaussures
+Se réveiller en retard
+Ne pas arriver à dormir
+Ronfler
+Rêver qu’on tombe
+Avoir un fou rire en silence
+Se cogner l’orteil
+Marcher sur une brique de construction
+Avoir le hoquet
+Éternuer
+Avoir le mal de mer
+Avoir un coup de soleil
+Avoir peur d’une araignée
+Marcher sous la pluie avec un parapluie retourné
+Marcher sur la glace
+Marcher contre le vent
+Marcher dans la boue
+Marcher sur du sable brûlant
+Porter un sac de courses qui craque
+Porter un canapé dans un escalier
+Rester coincé dans un ascenseur
+Prendre le métro aux heures de pointe
+Passer le contrôle de sécurité à l’aéroport
+Se garer en créneau
+Passer son permis de conduire
+Changer une roue
+Faire du stop
+Pousser une voiture en panne
+Rater son train
+Conduire une moto
+Conduire un tracteur
+Conduire un bus
+Promener un chien trop fort
+Donner un bain à un chat
+Traire une vache
+Pêcher un énorme poisson
+Monter une tente
+Allumer un feu de camp
+Gonfler un matelas
+Construire un château de sable
+Faire un bonhomme de neige
+Lancer une boule de neige
+Bronzer
+Mettre de la crème solaire dans son dos
+Plonger d’un très haut plongeoir
+Faire de la plongée
+Regarder un feu d’artifice
+Regarder un film d’horreur
+Regarder un match et perdre
+Chanter sous la douche
+Prendre un selfie
+Téléphoner sans réseau
+Faire une demande en mariage
+Lancer le bouquet de la mariée
+Couper un gâteau de mariage
+Souffler ses bougies
+Ouvrir un cadeau décevant
+Emballer un cadeau
+Décorer le sapin
+Descendre par la cheminée
+Porter un toast
+Danser tout seul dans sa cuisine
+Embrasser une vieille tante
+Faire la bise à toute une famille
+Dire au revoir sans réussir à partir
+Bercer un enfant qui ne dort pas
+Faire la queue très longtemps
+Payer et ne pas trouver sa carte
+Essayer des vêtements
+Marchander au marché
+Voter
+Faire un discours
+Passer un examen sans avoir révisé
+Tricher en classe
+Dormir en réunion
+Faire des photocopies
+Se faire tatouer
+Donner son sang
+Passer chez le kiné
+Avoir une crampe
+Marcher avec des béquilles
+Jouer aux échecs
+Jouer aux fléchettes
+Jouer à la pétanque
+Jouer au baby-foot
+Jouer à cache-cache
+Jouer à la marelle
+Jouer aux cartes et bluffer
+Jouer à un jeu vidéo
+Gagner au loto
+Gratter un ticket perdant
+Hypnotiser quelqu’un
+Lire dans une boule de cristal
+Sortir un lapin d’un chapeau
+Dompter un lion
+Marcher sur la Lune
+Être poursuivi par un essaim
+S’échapper de prison
+Désamorcer une bombe
+Trouver un trésor
+Être invisible
+Se transformer en loup-garou
+La tour Eiffel
+La statue de la Liberté
+La Joconde
+Le Père Noël
+Cupidon
+Tarzan
+Charlie Chaplin
+Un grille-pain
+Une machine à laver
+Une cafetière
+Un réveil
+Un distributeur de billets
+Une porte automatique
+Un essuie-glace
+Un ventilateur
+Une fontaine
+Un pop-corn qui éclate
+Une bougie qui fond
+Une plante qui pousse
+Un ballon qui se dégonfle
+Une tempête`,Q_DEFIS=`s|Tiens en équilibre sur une jambe, les yeux fermés, jusqu’à la fin du chrono.|20
+s|Raconte ta journée comme un commentateur de match.|30
+s|Fais rire quelqu’un sans prononcer un mot.|40
+s|Cite dix fruits avant la fin du chrono.|20
+s|Cite douze pays sans te tromper.|25
+s|Cite huit choses rouges visibles dans cette pièce ou celle d’à côté.|30
+s|Récite l’alphabet à l’envers, au moins jusqu’à M.|40
+s|Vends-nous l’objet le plus proche de toi comme si c’était le dernier au monde.|40
+s|Dis trois fois, vite et sans faute : « Les chaussettes de l’archiduchesse sont-elles sèches ? »|20
+s|Dis trois fois, vite et sans faute : « Un chasseur sachant chasser doit savoir chasser sans son chien. »|25
+s|Dis cinq fois, vite et sans faute : « Panier, piano. »|15
+s|Dis trois fois, vite et sans faute : « Je veux et j’exige d’exquises excuses. »|20
+s|Dis trois fois, vite et sans faute : « Trois tortues trottaient sur un trottoir très étroit. »|25
+s|Chante le refrain d’une chanson en remplaçant tous les mots par « miaou ». Quelqu’un doit la reconnaître.|40
+s|Fredonne une chanson, bouche fermée. Quelqu’un doit la reconnaître.|40
+s|Imite un animal choisi par la personne à ta gauche.|20
+s|Imite quelqu’un présent dans la pièce. Les autres doivent trouver qui.|40
+s|Imite une célébrité. Quelqu’un doit la reconnaître.|40
+s|Garde ton sérieux pendant que tout le monde essaie de te faire rire, sans te toucher.|30
+s|Parle sans jamais dire « oui » ni « non » pendant que les autres te posent des questions.|45
+s|Réponds à toutes les questions en chantant.|40
+s|Invente un poème de quatre vers sur la personne en face de toi.|60
+s|Fais un compliment sincère et différent à chaque personne présente.|60
+s|Empile six objets de la pièce et fais tenir ta tour cinq secondes.|45
+s|Fais tenir une cuillère sur ton nez pendant cinq secondes.|45
+s|Lance une boule de papier dans un récipient placé à trois grands pas. Tu as cinq essais.|45
+s|Fais un avion en papier qui traverse la pièce.|60
+s|Dessine un cochon les yeux fermés. Les autres doivent le reconnaître.|30
+s|Écris ton prénom avec ta mauvaise main. Il doit être lisible.|20
+s|Dessine le portrait de ton voisin de droite, sans regarder ta feuille.|40
+s|Marche comme un mannequin jusqu’à la porte, puis reviens avec une pose finale.|30
+s|Annonce la météo de demain avec beaucoup trop d’émotion.|40
+s|Fais le résumé d’un film célèbre en trois phrases. Quelqu’un doit trouver le titre.|45
+s|Raconte un conte pour enfants comme un film d’horreur.|45
+s|Explique Internet à un chevalier du Moyen Âge.|45
+s|Explique les règles d’un sport que tu ne connais pas du tout.|45
+s|Convaincs tout le monde que la Terre est en forme de croissant.|45
+s|Fais un discours de remerciement pour le prix du meilleur dormeur.|45
+s|Joue une scène où tu viens de perdre une chaussette. C’est une tragédie.|40
+s|Fais deviner ton plat préféré sans parler.|30
+s|Fais deviner ce que tu as mangé hier en trois questions fermées.|40
+s|Trouve un mot qui rime avec chaque prénom présent.|60
+s|Dis le prénom de chaque joueur à l’envers.|40
+s|Compte de trente à zéro, de trois en trois, sans te tromper.|20
+s|Récite la table de sept à l’envers.|30
+s|Épelle « chrysanthème » sans te tromper.|20
+s|Nomme les sept jours de la semaine dans l’ordre alphabétique.|45
+s|Nomme sept nains, sept merveilles ou sept péchés, au choix.|45
+s|Trouve quelque chose de bleu, de rond et de mou. Trois objets, pas un seul.|45
+s|Rapporte un objet plus vieux que toi.|60
+s|Rapporte l’objet le plus inutile de la maison et défends-le.|60
+s|Mets et enlève ta veste ou ton pull d’une seule main.|45
+s|Applaudis avec les pieds pendant tout le chrono.|15
+s|Fais dix pas en arrière en ligne droite, sans regarder. Quelqu’un te guide à la voix.|30
+s|Tiens une feuille de papier contre un mur, rien qu’avec ton souffle, pendant trois secondes.|40
+s|Fais cinq grimaces différentes, sans t’arrêter.|15
+s|Lève un seul sourcil, bouge les oreilles ou touche ton nez avec la langue. Au choix.|20
+s|Danse sans musique jusqu’à la fin du chrono.|20
+s|Danse assis, uniquement avec les bras.|20
+s|Joue de la batterie avec ce qui se trouve autour de toi.|30
+s|Prends la voix d’un répondeur et annonce le menu de la soirée.|40
+s|Fais la visite guidée de cette pièce comme dans un musée.|45
+s|Commente en direct ce que fait ton voisin, comme dans un documentaire animalier.|45
+s|Fais une demande en mariage à un coussin.|40
+s|Dispute-toi avec une plante ou un meuble. Il a tort.|40
+s|Chante « Joyeux anniversaire » comme un opéra.|30
+s|Chante « Frère Jacques » en changeant une voyelle à chaque ligne.|40
+s|Parle avec l’accent d’un robot jusqu’à la fin du chrono.|30
+s|Raconte ton dernier repas en langue inventée. Les autres traduisent.|40
+s|Raconte une blague. Au moins une personne doit rire.|45
+s|Dis ce que tu as fait hier en commençant chaque phrase par « Malheureusement ».|40
+s|Trouve cinq qualités à un caillou.|30
+s|Invente un proverbe et explique son sens profond.|40
+s|Fais dix gestes de la vie quotidienne au ralenti.|40
+s|Reste totalement immobile, sans sourire, pendant qu’on te regarde.|30
+s|Trouve les yeux fermés qui parle, trois fois de suite. Les autres déguisent leur voix.|60
+s|Devine trois objets au toucher, les yeux fermés.|60
+s|Devine l’heure à cinq minutes près, sans regarder.|15
+d|Asseyez-vous dos à dos, puis relevez-vous sans les mains.|40
+d|Tenez une conversation en ne disant qu’un mot chacun à votre tour.|40
+d|Racontez votre rencontre, une phrase chacun. Tout est faux.|45
+d|Faites le miroir : l’un bouge lentement, l’autre copie exactement.|30
+d|Regardez-vous dans les yeux sans rire.|30
+d|Transportez un coussin à travers la pièce sans les mains.|40
+d|Transportez une feuille de papier entre vos deux index, aller et retour.|30
+d|Dites le même mot en même temps. Partez de deux mots au hasard et rapprochez-vous.|60
+d|Comptez jusqu’à vingt à tour de rôle, en remplaçant les multiples de trois par « hop ».|40
+d|Doublez deux personnes de la pièce : elles bougent les lèvres, vous parlez.|40
+d|Jouez un vendeur et un client. Le client veut rendre un fantôme.|45
+d|Jouez un couple qui se dispute à cause d’une cuillère.|45
+d|Jouez un entretien d’embauche pour devenir Père Noël.|45
+d|Jouez une scène d’adieu sur un quai de gare. L’un des deux a juste oublié son sandwich.|45
+d|Jouez une scène de film d’action au ralenti.|40
+d|Jouez un journal télévisé : l’un présente, l’autre traduit en gestes.|45
+d|Faites une statue à deux. Les autres doivent trouver le titre.|30
+d|Mimez une machine avec vos deux corps. Les autres doivent la reconnaître.|45
+d|Inventez une poignée de main secrète en cinq gestes, puis refaites-la sans erreur.|60
+d|Inventez une danse de quatre pas et faites-la en même temps.|60
+d|Chantez une chanson, un mot chacun.|45
+d|Trouvez cinq points communs que personne ici ne connaît.|60
+d|L’un dessine les yeux fermés, l’autre le guide : une maison avec une cheminée.|60
+d|L’un décrit un objet de la pièce sans dire à quoi il sert, l’autre le trouve.|40
+d|L’un pose sa question en chantant, l’autre répond en rimes. Trois questions.|45
+d|Pliez une feuille en avion, une main chacun.|60
+d|Nouez un lacet à deux, une main chacun.|45
+d|Construisez un château de cartes de deux étages, ou une tour de huit objets.|75
+d|Lancez-vous un objet mou dix fois de suite sans le faire tomber, en reculant d’un pas à chaque fois.|45
+d|Lancez-vous un objet mou cinq fois, chacun sur une jambe.|30
+d|Répondez en même temps à trois questions des autres sur vos goûts. Deux réponses identiques suffisent.|60
+d|L’un compte les doigts levés par l’autre dans son dos, d’après ses indices sonores. Trois réussites.|45
+d|Faites le bruit d’une forêt la nuit, à deux. On doit y croire.|30
+d|Faites l’éloge l’un de l’autre comme pour une élection.|45
+d|Marchez côte à côte jusqu’à la porte, chevilles collées, au même pas.|30
+d|Complétez les phrases l’un de l’autre pour raconter vos prochaines vacances.|45
+d|Faites deviner un film aux autres, sans parler.|60
+d|Faites deviner un métier aux autres : l’un fait les gestes, l’autre les bruits.|45
+t|Rapportez l’objet le plus étrange de la pièce. Le plus surprenant l’emporte.|45
+t|Rapportez l’objet le plus doux que vous trouvez.|40
+t|Rapportez quelque chose qui commence par la première lettre de votre prénom.|40
+t|Rapportez l’objet qui vous ressemble le plus, et dites pourquoi.|60
+t|Prenez la pose d’une statue célèbre et ne bougez plus.|20
+t|Faites la grimace la plus laide.|15
+t|Faites la plus belle chute au ralenti.|30
+t|Tenez le plus longtemps possible sur une jambe.|60
+t|Tenez le plus longtemps possible sans cligner des yeux.|45
+t|Faites le « aaah » le plus long, d’un seul souffle.|30
+t|Dessinez un chat avec votre mauvaise main. Le plus beau gagne.|40
+t|Dessinez Midi et Minuit de mémoire, sans regarder l’écran.|60
+t|Dessinez votre voisin de gauche en un seul trait.|45
+t|Fabriquez un chapeau avec ce que vous avez sous la main.|75
+t|Fabriquez un avion en papier. Le plus long vol gagne.|90
+t|Pliez une feuille pour en faire un animal. Le plus reconnaissable gagne.|90
+t|Construisez la plus haute tour avec des objets de la pièce, rien de fragile.|75
+t|Lancez une boule de papier dans un récipient, à trois pas. Le plus de réussites gagne.|60
+t|Faites tourner une pièce ou un bouchon sur la table. La rotation la plus longue gagne.|45
+t|Trouvez le meilleur slogan pour vendre une chaussette seule.|45
+t|Trouvez le nom d’équipe le plus ridicule.|30
+t|Racontez votre pire honte en deux phrases, ou inventez-la.|75
+t|Imitez le même animal, à tour de rôle : un dindon.|40
+t|Imitez un bébé qui goûte un citron, tous ensemble.|15
+t|Riez comme un méchant de film, à tour de rôle.|45
+t|Dites « Je t’avais prévenu » de la façon la plus dramatique, à tour de rôle.|45
+t|Dites « Passe-moi le sel » comme une déclaration d’amour, à tour de rôle.|45
+t|Éternuez de la façon la plus originale, à tour de rôle.|40
+t|Inventez un pas de danse et montrez-le, à tour de rôle.|60
+t|Dansez tous ensemble. Au dernier coup du chrono, plus personne ne bouge.|25
+t|Marchez comme sur la Lune, tous ensemble.|20
+t|Chuchotez une phrase de voisin en voisin. Le vote récompense la meilleure oreille.|60
+t|Donnez chacun un mot pour écrire une histoire, en faisant deux tours. Le meilleur mot gagne.|60
+t|Trouvez l’ombre chinoise la plus réussie, à la lampe d’un téléphone.|75
+t|Prenez une photo de groupe où chacun joue une émotion différente. La plus réussie gagne.|60
+t|Trouvez le plus de mots qui riment avec « soirée ». Comptez-les.|45
+t|Écrivez la plus belle signature de star.|30
+t|Coiffez-vous de la façon la plus folle, sans accessoire.|40
+t|Faites la meilleure imitation d’un présentateur télé, à tour de rôle.|60
+t|Présentez-vous comme un super-héros : un nom, un pouvoir, une pose.|75
+t|Faites le bruit d’un orage tous ensemble. Le meilleur éclair gagne.|30`,AMB=(()=>{const plus=(g,id,n)=>{n&&(points(hj(id),n),g.gain[id]=(g.gain[id]||0)+n)},propre=(x,n)=>(x=String(x||"").trim().replace(/\s+/g," ").replace(/\.$/,"").slice(0,n),x&&x[0].toUpperCase()+x.slice(1)),fin=(h,o)=>Object.assign(o,{scores:Object.fromEntries(h.players.map(p=>[p.id,p.partie||0]))}),passages=(h,n)=>{const J=shuffle(joueurs(h).map(p=>p.id));return Array.from({length:n},()=>J).flat()},suivant=g=>{for(;g.i<g.L.length&&!(hj(g.L[g.i])&&online(g.L[g.i]));)g.i++;return g.i<g.L.length?g.L[g.i++]:null},tousEcrit=(h,o)=>joueurs(h).every(p=>o[p.id]!=null),et=N=>N.length>1?N.slice(0,-1).join(", ")+" et "+N[N.length-1]:N[0]||"";return{plus,propre,fin,passages,suivant,tousEcrit,et,noms:L=>et(L.map(id=>id===S.view.moi?"toi":esc(jp(id).name)))}})();JEUX.bac={n:"Petit bac",qui:"Dès 2 joueurs · 10 min",min:2,robots:!1,tous:"controle",d:"Une lettre, cinq catégories, et vite.",regles:"Trouvez un mot par catégorie avec la lettre tirée au sort. Dès que quelqu’un a tout rempli, il reste 15 secondes aux autres. Ensuite, vous contestez les réponses douteuses. 100 points si tu es seul à avoir eu l’idée, 50 si vous êtes plusieurs.",opts:{n:3,temps:75},champs:(o,h)=>champ("n","Manches",o.n,[[2,"2"],[3,"3"],[5,"5"]],h)+champ("temps","Temps par manche",o.temps,[[45,"45 secondes"],[75,"1 min 15"],[120,"2 min"]],h),start(h,o){h.g={C:VUS.trier("bac",Q_BAC.split(`
+`)).slice(0,o.n*5),A:[...new Set(shuffle([...L_BAC]))],n:o.n,i:0,temps:o.temps},this.tour(h)},vu:g=>[["bac",...g.c]],tour(h){const g=h.g;if(g.i>=g.n)return phase("fin");g.l=g.A[g.i++],g.c=g.C.splice(0,5),g.mots={},g.fini=[],g.non={},g.dac=[],g.gain={},phase("ecrire",g.temps*1e3)},next(h){const g=h.g;g.ph==="ecrire"?phase("controle",75e3):g.ph==="reveal"?this.tour(h):g.ph==="controle"&&(this.table(h).forEach(L=>L.forEach(r=>AMB.plus(g,r.p,r.pts))),phase("reveal",15e3))},lettre:x=>(BT.norm(x).replace(/^(le|la|les|l|un|une|des|du|de la|de l) (?=\w)/,"")[0]||"").toUpperCase(),table(h){const g=h.g,nb=joueurs(h).length-1;return g.c.map((_,k)=>{const L=h.players.filter(p=>g.mots[p.id]&&g.mots[p.id][k]).map(p=>{const x=g.mots[p.id][k],N=g.non[k+"|"+p.id]||[],lettre=this.lettre(x)===g.l;return{p:p.id,x,n:N.length,N,lettre,ok:lettre&&!(N.length*2>nb)}});return L.forEach(r=>r.pts=r.ok?L.some(q=>q!==r&&q.ok&&BT.pareil(q.x,r.x))?50:100:0),L})},pret:(h,id)=>h.g.ph!=="controle"||h.g.dac.includes(id),act(h,p,a){const g=h.g;if(a.t==="bac"&&g.ph==="ecrire"&&!g.fini.includes(p.id)){if(!Array.isArray(a.v)||(g.mots[p.id]=g.c.map((_,k)=>AMB.propre(a.v[k],40)),!a.fini))return!1;if(g.fini.push(p.id),joueurs(h).every(q=>g.fini.includes(q.id)))return this.next(h);g.stop!==g.i&&g.mots[p.id].every(x=>x)&&(g.stop=g.i,g.end=Math.min(g.end,Date.now()+15e3));return}if(a.t==="non"&&g.ph==="controle"){const[k,id]=String(a.v).split("|");if(!g.c[+k]||id===p.id||!g.mots[id]||!g.mots[id][+k])return!1;const c=+k+"|"+id,N=g.non[c]=g.non[c]||[];N.includes(p.id)?N.splice(N.indexOf(p.id),1):N.push(p.id);return}if(a.t==="dac"&&g.ph==="controle"&&!g.dac.includes(p.id)){g.dac.push(p.id);return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.n,l:g.l,c:g.c};return g.ph==="fin"?AMB.fin(h,o):g.ph==="ecrire"?Object.assign(o,{ma:g.mots[pid]||null,fini:g.fini.includes(pid),stop:g.stop===g.i,ok:g.fini}):(o.R=this.table(h).map(L=>L.map(r=>({p:r.p,x:r.x,n:r.n,lettre:r.lettre,ok:r.ok,moi:r.N.includes(pid),pts:g.ph==="reveal"?r.pts:null}))),g.ph==="controle"?o.ok=g.dac:o.gain=g.gain,o)},maj(v){const g=v.g;if(g.ph!=="ecrire"||!$("#bacf")||g.fini)return!1;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok}));const s=$("#bacs");return s&&g.stop&&(s.textContent=this.vite),!0},vite:"Quelqu’un a tout rempli : plus que quelques secondes !",envoie:fini=>envoyer({t:"bac",fini,v:[...document.querySelectorAll("[data-bac]")].map(x=>x.value)}),main:(v,T)=>v.g.ph==="ecrire"&&v.g.fini?T.attente(v,"C’est rendu","Les autres écrivent encore."):v.g.ph==="controle"&&v.g.ok.includes(v.moi)?T.attente(v,"C’est noté","On attend l’avis des autres."):"",dit:(v,g)=>g.ph==="ecrire"?"baclettre":g.ph==="controle"?"baccontrole":g.ph==="reveal"?Object.keys(g.gain).length?"partage":"personne":"",bravo:(v,n)=>n>=400?"Quelle inspiration !":n?"De bonnes idées !":"La page blanche…",render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const L=`<strong class="lettre">${g.l}</strong>`;if(g.ph==="ecrire")return v.ecran?plateau(`Manche ${g.i}`,`<div class="bact">${L}<h1 class="q">Un mot par catégorie</h1></div><ol class="bacl">${g.c.map(c=>`<li>${esc(insec(c))}</li>`).join("")}</ol>`,{ok:g.ok}):plateau(`Manche ${g.i}`,`<div class="bact">${L}<p id="bacs" role="status">${g.fini?"C’est rendu. Les autres écrivent encore…":g.stop?this.vite:"Chaque mot doit commencer par cette lettre."}</p></div>
+        <form id="bacf" class="bacf">${g.c.map((c,k)=>`<label for="bac${k}">${esc(insec(c))}<input id="bac${k}" data-bac="${k}" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="${k<4?"next":"done"}" placeholder="${g.l}…" value="${esc(g.ma&&g.ma[k]||"")}" ${g.fini?"disabled":""}></label>`).join("")}<button class="btn grand" ${g.fini?"disabled":""}>J’ai fini</button></form>`,{ok:g.ok});const rv=g.ph==="reveal";return plateau(`Manche ${g.i}`,`<div class="bact">${L}<h1 class="q">${rv?"Le compte est fait":v.ecran?"Une réponse douteuse ? Contestez-la":"Touche les réponses que tu refuses"}</h1></div>
+      <div class="bacr ${rv?"rendu":""}">${g.R.map((R,k)=>`<section><h3>${esc(insec(g.c[k]))}</h3><div>${R.map(r=>`<button data-a="non" data-v="${k}|${esc(r.p)}" class="${r.ok?"":"refus"} ${r.moi?"conteste":""}" ${rv||v.ecran||r.p===v.moi||!r.lettre?"disabled":""} aria-pressed="${r.moi}">${pav(jp(r.p),36)}<span>${esc(r.x)}</span>${rv?`<b>${r.pts||0}</b>`:r.lettre?r.n?`<small>${r.n} contre</small>`:"":"<small>mauvaise lettre</small>"}</button>`).join("")||"<em>Personne n’a trouvé.</em>"}</div></section>`).join("")}</div>
+      ${rv?verdict(g.gain[v.moi]?"De bonnes idées !":"Rien pour toi cette fois.",g.gain[v.moi],hote("next",g.i<g.n?"Manche suivante":"Voir les résultats")):v.ecran?"":`<div class="row"><button class="btn" data-a="dac" ${g.ok.includes(v.moi)?"disabled":""}>${g.ok.includes(v.moi)?"On attend les autres":"Le reste me va"}</button></div>`}`,{ok:g.ok,gain:g.gain,cl:"large"})}};let bacT=null;document.addEventListener("input",e=>{e.target.dataset.bac!=null&&(clearTimeout(bacT),bacT=setTimeout(()=>JEUX.bac.envoie(!1),250))}),document.addEventListener("keydown",e=>{const k=e.target.dataset&&e.target.dataset.bac;if(k==null||e.key!=="Enter")return;const n=$("#bac"+(+k+1));n&&(e.preventDefault(),n.focus())}),document.addEventListener("submit",e=>{e.target.id==="bacf"&&(clearTimeout(bacT),SFX.jouer("valide"),JEUX.bac.envoie(!0))});const aDeviner=o=>Object.assign({robots:!1,tous:null,brut:!0,champs:(p,h)=>champ("tours","Passages par joueur",p.tours,[[1,"1"],[2,"2"],[3,"3"]],h)+champ("temps","Temps par passage",p.temps,[[45,"45 secondes"],[60,"1 min"],[90,"1 min 30"]],h),start(h,p){h.g={L:AMB.passages(h,p.tours),M:VUS.trier(o.cle,o.cartes(),x=>x.split("|")[0]),k:-1,i:0,temps:p.temps},this.tour(h)},vu:g=>{const M=(g.log||[]).map(x=>x.x);return g.mot&&M.push(g.mot),M.length?[[o.cle,...M]]:[]},tour(h){const g=h.g;g.s=AMB.suivant(g);const J=joueurs(h).map(p=>p.id);if(!g.s||J.length<this.min)return phase("fin");g.a=o.arbitre?J[(J.indexOf(g.s)+1)%J.length]:null,g.log=[],g.gain={},phase("avant",45e3)},next(h){const g=h.g;g.ph==="avant"?(g.k++,phase("parle",g.temps*1e3)):g.ph==="parle"?phase("reveal",14e3):g.ph==="reveal"&&this.tour(h)},pret:()=>!0,act(h,p,a){const g=h.g;if(g.ph==="avant"&&a.t==="go"&&p.id===g.s)return this.next(h);if(g.ph!=="parle")return!1;const[k,id]=String(a.v).split("|");if(+k!==g.k)return!1;const x=g.M[g.k%g.M.length].split("|")[0];if(a.t==="oui"&&p.id===g.s&&hj(id)&&id!==g.s&&id!==g.a)AMB.plus(g,id,100),AMB.plus(g,g.s,50),g.log.push({x,p:id});else if(a.t==="passe"&&p.id===g.s)g.log.push({x,r:"passe"});else if(a.t==="buzz"&&p.id===g.a)g.log.push({x,r:"interdit"});else return!1;g.k++},view(h,pid){const g=h.g,v={i:g.i,n:g.L.length,s:g.s,a:g.a};if(g.ph==="fin")return AMB.fin(h,v);if(v.log=g.log,g.ph==="parle"&&(v.k=g.k,pid===g.s||pid===g.a)){const c=g.M[g.k%g.M.length].split("|");v.mot=c[0],v.non=c.slice(1)}return g.ph==="reveal"&&(v.gain=g.gain),v},dit:(v,g)=>g.ph==="avant"?o.cle+"avant":g.ph==="reveal"?g.log.some(x=>x.p)?"bravoequipe":"personne":"",bravo:(v,n)=>v.g.s===v.moi?n?"Bien joué, tout le monde a compris !":"Personne n’a compris…":v.g.a===v.moi?"Merci pour l’arbitrage !":n?"Tu as trouvé !":"Les autres ont été plus vifs.",main(v,T){const g=v.g;return g.s===v.moi||g.a===v.moi?"":T.attente(v,g.ph==="avant"?"Prépare-toi":o.devine,`${esc(jp(g.s).name)} ${o.verbe}. Le premier qui trouve marque 100 points.`)},apres(v){const n=(v.g.log||[]).length;if(v.g.ph==="parle"&&U.nl!=null&&n>U.nl){const d=v.g.log[n-1];SFX.jouer(d.p?"bon":d.r==="interdit"?"rate":"neutre")}U.nl=n},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const s=esc(jp(g.s).name),toi=g.s===v.moi,arb=g.a===v.moi,n=g.log.filter(x=>x.p).length,opt={actif:g.s,gain:g.gain},log=L=>`<ul class="cartes">${L.map(x=>`<li class="${x.p?"ok":x.r}"><b>${esc(x.x)}</b><span>${x.p?`${pav(jp(x.p),30)} ${esc(jp(x.p).name)}`:x.r==="passe"?"Passé":"Mot interdit dit"}</span></li>`).join("")}</ul>`;if(g.ph==="avant")return plateau(`Passage ${g.i}`,`<div class="sellette">${pav(jp(g.s),120)}</div><h1 class="q">${toi?o.toi:`${s} ${o.verbe}`}</h1>
+      <p class="consigne">${toi?o.aide:arb?o.arbitre:o.autres}</p>${g.a&&!arb&&!toi?`<p class="aide">${esc(jp(g.a).name)} surveille les mots interdits.</p>`:""}${toi?'<div class="row"><button class="btn grand" data-a="go">C’est parti</button></div>':""}`,opt);if(g.ph==="reveal")return plateau(`Passage ${g.i}`,`<h1 class="q">${n?`${pl(n,o.unite)} ${n>1?"trouvés":"trouvé"}`:"Rien de trouvé"}</h1>${log(g.log)}${verdict(n?`${toi?"Tu as":s+" a"} fait deviner ${pl(n,o.unite)}.`:"Ce sera mieux au prochain passage.",g.gain[v.moi],hote("next",g.i<g.n?"Au suivant":"Voir les résultats"))}`,opt);if(!toi&&!arb)return plateau(`Passage ${g.i}`,`<h1 class="q">${s} ${o.verbe}</h1><p class="gros compteur"><b>${n}</b> ${n>1?"trouvés":"trouvé"}</p>${log(g.log.slice(-4).reverse())}`,opt);const carte2=`<div class="carte"><strong class="${g.mot.length>16?"long":""}">${esc(g.mot)}</strong>${g.non.length?`<ul>${g.non.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;return plateau(`Passage ${g.i}`,arb?`${carte2}<button class="buzz" data-a="buzz" data-v="${g.k}">Mot interdit !</button>`:`${carte2}<div class="trouveurs"><p>Qui a trouvé ?</p><div>${v.players.filter(p=>p.on&&p.id!==g.s&&p.id!==g.a).map(p=>`<button data-a="oui" data-v="${g.k}|${esc(p.id)}">${pav(p,46)}<b>${esc(p.name)}</b></button>`).join("")}</div><button class="btn b2" data-a="passe" data-v="${g.k}">Passer cette carte</button></div>`,opt)}},o.jeu);JEUX.interdit=aDeviner({cle:"interdit",cartes:()=>Q_INTERDIT.split(`
+`),unite:"mot",verbe:"fait deviner",devine:"Écoute et crie !",toi:"À toi de faire deviner",aide:"Fais deviner le mot à voix haute, sans dire les quatre mots interdits ni un mot de la même famille.",arbitre:"Tu surveilles : appuie dès que tu entends un mot interdit.",autres:"Écoutez bien, et criez le mot dès que vous l’avez.",jeu:{n:"Le mot interdit",qui:"Dès 3 joueurs · 10 min",min:3,opts:{tours:1,temps:60},d:"Fais deviner sans dire ce qu’il ne faut pas.",regles:"À voix haute, dans la même pièce ou au téléphone. Une personne fait deviner un maximum de mots avant la fin du chrono, sans dire les quatre mots interdits, et une autre surveille. 100 points pour qui trouve, 50 pour qui fait deviner."}}),JEUX.mimes=aDeviner({cle:"mimes",cartes:()=>Q_MIMES.split(`
+`),unite:"mime",verbe:"mime",devine:"Regarde et crie !",toi:"À toi de mimer",aide:"Pose ton téléphone à portée de main. Pas un mot, pas un bruit.",autres:"Regardez bien, et criez dès que vous avez une idée.",jeu:{n:"Mimes",qui:"Dès 3 joueurs · 10 min",min:3,opts:{tours:1,temps:60},d:"Debout ! Tout avec le corps, rien avec la voix.",regles:"Ça se passe dans la pièce. Une personne mime ce que son écran lui montre, sans parler, et les autres crient leurs idées. Elle touche le nom de qui a trouvé, et la carte suivante arrive. 100 points pour qui trouve, 50 pour qui mime."}}),["go","oui","passe","buzz","non","dac","fait"].forEach(t=>ACTIONS[t]=v=>{t!=="oui"&&t!=="buzz"&&SFX.jouer("valide"),envoyer({t,v})}),JEUX.ecrit={n:"Qui a écrit ça ?",qui:"Dès 3 joueurs · 15 min",min:3,robots:!1,tous:"vote",d:"Des réponses anonymes. À vous de trouver l’auteur.",regles:"Tout le monde complète la même phrase en secret, et Minuit glisse parfois la sienne. Les réponses s’affichent une par une : trouvez qui a écrit quoi. 100 points par auteur démasqué, 50 pour l’auteur à chaque ami trompé.",opts:{n:3},champs:(o,h)=>champ("n","Phrases",o.n,[[2,"2"],[3,"3"],[5,"5"],[8,"8"]],h),start(h,o){h.g={Q:VUS.trier("ecrit",Q_ECRIT.split(`
+`),x=>x.split("|")[0]).slice(0,o.n),i:0,lu:{}},this.tour(h)},vu:g=>[["ecrit",g.q]],tour(h){const g=h.g;if(g.i>=g.Q.length)return phase("fin");[g.q,g.piege]=g.Q[g.i++].split("|"),g.tx={},g.A=null,g.gain={},phase("ecrire",9e4)},next(h){const g=h.g;if(g.ph==="ecrire"){const E=shuffle(Object.keys(g.tx).filter(id=>hj(id)));if(!E.length)return this.tour(h);E.sort((a,b)=>(g.lu[a]||0)-(g.lu[b]||0));const A=shuffle([...E.slice(0,5).map(p=>({p,x:g.tx[p]})),{p:"minuit",x:g.piege}]);A.length>3&&A.pop(),A.forEach(a=>g.lu[a.p]=(g.lu[a.p]||0)+1),g.A=A,g.z=0,this.montrer(h)}else if(g.ph==="vote"){const a=g.A[g.z];g.gain={};for(const id in g.rep)id!==a.p&&(g.rep[id]===a.p?AMB.plus(g,id,100):a.p!=="minuit"&&AMB.plus(g,a.p,50));phase("reveal",1e4)}else g.ph==="reveal"&&(++g.z<g.A.length?this.montrer(h):this.tour(h))},montrer(h){h.g.rep={},phase("vote",3e4)},pret:(h,id)=>h.g.ph!=="vote"||!!h.g.rep[id],act(h,p,a){const g=h.g;if(a.t!=="rep")return!1;if(g.ph==="ecrire"){const x=AMB.propre(a.v,90);if(!x)return!1;g.tx[p.id]=x,AMB.tousEcrit(h,g.tx)&&this.next(h);return}if(g.ph==="vote"){if(a.v===p.id||a.v!=="minuit"&&!hj(a.v))return!1;g.rep[p.id]=a.v;return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.Q.length};if(g.ph==="fin")return AMB.fin(h,o);if(o.q=g.q,g.ph==="ecrire")return Object.assign(o,{ma:g.tx[pid]||null,ok:Object.keys(g.tx)});const a=g.A[g.z];return Object.assign(o,{x:a.x,z:g.z+1,m:g.A.length,mien:a.p===pid,ma:g.rep[pid]||null,encore:g.z<g.A.length-1,ok:g.ph==="vote"?Object.keys(g.rep):[]}),g.ph==="reveal"&&Object.assign(o,{p:a.p,rep:g.rep,gain:g.gain}),o},lit:(v,g)=>g.ph==="ecrire"?g.q:"",dit:(v,g)=>g.ph==="vote"&&g.z===1?"ecritvote":g.ph==="reveal"?g.p==="minuit"?"ecritminuit":Object.keys(g.gain).some(k=>k!==g.p)?"partage":"personne":"",bravo:(v,n)=>v.g.mien?n?"Tu les as bien eus !":"On te reconnaît entre mille.":n?"Démasqué !":"Ce n’était pas ça.",main:(v,T)=>v.g.ph==="ecrire"&&v.g.ma?T.envoye(v,v.g.ma,-1):"",render(v){const g=v.g,rv=g.ph==="reveal";if(g.ph==="fin")return finPartie(v);const q=`<p class="phrase">${esc(insec(g.q))}</p>`;if(g.ph==="ecrire")return plateau(`Phrase ${g.i}`,`<h1 class="q ${g.q.length>45?"long":""}">${esc(insec(g.q))}</h1>${g.ma?`<p class="secret">Ta réponse <strong>${esc(g.ma)}</strong></p><p class="aide">Tu peux la changer tant que les autres écrivent.</p>`:v.ecran?'<p class="consigne">Répondez en secret, à votre façon.</p>':'<p class="aide">Personne ne saura tout de suite que c’est toi.</p>'}${saisie("ecrin",g.ma?"Une autre réponse":"Ta réponse",90)}`,{ok:g.ok});const vote=(id,tete2,nom)=>{const par=rv?v.players.filter(p=>g.rep[p.id]===id):[];return`<button data-a="rep" data-v="${esc(id)}" ${rv?"disabled":""} class="${rv&&g.p===id?"bon":""} ${g.ma===id?"on":""}" aria-pressed="${g.ma===id}">${tete2}<b>${nom}</b>${rv?`<span class="qui">${par.map(p=>pav(p,26)).join("")}</span>`:""}</button>`},auteur=g.p==="minuit"?"Minuit":g.p===v.moi?"toi":g.p&&esc(jp(g.p).name);return plateau(`Réponse ${g.z} sur ${g.m}`,`${q}<h1 class="q cite ${g.x.length>45?"long":""}">« ${esc(g.x)} »</h1>
+      <div class="gens ecritg ${rv?"fini":""}">${v.players.filter(p=>p.id!==v.moi||rv).map(p=>vote(p.id,pav(p,72),esc(p.name))).join("")}${vote("minuit",`<i class="lunev">${visage("N")}</i>`,"Minuit")}</div>
+      ${rv?verdict(`C’était ${auteur} !`,g.gain[v.moi],hote("next",g.encore?"Réponse suivante":g.i<g.n?"Phrase suivante":"Voir les résultats")):`<p class="aide">${g.mien?"C’est ta réponse ! Vote pour quelqu’un d’autre, pour brouiller les pistes.":g.ma?"C’est noté. Tu peux encore changer.":"Qui a écrit ça ?"}</p>`}`,{ok:g.ok,gain:g.gain})}},JEUX.telepathie={n:"Télépathie",qui:"Dès 2 joueurs · 5 min",min:2,robots:!1,tous:null,brut:!0,d:"Écris exactement ce que les autres vont écrire.",regles:"Un thème s’affiche. Sans vous concerter, écrivez tous la même réponse ! Tu marques 50 points par joueur qui a pensé comme toi. L’originalité ne rapporte rien.",opts:{n:8,temps:30},champs:(o,h)=>champ("n","Thèmes",o.n,[[5,"5"],[8,"8"],[12,"12"],[20,"20"]],h)+champ("temps","Temps par thème",o.temps,[[15,"15 secondes"],[30,"30 secondes"],[60,"1 min"]],h),start(h,o){h.g={Q:VUS.trier("telepathie",Q_TELEPATHIE.split(`
+`)).slice(0,o.n),i:0,duo:{},temps:o.temps},this.tour(h)},vu:g=>[["telepathie",g.q]],tour(h){const g=h.g;if(g.i>=g.Q.length)return phase("fin");g.q=g.Q[g.i++],g.tx={},g.gain={},phase("ecrire",g.temps*1e3)},next(h){const g=h.g;if(g.ph==="reveal")return this.tour(h);if(g.ph!=="ecrire")return;const meme=(a,b)=>/\d/.test(a+b)||a.length<2?BT.norm(a)===BT.norm(b):BT.pareil(a,b),G=[],ids=Object.keys(g.tx).filter(id=>hj(id));for(const id of ids){const c=G.find(c2=>meme(c2.x,g.tx[id]));c?c.p.push(id):G.push({x:g.tx[id],p:[id]})}for(const c of G)for(const id of c.p)AMB.plus(g,id,50*(c.p.length-1));ids.forEach((a,i)=>ids.slice(i+1).forEach(b=>{const d=g.duo[[a,b].sort().join("+")]=g.duo[[a,b].sort().join("+")]||[0,0];d[1]++,G.some(c=>c.p.includes(a)&&c.p.includes(b))&&d[0]++})),g.G=G.sort((a,b)=>b.p.length-a.p.length),phase("reveal",12e3)},pret:(h,id)=>h.g.tx[id]!=null,act(h,p,a){const g=h.g;if(a.t!=="rep"||g.ph!=="ecrire")return!1;const x=AMB.propre(a.v,30);if(!x)return!1;g.tx[p.id]=x,AMB.tousEcrit(h,g.tx)&&this.next(h)},view(h,pid){const g=h.g,o={i:g.i,n:g.Q.length};return g.ph==="fin"?(o.duos=Object.entries(g.duo).map(([k,[a,b]])=>({k:k.split("+"),a,b})).filter(d=>d.a&&d.k.every(x=>hj(x))).sort((x,y)=>y.a-x.a||x.b-y.b).slice(0,1),AMB.fin(h,o)):(o.q=g.q,g.ph==="ecrire"?Object.assign(o,{ma:g.tx[pid]||null,ok:Object.keys(g.tx)}):Object.assign(o,{ma:g.tx[pid]||null,G:g.G,gain:g.gain}))},lit:(v,g)=>g.ph==="ecrire"?g.q:"",dit:(v,g)=>g.ph!=="reveal"?"":g.G.length===1&&g.G[0].p.length>1?"telepathes":Object.keys(g.gain).length?"partage":"chacunsoi",bravo:(v,n)=>n?"Les grands esprits se rencontrent !":"Trop original.",main:(v,T)=>v.g.ph==="ecrire"&&v.g.ma?T.envoye(v,v.g.ma,-1):"",render(v){const g=v.g;if(g.ph==="fin"){const b=g.duos[0];return finPartie(v,b?`<section class="pan duo"><h3>Les plus connectés</h3><div class="deux">${pav(jp(b.k[0]),92)}${pav(jp(b.k[1]),92)}</div><p class="gros">${esc(jp(b.k[0]).name)} et ${esc(jp(b.k[1]).name)}</p><p>${b.a} fois la même réponse sur ${b.b}</p></section>`:"")}const q=`<h1 class="q ${g.q.length>34?"long":""}">${esc(insec(g.q))}</h1>`;if(g.ph==="ecrire")return plateau(`Thème ${g.i}`,`${q}${g.ma?`<p class="secret">Ta réponse <strong>${esc(g.ma)}</strong></p>`:v.ecran?'<p class="consigne">Écrivez tous la même chose, sans vous concerter.</p>':""}${saisie("telin",g.ma?"Changer d’avis":"Ce que les autres vont écrire",30)}<p class="aide">${g.ma?"On attend les autres.":"&nbsp;"}</p>`,{ok:g.ok});const M=g.G[0];return plateau(`Thème ${g.i}`,`${q}<div class="clans">${g.G.map(c=>`<div class="${c.p.length>1?"uni":""}" style="--n:${c.p.length}"><b>${esc(c.x)}</b><span class="qui">${c.p.map(id=>pav(jp(id),34)).join("")}</span></div>`).join("")||'<p class="aide">Personne n’a répondu.</p>'}</div>
+      ${verdict(M?M.p.length<2?"Chacun dans son monde.":g.G.length===1?"Tout le monde a pensé pareil !":v.ecran||!g.gain[v.moi]?`« ${esc(M.x)} » réunit ${pl(M.p.length,"joueur")}.`:"Les grands esprits se rencontrent !":"Un silence complet.",g.gain[v.moi],hote("next",g.i<g.n?"Thème suivant":"Voir les résultats"))}`,{gain:g.gain})}},JEUX.entre={n:"Entre les deux",qui:"Dès 2 joueurs · 10 min",min:2,robots:!1,tous:"question",d:"Un indice, une échelle, et un repère caché.",regles:"L’un de vous voit un repère caché, par exemple entre « froid » et « brûlant », et donne un seul indice. Les autres placent leur curseur au plus près : jusqu’à 150 points. Celui qui donne l’indice marque la moyenne des autres.",opts:{tours:1},champs:(o,h)=>champ("tours","Indices par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"]],h),start(h,o){const L=AMB.passages(h,o.tours);h.g={L,Q:VUS.trier("entre",Q_ENTRE.split(`
+`)),i:0},this.tour(h)},vu:g=>[["entre",g.q.join("|")]],tour(h){const g=h.g;if(g.s=AMB.suivant(g),!g.s||joueurs(h).length<2)return phase("fin");g.q=g.Q[(g.i-1)%g.Q.length].split("|"),g.c=4+ri(93),g.x="",g.rep={},g.gain={},phase("indice",75e3)},next(h){const g=h.g;if(g.ph==="indice")return g.x?phase("question",4e4):this.tour(h);if(g.ph==="reveal")return this.tour(h);const R=Object.entries(g.rep),pts=v=>{const d=Math.abs(v-g.c);return d<=4?150:d<=10?100:d<=18?50:0};R.forEach(([id,v])=>AMB.plus(g,id,pts(v))),R.length&&AMB.plus(g,g.s,Math.round(R.reduce((s,[,v])=>s+pts(v),0)/R.length/10)*10),phase("reveal",12e3)},pret:(h,id)=>h.g.ph!=="question"||id===h.g.s||h.g.rep[id]!=null,act(h,p,a){const g=h.g;if(a.t!=="rep")return!1;if(g.ph==="indice"&&p.id===g.s){const x=AMB.propre(a.v,50);return x?(g.x=x,this.next(h)):!1}if(g.ph==="question"&&p.id!==g.s&&g.rep[p.id]==null&&Number.isFinite(+a.v)){g.rep[p.id]=Math.max(0,Math.min(100,Math.round(+a.v)));return}return!1},view(h,pid){var _a;const g=h.g,o={i:g.i,n:g.L.length,s:g.s};return g.ph==="fin"?AMB.fin(h,o):(Object.assign(o,{q:g.q,x:g.x,min:0,max:100,u:"",ma:(_a=g.rep[pid])!=null?_a:null,ok:g.ph==="question"?[g.s,...Object.keys(g.rep)]:[]}),(pid===g.s||g.ph==="reveal")&&(o.c=g.c),g.ph==="reveal"&&(o.ok=[],o.rep=g.rep,o.gain=g.gain),o)},dit:(v,g)=>g.ph==="indice"?"entreindice":g.ph==="reveal"?Object.keys(g.gain).length?"partage":"personne":"",bravo:(v,n)=>v.g.s===v.moi?n?"Ton indice était bon !":"Ton indice les a perdus.":n>=150?"En plein dans le mille !":n?"Tu brûlais !":"Complètement à côté.",main(v,T){const g=v.g;if(g.ph==="indice"&&g.s!==v.moi)return T.attente(v,"Un instant",`${esc(jp(g.s).name)} cherche un indice.`);if(g.ph==="question"&&g.s===v.moi)return T.attente(v,"Garde ton sérieux","Les autres placent leur curseur. Ne dis plus rien.");if(g.ph==="question"&&g.ma!=null)return T.attente(v,"C’est placé","Regarde la télé.")},render(v){var _a;const g=v.g,rv=g.ph==="reveal",toi=g.s===v.moi,s=esc(jp(g.s).name);if(g.ph==="fin")return finPartie(v);const bouts=`<div class="bouts"><b>${esc(insec(g.q[0]))}</b><b>${esc(insec(g.q[1]))}</b></div>`,jauge=(dans="")=>`<div class="jauge">${g.c!=null?`<i class="cible" style="left:${g.c}%"></i>`:""}${dans}</div>${bouts}`;if(g.ph==="indice")return plateau(`Indice ${g.i}`,toi?`<h1 class="q">Donne un indice pour y conduire les autres</h1>${jauge()}${saisie("entrin","Ton indice",50,"Donner")}<p class="aide">Une chose, une personne, une situation… mais pas de chiffre.</p>`:`<div class="sellette">${pav(jp(g.s),96)}<p>${s} voit le repère et cherche un indice.</p></div><h1 class="q long">${esc(insec(g.q[0]))} ou ${esc(insec(g.q[1].toLowerCase()))} ?</h1>${jauge()}`,{actif:g.s});const t=`<p class="phrase">${toi?"Ton indice":`L’indice ${esc(de(jp(g.s).name))}`}</p><h1 class="q ${g.x.length>26?"long":""}">« ${esc(g.x)} »</h1>`;if(rv)return plateau(`Indice ${g.i}`,`${t}${jauge(v.players.filter(p=>g.rep[p.id]!=null).map((p,i)=>`<span style="left:${g.rep[p.id]}%;--h:${i%3}">${pav(p,40)}</span>`).join(""))}${verdict(toi?g.gain[v.moi]?"On te suit bien.":"Ton indice les a perdus.":g.gain[v.moi]>=150?"En plein dans le mille !":g.gain[v.moi]?"Tu brûlais !":g.ma==null?"Trop tard !":"Complètement à côté.",g.gain[v.moi],hote("next",g.i<g.n?"Au suivant":"Voir les résultats"))}`,{gain:g.gain,actif:g.s});if(toi||v.ecran)return plateau(`Indice ${g.i}`,`${t}${jauge()}<p class="aide">Les autres placent leur curseur. Ne dis plus rien !</p>`,{ok:g.ok,actif:g.s});const x=(_a=g.ma)!=null?_a:50,f=g.ma!=null;return plateau(`Indice ${g.i}`,`${t}<div class="regleur"><input type="range" class="curseur" id="estim" min="0" max="100" step="1" value="${x}" ${f?"disabled":""} aria-label="Ta position entre ${esc(g.q[0])} et ${esc(g.q[1])}">${bouts}</div><output id="esto" hidden></output>
+      <div class="bornes"><button class="rond" data-a="estpm" data-v="-1" aria-label="Vers ${esc(g.q[0])}">‹</button><button class="btn" data-a="estok" ${f?"disabled":""}>${f?"C’est noté":"Je le place ici"}</button><button class="rond" data-a="estpm" data-v="1" aria-label="Vers ${esc(g.q[1])}">›</button></div>`,{ok:g.ok,actif:g.s})}},JEUX.defis={n:"Cap ou pas cap",qui:"Dès 3 joueurs · 15 min",min:3,robots:!1,tous:"vote",brut:!0,d:"De vrais défis à relever dans la pièce.",regles:"Posez vos téléphones, ça se passe dans la pièce. Un défi tombe, pour une personne, pour deux ou pour tout le monde. Le chrono tourne, puis les autres votent. 100 points par défi réussi, et on peut toujours passer.",opts:{n:9,qui:"mix"},champs:(o,h)=>champ("n","Défis",o.n,[[6,"6"],[9,"9"],[15,"15"],[21,"21"]],h)+champ("qui","Quels défis",o.qui,[["mix","Tout mélangé"],["s","Chacun son tour"],["d","À deux"],["t","Tous ensemble"]],h),start(h,o){const T=VUS.trier("defis",Q_DEFIS.split(`
+`)),P={s:[],d:[],t:[]};T.forEach(x=>P[x[0]].push(x)),h.g={D:Array.from({length:o.n},(_,i)=>P[o.qui==="mix"?"sdtsd"[i%5]:o.qui].shift()),P,i:0,fois:{}},this.tour(h)},vu:g=>[["defis",[g.t,g.x,g.sec].join("|")]],tour(h){const g=h.g,J=joueurs(h).map(p=>p.id);if(g.i>=g.D.length||J.length<3)return phase("fin");g.d=g.D[g.i++].split("|"),this.choisir(h)},choisir(h){const g=h.g,J=shuffle(joueurs(h).map(p=>p.id)).sort((a,b)=>(g.fois[a]||0)-(g.fois[b]||0)),n={s:1,d:2,t:J.length}[g.d[0]];g.qui=J.slice(0,n),g.d[0]!=="t"&&g.qui.forEach(id=>g.fois[id]=(g.fois[id]||0)+1),g.rep={},g.gain={},g.elus=[],g.passe=!1,phase("avant",6e4)},next(h){const g=h.g;if(g.ph==="avant")phase("action",+g.d[2]*1e3);else if(g.ph==="action")phase("vote",3e4);else if(g.ph==="reveal")this.tour(h);else if(g.ph==="vote"){const c={};if(Object.values(g.rep).forEach(x=>c[x]=(c[x]||0)+1),g.c=c,g.d[0]==="t"){const m=Math.max(0,...Object.values(c));g.elus=m?Object.keys(c).filter(k=>c[k]===m):[]}else(c.oui||0)>=(c.non||0)&&c.oui&&(g.elus=g.qui.slice());g.elus.forEach(id=>AMB.plus(g,id,100)),phase("reveal",1e4)}},juge:(g,id)=>g.d[0]==="t"||!g.qui.includes(id),pret(h,id){const g=h.g;return g.ph!=="vote"||!this.juge(g,id)||!!g.rep[id]},act(h,p,a){const g=h.g,dedans=g.qui&&g.qui.includes(p.id);if(a.t==="go"&&g.ph==="avant"&&dedans)return this.next(h);if(a.t==="fait"&&g.ph==="action"&&(g.d[0]==="t"?p.id===chef():dedans))return this.next(h);if(a.t==="passe"&&g.ph==="avant"&&dedans&&g.d[0]!=="t")return g.passe=!0,g.c={},phase("reveal",6e3);if(a.t==="rep"&&g.ph==="vote"&&this.juge(g,p.id)){if(g.d[0]==="t"?a.v===p.id||!hj(a.v):!["oui","non"].includes(a.v))return!1;g.rep[p.id]=a.v;return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.D.length};return g.ph==="fin"?AMB.fin(h,o):(Object.assign(o,{t:g.d[0],x:g.d[1],sec:+g.d[2],qui:g.qui,ma:g.rep[pid]||null}),g.ph==="vote"&&(o.ok=joueurs(h).map(p=>p.id).filter(id=>this.pret(h,id))),g.ph==="reveal"&&Object.assign(o,{c:g.c,elus:g.elus,passe:g.passe,gain:g.gain}),o)},dit:(v,g)=>g.ph==="avant"?{s:"defisolo",d:"defiduo",t:"defitous"}[g.t]:g.ph==="reveal"&&!g.passe?g.elus.length?"defireussi":"defirate":"",bravo:(v,n)=>v.g.passe?"Défi passé.":n?"Défi relevé !":v.g.t!=="t"&&!v.g.qui.includes(v.moi)?v.g.elus.length?"Défi réussi !":"Défi raté !":"Pas cette fois.",main(v,T){const g=v.g,d=g.qui.includes(v.moi);if(g.ph==="vote"&&g.t!=="t"&&d)return T.attente(v,"Les autres jugent","Prends un air sûr de toi.");if(["avant","action"].includes(g.ph)&&!d)return T.attente(v,g.ph==="avant"?"Regarde bien":"Observe, tu vas juger",`${AMB.noms(g.qui)} ${g.qui.length>1?"relèvent":"relève"} le défi.`)},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const d=g.qui.includes(v.moi),un=g.t!=="t",rv=g.ph==="reveal",opt={ok:g.ok,gain:g.gain,actif:g.t==="s"?g.qui[0]:null},tetes=un?`<div class="sellette">${g.qui.map(id=>pav(jp(id),96)).join("")}<p>${g.t==="s"?d?"À toi !":esc(jp(g.qui[0]).name)+", à toi !":maj1(AMB.noms(g.qui))+", à vous deux !"}</p></div>`:'<p class="phrase">Tout le monde joue</p>',x=`<h1 class="q ${g.x.length>60?"long":""}">${esc(insec(g.x))}</h1>`,duree=g.sec>=60?fmt(g.sec)+" min":g.sec+" secondes";return g.ph==="avant"?plateau(`Défi ${g.i}`,`${tetes}${x}<p class="consigne">Chrono : ${duree}</p>${d?`<div class="row"><button class="btn grand" data-a="go">C’est parti</button>${un?'<button class="btn b2" data-a="passe">Passer mon tour</button>':""}</div>`:""}`,opt):g.ph==="action"?plateau(`Défi ${g.i}`,`<p class="chrono geant" aria-hidden="true">${chronoTexte()}</p>${x}${un&&d||!un&&v.host?'<div class="row"><button class="btn" data-a="fait">C’est fait</button></div>':""}`,opt):un?rv?plateau(`Défi ${g.i}`,`${tetes.replace(/<p>.*?<\/p>/,`<p>${esc(insec(g.x))}</p>`)}<h1 class="q">${g.passe?"Défi passé":g.elus.length?"Défi réussi !":"Défi raté !"}</h1>${verdict(g.passe?"Aucune honte à ça.":`${g.c.oui||0} pour, ${g.c.non||0} contre.`,g.gain[v.moi],hote("next",g.i<g.n?"Défi suivant":"Voir les résultats"))}`,opt):plateau(`Défi ${g.i}`,`<p class="phrase">${esc(insec(g.x))}</p><h1 class="q">${d?"Les autres jugent…":v.ecran?"Alors, c’est réussi ?":"C’est réussi ?"}</h1>${d||v.ecran?"":`<div class="vf juge">${[["oui","Réussi"],["non","Raté"]].map(([k,t])=>`<button data-a="rep" data-v="${k}" class="${g.ma===k?"on":""}" aria-pressed="${g.ma===k}">${t}</button>`).join("")}</div>`}`,opt):plateau(`Défi ${g.i}`,`${rv?"":`<p class="phrase">${esc(insec(g.x))}</p>`}<h1 class="q">${rv?g.elus.length?g.elus.length===1&&g.elus[0]===v.moi?"Tu l’emportes !":`${maj1(AMB.noms(g.elus))} ${g.elus.length>1?"l’emportent":"l’emporte"} !`:"Personne n’a voté":"Qui a fait le mieux ?"}</h1>
+      <div class="gens ${rv?"fini":""}">${v.players.filter(p=>p.on&&(rv||p.id!==v.moi)).map(p=>`<button data-a="rep" data-v="${esc(p.id)}" ${rv?"disabled":""} class="${rv&&g.elus.includes(p.id)?"bon":""} ${g.ma===p.id?"on":""}" aria-pressed="${g.ma===p.id}">${pav(p,72)}<b>${esc(p.name)}</b>${rv?`<span class="nv">${g.c[p.id]?pl(g.c[p.id],"vote"):"–"}</span>`:""}</button>`).join("")}</div>${rv?verdict(g.elus.length?"Bien joué !":"On passe à la suite.",g.gain[v.moi],hote("next",g.i<g.n?"Défi suivant":"Voir les résultats")):'<p class="aide">Vote pour quelqu’un d’autre que toi.</p>'}`,opt)}};const FRISE=(()=>{let P=null;const neuf=()=>{const L=VUS.trier("dates",DATER,x=>x.t).reverse();P={L,F:[L.pop()],c:null,v:3,s:0,msg:""},VUS.noter("dates",P.F[0].t),suivant()},suivant=()=>{P.c=P.L.pop()||null,P.c&&VUS.noter("dates",P.c.t)},best=()=>ld("frise-best")||0;function placer(i){if(!P||!P.c||!P.v)return;const F=P.F,a=P.c.a,ok=(!i||F[i-1].a<=a)&&(i===F.length||a<=F[i].a);let z=i;ok?P.s++:(z=F.findIndex(x=>x.a>a),z<0&&(z=F.length),P.v--),F.splice(z,0,Object.assign({},P.c,{ok,neuf:!0})),F.forEach((x,k)=>{k!==z&&(x.neuf=!1)}),P.msg=ok?"Bien placé !":`Raté : c’était en ${enAnnee(a)}.`,SFX.jouer(ok?"bon":"rate"),P.v?suivant():P.c=null,P.c||(P.rec=P.s>best(),P.rec&&sv("frise-best",P.s),setTimeout(()=>SFX.jouer("fin"),600)),render();const n=$(".ev.neuf");n&&n.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}function vue2(){const fin=!P.c;return`<div class="plateau friseg"><div class="avance"><b>La frise</b><span class="vies" aria-label="${P.v} vies">${[0,1,2].map(i=>`<i class="${i<P.v?"":"non"}">♥</i>`).join("")}</span><b>${P.s} placé${P.s>1?"s":""}</b></div>
      <div class="acaser">${fin?`<h1 class="q">${P.v?"Toute l’histoire est placée !":"La partie est finie"}</h1><p>${P.s} événement${P.s>1?"s":""} bien placé${P.s>1?"s":""}. ${P.rec?"Nouveau record !":`Ton record : ${best()}.`}</p><button class="btn" data-a="friseneuf">Rejouer</button>`:`<p role="status">${P.msg||"Où placer cet événement ?"}</p><h1 class="q">${esc(P.c.t)}</h1>`}</div>
      <div class="ligne"><small>Plus ancien</small>${P.F.map((e,i)=>`${fin?"":`<button class="fente" data-a="friser" data-v="${i}">Placer ici</button>`}<div class="ev ${e.neuf?"neuf":""} ${e.ok===!1?"non":""}"><strong>${enAnnee(e.a)}</strong><span>${esc(e.t)}</span></div>`).join("")}${fin?"":`<button class="fente" data-a="friser" data-v="${P.F.length}">Placer ici</button>`}<small>Plus récent</small></div></div>`}return Object.assign(ACTIONS,{friser:v=>placer(+v),friseneuf:()=>{neuf(),render()}}),{vue:vue2,aller(){(!P||!P.c)&&neuf(),S.page="frise",render()},_p:()=>P}})(),MOT=(()=>{const sans=w=>w.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,""),J0=Date.UTC(2026,11,23),jour=()=>{const d=new Date;return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-J0)/864e5)};let P=null,msg="",secoue=!1,neuf=-1;const existe=w=>{const b=DICO[w.length];if(!b)return!1;let lo=0,hi=b.length/w.length-1;for(;lo<=hi;){const m=lo+hi>>1,x=b.substr(m*w.length,w.length);if(x===w)return!0;x<w?lo=m+1:hi=m-1}return!1};function juger(e,m){const r=Array(e.length).fill(0),reste={};for(let i=0;i<m.length;i++)e[i]===m[i]?r[i]=2:reste[m[i]]=(reste[m[i]]||0)+1;for(let i=0;i<e.length;i++)!r[i]&&reste[e[i]]&&(r[i]=1,reste[e[i]]--);return r}const stats=()=>ld("mot-stats")||{joues:0,gagnes:0,serie:0,max:0,dernier:null,rep:[0,0,0,0,0,0]};function ouvrir(libre){const j=jour(),n=MOTS.length;if(libre)P={libre:!0,mot:VUS.trier("mot",MOTS)[0],e:[],s:""};else{const s=ld("mot-jour");P=s&&s.j===j?s:{j,mot:MOTS[(j%n+n)%n],e:[],s:""}}VUS.noter("mot",P.mot),msg="",neuf=-1,render()}const but=()=>sans(P.mot),fini=()=>P.e.includes(but())?"gagne":P.e.length>=6?"perdu":"";function touche(k){if(!P||fini())return;const N=but().length;if(neuf=-1,secoue=!1,msg="",k==="eff")P.s=P.s.slice(0,-1);else if(k==="ok")if(P.s.length<N)msg=`Il faut ${N} lettres.`,secoue=!0;else if(!existe(P.s))msg="Ce mot n’est pas dans le dictionnaire.",secoue=!0;else if(P.e.includes(P.s))msg="Déjà essayé.",secoue=!0;else{P.e.push(P.s),P.s="",neuf=P.e.length-1;const f=fini();if(f&&!P.libre){const s=stats();s.joues++,f==="gagne"?(s.gagnes++,s.rep[P.e.length-1]++,s.serie=s.dernier===P.j-1?s.serie+1:1,s.max=Math.max(s.max,s.serie),s.dernier=P.j):s.serie=0,sv("mot-stats",s)}f&&setTimeout(()=>SFX.jouer(f==="gagne"?"fin":"rate"),700)}else/^[a-z]$/.test(k)&&P.s.length<N&&(P.s+=k);P.libre||sv("mot-jour",P),render(),secoue=!1,neuf=-1}function partage(){const f=fini(),t=`Le mot du soir n° ${P.j+1} : ${f==="gagne"?P.e.length:"X"}/6
 `+P.e.map(e=>juger(e,but()).map(x=>["⬛","🟨","🟩"][x]).join("")).join(`
@@ -8716,18 +10141,20 @@ Zythum|Bière de l’Égypte antique`,Q_CROQUIS="abeille,ananas,ancre,araignée,
       ${P.libre?"":`<dl class="stats"><div><dt>Parties</dt><dd>${s.joues}</dd></div><div><dt>Trouvés</dt><dd>${s.joues?Math.round(100*s.gagnes/s.joues):0} %</dd></div><div><dt>Série</dt><dd>${s.serie}</dd></div><div><dt>Record</dt><dd>${s.max}</dd></div></dl><p>Le prochain mot arrive à minuit.</p>`}
       <div class="row" >${P.libre?"":`<button class="btn" data-a="motpart">${S.copie||"Partager mon résultat"}</button>`}<button class="btn ${P.libre?"":"b2"}" data-a="motlibre">${P.libre?"Un autre mot":"Continuer en jeu libre"}</button></div></section>`:"";return`<div class="plateau mot"><div class="avance"><b>Le mot du soir</b><span>${P.libre?"Jeu libre":new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</span></div><p class="aide">${N} lettres, six essais. <span class="lgd c2"></span> bien placée <span class="lgd c1"></span> mal placée</p>
       <div class="grille" style="--n:${N}">${L.join("")}</div><p class="motmsg" role="status">${msg}</p>
-      ${fin||`<div class="clavier">${["azertyuiop","qsdfghjklm","wxcvbn"].map((l,i)=>`<div>${i===2?'<button class="large" data-a="motk" data-v="ok">Valider</button>':""}${[...l].map(c=>`<button data-a="motk" data-v="${c}" class="${c in et?"c"+et[c]:""}">${c}</button>`).join("")}${i===2?'<button class="large" data-a="motk" data-v="eff" aria-label="Effacer">⌫</button>':""}</div>`).join("")}</div>`}</div>`}return document.addEventListener("keydown",e=>{if(!(S.page!=="mot"||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,select")))if(e.key==="Enter"){if(e.target.closest("button")&&!e.target.closest(".clavier"))return;e.preventDefault(),touche("ok")}else if(e.key==="Backspace")touche("eff");else{const k=sans(e.key);/^[a-z]$/.test(k)&&touche(k)}}),{vue:vue2,touche,partage,libre:()=>ouvrir(!0),async aller(){if(S.page="mot",render(),!await loadLib("jeux/mots.js?v=24",()=>typeof MOTS<"u"))return S.page="accueil",S.err="Impossible de charger le dictionnaire. Vérifie ta connexion.",render();!P||!P.libre&&P.j!==jour()?ouvrir():render()},etat(){const s=ld("mot-jour");return s&&s.j===jour()?s.e.length>=6||s.fini?"fini":s.e.length?"encours":"":""},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}}})(),TV=(()=>{const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia("(hover:hover) and (pointer:fine)").matches,manche={choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"},attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||["question","vote","ecrire"].includes(g.ph))},presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==!1||!p.bot));function verdict2(t){const v=S.view,g=v.g;if(["quidenous","intrus"].includes(v.jeu)||v.jeu==="connais"&&g.rep[g.s]==null)return t;const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;return N.length?N.length>1&&N.length===n?"Tout le monde marque !":N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(", ")+" et ":""}${N[N.length-1]} ${N.length>1?"marquent":"marque"} !`:v.jeu==="connais"?"Personne n’a trouvé. Quel mystère !":"Personne n’a trouvé."}const compte=v=>{if(!attend(v))return"";const n=v.g.ok.length,t=presents(v).length;return`<p class="compte" id="compte"><strong>${n}/${t}</strong> ${n===t?"Tout le monde a répondu !":n?(n>1?"réponses":"réponse")+" sur vos téléphones":"Répondez sur vos téléphones"}</p>`};let nOk=0;function maj(v){const c=$("#compte");if(!c||!attend(v)||S.status)return!1;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();if(s!==U.tvs){U.tvs=s;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),c.outerHTML=compte(v),g.ok.length>nOk&&SFX.jouer("valide")}return nOk=g.ok.length,!0}function ajuster(){const z=$(".jeuz");if(nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0,!z)return;z.style.zoom="";const max=720-z.offsetTop;for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;const r=$(".reps,.vf,.defs");if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);h>r.children[0].offsetHeight+4&&(r.style.gridAutoRows=h+"px")}}const lienJoindre=v=>new URL(lien("./",{rejoindre:v.code}),location.href).href;function qr(t){const q=qrcode(0,"M");q.addData(t),q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)q.isDark(y,x)&&(d+=`M${x} ${y}h1v1h-1z`);return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);return`<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL("./",location.href).pathname.replace(/\/$/,""))}</b></p><strong>${esc(v.code)}</strong></section>
+      ${fin||`<div class="clavier">${["azertyuiop","qsdfghjklm","wxcvbn"].map((l,i)=>`<div>${i===2?'<button class="large" data-a="motk" data-v="ok">Valider</button>':""}${[...l].map(c=>`<button data-a="motk" data-v="${c}" class="${c in et?"c"+et[c]:""}">${c}</button>`).join("")}${i===2?'<button class="large" data-a="motk" data-v="eff" aria-label="Effacer">⌫</button>':""}</div>`).join("")}</div>`}</div>`}return document.addEventListener("keydown",e=>{if(!(S.page!=="mot"||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,select")))if(e.key==="Enter"){if(e.target.closest("button")&&!e.target.closest(".clavier"))return;e.preventDefault(),touche("ok")}else if(e.key==="Backspace")touche("eff");else{const k=sans(e.key);/^[a-z]$/.test(k)&&touche(k)}}),{vue:vue2,touche,partage,libre:()=>ouvrir(!0),async aller(){if(S.page="mot",render(),!await loadLib("jeux/mots.js?v=25",()=>typeof MOTS<"u"))return S.page="accueil",S.err="Impossible de charger le dictionnaire. Vérifie ta connexion.",render();!P||!P.libre&&P.j!==jour()?ouvrir():render()},etat(){const s=ld("mot-jour");return s&&s.j===jour()?s.e.length>=6||s.fini?"fini":s.e.length?"encours":"":""},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}}})(),TV=(()=>{const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia("(hover:hover) and (pointer:fine)").matches,manche={choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"},attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||["question","vote","ecrire"].includes(g.ph))},presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==!1||!p.bot));function verdict2(t){const v=S.view,g=v.g;if(["quidenous","intrus"].includes(v.jeu)||JEUX[v.jeu].brut||v.jeu==="connais"&&g.rep[g.s]==null)return t;const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;return N.length?N.length>1&&N.length===n?"Tout le monde marque !":N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(", ")+" et ":""}${N[N.length-1]} ${N.length>1?"marquent":"marque"} !`:v.jeu==="connais"?"Personne n’a trouvé. Quel mystère !":"Personne n’a trouvé."}const compte=v=>{if(!attend(v))return"";const n=v.g.ok.length,t=presents(v).length;return`<p class="compte" id="compte"><strong>${n}/${t}</strong> ${v.g.ph==="controle"?"d’accord avec le reste":n===t?"Tout le monde a répondu !":n?(n>1?"réponses":"réponse")+" sur vos téléphones":"Répondez sur vos téléphones"}</p>`};let nOk=0;function maj(v){const c=$("#compte");if(!c||!attend(v)||S.status||v.g.ph==="controle")return!1;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();if(s!==U.tvs){U.tvs=s;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),c.outerHTML=compte(v),g.ok.length>nOk&&SFX.jouer("valide")}return nOk=g.ok.length,!0}function ajuster(){const z=$(".jeuz");if(nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0,!z)return;z.style.zoom="";const max=720-z.offsetTop;for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;const r=$(".reps,.vf,.defs");if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);h>r.children[0].offsetHeight+4&&(r.style.gridAutoRows=h+"px")}}const lienJoindre=v=>new URL(lien("./",{rejoindre:v.code}),location.href).href;function qr(t){const q=qrcode(0,"M");q.addData(t),q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)q.isDark(y,x)&&(d+=`M${x} ${y}h1v1h-1z`);return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);return`<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL("./",location.href).pathname.replace(/\/$/,""))}</b></p><strong>${esc(v.code)}</strong></section>
     <section class="tvp"><div class="tvm">${ids.map(k=>`<div class="mini ${k===v.jeu?"on":""}" data-v="${k}">${affiche(k)}</div>`).join("")}</div>
      <div class="tvj"><h2>${j.n}</h2><p>${c?manque?`Il manque ${pl(manque,"joueur")} pour ce jeu.`:`${esc(c.name)} choisit le jeu et lance la partie.`:"Le premier arrivé commande la soirée."}</p></div>
      <div class="tvt">${v.players.length?`<ul style="--w:${Math.min(210,Math.round(800/v.players.length))}px">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?"":(U.vus[p.id]=1,"nouveau")}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.id===v.chef?"chef":p.on?"prêt":"parti")}</span>`,p.on?"":"off")}</li>`).join("")}</ul>`:duo()}</div></section></div>`}const rond=(a,on,l,i)=>`<button class="pastille ico ${on?"":"coupe"}" data-a="${a}" aria-pressed="${on}" aria-label="${l}">${i}</button>`,barre=v=>`<header class="haut"><span class="vide"></span>${v&&v.g?`<span class="pastille codeh">${esc(v.code)}</span>`:""}${PC&&!(v&&v.g)?rond("plein",!0,"Plein écran",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'):""}${v&&!v.g?rond("voix",SFX.voix,"Voix de Midi et Minuit",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H11l-5 5v-5H3z"/></svg>')+rond("sfx",SFX.on,"Bruitages",ICO.voice)+rond("music",MUSIC.on,"Musique",ICO.music):""}</header>`;function accueilTele(){const s=ld(GARDE);return`<main class="tva"><i class="soleil"></i><i class="lune"></i>${duo()}<div class="tvh"><h1 class="logo">${["La","grande","soirée"].map(m=>`<span>${m}</span>`).join("")}</h1><p>${PC?"Cet écran":"La télé"} montre le jeu, vos téléphones servent de manettes.</p>
-     <button class="btn b2 grand" data-a="tvouvre">Commencer la soirée</button>${s&&s.code&&s.players.length?`<button class="btn" data-a="tvreprend">Reprendre le salon ${esc(s.code)}</button>`:""}<small>${PC?"Clique ici, ou appuie sur Entrée.":"Appuie sur OK avec la télécommande."}</small></div></main>`}const echelle=(g,f)=>`<p class="reponse tvest">? <small>${g.u}</small></p><div class="regle"><b>${f(g.min)}</b><b>${f(g.max)}</b></div>`,rang=(v,t)=>1+v.players.filter(p=>t(p)>t(jp(v.moi))).length,ieme=n=>n===1?"1<sup>er</sup>":n+"<sup>e</sup>",ecranM=(cl,h,suite2="")=>`<div class="man ${cl}"><div class="manc">${h}</div>${suite2?`<div class="mans">${suite2}</div>`:""}</div>`,GAGNE={quiz:"Bonne réponse !",blindtest:"Bien entendu !",connais:"Rien ne t’échappe !",quidenous:"Tu as voté comme les autres !",menteurs:"Bien joué !",croquis:"Bien vu !",intrus:"Bien joué !"};function resultat(v){const g=v.g,n=g.gain&&g.gain[v.moi]||0,p=jp(v.moi),r=rang(v,q=>q.partie),j=JEUX[v.jeu],rien=g.ma==null&&["quiz","blindtest","quidenous"].includes(v.jeu),mot=v.jeu==="connais"&&g.s===v.moi?n?"On te connaît bien !":"Tu restes un mystère.":v.jeu==="croquis"&&g.s===v.moi?n?"Quel coup de crayon !":"Personne n’a trouvé.":v.jeu==="intrus"&&g.x===v.moi?n?"L’intrus, c’était toi !":"Démasqué !":n?GAGNE[v.jeu]:rien?"Trop tard !":"Pas cette fois.";return ecranM(`res ${n?"oui":"non"}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n?"gagne":"perdu")}<div>${n?`<strong>+${n}</strong>`:""}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote("next",g.i<g.n?"Continuer":"Voir les résultats"))}function attente(v,titre,texte,suite2){return ecranM("att",`<svg class="ecr" viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/></svg><h1>${titre}</h1><p>${texte}</p>`,suite2)}function manette(v){const g=v.g,j=JEUX[v.jeu],p=jp(v.moi),c=v.chef?esc(jp(v.chef).name):"";if(!g)return v.host?vSalon():ecranM("pretm",`${buste(p,`<b>${esc(p.name)}</b><span>${p.score||"prêt"}</span>`)}<div><h1>Tu es dans la partie</h1><p>Regarde la télé. ${c?c+" choisit le jeu.":""}</p></div>`,'<button class="btn b2" data-a="perso">Changer ma tête</button>');if(g.ph==="intro")return attente(v,j.n,"Regarde la télé, ça commence.",hote("next","C’est parti"));if(g.ph==="annonce")return attente(v,g.dbl?"Dernière question":manche[g.t],g.dbl?"Les points sont doublés.":"Prépare tes doigts.",hote("next","On y va"));if(g.ph==="prepa"||g.ph==="pret")return attente(v,"Tends l’oreille","La musique sort de la télé.");if(g.ph==="fin"){if(g.erreur)return attente(v,"La musique ne répond pas","La télé n’arrive pas à charger les extraits.",hote("again","Réessayer")+hote("lobby","Autre jeu","btn b2"));const t=g.scores,r=rang(v,q=>t[q.id]);return ecranM(`res ${r===1&&t[v.moi]?"oui":"fin"}`,`${buste(p,`<b>${esc(p.name)}</b><span>${t[v.moi]}</span>`,r===1&&t[v.moi]?"gagne":"")}<div>${v.players.length>1?`<strong>${ieme(r)}</strong>`:""}<h1>${v.players.length>1&&r===1&&t[v.moi]?"Tu gagnes la partie !":"C’est fini !"}</h1><p>${t[v.moi]} points${v.host?"":`. ${c||"Le chef"} choisit la suite.`}</p></div>`,hote("again","Rejouer")+hote("lobby","Autre jeu","btn b2"))}if(g.ph==="reveal")return resultat(v);if(v.jeu==="quiz"&&g.ma!=null){const x=g.t==="choix"?g.r[g.ma]:g.t==="eclair"?["Vrai","Faux"][g.ma]:g.t==="estime"?`${g.ma.toLocaleString("fr-FR")} ${g.u}`:g.ma.map(i=>g.r[i]).join(", puis ");return envoye(v,x,g.t==="choix"?g.ma:-1)}return v.jeu==="blindtest"&&g.mode==="choix"&&g.ma?envoye(v,g.choix[g.ma.v][0],g.ma.v):v.jeu==="menteurs"&&g.ma!=null?envoye(v,g.ph==="ecrire"?g.ma:g.C[g.ma].d,-1):v.jeu==="croquis"&&g.trouve?envoye(v,g.mot,-1,"Trouvé !"):v.jeu==="intrus"&&!g.J.includes(v.moi)||v.jeu==="intrus"&&g.ph==="sauve"&&g.x!==v.moi?attente(v,"Regarde la télé",g.ph==="sauve"?"L’intrus tente de deviner votre mot.":"Tu joueras à la prochaine manche."):v.jeu==="intrus"&&g.ph==="indice"&&g.s!==v.moi?ecranM("mots",`<p>Ton mot secret</p><h1>${esc(g.mot)}</h1><p>${esc(jp(g.s).name)} donne un indice. Écoute bien, ton tour vient.</p>`):j.render(v)}const envoye=(v,x,i,t="C’est envoyé")=>ecranM(`env ${i>=0?"r"+i:""}`,`${i>=0?SIGNES[i%4]:""}<p>${t}</p><h1 class="${String(x).length>40?"long":""}">${esc(x)}</h1><p>Regarde la télé.</p>`);let sortie=0;function mettreAEchelle(){const k=Math.min(innerWidth/1280,innerHeight/720),b=document.body.style;b.transform=`scale(${k})`,b.left=(innerWidth-1280*k)/2+"px",b.top=(innerHeight-720*k)/2+"px"}function touches(e){const k=e.key||"",c=e.keyCode,v=S.view,B=[...document.querySelectorAll("button[data-a]")].filter(b=>!b.disabled&&b.offsetWidth),i=B.indexOf(document.activeElement),sens=k==="ArrowRight"||k==="ArrowDown"||c===39||c===40?1:k==="ArrowLeft"||k==="ArrowUp"||c===37||c===38?-1:0;if(sens&&B.length)e.preventDefault(),B[i<0?sens>0?0:B.length-1:(i+sens+B.length)%B.length].focus();else if(k==="Enter"||c===13){if(e.preventDefault(),e.repeat)return;if(i>=0)return B[i].click();if(!v)return B[0]&&B[0].click();v.g?["intro","annonce","reveal"].includes(v.g.ph)?envoyer({t:"next"}):B[0]&&B[0].click():v.chef&&envoyer({t:"start"})}}function demarrer(){mettreAEchelle(),addEventListener("resize",mettreAEchelle),document.addEventListener("keydown",touches);let repos;const bouge=()=>{document.documentElement.classList.remove("immobile"),clearTimeout(repos),repos=setTimeout(()=>document.documentElement.classList.add("immobile"),2500)};addEventListener("mousemove",bouge),bouge(),history.pushState({},""),addEventListener("popstate",()=>{if(!S.view||Date.now()-sortie<4e3)return history.back();sortie=Date.now(),history.pushState({},""),notify("Appuie encore sur Retour pour quitter",!0,!0)}),render();const b=$(".tvh .btn");b&&b.focus()}const allume=f=>()=>{f(),MUSIC.lancer()};return Object.assign(ACTIONS,{tvouvre:allume(ouvrirTele),tvreprend:allume(reprendreSalon),plein(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>notify("Appuie sur F11 pour le plein écran",!0,!0))}}),{verdict:verdict2,echelle,compte,maj,ajuster,barre,accueil:accueilTele,demarrer,vue:v=>v.ecran?v.g?v.g.ph==="intro"?generique(v):JEUX[v.jeu].render(v):salonTele(v):manette(v)}})();JEUX.loupgarou={n:"Loup-garou",qui:"Dès 4 joueurs · 30 min",min:4,lien:!0,opts:{},d:"Des rôles secrets, et des loups parmi vous.",regles:"Tout le salon part pour le village de Brumeval avec le même code. L’appli mène le jeu, on peut ajouter des robots, et l’hôte ramène tout le monde au salon ensuite."};function copier(t,ok){const f=()=>{S.copie=ok,render(),setTimeout(()=>{S.copie=!1,render()},2200)};navigator.share&&matchMedia("(pointer:coarse)").matches?navigator.share({text:t}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(t).then(f,()=>{S.err="La copie a échoué.",render()})}const inviteLien=()=>new URL(lien("./",{rejoindre:S.view.code}),location.href).href;function barreHaut(){const v=S.view;return`<header class="haut">${S.role||S.page!=="accueil"?`<button class="pastille" data-a="${v&&v.host&&v.phase==="jeu"&&!v.seul?"lobby":S.role?"quitter":"accueil"}">‹ ${v&&v.host&&v.phase==="jeu"&&!v.seul?"Arrêter ce jeu":S.role?"Quitter":"Tous les jeux"}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||"Ta tête")}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:""}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':""}${v&&v.tele?"</header>":`<button class="pastille ico ${SFX.on?"":"coupe"}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?"":"coupe"}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?"":"coupe"}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}`}const insec=t=>t.replace(/ ([?!:;])/g," $1");function carte(k,o={}){const j=JEUX[k]||{},n=insec(o.n||j.n),dans=`<span class="cad">${affiche(o.af||k,o.large)}<b>${n}</b></span><span class="sous"><strong>${o.qui||j.qui}</strong> ${o.d||j.d}</span>`;return o.href?`<a class="jeu ${o.cl||""}" href="${o.href}">${dans}</a>`:`<button class="jeu ${o.cl||""}" data-a="${o.a||"ouvrir"}" data-v="${k}">${dans}</button>`}function vAccueil(){const join=ld("sl-join"),sauve=ld("sl-host"),e=MOT.etat(),r=ld("frise-best");return`<main class="accueil"><section class="entree"><i class="soleil"></i><i class="lune" style="--r:.62"></i><div class="foule" aria-hidden="true">${[[1,1],[3,3],[4,4],null,[2,2]].map(x=>buste(x?{av:{m:x[0],q:x[1]}}:{av:ME.av,photo:ME.usePhoto?ME.photo:null})).join("")}</div><div class="titre"><h1 class="logo" aria-label="La grande soirée">${["La","grande","soirée"].map((m,i)=>`<span>${[...m].map((c,j)=>`<i style="--k:${i*3+j}">${c}</i>`).join("")}</span>`).join("")}</h1>
+     <button class="btn b2 grand" data-a="tvouvre">Commencer la soirée</button>${s&&s.code&&s.players.length?`<button class="btn" data-a="tvreprend">Reprendre le salon ${esc(s.code)}</button>`:""}<small>${PC?"Clique ici, ou appuie sur Entrée.":"Appuie sur OK avec la télécommande."}</small></div></main>`}const echelle=(g,f)=>`<p class="reponse tvest">? <small>${g.u}</small></p><div class="regle"><b>${f(g.min)}</b><b>${f(g.max)}</b></div>`,rang=(v,t)=>1+v.players.filter(p=>t(p)>t(jp(v.moi))).length,ieme=n=>n===1?"1<sup>er</sup>":n+"<sup>e</sup>",ecranM=(cl,h,suite2="")=>`<div class="man ${cl}">${chrono(S.view)}<div class="manc">${h}</div>${suite2?`<div class="mans">${suite2}</div>`:""}</div>`,GAGNE={quiz:"Bonne réponse !",blindtest:"Bien entendu !",connais:"Rien ne t’échappe !",quidenous:"Tu as voté comme les autres !",menteurs:"Bien joué !",croquis:"Bien vu !",intrus:"Bien joué !"};function resultat(v){const g=v.g,n=g.gain&&g.gain[v.moi]||0,p=jp(v.moi),r=rang(v,q=>q.partie),j=JEUX[v.jeu],rien=g.ma==null&&["quiz","blindtest","quidenous"].includes(v.jeu),mot=j.bravo?j.bravo(v,n):v.jeu==="connais"&&g.s===v.moi?n?"On te connaît bien !":"Tu restes un mystère.":v.jeu==="croquis"&&g.s===v.moi?n?"Quel coup de crayon !":"Personne n’a trouvé.":v.jeu==="intrus"&&g.x===v.moi?n?"L’intrus, c’était toi !":"Démasqué !":n?GAGNE[v.jeu]:rien?"Trop tard !":"Pas cette fois.";return ecranM(`res ${n?"oui":"non"}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n?"gagne":"perdu")}<div>${n?`<strong>+${n}</strong>`:""}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote("next",g.i<g.n||g.encore?"Continuer":"Voir les résultats"))}function attente(v,titre,texte,suite2){return ecranM("att",`<svg class="ecr" viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/></svg><h1>${titre}</h1><p>${texte}</p>`,suite2)}function manette(v){const g=v.g,j=JEUX[v.jeu],p=jp(v.moi),c=v.chef?esc(jp(v.chef).name):"";if(!g)return v.host?vSalon():ecranM("pretm",`${buste(p,`<b>${esc(p.name)}</b><span>${p.score||"prêt"}</span>`)}<div><h1>Tu es dans la partie</h1><p>Regarde la télé. ${c?c+" choisit le jeu.":""}</p></div>`,'<button class="btn b2" data-a="perso">Changer ma tête</button>');if(g.ph==="intro")return attente(v,j.n,"Regarde la télé, ça commence.",hote("next","C’est parti"));if(g.ph==="annonce")return attente(v,g.dbl?"Dernière question":manche[g.t],g.dbl?"Les points sont doublés.":"Prépare tes doigts.",hote("next","On y va"));if(g.ph==="prepa"||g.ph==="pret")return attente(v,"Tends l’oreille","La musique sort de la télé.");if(g.ph==="fin"){if(g.erreur)return attente(v,"La musique ne répond pas","La télé n’arrive pas à charger les extraits.",hote("again","Réessayer")+hote("lobby","Autre jeu","btn b2"));const t=g.scores,r=rang(v,q=>t[q.id]);return ecranM(`res ${r===1&&t[v.moi]?"oui":"fin"}`,`${buste(p,`<b>${esc(p.name)}</b><span>${t[v.moi]}</span>`,r===1&&t[v.moi]?"gagne":"")}<div>${v.players.length>1?`<strong>${ieme(r)}</strong>`:""}<h1>${v.players.length>1&&r===1&&t[v.moi]?"Tu gagnes la partie !":"C’est fini !"}</h1><p>${t[v.moi]} points${v.host?"":`. ${c||"Le chef"} choisit la suite.`}</p></div>`,hote("again","Rejouer")+hote("lobby","Autre jeu","btn b2"))}if(g.ph==="reveal")return resultat(v);if(v.jeu==="quiz"&&g.ma!=null){const x=g.t==="choix"?g.r[g.ma]:g.t==="eclair"?["Vrai","Faux"][g.ma]:g.t==="estime"?`${g.ma.toLocaleString("fr-FR")} ${g.u}`:g.ma.map(i=>g.r[i]).join(", puis ");return envoye(v,x,g.t==="choix"?g.ma:-1)}if(v.jeu==="blindtest"&&g.mode==="choix"&&g.ma)return envoye(v,g.choix[g.ma.v][0],g.ma.v);if(v.jeu==="menteurs"&&g.ma!=null)return envoye(v,g.ph==="ecrire"?g.ma:g.C[g.ma].d,-1);if(v.jeu==="croquis"&&g.trouve)return envoye(v,g.mot,-1,"Trouvé !");if(v.jeu==="intrus"&&!g.J.includes(v.moi)||v.jeu==="intrus"&&g.ph==="sauve"&&g.x!==v.moi)return attente(v,"Regarde la télé",g.ph==="sauve"?"L’intrus tente de deviner votre mot.":"Tu joueras à la prochaine manche.");if(v.jeu==="intrus"&&g.ph==="indice"&&g.s!==v.moi)return ecranM("mots",`<p>Ton mot secret</p><h1>${esc(g.mot)}</h1><p>${esc(jp(g.s).name)} donne un indice. Écoute bien, ton tour vient.</p>`);const m=j.main&&j.main(v,{attente,envoye});return m||j.render(v)}const envoye=(v,x,i,t="C’est envoyé")=>ecranM(`env ${i>=0?"r"+i:""}`,`${i>=0?SIGNES[i%4]:""}<p>${t}</p><h1 class="${String(x).length>40?"long":""}">${esc(x)}</h1><p>Regarde la télé.</p>`);let sortie=0;function mettreAEchelle(){const k=Math.min(innerWidth/1280,innerHeight/720),b=document.body.style;b.transform=`scale(${k})`,b.left=(innerWidth-1280*k)/2+"px",b.top=(innerHeight-720*k)/2+"px"}function touches(e){const k=e.key||"",c=e.keyCode,v=S.view,B=[...document.querySelectorAll("button[data-a]")].filter(b=>!b.disabled&&b.offsetWidth),i=B.indexOf(document.activeElement),sens=k==="ArrowRight"||k==="ArrowDown"||c===39||c===40?1:k==="ArrowLeft"||k==="ArrowUp"||c===37||c===38?-1:0;if(sens&&B.length)e.preventDefault(),B[i<0?sens>0?0:B.length-1:(i+sens+B.length)%B.length].focus();else if(k==="Enter"||c===13){if(e.preventDefault(),e.repeat)return;if(i>=0)return B[i].click();if(!v)return B[0]&&B[0].click();v.g?["intro","annonce","reveal"].includes(v.g.ph)?envoyer({t:"next"}):B[0]&&B[0].click():v.chef&&envoyer({t:"start"})}}function demarrer(){mettreAEchelle(),addEventListener("resize",mettreAEchelle),document.addEventListener("keydown",touches);let repos;const bouge=()=>{document.documentElement.classList.remove("immobile"),clearTimeout(repos),repos=setTimeout(()=>document.documentElement.classList.add("immobile"),2500)};addEventListener("mousemove",bouge),bouge(),history.pushState({},""),addEventListener("popstate",()=>{if(!S.view||Date.now()-sortie<4e3)return history.back();sortie=Date.now(),history.pushState({},""),notify("Appuie encore sur Retour pour quitter",!0,!0)}),render();const b=$(".tvh .btn");b&&b.focus()}const allume=f=>()=>{f(),MUSIC.lancer()};return Object.assign(ACTIONS,{tvouvre:allume(ouvrirTele),tvreprend:allume(reprendreSalon),plein(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>notify("Appuie sur F11 pour le plein écran",!0,!0))}}),{verdict:verdict2,echelle,compte,maj,ajuster,barre,accueil:accueilTele,demarrer,vue:v=>v.ecran?v.g?v.g.ph==="intro"?generique(v):JEUX[v.jeu].render(v):salonTele(v):manette(v)}})();JEUX.loupgarou={n:"Loup-garou",qui:"Dès 4 joueurs · 30 min",min:4,lien:!0,opts:{},d:"Des rôles secrets, et des loups parmi vous.",regles:"Tout le salon part pour le village de Brumeval avec le même code. L’appli mène le jeu, on peut ajouter des robots, et l’hôte ramène tout le monde au salon ensuite."};function copier(t,ok){const f=()=>{S.copie=ok,render(),setTimeout(()=>{S.copie=!1,render()},2200)};navigator.share&&matchMedia("(pointer:coarse)").matches?navigator.share({text:t}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(t).then(f,()=>{S.err="La copie a échoué.",render()})}const inviteLien=()=>new URL(lien("./",{rejoindre:S.view.code}),location.href).href;function barreHaut(){const v=S.view;return`<header class="haut">${S.role||S.page!=="accueil"?`<button class="pastille" data-a="${v&&v.host&&v.phase==="jeu"&&!v.seul?"lobby":S.role?"quitter":"accueil"}">‹ ${v&&v.host&&v.phase==="jeu"&&!v.seul?"Arrêter ce jeu":S.role?"Quitter":"Tous les jeux"}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||"Ta tête")}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:""}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':""}${v&&v.tele?"</header>":`<button class="pastille ico ${SFX.on?"":"coupe"}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?"":"coupe"}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?"":"coupe"}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}`}const insec=t=>t.replace(/ ([?!:;])/g," $1");function carte(k,o={}){const j=JEUX[k]||{},n=insec(o.n||j.n),dans=`<span class="cad">${affiche(o.af||k,o.large)}<b>${n}</b></span><span class="sous"><strong>${o.qui||j.qui}</strong> ${o.d||j.d}</span>`;return o.href?`<a class="jeu ${o.cl||""}" href="${o.href}">${dans}</a>`:`<button class="jeu ${o.cl||""}" data-a="${o.a||"ouvrir"}" data-v="${k}">${dans}</button>`}function vAccueil(){const join=ld("sl-join"),sauve=ld("sl-host"),e=MOT.etat(),r=ld("frise-best");return`<main class="accueil"><section class="entree"><i class="soleil"></i><i class="lune" style="--r:.62"></i><div class="foule" aria-hidden="true">${[[1,1],[3,3],[4,4],null,[2,2]].map(x=>buste(x?{av:{m:x[0],q:x[1]}}:{av:ME.av,photo:ME.usePhoto?ME.photo:null})).join("")}</div><div class="titre"><h1 class="logo" aria-label="La grande soirée">${["La","grande","soirée"].map((m,i)=>`<span>${[...m].map((c,j)=>`<i style="--k:${i*3+j}">${c}</i>`).join("")}</span>`).join("")}</h1>
     <div class="portes"><form id="joinf"><label for="code">On t’a donné un code ?</label><div><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" value="${esc(S.invite||join&&join.code||"")}"><button class="btn" type="submit">Rejoindre</button></div></form>
     <div class="ouvre"><p>C’est toi qui reçois ?</p><button class="btn b2 grand" data-a="ouvrir" data-v="quiz">Ouvrir un salon</button>${sauve&&sauve.code?`<button class="lienb" data-a="reprendre">Reprendre le salon ${esc(sauve.code)}</button>`:""}</div>
     ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:""}</div></div></section>
   <section class="avec">${duo()}<div><h2>Ce soir, avec Midi et Minuit</h2><p>Ils lancent les jeux, posent les questions et commentent vos réponses. L’un s’emballe pour tout, l’autre pour rien.</p><button class="btn" data-a="ecouter">Écouter le duo</button></div></section>
   <section class="surtele"><svg viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/><path fill="#1d4e89" d="M24 22H276V154H24Z"/><circle cx="118" cy="88" r="46" fill="#f3b32a"/><circle cx="182" cy="88" r="46" fill="#b5d6dc"/></svg><div><h2>Jouer sur la télé</h2><p>Ouvre ce site dans le navigateur de ta télé. Elle affiche le spectacle et un QR code, et chacun répond avec son téléphone.</p><a class="btn" href="${lien("tv.html")}">Ouvrir l’écran télé ici</a></div></section>
   <div class="progr"><h2>À plusieurs, chacun son écran</h2>
-  <div class="jeux">${carte("quiz",{cl:"large",large:!0})}${["croquis","blindtest","intrus","menteurs"].map(k=>carte(k)).join("")}${carte("loupgarou",{cl:"large",large:!0})}${["connais","quidenous"].map(k=>carte(k)).join("")}</div>
+  <div class="jeux">${carte("quiz",{cl:"large",large:!0})}${["croquis","blindtest","intrus","menteurs"].map(k=>carte(k)).join("")}${carte("loupgarou",{cl:"large",large:!0})}${["connais","quidenous"].map(k=>carte(k)).join("")}${["bac","ecrit","telepathie","entre"].map(k=>carte(k)).join("")}</div>
+  <h2>Dans la vraie vie, l’appli arbitre</h2>
+  <div class="jeux reel">${carte("defis",{cl:"large",large:!0})}${["mimes","interdit"].map(k=>carte(k)).join("")}</div>
   <h2>Seul ce soir</h2>
   <div class="jeux solo">${carte("mot",{a:"mot",n:"Le mot du soir",qui:e==="fini"?"Joué aujourd’hui":"3 min",d:e==="fini"?"Revois ton résultat, ou continue en jeu libre.":e==="encours"?"Ta partie du jour t’attend.":"Un mot secret par jour, six essais."})}${carte("frise",{a:"frise",n:"La frise",qui:r?`Ton record : ${r}`:"5 min",d:"Replace les événements dans l’histoire."})}${carte("quiz",{a:"solo",n:"Quiz en solo",qui:"5 min",d:"Le grand quiz, face à toi-même."})}${carte("blindtest",{a:"solo",n:"Blind test en solo",qui:"5 min",d:"Les mêmes extraits, contre la montre."})}</div>
-  <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p>${CREDIT}<p class="credit">Bruitages : instruments de la VCSL et public de freesound.org (CC0), <a href="sons/CREDITS.txt">détail</a>. Voix de Midi et Minuit : synthèse vocale Kokoro.</p></footer></div></main>`}const fenetre=(t,c)=>`<div class="voile"><div class="fen" role="dialog" aria-modal="true" aria-label="${t}">${c}</div></div>`;function render(){const v=S.view,g=v&&v.g;let et=$("#etat");et||(et=document.createElement("div"),et.id="etat",et.setAttribute("role","status"),document.body.appendChild(et)),et.innerHTML=(v&&S.status?`<p class="alerte">${esc(S.status)}</p>`:"")+S.toasts.map(n=>`<p class="${n.out?"out":""} ${n.cle?"cle":""} ${Date.now()-n.ts<400?"new":""}">${esc(n.t)}</p>`).join(""),JEUX.blindtest.son(v),SFX.muet=!!v&&v.tele&&!v.ecran;const k=[S.role,!!v,S.page,v&&v.phase,g&&g.ph,g&&g.i,g&&g.s].join("|"),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;if(!neuf&&v&&v.ecran&&TV.maj(v)||!neuf&&!dessus&&!S.dessus&&g&&JEUX[v.jeu].maj&&JEUX[v.jeu].maj(v))return;S.dessus=dessus,uKey=k,neuf&&(U={});let h,monde="plateau0";S.role&&!v?h=`<div class="plateau simple"><div class="jeuz"><h1 class="q">Un instant…</h1><p role="status">${esc(S.status)}</p></div></div>`:v?(monde=v.jeu,h=v.tele?TV.vue(v):g?g.ph==="intro"?generique(v):JEUX[v.jeu].render(v):vSalon()):S.page==="mot"?(monde="mot",h=MOT.vue()):S.page==="frise"?(monde="frise",h=FRISE.vue()):h=window.TELE?TV.accueil():vAccueil(),h=(window.TELE?TV.barre(v):barreHaut())+h,S.sur&&v?h+=fenetre("Fermer le salon",'<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>'):S.nom?h+=fenetre("Ton prénom",`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`):S.atelier&&(h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${S.portrait?atelier():vTete()}<button class="btn" data-a="${S.portrait?"portrait":"perso"}">${S.portrait?"Revenir à ma tête":"C’est moi !"}</button></div></div>`);const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.tele=!v||!v.tele?"":v.ecran?"ecran":"manette",rac.dataset.ph=g?g.ph+(g.s===v.moi?" moi":""):"",rac.dataset.monde=monde,rac.dataset.scene=v?g?g.ph==="intro"?"intro":g.ph==="fin"?"fin":g.ph==="annonce"?"annonce":"jeu":"salon":S.page==="accueil"&&!S.role?"accueil":S.page==="accueil"?"attente":"solo";const a=document.activeElement,id=a&&a.id,champs={},f0=$(".fen"),ft=f0&&f0.scrollTop;let sel=null;neuf||document.querySelectorAll("#app input:not([type=checkbox]):not([type=file])").forEach(x=>{x.id&&(champs[x.id]=x.value)});try{id&&a.selectionStart!=null&&(sel=[a.selectionStart,a.selectionEnd])}catch(e){}const bt=a&&a.dataset&&a.dataset.a?`[data-a="${a.dataset.a}"]${a.dataset.v!=null?`[data-v="${CSS.escape(a.dataset.v)}"]`:""}`:"";$("#app").innerHTML=h;for(const c in champs){const x=document.getElementById(c);x&&c!=="ttl"&&(c!=="nm"||S.nom)&&(x.value=champs[c])}if(id&&$("#"+id)){const x=$("#"+id);x.focus({preventScroll:!0});try{sel&&x.setSelectionRange(...sel)}catch(e){}}else bt&&!neuf&&$(bt)&&$(bt).focus({preventScroll:!0});if($(".fen")&&f0&&($(".fen").scrollTop=ft),estAff(),window.TELE&&TV.ajuster(),g&&g.ph!=="intro"&&JEUX[v.jeu].apres&&JEUX[v.jeu].apres(v),neuf){finSuspense(),scrollTo(0,0);const f=$(".saisie:not([hidden]) input");f&&matchMedia("(pointer:fine)").matches&&f.focus(),document.body.classList.remove("neuf"),document.body.offsetWidth,document.body.classList.add("neuf"),clearTimeout(S.fT),S.fT=setTimeout(()=>document.body.classList.remove("neuf"),1400);const change=avant&&avant!==rac.dataset.scene,att=g&&g.ph==="reveal"&&SUSPENSE[v.jeu]&&!calme()?SUSPENSE[v.jeu]:0;g?(att?suspense(v,g,att):SFX.jouer(sonDe(v,g)),SFX.muet?MUSIC.hold(!0):DUO.ecran(v,g,att)):(SFX.fond(!1),DUO.silence(),v&&!SFX.muet?DUO.accueil(v):MUSIC.hold(!1)),att||mouvement(v,g,change)}if(v&&!g){MUSIC.hold(!1);const n=v.players.filter(p=>p.on).length;!neuf&&S.nbj&&n>S.nbj&&(SFX.jouer("arrive"),SFX.muet||DUO.arrivee(v)),S.nbj=n}else v||(S.nbj=0);drawCrop(),veille()}const sonDe=(v,g)=>{var _a;return(_a={intro:"intro",annonce:"annonce",fin:g.erreur?"neutre":"fin",pret:"question",ecoute:"",prepa:""}[g.ph])!=null?_a:g.ph==="reveal"?v.ecran?Object.keys(g.gain||{}).length?"bon":"rate":g.gain&&g.gain[v.moi]?"bon":g.ma!=null||v.jeu==="blindtest"?"rate":"neutre":"question"},SUSPENSE={quiz:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600};let suT=[];function finSuspense(){suT.forEach(clearTimeout),suT=[],document.body.classList.remove("suspense","bis")}function suspense(v,g,ms){const c=document.body.classList;c.add("suspense"),SFX.jouer("roulement"),document.querySelectorAll("[data-de]").forEach(z=>{z.dataset.a=z.textContent,z.textContent=z.dataset.de});const F=[...document.querySelectorAll(".reps.fini button,.defs.fini button")].map((b,i)=>b.classList.contains("bon")?-1:i).filter(i=>i>=0).sort((a,b)=>(a*7+(g.i||0)*3)%5-(b*7+(g.i||0)*3)%5),pas=Math.min(330,1e3/F.length);F.forEach((i,k)=>suT.push(setTimeout(()=>{const b=document.querySelectorAll(".reps.fini button,.defs.fini button")[i];b&&b.classList.add("out"),SFX.jouer("elimine")},420+k*pas))),suT.push(setTimeout(()=>{c.remove("suspense","neuf"),document.querySelectorAll("[data-a][data-de]").forEach(z=>z.textContent=z.dataset.a),document.body.offsetWidth,c.add("neuf","bis"),clearTimeout(S.fT),S.fT=setTimeout(()=>c.remove("neuf","bis"),1400),SFX.jouer(sonDe(v,g)),mouvement(v,g,!1)},ms))}const calme=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;function eclat(cl,html,ms){const z=document.createElement("div");z.className=cl,z.setAttribute("aria-hidden","true"),z.innerHTML=html,document.body.appendChild(z),setTimeout(()=>z.remove(),ms)}function mouvement(v,g,change){if(calme())return;change&&(eclat("rideau","",900),SFX.jouer("rideau"));const L=[...document.querySelectorAll("[data-de]")].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==="fin"?900:250);if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e)),k<1&&L[0].z.isConnected&&requestAnimationFrame(f)};f(performance.now())}const n=g?v.ecran?g.ph==="fin"?36:g.ph==="reveal"&&Object.keys(g.gain||{}).length?14:0:g.ph==="fin"?70:g.ph==="reveal"&&g.gain&&g.gain[v.moi]?26:0:0;n&&eclat("confettis",Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--c:${["#e4472b","#f3b32a","#1d4e89","#1f7a5c","#f2b49c","#1c1b22"][i%6]};--x:${Math.round(Math.random()*160-80)}px;--s:${(.7+Math.random()).toFixed(2)};animation-delay:${(Math.random()*(n>30?1.6:.4)).toFixed(2)}s" class="f${i%4}"></i>`).join(""),n>30?5200:3600)}function veille(){S.wl||!navigator.wakeLock||!S.view||(S.wl=1,navigator.wakeLock.request("screen").then(l=>{S.wl=l,l.addEventListener("release",()=>{S.wl=null})}).catch(()=>{S.wl=null}))}document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&veille()});const avecNom=f=>{var _a;if(ME.name)return f();S.nom=f,render(),(_a=$("#nm"))==null||_a.focus()},UI={...ATUI,...ACTIONS,perso:()=>{S.atelier&&saveName(),S.atelier=!S.atelier,S.portrait=!1,render(),!S.atelier&&S.role==="client"&&S.send&&S.send(bonjour())},ouvrir:v=>avecNom(()=>ouvrirSalon(v)),solo:v=>avecNom(()=>ouvrirSalon(v,!0)),nomnon:()=>{S.nom=null,render()},frise:()=>{history.replaceState(null,"","#frise"),FRISE.aller()},sfx:()=>{SFX.basculer(),render()},voix:()=>{SFX.basculerVoix(),SFX.voix||DUO.silence(),render()},ecouter:()=>{var _a;return DUO.dire(REPLIQUES.bienvenue[S.duoN=(((_a=S.duoN)!=null?_a:-1)+1)%3])},reprendre:()=>avecNom(reprendreSalon),mot:()=>{history.replaceState(null,"","#mot"),MOT.aller()},accueil:()=>{history.replaceState(null,"",lien("./")),S.page="accueil",render()},motk:v=>MOT.touche(v),motlibre:()=>MOT.libre(),motpart:()=>MOT.partage(),inviter:()=>copier(inviteLien(),"Lien copié"),quitter:()=>{if(S.role==="host"&&H&&!H.seul){if(!S.sur&&H.players.some(p=>p.id!==ME.id&&!isBot(p.id)))return S.sur=!0,render();for(const id in conns)conns[id].send({t:"ferme"});sv(GARDE,null)}S.role==="client"&&sv("sl-join",null),S.role=null,setTimeout(()=>location.replace(lien("./")),300)},rester:()=>{S.sur=!1,render()},music:()=>{MUSIC.toggle(),render()},son:()=>SON.debloquer(),install:()=>{const e=S.inst;S.inst=null,e&&e.prompt(),render()}};["start","again","lobby","next","bot","zero","loup"].forEach(a=>UI[a]=()=>envoyer({t:a})),["jeu","kick","rep"].forEach(a=>UI[a]=v=>{a==="rep"&&SFX.jouer("valide"),envoyer({t:a,v})}),document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");b&&!b.disabled&&UI[b.dataset.a]&&UI[b.dataset.a](b.dataset.v)}),document.addEventListener("submit",e=>{if(e.preventDefault(),e.target.id==="joinf"){const c=$("#code").value.trim().toUpperCase();if(!okC(c))return S.err="Le code fait 4 caractères.",render();avecNom(()=>rejoindre(c))}if(e.target.id==="nomf"){const f=S.nom;saveName()&&f&&(S.nom=null,f())}if(e.target.dataset.f==="rep"){const x=e.target.querySelector("input"),t=x.value.trim();x.value="",t&&envoyer({t:"rep",v:t}),x.focus()}}),document.addEventListener("change",e=>{const o=e.target.dataset.opt;o&&envoyer({t:"opt",k:o,v:e.target.value})}),document.addEventListener("input",e=>{e.target.id==="btvol"&&SON.vol(+e.target.value)}),addEventListener("beforeinstallprompt",e=>{e.preventDefault(),S.inst=e,render()}),addEventListener("beforeunload",e=>{!window.TELE&&S.role==="host"&&H&&!H.seul&&H.phase==="jeu"&&H.g.ph!=="fin"&&(e.preventDefault(),e.returnValue="")}),!window.TELE&&"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{}),LOCAL&&(window.__sl={get H(){return H},S,act,DZ,BT,MOT,FRISE}),(()=>{if(window.TELE)return TV.demarrer();const o=(QS.get("ouvrir")||"").toUpperCase(),r=(QS.get("rejoindre")||"").toUpperCase(),s=ld("sl-host"),j=ld("sl-join");if((o||r)&&history.replaceState(null,"",lien("./")),okC(o)&&s&&s.code===o&&ME.name)return reprendreSalon();if(okC(r))return S.invite=r,ME.name?(S.patience=Date.now()+(QS.get("retour")?9e4:12e3),rejoindre(r)):avecNom(()=>rejoindre(r));if(j&&j.code&&ME.name)return rejoindre(j.code);if(location.hash==="#mot")return MOT.aller();if(location.hash==="#frise")return FRISE.aller();render()})();
+  <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p>${CREDIT}<p class="credit">Bruitages : instruments de la VCSL et public de freesound.org (CC0), <a href="sons/CREDITS.txt">détail</a>. Voix de Midi et Minuit : synthèse vocale Kokoro.</p></footer></div></main>`}const fenetre=(t,c)=>`<div class="voile"><div class="fen" role="dialog" aria-modal="true" aria-label="${t}">${c}</div></div>`;function render(){const v=S.view,g=v&&v.g;let et=$("#etat");et||(et=document.createElement("div"),et.id="etat",et.setAttribute("role","status"),document.body.appendChild(et)),et.innerHTML=(v&&S.status?`<p class="alerte">${esc(S.status)}</p>`:"")+S.toasts.map(n=>`<p class="${n.out?"out":""} ${n.cle?"cle":""} ${Date.now()-n.ts<400?"new":""}">${esc(n.t)}</p>`).join(""),JEUX.blindtest.son(v),SFX.muet=!!v&&v.tele&&!v.ecran;const k=[S.role,!!v,S.page,v&&v.phase,g&&g.ph,g&&g.i,g&&g.s].join("|"),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;if(!neuf&&v&&v.ecran&&TV.maj(v)||!neuf&&!dessus&&!S.dessus&&g&&JEUX[v.jeu].maj&&JEUX[v.jeu].maj(v))return;S.dessus=dessus,uKey=k,neuf&&(U={});let h,monde="plateau0";S.role&&!v?h=`<div class="plateau simple"><div class="jeuz"><h1 class="q">Un instant…</h1><p role="status">${esc(S.status)}</p></div></div>`:v?(monde=v.jeu,h=v.tele?TV.vue(v):g?g.ph==="intro"?generique(v):JEUX[v.jeu].render(v):vSalon()):S.page==="mot"?(monde="mot",h=MOT.vue()):S.page==="frise"?(monde="frise",h=FRISE.vue()):h=window.TELE?TV.accueil():vAccueil(),h=(window.TELE?TV.barre(v):barreHaut())+h,S.sur&&v?h+=fenetre("Fermer le salon",'<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>'):S.nom?h+=fenetre("Ton prénom",`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`):S.atelier&&(h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${S.portrait?atelier():vTete()}<button class="btn" data-a="${S.portrait?"portrait":"perso"}">${S.portrait?"Revenir à ma tête":"C’est moi !"}</button></div></div>`);const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.tele=!v||!v.tele?"":v.ecran?"ecran":"manette",rac.dataset.ph=g?g.ph+(g.s===v.moi?" moi":""):"",rac.dataset.monde=monde,rac.dataset.scene=v?g?g.ph==="intro"?"intro":g.ph==="fin"?"fin":g.ph==="annonce"?"annonce":"jeu":"salon":S.page==="accueil"&&!S.role?"accueil":S.page==="accueil"?"attente":"solo";const a=document.activeElement,id=a&&a.id,champs={},f0=$(".fen"),ft=f0&&f0.scrollTop;let sel=null;neuf||document.querySelectorAll("#app input:not([type=checkbox]):not([type=file])").forEach(x=>{x.id&&(champs[x.id]=x.value)});try{id&&a.selectionStart!=null&&(sel=[a.selectionStart,a.selectionEnd])}catch(e){}const bt=a&&a.dataset&&a.dataset.a?`[data-a="${a.dataset.a}"]${a.dataset.v!=null?`[data-v="${CSS.escape(a.dataset.v)}"]`:""}`:"";$("#app").innerHTML=h;for(const c in champs){const x=document.getElementById(c);x&&c!=="ttl"&&(c!=="nm"||S.nom)&&(x.value=champs[c])}if(id&&$("#"+id)){const x=$("#"+id);x.focus({preventScroll:!0});try{sel&&x.setSelectionRange(...sel)}catch(e){}}else bt&&!neuf&&$(bt)&&$(bt).focus({preventScroll:!0});if($(".fen")&&f0&&($(".fen").scrollTop=ft),estAff(),window.TELE&&TV.ajuster(),g&&g.ph!=="intro"&&JEUX[v.jeu].apres&&JEUX[v.jeu].apres(v),neuf){finSuspense(),scrollTo(0,0);const f=$(".saisie:not([hidden]) input");f&&matchMedia("(pointer:fine)").matches&&f.focus(),document.body.classList.remove("neuf"),document.body.offsetWidth,document.body.classList.add("neuf"),clearTimeout(S.fT),S.fT=setTimeout(()=>document.body.classList.remove("neuf"),1400);const change=avant&&avant!==rac.dataset.scene,att=g&&g.ph==="reveal"&&SUSPENSE[v.jeu]&&!calme()?SUSPENSE[v.jeu]:0;g?(att?suspense(v,g,att):SFX.jouer(sonDe(v,g)),SFX.muet?MUSIC.hold(!0):DUO.ecran(v,g,att)):(SFX.fond(!1),DUO.silence(),v&&!SFX.muet?DUO.accueil(v):MUSIC.hold(!1)),att||mouvement(v,g,change)}if(v&&!g){MUSIC.hold(!1);const n=v.players.filter(p=>p.on).length;!neuf&&S.nbj&&n>S.nbj&&(SFX.jouer("arrive"),SFX.muet||DUO.arrivee(v)),S.nbj=n}else v||(S.nbj=0);drawCrop(),veille()}const sonDe=(v,g)=>{var _a;return(_a={intro:"intro",annonce:"annonce",fin:g.erreur?"neutre":"fin",pret:"question",ecoute:"",prepa:""}[g.ph])!=null?_a:g.ph==="reveal"?v.ecran?Object.keys(g.gain||{}).length?"bon":"rate":g.gain&&g.gain[v.moi]?"bon":g.ma!=null||v.jeu==="blindtest"?"rate":"neutre":"question"},SUSPENSE={quiz:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600};let suT=[];function finSuspense(){suT.forEach(clearTimeout),suT=[],document.body.classList.remove("suspense","bis")}function suspense(v,g,ms){const c=document.body.classList;c.add("suspense"),SFX.jouer("roulement"),document.querySelectorAll("[data-de]").forEach(z=>{z.dataset.a=z.textContent,z.textContent=z.dataset.de});const F=[...document.querySelectorAll(".reps.fini button,.defs.fini button")].map((b,i)=>b.classList.contains("bon")?-1:i).filter(i=>i>=0).sort((a,b)=>(a*7+(g.i||0)*3)%5-(b*7+(g.i||0)*3)%5),pas=Math.min(330,1e3/F.length);F.forEach((i,k)=>suT.push(setTimeout(()=>{const b=document.querySelectorAll(".reps.fini button,.defs.fini button")[i];b&&b.classList.add("out"),SFX.jouer("elimine")},420+k*pas))),suT.push(setTimeout(()=>{c.remove("suspense","neuf"),document.querySelectorAll("[data-a][data-de]").forEach(z=>z.textContent=z.dataset.a),document.body.offsetWidth,c.add("neuf","bis"),clearTimeout(S.fT),S.fT=setTimeout(()=>c.remove("neuf","bis"),1400),SFX.jouer(sonDe(v,g)),mouvement(v,g,!1)},ms))}const calme=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;function eclat(cl,html,ms){const z=document.createElement("div");z.className=cl,z.setAttribute("aria-hidden","true"),z.innerHTML=html,document.body.appendChild(z),setTimeout(()=>z.remove(),ms)}function mouvement(v,g,change){if(calme())return;change&&(eclat("rideau","",900),SFX.jouer("rideau"));const L=[...document.querySelectorAll("[data-de]")].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==="fin"?900:250);if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e)),k<1&&L[0].z.isConnected&&requestAnimationFrame(f)};f(performance.now())}const n=g?v.ecran?g.ph==="fin"?36:g.ph==="reveal"&&Object.keys(g.gain||{}).length?14:0:g.ph==="fin"?70:g.ph==="reveal"&&g.gain&&g.gain[v.moi]?26:0:0;n&&eclat("confettis",Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--c:${["#e4472b","#f3b32a","#1d4e89","#1f7a5c","#f2b49c","#1c1b22"][i%6]};--x:${Math.round(Math.random()*160-80)}px;--s:${(.7+Math.random()).toFixed(2)};animation-delay:${(Math.random()*(n>30?1.6:.4)).toFixed(2)}s" class="f${i%4}"></i>`).join(""),n>30?5200:3600)}function veille(){S.wl||!navigator.wakeLock||!S.view||(S.wl=1,navigator.wakeLock.request("screen").then(l=>{S.wl=l,l.addEventListener("release",()=>{S.wl=null})}).catch(()=>{S.wl=null}))}document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&veille()});const avecNom=f=>{var _a;if(ME.name)return f();S.nom=f,render(),(_a=$("#nm"))==null||_a.focus()},UI={...ATUI,...ACTIONS,perso:()=>{S.atelier&&saveName(),S.atelier=!S.atelier,S.portrait=!1,render(),!S.atelier&&S.role==="client"&&S.send&&S.send(bonjour())},ouvrir:v=>avecNom(()=>ouvrirSalon(v)),solo:v=>avecNom(()=>ouvrirSalon(v,!0)),nomnon:()=>{S.nom=null,render()},frise:()=>{history.replaceState(null,"","#frise"),FRISE.aller()},sfx:()=>{SFX.basculer(),render()},voix:()=>{SFX.basculerVoix(),SFX.voix||DUO.silence(),render()},ecouter:()=>{var _a;return DUO.dire(REPLIQUES.bienvenue[S.duoN=(((_a=S.duoN)!=null?_a:-1)+1)%3])},reprendre:()=>avecNom(reprendreSalon),mot:()=>{history.replaceState(null,"","#mot"),MOT.aller()},accueil:()=>{history.replaceState(null,"",lien("./")),S.page="accueil",render()},motk:v=>MOT.touche(v),motlibre:()=>MOT.libre(),motpart:()=>MOT.partage(),inviter:()=>copier(inviteLien(),"Lien copié"),quitter:()=>{if(S.role==="host"&&H&&!H.seul){if(!S.sur&&H.players.some(p=>p.id!==ME.id&&!isBot(p.id)))return S.sur=!0,render();for(const id in conns)conns[id].send({t:"ferme"});sv(GARDE,null)}S.role==="client"&&sv("sl-join",null),S.role=null,setTimeout(()=>location.replace(lien("./")),300)},rester:()=>{S.sur=!1,render()},music:()=>{MUSIC.toggle(),render()},son:()=>SON.debloquer(),install:()=>{const e=S.inst;S.inst=null,e&&e.prompt(),render()}};["start","again","lobby","next","bot","zero","loup"].forEach(a=>UI[a]=()=>envoyer({t:a})),["jeu","kick","rep"].forEach(a=>UI[a]=v=>{a==="rep"&&SFX.jouer("valide"),envoyer({t:a,v})}),document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");b&&!b.disabled&&UI[b.dataset.a]&&UI[b.dataset.a](b.dataset.v)}),document.addEventListener("submit",e=>{if(e.preventDefault(),e.target.id==="joinf"){const c=$("#code").value.trim().toUpperCase();if(!okC(c))return S.err="Le code fait 4 caractères.",render();avecNom(()=>rejoindre(c))}if(e.target.id==="nomf"){const f=S.nom;saveName()&&f&&(S.nom=null,f())}if(e.target.dataset.f==="rep"){const x=e.target.querySelector("input"),t=x.value.trim();x.value="",t&&envoyer({t:"rep",v:t}),x.focus()}}),document.addEventListener("change",e=>{const o=e.target.dataset.opt;o&&envoyer({t:"opt",k:o,v:e.target.value})}),document.addEventListener("input",e=>{e.target.id==="btvol"&&SON.vol(+e.target.value)}),addEventListener("beforeinstallprompt",e=>{e.preventDefault(),S.inst=e,render()}),addEventListener("beforeunload",e=>{!window.TELE&&S.role==="host"&&H&&!H.seul&&H.phase==="jeu"&&H.g.ph!=="fin"&&(e.preventDefault(),e.returnValue="")}),!window.TELE&&"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{}),LOCAL&&(window.__sl={get H(){return H},S,act,DZ,BT,MOT,FRISE}),(()=>{if(window.TELE)return TV.demarrer();const o=(QS.get("ouvrir")||"").toUpperCase(),r=(QS.get("rejoindre")||"").toUpperCase(),s=ld("sl-host"),j=ld("sl-join");if((o||r)&&history.replaceState(null,"",lien("./")),okC(o)&&s&&s.code===o&&ME.name)return reprendreSalon();if(okC(r))return S.invite=r,ME.name?(S.patience=Date.now()+(QS.get("retour")?9e4:12e3),rejoindre(r)):avecNom(()=>rejoindre(r));if(j&&j.code&&ME.name)return rejoindre(j.code);if(location.hash==="#mot")return MOT.aller();if(location.hash==="#frise")return FRISE.aller();render()})();

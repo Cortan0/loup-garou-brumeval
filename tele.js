@@ -11,15 +11,15 @@ const TV=(()=>{
 
   /* ---------- la télé ---------- */
   /* sur la télé, le bilan d'une question nomme ceux qui ont marqué */
-  function verdict(t){const v=S.view,g=v.g;if(['quidenous','intrus'].includes(v.jeu)||v.jeu==='connais'&&g.rep[g.s]==null)return t;
+  function verdict(t){const v=S.view,g=v.g;if(['quidenous','intrus'].includes(v.jeu)||JEUX[v.jeu].brut||v.jeu==='connais'&&g.rep[g.s]==null)return t;
     const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;
     if(!N.length)return v.jeu==='connais'?'Personne n’a trouvé. Quel mystère !':'Personne n’a trouvé.';
     if(N.length>1&&N.length===n)return 'Tout le monde marque !';
     return N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(', ')+' et ':''}${N[N.length-1]} ${N.length>1?'marquent':'marque'} !`}
-  const compte=v=>{if(!attend(v))return '';const n=v.g.ok.length,t=presents(v).length;return `<p class="compte" id="compte"><strong>${n}/${t}</strong> ${n===t?'Tout le monde a répondu !':n?(n>1?'réponses':'réponse')+' sur vos téléphones':'Répondez sur vos téléphones'}</p>`};
+  const compte=v=>{if(!attend(v))return '';const n=v.g.ok.length,t=presents(v).length;return `<p class="compte" id="compte"><strong>${n}/${t}</strong> ${v.g.ph==='controle'?'d’accord avec le reste':n===t?'Tout le monde a répondu !':n?(n>1?'réponses':'réponse')+' sur vos téléphones':'Répondez sur vos téléphones'}</p>`};
   /* une réponse arrive : on ne touche qu'aux joueurs et au compteur, l'écran continue de vivre */
   let nOk=0;
-  function maj(v){const c=$('#compte');if(!c||!attend(v)||S.status)return false;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();
+  function maj(v){const c=$('#compte');if(!c||!attend(v)||S.status||v.g.ph==='controle')return false;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();
     if(s!==U.tvs){U.tvs=s;const p=$('#pup');if(p)p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s});c.outerHTML=compte(v);if(g.ok.length>nOk)SFX.jouer('valide')}
     nOk=g.ok.length;return true}
   /* le contenu doit toujours tenir dans l'écran : personne ne peut faire défiler une télé */
@@ -46,11 +46,11 @@ const TV=(()=>{
 
   /* ---------- la manette ---------- */
   const rang=(v,t)=>1+v.players.filter(p=>t(p)>t(jp(v.moi))).length,ieme=n=>n===1?'1<sup>er</sup>':n+'<sup>e</sup>';
-  const ecranM=(cl,h,suite='')=>`<div class="man ${cl}"><div class="manc">${h}</div>${suite?`<div class="mans">${suite}</div>`:''}</div>`;
+  const ecranM=(cl,h,suite='')=>`<div class="man ${cl}">${chrono(S.view)}<div class="manc">${h}</div>${suite?`<div class="mans">${suite}</div>`:''}</div>`;
   const GAGNE={quiz:'Bonne réponse !',blindtest:'Bien entendu !',connais:'Rien ne t’échappe !',quidenous:'Tu as voté comme les autres !',menteurs:'Bien joué !',croquis:'Bien vu !',intrus:'Bien joué !'};
   function resultat(v){const g=v.g,n=g.gain&&g.gain[v.moi]||0,p=jp(v.moi),r=rang(v,q=>q.partie),j=JEUX[v.jeu],rien=g.ma==null&&['quiz','blindtest','quidenous'].includes(v.jeu);
-    const mot=v.jeu==='connais'&&g.s===v.moi?(n?'On te connaît bien !':'Tu restes un mystère.'):v.jeu==='croquis'&&g.s===v.moi?(n?'Quel coup de crayon !':'Personne n’a trouvé.'):v.jeu==='intrus'&&g.x===v.moi?(n?'L’intrus, c’était toi !':'Démasqué !'):n?GAGNE[v.jeu]:rien?'Trop tard !':'Pas cette fois.';
-    return ecranM(`res ${n?'oui':'non'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n?'gagne':'perdu')}<div>${n?`<strong>+${n}</strong>`:''}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote('next',g.i<g.n?'Continuer':'Voir les résultats'))}
+    const mot=j.bravo?j.bravo(v,n):v.jeu==='connais'&&g.s===v.moi?(n?'On te connaît bien !':'Tu restes un mystère.'):v.jeu==='croquis'&&g.s===v.moi?(n?'Quel coup de crayon !':'Personne n’a trouvé.'):v.jeu==='intrus'&&g.x===v.moi?(n?'L’intrus, c’était toi !':'Démasqué !'):n?GAGNE[v.jeu]:rien?'Trop tard !':'Pas cette fois.';
+    return ecranM(`res ${n?'oui':'non'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n?'gagne':'perdu')}<div>${n?`<strong>+${n}</strong>`:''}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote('next',g.i<g.n||g.encore?'Continuer':'Voir les résultats'))}
   function attente(v,titre,texte,suite){return ecranM('att',`<svg class="ecr" viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/></svg><h1>${titre}</h1><p>${texte}</p>`,suite)}
   function manette(v){const g=v.g,j=JEUX[v.jeu],p=jp(v.moi),c=v.chef?esc(jp(v.chef).name):'';
     if(!g)return v.host?vSalon():ecranM('pretm',`${buste(p,`<b>${esc(p.name)}</b><span>${p.score||'prêt'}</span>`)}<div><h1>Tu es dans la partie</h1><p>Regarde la télé. ${c?c+' choisit le jeu.':''}</p></div>`,'<button class="btn b2" data-a="perso">Changer ma tête</button>');
@@ -67,6 +67,7 @@ const TV=(()=>{
     if(v.jeu==='croquis'&&g.trouve)return envoye(v,g.mot,-1,'Trouvé !');
     if(v.jeu==='intrus'&&!g.J.includes(v.moi)||v.jeu==='intrus'&&g.ph==='sauve'&&g.x!==v.moi)return attente(v,'Regarde la télé',g.ph==='sauve'?'L’intrus tente de deviner votre mot.':'Tu joueras à la prochaine manche.');
     if(v.jeu==='intrus'&&g.ph==='indice'&&g.s!==v.moi)return ecranM('mots',`<p>Ton mot secret</p><h1>${esc(g.mot)}</h1><p>${esc(jp(g.s).name)} donne un indice. Écoute bien, ton tour vient.</p>`);
+    const m=j.main&&j.main(v,{attente,envoye});if(m)return m;
     return j.render(v)}
   const envoye=(v,x,i,t='C’est envoyé')=>ecranM(`env ${i>=0?'r'+i:''}`,`${i>=0?SIGNES[i%4]:''}<p>${t}</p><h1 class="${String(x).length>40?'long':''}">${esc(x)}</h1><p>Regarde la télé.</p>`);
 

@@ -52,3 +52,12 @@ body::after{display:none}
 @keyframes rideau{to{transform:translateX(-101%)}}
 /* chaque case sur sa couche : sans cela, un moteur de 2017 laisse des bandes noires */
 .reps button,.vf button,.defs button{will-change:transform}
+/* ====== les jeux d'ambiance et le chrono ====== */
+.chrono{font-size:50px;padding:6px 18px 11px}.chrono.geant{font-size:190px;padding:10px 40px 24px}.chrono.vite{animation:none}
+.tvm{flex-wrap:wrap;margin-bottom:-8px}.tvm .mini{flex:0 0 100px;height:92px;margin-bottom:8px}.tvm .mini .affiche{aspect-ratio:auto}.tvj{margin-top:18px}.tvj h2{font-size:54px}
+.jeuz .bacr button,.jeuz .trouveurs{pointer-events:none}.phrase{font-size:30px}.consigne{max-width:26ch}
+.bacr section{padding:8px 0;grid-template-columns:210px 1fr}.bacr section>div>*{margin:0 8px 6px 0}.bacr h3{font-size:24px}.bacr button{font-size:24px}.bacr small{font-size:18px}.lettre{width:110px;height:110px;font-size:84px}
+.bacl li{font-size:36px}.cartes li{font-size:22px}.cartes b{font-size:28px}.clans>div{font-size:30px;margin:0 10px 10px 0}.clans .uni{font-size:48px}
+.ecritg .lunev{width:140px;height:140px}.gens.ecritg{grid-auto-rows:minmax(200px,auto)}
+.q.cite{font-size:56px}.q.cite.long{font-size:42px}.bouts{font-size:32px}.sellette .te+.te{margin-left:-20px}
+.a-lettre:nth-of-type(n+3){display:none}

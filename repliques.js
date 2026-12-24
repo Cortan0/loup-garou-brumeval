@@ -32,6 +32,42 @@ const REPLIQUES={
   quidenous:[
     [['M','Qui de nous ? On vote, et on assume !'],['N','Je prépare les réconciliations.']],
     [['N','Le jeu où l’on apprend ce que pensent les autres.'],['M','Rien que des compliments, j’en suis sûr !']]],
+  bac:[
+    [['M','Petit bac ! Une lettre, cinq mots, et on court !'],['N','Les mots inventés seront jugés.']],
+    [['N','Petit bac. Le jeu où l’on oublie tous les prénoms.'],['M','Moi, j’en connais plein !']]],
+  interdit:[
+    [['M','Le mot interdit ! Parlez, parlez, mais pas n’importe comment !'],['N','Pour Midi, ce sera l’enfer.']],
+    [['N','Quatre mots à ne pas dire. Le reste est permis.'],['M','Je sens que je vais craquer !']]],
+  mimes:[
+    [['M','Mimes ! Debout tout le monde, on pousse la table !'],['N','Et on se tait. Enfin.']],
+    [['N','Le corps parle, la bouche se tait.'],['M','C’est le jeu le plus dur de ma vie !']]],
+  defis:[
+    [['M','Cap ou pas cap ? On pose les téléphones et on se lève !'],['N','Je reste assis. Je juge.']],
+    [['N','Des défis, dans la vraie vie. Vous vous souvenez d’elle ?'],['M','Allez, tout le monde debout !']]],
+  ecrit:[
+    [['M','Qui a écrit ça ? Soyez drôles, soyez vous-mêmes !'],['N','Ou faites semblant d’être quelqu’un d’autre.']],
+    [['N','Écrivez en secret. J’écrirai peut-être aussi.'],['M','Il triche, je vous préviens !']]],
+  telepathie:[
+    [['M','Télépathie ! Pensez tous à la même chose !'],['N','Je pense à une sieste.']],
+    [['N','Ce soir, l’originalité ne rapporte rien.'],['M','Tous ensemble, on se concentre !']]],
+  entre:[
+    [['M','Entre les deux ! Un indice, et on vise juste !'],['N','Entre le jour et la nuit, par exemple. Je connais bien.']],
+    [['N','Rien n’est tout noir ni tout blanc.'],['M','Tout est une question de curseur !']]],
+  baclettre:[[['M','Voilà la lettre ! C’est parti !']],[['N','Cinq mots. Prenez une belle écriture.']],[['M','Vite, vite, un mot par ligne !']]],
+  baccontrole:[[['N','Passons au contrôle. Je ne laisserai rien passer.']],[['M','Alors, on accepte tout ça ?']]],
+  interditavant:[[['M','Qui se lance ? Attention à ta langue !']],[['N','Quatre mots interdits. Un seul suffit à tout perdre.']]],
+  mimesavant:[[['M','En scène ! Et pas un mot !']],[['N','Silence. L’artiste se concentre.']],[['M','On fait de la place, ça va bouger !']]],
+  bravoequipe:[[['M','Quelle équipe ! Magnifique !']],[['N','Vous vous comprenez. C’est presque inquiétant.']],[['M','Et on applaudit bien fort !']]],
+  ecritvote:[[['N','Quelqu’un ici a vraiment écrit cela.']],[['M','Alors, c’est de qui ? Regardez les sourires !']],[['N','Observez qui évite votre regard.']]],
+  ecritminuit:[[['N','C’était de moi. Je vous en prie.']],[['M','C’était Minuit ! Je le savais !']]],
+  telepathes:[[['M','Tous pareil ! Vous lisez dans les pensées !']],[['N','Un seul cerveau pour tout le monde. C’est économique.']]],
+  chacunsoi:[[['N','Aucun point commun. Restez amis quand même.']],[['M','Que d’originalité ! Un peu trop, même !']]],
+  entreindice:[[['N','Un seul indice. Choisis-le bien.']],[['M','Trouve l’indice parfait !']]],
+  defisolo:[[['M','Un défi pour toi tout seul ! Cap ?']],[['N','Tout le monde te regarde. Aucune pression.']]],
+  defiduo:[[['M','À deux, c’est encore mieux !']],[['N','Il va falloir s’entendre, tous les deux.']]],
+  defitous:[[['M','Tout le monde joue ! Personne ne se cache !']],[['N','Un défi collectif. Le ridicule sera partagé.']]],
+  defireussi:[[['M','Défi relevé ! Quel panache !']],[['N','Réussi. Je ne l’aurais pas parié.']],[['M','Un tonnerre d’applaudissements !']]],
+  defirate:[[['N','Raté. Mais quel courage.']],[['M','Oh, c’était si près !']]],
   /* les cartons, avant une manche du quiz */
   choix:[[['M','Quatre réponses, une seule est bonne !']],[['N','Quatre réponses. Trois vont vous décevoir.']]],
   eclair:[[['M','Vrai ou faux, et que ça saute !']],[['N','Vrai ou faux. Une chance sur deux, ne gâchez rien.']]],

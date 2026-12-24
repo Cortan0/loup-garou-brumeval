@@ -14,6 +14,13 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Le dico des menteurs | 3 et plus | `jeux/bluff.js`, définitions dans `jeux/mots-jeux.js` |
 | Tu me connais ? | 2 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
 | Qui de nous ? | 3 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
+| Petit bac | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Qui a écrit ça ? | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Télépathie | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Entre les deux | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Cap ou pas cap (défis dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 | La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
@@ -35,6 +42,9 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Pas de répétitions** : `VUS` (`salon.js`) retient sur chaque appareil, joueur ou hôte, ce qu'il a déjà vu passer. `VUS.trier` sert d'abord ce qui n'a jamais été vu, puis le plus ancien. Un jeu qui tire un contenu déclare `vu(g)`, la liste `[clé, texte…]` de ce qui est à l'écran.
 - **Ajouter des questions ou des mots** : une ligne de plus dans le bon fichier, au format indiqué en tête. Les questions à quatre réponses sont rangées par thème (`QZ_THEMES`), et une partie pioche dans le plus de thèmes possible. Dans `jeux/mots.js`, ajouter les nouveaux mots à la fin, sinon le mot du jour change pour tout le monde.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
+- **Chrono** : `plateau()` affiche le temps restant en chiffres dès que la phase a une durée (`phase(nom, ms)`), sauf pendant l'annonce et le résultat. Rien à ajouter dans un nouveau jeu.
+- Un jeu peut décrire lui-même son écran de manette, son commentaire et ce que lisent les présentateurs : voir le haut de `jeux/ambiance.js`.
+- Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
 ## Blind test
