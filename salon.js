@@ -61,6 +61,7 @@ function ecouter(){
     c.on('close',()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);if(q)notify(`${q.name} s’est déconnecté`,true);push()}});
   },()=>{S.status='';push()},()=>{S.status='Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.';render()});
 }
+MUSIC.setMode('accueil');
 function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4);MUSIC.sting(out?'leave':'join');setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n);render()},4500)}
 /* ceux qui jouent : les robots ne savent pas dessiner ni donner des indices */
 const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==false||!isBot(p.id)));

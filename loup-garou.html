@@ -12,13 +12,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100,900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="commun.css?v=25">
+<link rel="stylesheet" href="commun.css?v=26">
 </head>
 <body>
 <div id="app"><div class="wrap"><h1>La nuit de Brumeval</h1><p class="mut">Chargement…</p></div></div>
-<script src="commun.js?v=25"></script>
-<script src="tetes.js?v=25"></script>
-<script src="conteur.js?v=25"></script>
+<script src="commun.js?v=26"></script>
+<script src="tetes.js?v=26"></script>
+<script src="conteur.js?v=26"></script>
 <script>
 {
 /* ====== Données de base ====== */
@@ -506,7 +506,7 @@ const AIR=(()=>{
   let c=null,parole,fond,enCours=null,volume=ld('bv-vvol')??.9;const B={};
   const charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>{delete B[u];return null});
   const init=()=>{if(!c){c=new (window.AudioContext||window.webkitAudioContext)();const k=c.createDynamicsCompressor();k.threshold.value=-12;k.connect(c.destination);parole=c.createGain();parole.gain.value=volume*1.3;parole.connect(k);fond=c.createGain();fond.connect(k);
-      ['nuit','aube','glas','marteau','tir','potion','loups','victoire'].forEach(n=>charger('sons/brumeval/'+n+'.mp3?v=25'))}
+      ['nuit','aube','glas','marteau','tir','potion','loups','victoire'].forEach(n=>charger('sons/brumeval/'+n+'.mp3?v=26'))}
     if(c.state==='suspended')c.resume()};
   /* les téléphones n'autorisent le son qu'après un premier appui */
   for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>{try{init()}catch(x){}},{capture:true});
@@ -517,7 +517,7 @@ const AIR=(()=>{
     async dire(x){this.taire();if(!pret())return 0;const j=enCours={},b=await charger(id(x));if(!b||enCours!==j)return 0;const s=c.createBufferSource();s.buffer=b;s.connect(parole);j.s=s;s.start();return b.duration*1000},
     taire(){const j=enCours;enCours=null;if(j&&j.s)try{j.s.stop()}catch(e){}},
     /* un son du village ; il s'efface un peu quand une voix commence */
-    async son(n,f=.7){if(!pret()||!S.voice&&!MUSIC.on)return;const t=c.currentTime,b=await charger('sons/brumeval/'+n+'.mp3?v=25');if(!b||c.currentTime-t>1.5)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=f;s.connect(g);g.connect(fond);s.start()},
+    async son(n,f=.7){if(!pret()||!S.voice&&!MUSIC.on)return;const t=c.currentTime,b=await charger('sons/brumeval/'+n+'.mp3?v=26');if(!b||c.currentTime-t>1.5)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=f;s.connect(g);g.connect(fond);s.start()},
     baisser(x){if(c)fond.gain.setTargetAtTime(x?.4:1,c.currentTime,x?.2:.4)}};
 })();
 /* ---------- cinématique d'ouverture : le décor s'anime, les sous-titres suivent le conteur ---------- */

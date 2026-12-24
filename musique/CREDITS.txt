@@ -9,3 +9,7 @@ victoire.mp3 = « Daybreak »
 loups.mp3 = « Nevermore »
 
 Fichiers réencodés (MP3 112 kbit/s, volume harmonisé, silence de début retiré).
+
+Musique de l'accueil de « La grande soirée » : Kevin MacLeod — https://incompetech.com
+Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
+accueil.mp3 = « Hep Cats » (raccourcie, réencodée, volume harmonisé)
