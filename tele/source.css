@@ -80,5 +80,5 @@ html[data-monde=loupgarou][data-scene][data-tele] #dit{font-size:22px}
 [data-monde=loupgarou][data-scene=jeu] #dit i{width:44px;height:44px}
 html[data-monde=loupgarou][data-scene=jeu][data-tele=ecran][data-ph] #dit{left:50px;right:auto;top:6px;bottom:auto;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=conte] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=aube] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=tir] #dit{left:200px;right:200px;width:auto;top:auto;bottom:20px;transform:translateY(200%)}
-html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;transform:translateY(-200%)}
+html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transform:none}
