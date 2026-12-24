@@ -47,7 +47,7 @@ function ecouter(){
         if(!p){const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());
           if(same&&online(same.id))return c.send({t:'err',msg:'Ce prénom est déjà pris dans le salon.'});
           /* le même prénom, sur un autre appareil : il reprend sa place dans la partie */
-          if(same&&H.phase==='jeu'&&JEUX[H.jeu].relais){JEUX[H.jeu].relais(H,same.id,id);same.id=id;p=same;notify(`${name} est de retour`)}
+          if(same&&H.phase==='jeu'&&JEUX[H.jeu].remplace){JEUX[H.jeu].remplace(H,same.id,id);same.id=id;p=same;notify(`${name} est de retour`)}
           else if(H.players.length>=18)return c.send({t:'err',msg:'Le salon est complet.'});
           else{p={id,name,score:0};H.players.push(p);notify(`${name} a rejoint le salon`)}}
         else if(!online(id))notify(`${name} est de retour`);
