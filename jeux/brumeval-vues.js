@@ -122,7 +122,7 @@ const BRUME=(()=>{
           `<button class="lgf mortel ${s?'on':''}" data-a="lg" data-v="mort" disabled>${img('mort')}<span>${!g.pot.mort?'Déjà versée':s?`Empoisonner ${nm}`:'Touche un joueur pour l’empoisonner'}</span></button>`,bouton('potions',U.vie||s?'Verser':'Ne rien faire'));break;
       case 'debat':B.push(`<form id="lgdire" class="lgdire"><input id="lgmot" maxlength="140" placeholder="Parler à tous" autocomplete="off" aria-label="Dire quelque chose à tous"><button class="btn b3" aria-label="Dire">Dire</button></form>`,bouton('pret',g.pret?`On attend les autres (${g.nPret})`:`Prêt à voter${g.nPret?` (${g.nPret})`:''}`,{cl:g.pret?'b3':''}));break;
       case 'vote':if(g.idiot!==v.moi){const x=g.ma&&g.ma!=='blanc'?nom(g.ma):'';B.push(bouton('voix',s&&s!==g.ma?`Voter contre ${nm}`:g.ma?(x?`Ton vote : ${x}`:'Vote blanc'):'Voter…',{non:!s||s===g.ma,cl:'rouge'}),bouton('blanc','Vote blanc',{cl:'b3',non:g.ma==='blanc'}));if(g.cap===v.moi)note='Ta voix compte double.';else if(g.ma)note='Tu peux encore changer d’avis.'}break;
-      case 'capitaine':B.push(bouton('voix',s&&s!==g.ma?`Élire ${toi(s)?'… moi':nm}`:g.ma?`Ton choix : ${nom(g.ma)}`:'Élire…',{non:!s||s===g.ma}));break;
+      case 'capitaine':B.push(bouton('voix',s&&s!==g.ma?toi(s)?'Voter pour moi':`Élire ${nm}`:g.ma?`Ton choix : ${nom(g.ma)}`:'Élire…',{non:!s||s===g.ma}));break;
     }
     if(g.ch===v.moi){if(g.ph==='chasseur')B.push(bouton('tir',s?`Tirer sur ${nm}`:'Tirer…',{non:!s,cl:'rouge'}));if(g.ph==='succession')B.push(bouton('succ',s?`Choisir ${nm}`:'Choisir…',{non:!s}))}
     if(g.ph==='verdict')B.push(suite('Continuer'));

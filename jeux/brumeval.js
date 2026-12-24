@@ -179,12 +179,13 @@ const LG=(()=>{
 
   /* ---------- ce que chacun voit ---------- */
   function voir(h,pid){
-    const g=h.g,moi=G(g,pid),ph=g.ph,finie=ph==='fin',mort=!!moi&&!moi.v,tout=finie||mort&&!(ph==='chasseur'&&g.chasse[0]===pid),L=!!moi&&loup(moi),nuitee=ph==='nuit'||ph==='sorciere';
+    /* « doit » : un mort qui a encore un choix à faire (chasseur, capitaine) n'apprend rien avant de l'avoir fait */
+    const g=h.g,moi=G(g,pid),ph=g.ph,finie=ph==='fin',mort=!!moi&&!moi.v,doit=mort&&(g.chasse.includes(pid)||g.capMort===pid),tout=finie||mort&&!doit,L=!!moi&&loup(moi),nuitee=ph==='nuit'||ph==='sorciere';
     const vus=moi?g.vus.filter(x=>x.p===pid):[];
     const o={nuit:g.nuit,c:g.c,o:g.o,cap:g.cap,idiot:g.idiot,moi:moi?{r:moi.r,v:moi.v,ex:moi.ex||null}:null,mort,tout,
       J:g.J.map(p=>{const s=vus.find(x=>x.id===p.id),montre=tout||p.id===pid||!p.v&&(g.o.montre==='oui')||p.id===g.idiot||L&&loup(p);return{id:p.id,v:p.v,r:montre?p.r:s?s.r:null,ex:tout&&p.ex||null,su:!!(s&&!montre)}})};
     if(moi){if(g.couple&&g.couple.includes(pid)){o.am=g.couple.find(x=>x!==pid);if(moi.v)o.amour=g.chats.amour}if(moi.r==='cupidon'||tout)o.couple=g.couple;
-      if(g.infecte===pid)o.infecte=g.infNuit===g.nuit?2:1;if(mort)o.tombes=g.chats.morts;if(moi.r==='renard'){o.flair=g.flair.filter(x=>x.p===pid);o.sansFlair=!!g.sansFlair}o.vus=vus.map(x=>({n:x.n,id:x.id,r:x.r}))}
+      if(g.infecte===pid)o.infecte=g.infNuit===g.nuit?2:1;if(mort&&!doit)o.tombes=g.chats.morts;if(moi.r==='renard'){o.flair=g.flair.filter(x=>x.p===pid);o.sansFlair=!!g.sansFlair}o.vus=vus.map(x=>({n:x.n,id:x.id,r:x.r}))}
     if(ph==='role'){o.ok=Object.keys(g.pret);o.pret=!!g.pret[pid]}
     if(nuitee&&moi){const A=g.a;o.calme=g.o.calme&&g.nuit===1;
       if(ph==='nuit'){o.fait=!!A.fait[pid];o.reste=vivants(g).filter(q=>!A.fait[q.id]).length}
