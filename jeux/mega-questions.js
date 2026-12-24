@@ -404,7 +404,7 @@ Quel tueur de cinéma attaque dans les rêves ?|Freddy Krueger|Jason Voorhees|Mi
 Quel prince a inspiré le nom de Dracula ?|Vlad l’Empaleur|Ivan le Terrible|Gilles de Rais|Barbe-Bleue|Ce prince de Valachie signait « Drăculea », le fils du dragon.
 
 Quel film muet de 1922 met en scène le comte Orlok ?|Nosferatu|Le Cabinet du docteur Caligari|Metropolis|Vampyr|La veuve de Bram Stoker a fait condamner le film, et presque toutes les copies ont été détruites.
-Quel masque porte Michael Myers dans « Halloween » ?|Un masque du capitaine Kirk repeint|Un masque de hockey|Un crâne|Un masque de clown|L’équipe l’avait acheté moins de deux dollars.
+Quel masque porte Michael Myers dans « Halloween » ?|Un masque du capitaine Kirk repeint|Un masque de hockey|Un crâne|Un masque de clown|L’équipe l’avait acheté environ deux dollars.
 Quel réalisateur a tourné « La Nuit des morts-vivants » en 1968 ?|George A. Romero|John Carpenter|Wes Craven|Dario Argento|Le mot « zombie » n’est jamais prononcé dans le film.
 De quelle région vient la Bête qui a terrorisé la Lozère de 1764 à 1767 ?|Le Gévaudan|Le Berry|Le Vercors|La Sologne|On lui attribue une centaine de morts.`},
 scene:{n:'Théâtre et opéra',l:`Combien de coups frappe-t-on avant le lever du rideau ?|Trois|Un|Cinq|Dix|Avec un bâton appelé brigadier.

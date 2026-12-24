@@ -645,7 +645,7 @@ if __name__ == '__main__':
             s, c = neuve()
             portes(L, H)
             k = 3 if BROUILLON else 1
-            preparer(L * 100 // k if not suf else 810 // k, H * 100 // k if not suf else 1440 // k, 16 if BROUILLON else 96)
+            preparer(L * 100 // k if not suf else 810 // k, H * 100 // k if not suf else 1440 // k, 16 if BROUILLON else 48)
             c.data.type, c.data.ortho_scale = 'ORTHO', 16
             cadre(c, (0, -20, 0), (0, 0, 0), 50)
             rendre(tmp + '/p.png')
@@ -657,7 +657,7 @@ if __name__ == '__main__':
         if quoi == 'images':
             for suf, l, h, p, foc in (('', 1600, 900, a, f), ('-h', 810, 1440, ah, fh)):
                 k = 4 if BROUILLON else 1
-                preparer(l // k, h // k, 16 if BROUILLON else 80)
+                preparer(l // k, h // k, 16 if BROUILLON else 40)
                 cadre(c, p, vers, foc)
                 c.data.sensor_fit = 'HORIZONTAL' if not suf else 'VERTICAL'
                 rendre(f'{tmp}/i.png')
