@@ -484,7 +484,7 @@ body:not(.suspense) .fini .bon{--e:#17614a!important;background:var(--ve)!import
 [data-salle] .plateau:not(.final) .fixe{--d:min(11.5vw,20svh);--sx:5.500vw}[data-ph=marques] .jeuz{align-items:center;justify-content:center;text-align:center;padding-bottom:12svh}[data-ph=marques] .chrono.geant{align-self:center}
 @media(min-width:901px){[data-salle][data-scene=jeu] #dit{top:calc(var(--h) + 20px + min(11.5vw,20svh))}[data-manche]:not([data-manche=""])[data-scene=annonce] #dit{left:auto;right:3vw;bottom:51svh;transform:translate(0,40px) scale(.6);opacity:0}[data-manche]:not([data-manche=""])[data-scene=annonce] #dit.la{transform:none;opacity:1}
  [data-salle=facade][data-scene=intro] #dit{left:auto;right:3vw;top:auto;bottom:51svh;max-width:32vw;transform:translate(0,40px) scale(.6);opacity:0}[data-salle=facade][data-scene=intro] #dit.la{transform:none;opacity:1}}
-@media(min-width:901px){[data-salle]:is([data-ph=niveau],[data-ph=elu],[data-ph=etape]) #dit{top:calc(var(--h) + 12px);width:21vw}}
+@media(min-width:901px){[data-salle]:is([data-ph=niveau],[data-ph=elu],[data-ph=etape]) #dit{top:calc(var(--h) + 12px);width:21vw}[data-salle]:is([data-ph=niveau],[data-ph=elu]) #dit{top:calc(var(--h) + 104px)}}
 /* le résultat, sur le toit */
 [data-salle] .final .soleil{display:none}[data-salle] .final h1{color:var(--ja)}
 /* sur l'accueil, la tour tient lieu d'affiche */
