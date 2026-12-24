@@ -74,3 +74,4 @@ body::after{display:none}
 .annonce.mega .regle1{font-size:28px}.annonce.mega p:first-child{font-size:32px}.annonce.mega .duo2{height:360px}.annonce.mega>div:first-child{max-width:800px}.annonce.mega .duel .bu{--w:150px}
 .signe{animation:none}[data-salle] .fixe{--d:146px}
 .halt h1{font-size:64px}.halt h1 b{font-size:1.9em}.duo2.mg{height:270px;overflow:hidden}
+[data-salle][data-ph=niveau] #dit,[data-salle][data-ph=elu] #dit{top:190px}[data-salle] .annonce:not(.mega) h1{font-size:84px}

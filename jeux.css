@@ -504,8 +504,10 @@ body:not(.suspense) .fini .bon{--e:#17614a!important;background:var(--ve)!import
 @media(prefers-reduced-motion:reduce){#tour .battants{display:none}}
 .ordre button>span{flex:1}
 [data-mega] .haut button.pastille{background:#2b2a33}
+[data-mega] .q .proch1{display:block;color:#f3b32a}[data-mega] .duo2.mg .hote{background:radial-gradient(circle closest-side at 50% 56%,#2a62b0 98%,#2a62b000)}[data-mega] .duo2.mg .minuit{background:radial-gradient(circle closest-side at 50% 56%,#f2b3a0 98%,#f2b3a000)}
+[data-salle] .annonce:not(.mega) h1{font-size:clamp(52px,6.6vw,132px)}
 @media(max-width:900px){html:not([data-tele=manette]) .palier{padding-top:calc(var(--h) + 76px)}}
 @media(max-height:520px) and (orientation:landscape){.hall{padding:calc(var(--h) - 4px) 22px 12px!important}.halt{gap:2px}.halt p{font-size:15px}.halt h1{font-size:34px}.socles{grid-template-columns:repeat(3,1fr)}.socles button{padding:10px}.socles b{font-size:32px}.socles span{font-size:14px}.hall .aide{font-size:14px}
  .palier{padding-top:var(--h)!important}.palier:not(.premier) .cadran{display:none}.premier .cadran{width:240px}.annonce.mega h1{font-size:8vw}.annonce.mega{padding-bottom:20px}.annonce.mega .duel .bu{--w:26svh}
- html[data-salle] #dit{left:auto!important;right:12px!important;top:var(--h)!important;bottom:auto!important;width:auto;max-width:44vw}html[data-salle] #dit:not(.la){transform:translateX(130%)!important}}
+ html[data-salle] #dit{left:auto!important;right:12px!important;top:var(--h)!important;bottom:auto!important;width:auto;max-width:44vw}html[data-salle]:is([data-ph=niveau],[data-ph=elu]) #dit{top:calc(var(--h) + 72px)!important;max-width:26vw}html[data-salle] #dit:not(.la){transform:translateX(130%)!important}}
 [data-mega] .rangs i{box-shadow:0 0 0 1.5px #f2e6cd80}
