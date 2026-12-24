@@ -18,14 +18,16 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
     const Q=T.map(t=>{if(t==='ordre'){const E=trois();return{t,q:'Du plus ancien au plus récent',r:E.map(x=>x.t),a:E.map(x=>x.a)}}
       const l=P[t].pop();if(t==='choix'){const r=shuffle(l.slice(1,5));return{t,q:l[0],r,bon:r.indexOf(l[1]),e:l[5]}}
       if(t==='eclair')return{t,q:l[0],bon:l[1]==='v'?0:1,e:l[2]};return{t,q:l[0],bon:+l[1],min:+l[2],max:+l[3],u:l[4],e:l[5]}});
-    h.g={Q,i:0};this.tour(h)},
+    h.g={Q,i:0,manche:o.manche};this.tour(h)},
   vu:g=>g.q?[g.t==='ordre'?['dates',...g.r]:[g.t,g.q]]:[],
-  tour(h){const g=h.g;if(g.i>=g.Q.length)return phase('fin');g.q=g.Q[g.i++];g.rep={};const t=g.q.t,der=g.i===g.Q.length&&g.i>1;g.vuT=g.vuT||{};
+  /* la dernière question compte double, sauf quand le quiz n'est qu'une manche du méga quiz */
+  der:g=>!g.manche&&g.i===g.Q.length&&g.i>1,
+  tour(h){const g=h.g;if(g.i>=g.Q.length)return finJeu(h);g.q=g.Q[g.i++];g.rep={};const t=g.q.t,der=this.der(g);g.vuT=g.vuT||{};
     /* un carton annonce chaque nouvelle manche, et la dernière question */
     if(der||!g.vuT[t]&&new Set(g.Q.map(q=>q.t)).size>1){g.vuT[t]=1;return phase('annonce',der?5600:3400)}this.poser(h)},
   poser(h){phase('question',{choix:22000,eclair:11000,estime:30000,ordre:30000}[h.g.q.t])},
   next(h){const g=h.g;if(g.ph==='reveal')return this.tour(h);if(g.ph==='annonce')return this.poser(h);if(g.ph!=='question')return;
-    const q=g.q,k=g.i===g.Q.length&&g.i>1?2:1,vite=r=>Math.round(r.r*10)*10;g.gain={};
+    const q=g.q,k=this.der(g)?2:1,vite=r=>Math.round(r.r*10)*10;g.gain={};
     const R=Object.entries(g.rep);
     if(q.t==='estime'){const pr=R.map(([id,r])=>[id,Math.abs(r.v-q.bon)]).sort((a,b)=>a[1]-b[1]);
       pr.forEach(([id,d])=>{let n=Math.round(Math.max(0,1-d/(q.max-q.min)*4)*15)*10;if(d===pr[0][1]&&pr.length>1)n+=50;if(!d)n+=50;if(n)g.gain[id]=n*k})}
@@ -40,8 +42,8 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
   bot(h){const q=h.g.q,b=Math.random()<.5;return{t:'rep',v:q.t==='choix'?(b?q.bon:ri(4)):q.t==='eclair'?(b?q.bon:ri(2)):q.t==='estime'?Math.round(q.bon+(Math.random()-.5)*(q.max-q.min)*.5):shuffle([0,1,2])}},
   view(h,pid){const g=h.g,o={i:g.i,n:g.Q.length};
     if(g.ph==='fin'){o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0]));return o}
-    if(g.ph==='annonce')return Object.assign(o,{t:g.q.t,dbl:g.i===g.Q.length&&g.i>1});
-    const q=g.q,m=g.rep[pid];Object.assign(o,{t:q.t,q:q.q,r:q.r,min:q.min,max:q.max,u:q.u,ma:m?m.v:null,ok:Object.keys(g.rep),dbl:g.i===g.Q.length&&g.i>1});
+    if(g.ph==='annonce')return Object.assign(o,{t:g.q.t,dbl:this.der(g)});
+    const q=g.q,m=g.rep[pid];Object.assign(o,{t:q.t,q:q.q,r:q.r,min:q.min,max:q.max,u:q.u,ma:m?m.v:null,ok:Object.keys(g.rep),dbl:this.der(g)});
     if(g.ph==='reveal'){o.gain=g.gain;o.bon=q.bon;o.a=q.a;o.e=q.e;o.ok=[];o.rep=Object.fromEntries(Object.entries(g.rep).map(([k,r])=>[k,r.v]))}return o},
   render(v){const g=v.g,rv=g.ph==='reveal';if(g.ph==='fin'){let rec='';if(v.players.length===1){const s=g.scores[v.moi],k=[v.opts.n,v.opts.niveau].join('-'),b=ld('qz-best')||{};if(!(b[k]>=s)){b[k]=s;sv('qz-best',b)}rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p></section>`}return finPartie(v,rec)}
     if(g.ph==='annonce')return `<div class="annonce ${g.dbl?'der':''}"><div><p>${g.dbl?'Les points sont doublés':`Question ${g.i} sur ${g.n}`}</p><h1>${g.dbl?'Dernière question':{choix:'Quatre réponses',eclair:'Vrai ou faux',estime:'Au plus près',ordre:'Dans l’ordre'}[g.t]}</h1>${hote('next','On y va')}</div>${duo('large')}</div>`;
@@ -57,7 +59,7 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
       else{const x=g.ma??Math.round((g.min+g.max)/2);c+=`<p class="gros reponse"><output id="esto">${f(x)}</output> ${g.u}</p><input type="range" class="curseur" id="estim" min="${g.min}" max="${g.max}" step="1" value="${x}" ${g.ma!=null?'disabled':''} aria-label="Ton estimation"><div class="bornes"><button class="rond" data-a="estpm" data-v="-1" aria-label="Moins">−</button><button class="btn" data-a="estok" ${g.ma!=null?'disabled':''}>${g.ma!=null?'C’est noté':'Je valide'}</button><button class="rond" data-a="estpm" data-v="1" aria-label="Plus">+</button></div>`}}
     else{const O=g.ma||U.ordre||[],tri=[0,1,2].sort((a,b)=>rv?g.a[a]-g.a[b]:a-b);
       c+=`<div class="ordre ${rv?'fini':''}">${tri.map((i,z)=>{const pos=O.indexOf(i);return `<button data-a="ordre" data-v="${i}" ${rv||g.ma?'disabled':''} class="${pos>=0?'on':''} ${rv&&pos===z?'bon':''}"><i>${rv?z+1:pos>=0?pos+1:'?'}</i><span>${esc(g.r[i])}</span>${rv?`<strong>${enAnnee(g.a[i])}</strong>`:''}</button>`}).join('')}</div>`}
-    c+=rv?(g.t==='estime'?'':ex)+verdict(n?(g.t==='estime'?'Joli flair !':'Bonne réponse !'):g.ma==null?'Trop tard !':'Eh non…',n,hote('next',g.i<g.n?'Question suivante':'Voir les résultats')):`<p class="aide">${g.t==='ordre'&&g.ma==null?'Touche les événements dans l’ordre.':g.ma!=null&&v.players.length>1?'Réponse verrouillée. On attend les autres.':'&nbsp;'}</p>`;
+    c+=rv?(g.t==='estime'?'':ex)+verdict(n?(g.t==='estime'?'Joli flair !':'Bonne réponse !'):g.ma==null?'Trop tard !':'Eh non…',n,hote('next',suivantT(g,'Question suivante'))):`<p class="aide">${g.t==='ordre'&&g.ma==null?'Touche les événements dans l’ordre.':g.ma!=null&&v.players.length>1?'Réponse verrouillée. On attend les autres.':'&nbsp;'}</p>`;
     return plateau(nom,c,{ok:g.ok,gain:g.gain,cl:g.dbl?'double':''})}
 };
 Object.assign(ACTIONS,{

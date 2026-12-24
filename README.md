@@ -7,6 +7,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Jeu | Joueurs | Où |
 | --- | --- | --- |
 | Loup-garou, « La nuit de Brumeval » | 4 et plus | `loup-garou.html` (et `un-ecran.html` autour d'un seul écran) |
+| Le méga quiz, plusieurs manches et une finale | 2 et plus | `jeux/mega.js`, qui réutilise le grand quiz et le blind test |
 | Le grand quiz | 1 et plus | `jeux/quiz.js`, questions et explications dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
 | Croquis | 2 et plus | `jeux/croquis.js`, mots dans `jeux/mots-jeux.js` |
@@ -44,6 +45,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - **Chrono** : `plateau()` affiche le temps restant en chiffres dès que la phase a une durée (`phase(nom, ms)`), sauf pendant l'annonce et le résultat. Rien à ajouter dans un nouveau jeu.
 - Un jeu peut décrire lui-même son écran de manette, son commentaire et ce que lisent les présentateurs : voir le haut de `jeux/ambiance.js`.
+- **Le méga quiz** enchaîne des manches. Pour le grand quiz et le blind test, il laisse la main au vrai jeu : `vue()` envoie alors le nom de ce jeu aux écrans, avec `v.mega` pour le numéro de la manche, et `finJeu()` revient au méga quiz. Pour ajouter une manche : la décrire dans `MANCHES`, la placer dans `start()`, et écrire ses points dans `corrige()`.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 

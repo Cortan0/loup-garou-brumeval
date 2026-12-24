@@ -21,7 +21,9 @@ function vAccueil(){
     ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}</div></div></section>
   <section class="avec">${duo()}<div><h2>Ce soir, avec Midi et Minuit</h2><p>Ils lancent les jeux, posent les questions et commentent vos réponses. L’un s’emballe pour tout, l’autre pour rien.</p><button class="btn" data-a="ecouter">Écouter le duo</button></div></section>
   <section class="surtele"><svg viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/><path fill="#1d4e89" d="M24 22H276V154H24Z"/><circle cx="118" cy="88" r="46" fill="#f3b32a"/><circle cx="182" cy="88" r="46" fill="#b5d6dc"/></svg><div><h2>Jouer sur la télé</h2><p>Ouvre ce site dans le navigateur de ta télé. Elle affiche le spectacle et un QR code, et chacun répond avec son téléphone.</p><a class="btn" href="${lien('tv.html')}">Ouvrir l’écran télé ici</a></div></section>
-  <div class="progr"><h2>À plusieurs, chacun son écran</h2>
+  <div class="progr"><h2>La soirée en un seul jeu</h2>
+  <div class="jeux une">${carte('mega',{cl:'large',large:'bande'})}</div>
+  <h2>À plusieurs, chacun son écran</h2>
   <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['connais','quidenous'].map(k=>carte(k)).join('')}${['bac','ecrit','telepathie','entre'].map(k=>carte(k)).join('')}</div>
   <h2>Dans la vraie vie, l’appli arbitre</h2>
   <div class="jeux reel">${carte('defis',{cl:'large',large:true})}${['mimes','interdit'].map(k=>carte(k)).join('')}</div>
@@ -39,7 +41,7 @@ function render(){
   JEUX.blindtest.son(v);
   /* en mode télé, tout le son sort de la télé */
   SFX.muet=!!v&&v.tele&&!v.ecran;
-  const k=[S.role,!!v,S.page,v&&v.phase,g&&g.ph,g&&g.i,g&&g.s].join('|'),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;
+  const k=[S.role,!!v,S.page,v&&v.phase,v&&v.mega&&v.mega.k+v.jeu,g&&g.ph,g&&g.i,g&&g.s].join('|'),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;
   if(!neuf&&v&&v.ecran&&TV.maj(v))return;
   if(!neuf&&!dessus&&!S.dessus&&g&&JEUX[v.jeu].maj&&JEUX[v.jeu].maj(v))return;
   S.dessus=dessus;uKey=k;if(neuf)U={};
@@ -53,7 +55,7 @@ function render(){
   if(S.sur&&v)h+=fenetre('Fermer le salon','<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>');
   else if(S.nom)h+=fenetre('Ton prénom',`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`);
   else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${vTete('<button class="btn" data-a="perso">C’est moi !</button>')}</div></div>`;
-  const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.tele=!v||!v.tele?'':v.ecran?'ecran':'manette';rac.dataset.ph=g?g.ph+(g.s===v.moi?' moi':''):'';rac.dataset.monde=monde;rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='annonce'?'annonce':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
+  const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.tele=!v||!v.tele?'':v.ecran?'ecran':'manette';rac.dataset.ph=g?g.ph+(g.s===v.moi?' moi':''):'';rac.dataset.monde=monde;rac.dataset.manche=v&&v.mega&&v.jeu==='mega'&&g.ph!=='fin'?v.mega.t:'';rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='annonce'?'annonce':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
   /* un nouvel écran repart du haut ; sinon on garde la saisie, le curseur et la position */
   const a=document.activeElement,id=a&&a.id,champs={},f0=$('.fen'),ft=f0&&f0.scrollTop,ch0=$('#at-choix'),ct=ch0&&ch0.scrollTop,og0=$('.at-onglets'),ot=og0&&og0.scrollLeft;let sel=null;
   if(!neuf)document.querySelectorAll('#app input:not([type=checkbox]):not([type=file])').forEach(x=>{if(x.id)champs[x.id]=x.value});
@@ -75,9 +77,9 @@ function render(){
   drawCrop();veille();
 }
 /* le bon son pour chaque moment */
-const sonDe=(v,g)=>({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.keys(g.gain||{}).length?'bon':'rate'):(g.gain&&g.gain[v.moi]?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
+const sonDe=(v,g)=>({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
 /* le suspense : roulement de caisse, les mauvaises réponses tombent une à une, puis la bonne s'imprime. Durée en ms, par jeu. */
-const SUSPENSE={quiz:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600};let suT=[];
+const SUSPENSE={quiz:1600,mega:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600};let suT=[];
 function finSuspense(){suT.forEach(clearTimeout);suT=[];document.body.classList.remove('suspense','bis')}
 function suspense(v,g,ms){
   const c=document.body.classList;c.add('suspense');SFX.jouer('roulement');
@@ -95,7 +97,7 @@ function mouvement(v,g,change){
   if(change){eclat('rideau','',900);SFX.jouer('rideau')}
   const L=[...document.querySelectorAll('[data-de]')].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==='fin'?900:250);
   if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e));if(k<1&&L[0].z.isConnected)requestAnimationFrame(f)};f(performance.now())}
-  const n=!g?0:v.ecran?g.ph==='fin'?36:g.ph==='reveal'&&Object.keys(g.gain||{}).length?14:0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]?26:0;
+  const n=!g?0:v.ecran?g.ph==='fin'?36:g.ph==='reveal'&&Object.keys(g.gain||{}).length?14:0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]>0?26:0;
   if(n)eclat('confettis',Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--c:${['#e4472b','#f3b32a','#1d4e89','#1f7a5c','#f2b49c','#1c1b22'][i%6]};--x:${Math.round(Math.random()*160-80)}px;--s:${(.7+Math.random()).toFixed(2)};animation-delay:${(Math.random()*(n>30?1.6:.4)).toFixed(2)}s" class="f${i%4}"></i>`).join(''),n>30?5200:3600);
 }
 function veille(){if(S.wl||!navigator.wakeLock||!S.view)return;S.wl=1;navigator.wakeLock.request('screen').then(l=>{S.wl=l;l.addEventListener('release',()=>{S.wl=null})}).catch(()=>{S.wl=null})}
@@ -124,7 +126,9 @@ const UI={...ATUI,...ACTIONS,
   install:()=>{const e=S.inst;S.inst=null;if(e)e.prompt();render()},
 };
 ['start','again','lobby','next','bot','zero','loup'].forEach(a=>UI[a]=()=>envoyer({t:a}));
-['jeu','kick','rep'].forEach(a=>UI[a]=v=>{if(a==='rep')SFX.jouer('valide');envoyer({t:a,v})});
+['jeu','kick','rep'].forEach(a=>UI[a]=v=>{if(a!=='rep')return envoyer({t:a,v});SFX.jouer('valide');
+  /* le temps mis à répondre, mesuré sur cet écran */
+  envoyer({t:a,v,ms:S.fin?Math.round(S.duree-(S.fin-Date.now())):null})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&UI[b.dataset.a])UI[b.dataset.a](b.dataset.v)});
 document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='joinf'){const c=$('#code').value.trim().toUpperCase();if(!okC(c)){S.err='Le code fait 4 caractères.';return render()}avecNom(()=>rejoindre(c))}

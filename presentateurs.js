@@ -47,7 +47,7 @@ const DUO=(()=>{
       SFX.fond(['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
       MUSIC.hold(true);
       if(g.ph==='intro')return repondre(v.jeu,v,0,1500);
-      if(g.ph==='annonce')return repondre(g.dbl?'finale':g.t,v,i,500);
+      if(g.ph==='annonce')return repondre(v.jeu==='mega'?'m'+g.t:g.dbl?'finale':g.t,v,i,500);
       if(g.ph==='fin'){const s=Object.values(g.scores),m=Math.max(...s);return repondre(g.erreur?'':n===1?'seul':m<=0?'bredouille':s.filter(x=>x===m).length>1?'egalite':'victoire',v,0,2600)}
       if(g.ph==='question'&&v.jeu==='quiz'){if(g.t!=='ordre')plusTard(()=>dire([[quiLit(g.q),g.q]],true),350)}
       else if(g.ph==='question'&&v.jeu==='quidenous'){const q='Qui de nous '+Q_QUI.split('\n')[g.q];plusTard(()=>dire([[quiLit(q),q]],true),350)}
