@@ -61,6 +61,21 @@ body::after{display:none}
 .ecritg .lunev{width:140px;height:140px}.gens.ecritg{grid-auto-rows:minmax(200px,auto)}
 .q.cite{font-size:56px}.q.cite.long{font-size:42px}.bouts{font-size:32px}.sellette .te+.te{margin-left:-20px}
 .a-lettre:nth-of-type(n+3){display:none}
+/* ====== le méga quiz ====== */
+.tvm .mini{flex:0 0 86px;height:82px}
+.annonce.mega h1{font-size:104px}.annonce .regle1{font-size:29px}.duel{margin-bottom:18px}.duel .bu{--w:200px}.enjeu{font-size:27px}
+.arrivee li{font-size:25px;margin:0 8px 0 0}.rangs.etape li{font-size:42px}.rangs.serre li{font-size:27px}
+.jeuz .duo2.mg{height:330px}
+
+/* la tour, sur une télé : les mêmes salles et les mêmes portes, avec moins de choses qui bougent */
+#tour{position:absolute}#tour .vue>*{left:0;top:0;width:100%;height:100%;transform:none;transition:none}[data-salle=facade] #tour .plan{left:-4%;width:132%;height:132%;top:-16%}
+.hall,.palier{margin-top:0;height:720px;min-height:0;overflow:hidden}.hall{padding:64px 150px 20px}.halt h1{font-size:78px}.socles button{padding:14px 16px 16px}.socles span{min-height:0;font-size:20px}.socles b{font-size:58px}.hall .compte{padding:4px 0 6px}
+.palier{padding-top:44px}.cadran{width:330px}.premier .cadran{width:560px}.plaque{width:900px;padding:22px 32px 20px}.premier .plaque{width:auto}.proch{font-size:27px}.plaque .bilan{min-height:0;padding:0}
+.annonce.mega .regle1{font-size:28px}.annonce.mega p:first-child{font-size:32px}.annonce.mega .duo2{height:360px}.annonce.mega>div:first-child{max-width:800px}.annonce.mega .duel .bu{--w:150px}
+.signe{animation:none}[data-salle] .fixe{--d:146px}
+.halt h1{font-size:64px}.halt h1 b{font-size:1.9em}.duo2.mg{height:270px;overflow:hidden}
+[data-salle][data-ph=niveau] #dit,[data-salle][data-ph=elu] #dit{top:190px}[data-salle] .annonce:not(.mega) h1{font-size:84px}
+
 /* ---------- la nuit de Brumeval ---------- */
 .lg{margin-top:0;height:720px;min-height:0;overflow:hidden;padding:90px 50px 0}
 .lgh h1{font-size:84px}.lgh p{font-size:30px;max-width:26ch}.lgh.cent p{max-width:none}

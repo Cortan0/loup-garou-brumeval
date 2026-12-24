@@ -6,13 +6,13 @@ const TV=(()=>{
   /* l'écran peut aussi être un ordinateur : souris visible, et bouton plein écran */
   const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   const manche={choix:'Quatre réponses',eclair:'Vrai ou faux',estime:'Au plus près',ordre:'Dans l’ordre'};
-  const attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||['question','vote','ecrire'].includes(g.ph))};
+  const attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&([].concat(j.tous).includes(g.ph)||['question','vote','ecrire'].includes(g.ph))};
   const presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==false||!p.bot));
 
   /* ---------- la télé ---------- */
   /* sur la télé, le bilan d'une question nomme ceux qui ont marqué */
   function verdict(t){const v=S.view,g=v.g;if(['quidenous','intrus'].includes(v.jeu)||JEUX[v.jeu].brut||v.jeu==='connais'&&g.rep[g.s]==null)return t;
-    const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;
+    const N=v.players.filter(p=>g.gain&&g.gain[p.id]>0&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;
     if(!N.length)return v.jeu==='connais'?'Personne n’a trouvé. Quel mystère !':'Personne n’a trouvé.';
     if(N.length>1&&N.length===n)return 'Tout le monde marque !';
     return N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(', ')+' et ':''}${N[N.length-1]} ${N.length>1?'marquent':'marque'} !`}
@@ -50,11 +50,12 @@ const TV=(()=>{
   const GAGNE={quiz:'Bonne réponse !',blindtest:'Bien entendu !',connais:'Rien ne t’échappe !',quidenous:'Tu as voté comme les autres !',menteurs:'Bien joué !',croquis:'Bien vu !',intrus:'Bien joué !'};
   function resultat(v){const g=v.g,n=g.gain&&g.gain[v.moi]||0,p=jp(v.moi),r=rang(v,q=>q.partie),j=JEUX[v.jeu],rien=g.ma==null&&['quiz','blindtest','quidenous'].includes(v.jeu);
     const mot=j.bravo?j.bravo(v,n):v.jeu==='connais'&&g.s===v.moi?(n?'On te connaît bien !':'Tu restes un mystère.'):v.jeu==='croquis'&&g.s===v.moi?(n?'Quel coup de crayon !':'Personne n’a trouvé.'):v.jeu==='intrus'&&g.x===v.moi?(n?'L’intrus, c’était toi !':'Démasqué !'):n?GAGNE[v.jeu]:rien?'Trop tard !':'Pas cette fois.';
-    return ecranM(`res ${n?'oui':'non'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n?'gagne':'perdu')}<div>${n?`<strong>+${n}</strong>`:''}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote('next',g.i<g.n||g.encore?'Continuer':'Voir les résultats'))}
+    return ecranM(`res ${n>0?'oui':'non'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n>0?'gagne':'perdu')}<div>${n?`<strong>${signe(n)}</strong>`:''}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote('next',g.i<g.n||g.encore?'Continuer':'Voir les résultats'))}
   function attente(v,titre,texte,suite){return ecranM('att',`<svg class="ecr" viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/></svg><h1>${titre}</h1><p>${texte}</p>`,suite)}
   function manette(v){const g=v.g,j=JEUX[v.jeu],p=jp(v.moi),c=v.chef?esc(jp(v.chef).name):'';
     if(!g)return v.host?vSalon():ecranM('pretm',`${buste(p,`<b>${esc(p.name)}</b><span>${p.score||'prêt'}</span>`)}<div><h1>Tu es dans la partie</h1><p>Regarde la télé. ${c?c+' choisit le jeu.':''}</p></div>`,'<button class="btn b2" data-a="perso">Changer ma tête</button>');
     if(g.ph==='intro')return attente(v,j.n,'Regarde la télé, ça commence.',hote('next','C’est parti'));
+    if(g.ph==='annonce'&&j.titreAnnonce)return attente(v,j.titreAnnonce(g),j.regleAnnonce(g),hote('next','On y va'));
     if(g.ph==='annonce')return attente(v,g.dbl?'Dernière question':manche[g.t],g.dbl?'Les points sont doublés.':'Prépare tes doigts.',hote('next','On y va'));
     if(g.ph==='prepa'||g.ph==='pret')return attente(v,'Tends l’oreille','La musique sort de la télé.');
     if(v.jeu==='loupgarou')return j.render(v);

@@ -56,8 +56,8 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
         for(const y of shuffle(F)){if(faux.length>2)break;const q=y.ar||y.t;if(noms.has(q))continue;noms.add(q);faux.push(y)}
         g.suite=Object.assign(r,{t:x.t,ar:x.ar,k:x.k,c:BT.cle(x),choix:shuffle([x,...faux]).map(y=>[y.t,y.ar])});break}}
     g.cherche=false;if(H!==h||h.g!==g)return;if(!g.suite)g.vide=true;if(g.ph==='prepa')this.tour(h),push()},
-  tour(h){const g=h.g;if(g.i>=g.n)return phase('fin');
-    if(!g.suite){if(g.vide){g.erreur=g.i===0;return phase('fin')}phase('prepa');this.charger(h);return}
+  tour(h){const g=h.g;if(g.i>=g.n)return finJeu(h);
+    if(!g.suite){if(g.vide){g.erreur=g.i===0;return finJeu(h)}phase('prepa');this.charger(h);return}
     g.m=g.suite;g.suite=null;g.i++;{const c=g.m.c,V=(ld('bt-vus')||[]).filter(x=>x!==c);V.push(c);sv('bt-vus',V.slice(-2000))}g.rep={};phase('pret',3000);if(g.i<g.n)this.charger(h)},
   next(h){const g=h.g;if(g.ph==='pret')phase('ecoute',g.mode==='libre'?28000:20000);
     else if(g.ph==='ecoute'){for(const id in g.rep)points(hj(id),g.rep[id].pts);phase('reveal',8000)}
@@ -79,7 +79,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     o.ok=Object.keys(g.rep).filter(id=>this.pret(h,id));
     if(g.ph==='reveal')Object.assign(o,{t:m.t,ar:m.ar,img:m.img,lien:m.lien,ok:[],gain:Object.fromEntries(h.players.filter(p=>g.rep[p.id]&&g.rep[p.id].pts).map(p=>[p.id,g.rep[p.id].pts]))});
     return o},
-  son(v){const g=v&&v.phase==='jeu'&&v.jeu==='blindtest'?v.g:null;MUSIC.hold(!!g&&g.ph!=='fin');if(g&&g.url&&DZ.ok(g.url))SON.regler(g.url,g.ph==='ecoute'||g.ph==='reveal');else SON.stop()},
+  son(v){const g=v&&v.phase==='jeu'&&v.jeu==='blindtest'?v.g:null;const t=TOUR.piste(v);silence=!!g&&g.ph!=='fin'||!!(v&&v.mega)&&!t;if(silence)MUSIC.hold(true);/* le loup-garou choisit sa musique lui-même */if(!(v&&v.jeu==='loupgarou'&&v.g))MUSIC.setMode(t||'accueil');MUSIC.hold(silence);MUSIC.niveau(t&&['question','choix','vote','mise'].includes(v.g.ph)?.5:1);if(g&&g.url&&DZ.ok(g.url))SON.regler(g.url,g.ph==='ecoute'||g.ph==='reveal');else SON.stop()},
   render(v){const g=v.g,rv=g.ph==='reveal',titre=`Morceau ${g.i}`;
     if(g.ph==='fin'&&g.erreur)return `<div class="plateau"><div class="jeuz"><h1>La musique ne répond pas</h1><p>Impossible de charger les extraits depuis Deezer. Vérifie la connexion de l’hôte, ou un bloqueur de publicité qui arrêterait deezer.com.</p><div class="row fin">${hote('again','Réessayer')}${hote('lobby','Choisir un autre jeu','btn b2')}</div></div></div>`;
     if(g.ph==='fin'){let rec='';if(v.players.length===1){const b=ld('bt-best')||{},k=g.n+g.mode,s=g.scores[v.moi];if(!b[k]||s>b[k]){b[k]=s;sv('bt-best',b)}rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p><p>sur ${g.n} morceaux</p></section>`}return finPartie(v,rec)}
@@ -91,7 +91,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     else c=`<h1 class="q">${g.film?g.film[1]:g.mode==='libre'?'Quel est ce titre, et par qui ?':'Quel est ce titre ?'}</h1>${disque(true)}`;
     if(g.mode==='choix')c+=reponses(g.choix.map(([t,a])=>({t,s:a})),{ma:g.ma?g.ma.v:null,bon:rv?g.choix.findIndex(x=>x[0]===g.t):null,fige:!!g.ma});
     else if(!rv)c+=saisie('btin',g.film?maj1(g.film[0]):'Titre ou artiste',80)+`<p class="trouve" role="status"><span class="${g.ma&&g.ma.t?'ok':''}">${g.film?maj1(g.film[0]):'Titre'}</span>${g.film?'':`<span class="${g.ma&&g.ma.a?'ok':''}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:''}</p>`;
-    if(rv)c+=verdict(g.ma&&g.ma.pts?'Bien entendu !':g.ma?'Fausse note…':'Trop tard !',g.ma&&g.ma.pts,hote('next',g.i<g.n?'Morceau suivant':'Voir les résultats'));
+    if(rv)c+=verdict(g.ma&&g.ma.pts?'Bien entendu !':g.ma?'Fausse note…':'Trop tard !',g.ma&&g.ma.pts,hote('next',suivantT(g,'Morceau suivant')));
     return plateau(titre,c+son+vol,{ok:g.ok,gain:g.gain})}
 };
 /* éléments communs aux jeux : quatre plaques de réponse, et une saisie */

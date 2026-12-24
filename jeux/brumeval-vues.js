@@ -2,7 +2,7 @@
    Le village (#brume) est une image 3D posée derrière la page ; entre le soir et la nuit, un petit film la remplace.
    Pendant une étape, maj() ne retouche que ce qui a changé : rien ne clignote et on peut écrire tranquillement. */
 const BRUME=(()=>{
-  const V='?v=28',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
+  const V='?v=29',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
   const E=id=>S.view.g.J.find(p=>p.id===id),nom=id=>esc(jp(id).name),et=L=>AMB.et(L.map(nom)),toi=id=>id===S.view.moi;
   const carteRole=(r,cl='')=>`<figure class="lgc c-${LG_ROLES[r].camp} ${cl}">${img(r,'',LG_ROLES[r].n)}<figcaption>${LG_ROLES[r].n}</figcaption></figure>`;
   const pastille=r=>`<i class="lgp c-${LG_ROLES[r].camp}">${img(r)}</i>`;

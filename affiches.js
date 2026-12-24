@@ -5,7 +5,19 @@ const affiche=(k,large)=>{
   const fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`;
   const profil=(c,x,f,nez='L236 150 ')=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`;
   const loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;
+  /* une roue aux couleurs des manches : quiz, thème, musique, rapidité, mise, et la couronne de la finale au milieu */
+  const roue=()=>{const q=(i,c)=>{const p=d=>{const a=(d-90)*Math.PI/180;return (150+132*Math.cos(a)).toFixed(1)+' '+(150+132*Math.sin(a)).toFixed(1)};return `<path d="M150 150L${p(i*60)}A132 132 0 0 1 ${p(i*60+60)}Z" fill="${c}"/>`},
+      g=(i,d)=>{const a=(i*60-60)*Math.PI/180;return `<g transform="translate(${(150+90*Math.cos(a)).toFixed(1)} ${(150+90*Math.sin(a)).toFixed(1)}) rotate(${i*60+30})">${d}</g>`};
+    return `<circle cx="150" cy="150" r="144" fill="${P}"/><g class="a-roue">${[J,B,O,V,P,C].map((c,i)=>q(i,c)).join('')}
+      ${g(0,`<path d="M-14-8A15 15 0 1 1 6 8Q0 12 0 18" fill="none" stroke="${N}" stroke-width="10"/><circle cy="31" r="6.500" fill="${N}"/>`)}
+      ${g(1,`<path d="M-26-20H-4V2H-26ZM4-20H26V2H4ZM-26 10H-4V32H-26Z" fill="${P}"/><path d="M4 10H26V32H4Z" fill="${J}"/>`)}
+      ${g(2,`<circle r="29" cy="4" fill="${N}"/><circle r="11" cy="4" fill="${R}"/>`)}
+      ${g(3,`<path d="M8-30L-20 10H-2L-8 38 22-6H4Z" fill="${J}"/>`)}
+      ${g(4,`<circle cx="-7" cy="10" r="20" fill="${N}"/><circle cx="9" cy="-4" r="20" fill="${J}"/><circle cx="9" cy="-4" r="10" fill="${N}"/>`)}
+      ${g(5,`<path d="M0-26L8-6 30-4 13 10 19 31 0 19-19 31-13 10-30-4-8-6Z" fill="${R}"/>`)}</g>
+    <circle cx="150" cy="150" r="47" fill="${N}"/><path class="a-couronne" d="M124 170L117 128 138 144 150 118 162 144 183 128 176 170Z" fill="${J}"/><path d="M150 34L132-4H168Z" fill="${N}"/>`};
   const A={
+  mega:()=>`<rect x="-500" y="-10" width="1300" height="420" fill="${R}"/><circle class="a-flotte" cx="${large==='bande'?-250:-70}" cy="330" r="170" fill="#c93a20"/><circle class="a-flotte b" cx="${large==='bande'?560:370}" cy="40" r="150" fill="#c93a20"/><g ${large==='bande'?'transform="translate(208 -62) scale(1.62)"':''}>${roue()}</g>`,
   quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,
   blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,
   croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,
@@ -25,5 +37,5 @@ const affiche=(k,large)=>{
   mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond('#f6d27e')+t(92,78,-7,P,B,'M')+t(208,152,6,P,R,'O')+t(98,250,-3,P,V,'T')},
   frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`
   };
-  return `<svg class="affiche" viewBox="${large?'-160 0 620 400':'0 0 300 400'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[k]()}</svg>`;
+  return `<svg class="affiche" viewBox="${large==='bande'?'-400 0 1100 400':large?'-160 0 620 400':'0 0 300 400'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[k]()}</svg>`;
 };

@@ -48,12 +48,12 @@ const DUO=(()=>{
   return{silence,dire,plusTard,empreinte,quiLit,
     /* un nouvel écran de jeu ; avance : le temps du suspense, en ms */
     ecran(v,g,avance=0){silence();const i=g.i||0,n=v.players.filter(p=>p.on||p.partie).length;
-      SFX.fond(['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
-      MUSIC.hold(true);
+      SFX.fond(!(TOUR.piste(v)&&MUSIC.on)&&['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
+      if(!TOUR.piste(v))MUSIC.hold(true);
       if(g.ph==='intro')return repondre(v.jeu,v,0,1500);
       /* un jeu peut avoir son propre récit (loup-garou) */
       if(JEUX[v.jeu].ecran)return JEUX[v.jeu].ecran(v,g);
-      if(g.ph==='annonce')return repondre(g.dbl?'finale':g.t,v,i,500);
+      if(g.ph==='annonce')return repondre(v.jeu==='mega'?'m'+g.t:g.dbl?'finale':g.t,v,i,500);
       if(g.ph==='fin'){const s=Object.values(g.scores),m=Math.max(...s);return repondre(g.erreur?'':n===1?'seul':m<=0?'bredouille':s.filter(x=>x===m).length>1?'egalite':'victoire',v,0,2600)}
       if(g.ph==='question'&&v.jeu==='quiz'){if(g.t!=='ordre')plusTard(()=>dire([[quiLit(g.q),g.q]],true),350)}
       else if(g.ph==='question'&&v.jeu==='quidenous'){const q='Qui de nous '+Q_QUI.split('\n')[g.q];plusTard(()=>dire([[quiLit(q),q]],true),350)}

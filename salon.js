@@ -69,10 +69,12 @@ function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.c
 /* ceux qui jouent : les robots ne savent pas dessiner ni donner des indices */
 const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==false||!isBot(p.id)));
 function vue(pid){
-  const j=JEUX[H.jeu],g=H.phase==='jeu'?H.g:null,sans=g&&j.robots===false;
-  return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),
+  const j=JEUX[H.jeu],g=H.phase==='jeu'?H.g:null,sans=g&&j.robots===false,
+    /* un jeu fait de plusieurs jeux (le méga quiz) montre l'écran de celui qui a la main */
+    m=g&&g.ph!=='intro'&&j.vue?j.vue(H):null;
+  return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:m?m.jeu:H.jeu,mega:m?m.mega:null,opts:optsDe(H.jeu),
     players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||'',ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),
-    g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==='intro'?{}:j.view(H,pid)):null};
+    g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},m?{encore:m.encore}:null,g.ph==='intro'?{}:j.view(H,pid)):null};
 }
 const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);
 function push(){
@@ -86,6 +88,8 @@ function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=='int
 function lancer(){const j=JEUX[H.jeu];if(joueurs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};phase('intro',7600)}
 /* passe à l'étape suivante, en sortant d'abord du générique */
 function suite(){const j=JEUX[H.jeu];if(H.g.ph==='intro'){H.g={};j.start(H,optsDe(H.jeu))}else j.next(H)}
+/* la fin d'un jeu : le résultat, ou la manche suivante quand il est joué à l'intérieur d'un autre */
+const finJeu=h=>JEUX[h.jeu].manche?JEUX[h.jeu].manche(h):phase('fin');
 /* points : comptés pour la partie en cours et pour la soirée */
 const points=(p,n)=>{if(p){p.partie=(p.partie||0)+n;p.score+=n}};
 function phase(ph,ms){H.g.ph=ph;H.g.dur=ms||0;H.g.end=ms?Date.now()+ms:0}
@@ -97,7 +101,9 @@ function act(pid,a){
     case 'bot':{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);H.players.push({id:'bot-'+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:'robot',score:0});return push()}
     case 'kick':if(a.v!==chef()){H.players=H.players.filter(q=>q.id!==a.v)}return push();
     case 'zero':H.players.forEach(q=>q.score=0);return push();
-    case 'start':case 'again':if(H.phase==='lobby'||H.g.ph==='fin')lancer();return push();
+    case 'start':case 'again':if(H.phase==='lobby'||H.g.ph==='fin')lancer();
+      /* le méga quiz se joue en musique, sur le seul écran de l'hôte, sauf s'il l'a coupée */
+      if(H.jeu==='mega'&&!H.tele&&MUSIC.neutre)MUSIC.lancer();return push();
     case 'lobby':H.phase='lobby';H.g=null;return push();
     case 'next':if(H.phase==='jeu'&&H.g.ph!=='fin')suite();return push();
   }
@@ -107,7 +113,7 @@ function act(pid,a){
 /* l'horloge de l'hôte fait avancer les jeux */
 setInterval(()=>{if(!H||H.phase!=='jeu')return;const j=JEUX[H.jeu],g=H.g;if(j.tick&&g.ph!=='intro')j.tick(H);if(H.phase!=='jeu')return;
   if(g.end&&Date.now()>=g.end){g.end=0;suite();push()}
-  else if(j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id))){g.end=0;suite();push()}},250);
+  else if(j.tous&&[].concat(j.tous).includes(g.ph)&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id))){g.end=0;suite();push()}},250);
 
 function envoyer(a){if(S.role==='host')act(H.hostId,a);else if(S.send)S.send({t:'act',a})}
 const bonjour=()=>({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});
@@ -128,6 +134,9 @@ function rejoindre(code){
 }
 
 /* ====== Affichage du salon ====== */
+/* un gain peut être négatif quand on perd des points */
+const signe=n=>(n>0?'+':'−')+Math.abs(n);
+const suivantT=(g,t)=>g.i<g.n?t:g.encore?'Manche suivante':'Voir les résultats';
 const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:'?',av:{}};
 const pav=(p,sz=28)=>tete(p,sz);
 const de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`;
@@ -139,15 +148,15 @@ const eclipse=g=>{const t=g.left!=null&&g.ph!=='reveal';return `<div class="ciel
 function pupitres(v,o={}){
   const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),
     co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;
-  return `<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:''}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:''}>${p.partie}</span>${g?`<em>+${g}</em>`:''}`,`pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g?'gagne':o.gain&&!o.actif?'perdu':''} ${p.on?'':'off'}`)}).join('')}</div>`}
+  return `<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:''}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:''}>${p.partie}</span>${g?`<em class="${g<0?'moins':''}">${signe(g)}</em>`:''}`,`pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g>0?'gagne':o.gain&&(g||!o.actif)?'perdu':''} ${p.on?'':'off'}`)}).join('')}</div>`}
 /* le chrono en chiffres, à côté du soleil et de la lune, partout où le temps est compté. L'horloge en bas de ce fichier le fait avancer. */
 const chronoTexte=()=>{const r=S.fin?Math.max(0,Math.ceil((S.fin-Date.now())/1000)):0;return r<60?String(r):fmt(r)};
-const chrono=v=>{const g=v&&v.g;return g&&g.left!=null&&!['intro','annonce','pret','reveal','fin'].includes(g.ph)?`<span class="chrono" role="timer" aria-label="Temps restant">${chronoTexte()}</span>`:''};
+const chrono=v=>{const g=v&&v.g;return g&&g.left!=null&&!['intro','annonce','pret','marques','elu','etape','reveal','fin'].includes(g.ph)?`<span class="chrono" role="timer" aria-label="Temps restant">${chronoTexte()}</span>`:''};
 /* un écran de jeu : en-tête avec l'avancement, le jeu, les pupitres */
 function plateau(titre,corps,o={}){const v=S.view,g=v.g;
-  return `<div class="plateau ${o.cl||''}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${chrono(v)}${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):''}</div></div>`}
+  return `<div class="plateau ${o.cl||''}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${chrono(v)}${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${v.mega&&g.ph!=='etape'?`Manche ${v.mega.k}/${v.mega.n} · `:''}${titre}${v.mega&&v.mega.th?` · ${esc(v.mega.th)}`:''}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):''}</div></div>`}
 /* sur la télé, le verdict parle de tout le monde */
-const verdict=(t,n,suivant='')=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?'bon':''}">${n?`<b>+${n}</b> `:''}${t}</p>${suivant}</div>`;
+const verdict=(t,n,suivant='')=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n>0?'bon':''}">${n?`<b>${signe(n)}</b> `:''}${t}</p>${suivant}</div>`;
 function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu,true)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div>${duo()}</div>`}
 function finPartie(v,extra=''){
   const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1;
@@ -156,7 +165,7 @@ function finPartie(v,extra=''){
   return `<div class="plateau final ${un?'seul':''}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:''}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,'pup')).join('')}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?'':`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join('')}</ol>`}
    <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':`<p>${v.tele&&v.chef?esc(jp(v.chef).name):'L’hôte'} choisit la suite${v.ecran?' sur son téléphone':''}.</p>`}</div>
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join('')}</ol></section>`:''}</div>`:''}</div></div>`}
-const ORDRE=['quiz','blindtest','croquis','intrus','menteurs','bac','interdit','mimes','defis','ecrit','telepathie','entre','connais','quidenous','loupgarou'];
+const ORDRE=['mega','quiz','blindtest','croquis','intrus','menteurs','bac','interdit','mimes','defis','ecrit','telepathie','entre','connais','quidenous','loupgarou'];
 function vSalon(){
   const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==false||!p.bot)),manque=Math.max(0,(v.seul&&j.solo?1:j.min)-P.length);
   const ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo));
@@ -169,4 +178,4 @@ function vSalon(){
    ${v.host?`${manque?`<p class="manque">Il manque ${pl(manque,'joueur')}. ${j.robots===false?'Ce jeu se joue sans robots.':'Attends tes amis ou ajoute un robot.'}</p>`:''}<button class="btn grand" data-a="start" ${manque?'disabled':''}>Lancer la partie</button>`:'<p class="manque">La partie démarre dès que l’hôte la lance.</p>'}${j.champs?`<div class="champs">${j.champs(v.opts,v.host)}</div>`:''}</section></div>`;
 }
 const champ=(k,l,val,opts,host)=>`<label><span>${l}</span>${host?`<select id="o-${k}" data-opt="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(val)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`:`<b>${(opts.find(o=>String(o[0])===String(val))||['',''])[1]}</b>`}</label>`;
-let ticS=0;setInterval(()=>{document.querySelectorAll('.chrono').forEach(c=>{const t=chronoTexte();if(c.textContent!==t){c.textContent=t;c.classList.toggle('vite',S.fin-Date.now()<=10000)}});const b=$('#tps');if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1000);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle('vite',r<=5);if(r>0&&r<=5&&v&&v.g&&v.g.ph!=='reveal'&&v.g.ph!=='intro'&&v.jeu!=='blindtest'&&v.g.ph!=="pret"){SFX.jouer(r%2?'tic':'tac');if(r===5&&v.g.i%3===1)DUO.presse(v)}}b.style.setProperty('--r',Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree)))},100);
+let ticS=0;setInterval(()=>{document.querySelectorAll('.chrono').forEach(c=>{const t=chronoTexte();if(c.textContent!==t){c.textContent=t;c.classList.toggle('vite',S.fin-Date.now()<=10000)}});const b=$('#tps');if(!b||!S.fin||!S.duree)return;const r=Math.ceil((S.fin-Date.now())/1000);if(r!==ticS){ticS=r;const v=S.view;b.classList.toggle('vite',r<=5);if(r>0&&r<=5&&v&&v.g&&v.g.ph!=='reveal'&&v.g.ph!=='intro'&&v.jeu!=='blindtest'&&v.g.ph!=="pret"&&v.g.ph!=='etape'&&v.g.ph!=='annonce'){SFX.jouer(r%2?'tic':'tac');if(r===5&&v.g.i%3===1)DUO.presse(v)}}b.style.setProperty('--r',Math.max(0,Math.min(1,(S.fin-Date.now())/S.duree)))},100);
