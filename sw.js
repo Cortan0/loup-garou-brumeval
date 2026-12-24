@@ -1,5 +1,5 @@
 // Garde une copie de l'appli pour qu'elle s'ouvre vite, et la met à jour dès qu'il y a du réseau.
-const C='brumeval-v23',V='?v=23';
+const C='brumeval-v24',V='?v=24';
 const FILES=['./','loup-garou.html','un-ecran.html','manifest.webmanifest','grain.png','icon-192.png','icon-512.png',...['commun.css','jeux.css','commun.js','sons.js','affiches.js','tetes.js','conteur.js','repliques.js','presentateurs.js','salon.js','tele.js','accueil.js','jeux/titres.js','jeux/questions.js','jeux/quiz-questions.js','jeux/mots-jeux.js','jeux/blind-test.js','jeux/quiz.js','jeux/croquis.js','jeux/bluff.js','jeux/frise.js','jeux/complicite.js','jeux/mot.js','jeux/mots.js'].map(f=>f+V)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -7,7 +7,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Jeu | Joueurs | Où |
 | --- | --- | --- |
 | Loup-garou, « La nuit de Brumeval » | 4 et plus | `loup-garou.html` (et `un-ecran.html` autour d'un seul écran) |
-| Le grand quiz | 1 et plus | `jeux/quiz.js`, questions dans `jeux/quiz-questions.js` |
+| Le grand quiz | 1 et plus | `jeux/quiz.js`, questions et explications dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
 | Croquis | 2 et plus | `jeux/croquis.js`, mots dans `jeux/mots-jeux.js` |
 | L'intrus | 3 et plus | `jeux/bluff.js`, mots dans `jeux/mots-jeux.js` |
