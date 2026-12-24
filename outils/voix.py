@@ -50,8 +50,8 @@ def a_dire(t):
 
 def textes():
     js = """const fs=require('fs');const lire=(f,n)=>new Function(fs.readFileSync(f,'utf8')+';return ['+n+']')();
-const [R]=lire('repliques.js','REPLIQUES');const [A,B,C]=lire('jeux/quiz-questions.js','QZ_CHOIX,QZ_ECLAIR,QZ_ESTIME');const [Q]=lire('jeux/questions.js','Q_QUI');const [E,T]=lire('jeux/mots-ambiance.js','Q_ECRIT,Q_TELEPATHIE');const [L]=lire('conteur.js','toutLeRecit()');
-console.log(JSON.stringify({r:[...Object.values(R).flat(2),...L],q:[...[A,B,C].flatMap(x=>x.split('\\n').map(l=>l.split('|')[0])),...Q.split('\\n').map(x=>'Qui de nous '+x),...E.split('\\n').map(x=>x.split('|')[0]),...T.split('\\n')]}))"""
+const [R]=lire('repliques.js','REPLIQUES');const [A,B,C]=lire('jeux/quiz-questions.js','QZ_CHOIX,QZ_ECLAIR,QZ_ESTIME');const [Q]=lire('jeux/questions.js','Q_QUI');const [P,G]=lire('jeux/mega-questions.js','QZ_PLUS,QZ_GENIE');const [E,T]=lire('jeux/mots-ambiance.js','Q_ECRIT,Q_TELEPATHIE');const [L]=lire('conteur.js','toutLeRecit()');
+console.log(JSON.stringify({r:[...Object.values(R).flat(2),...L],q:[...[A,B,C].flatMap(x=>x.split('\\n').map(l=>l.split('|')[0])),...[...Object.values(P).map(x=>x.l),...Object.values(G)].flatMap(x=>x.split(/\\n+/).map(l=>l.split('|')[0])),...Q.split('\\n').map(x=>'Qui de nous '+x),...E.split('\\n').map(x=>x.split('|')[0]),...T.split('\\n')]}))"""
     d = json.loads(subprocess.run(['node', '-e', js], cwd=ICI, capture_output=True, text=True, check=True).stdout)
     return [tuple(x) for x in d['r']] + [('MN'[int(empreinte(q), 16) % 2], q) for q in d['q']]
 

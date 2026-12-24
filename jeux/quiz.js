@@ -7,14 +7,14 @@ JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,
   opts:{n:12,niveau:'mix'},
   champs:(o,h)=>champ('n','Questions',o.n,[[8,'8, format court'],[12,'12'],[20,'20, grande soirée']],h)+champ('niveau','Manches',o.niveau,[['mix','Toutes les manches'],['choix','Seulement quatre réponses'],['eclair','Seulement vrai ou faux']],h),
   start(h,o){
-    const tirer=(k,B,n)=>VUS.trier(k,B.split('\n').map(l=>l.split('|')),l=>l[0]).slice(0,n);
+    const tirer=(k,B,n)=>VUS.trier(k,Array.isArray(B)?B:B.split('\n').map(l=>l.split('|')),l=>l[0]).slice(0,n);
     /* quatre réponses : le plus de thèmes différents possible */
-    const themes=n=>{const T=Object.entries(QZ_THEMES).flatMap(([k,l])=>l.split('\n').map(x=>[k,x.split('|')])),L=VUS.trier('choix',T,x=>x[1][0]),c={},R=[];
+    const themes=n=>{const T=o.banque?o.banque.choix:Object.entries(QZ_THEMES).flatMap(([k,l])=>l.split('\n').map(x=>[k,x.split('|')])),L=VUS.trier('choix',T,x=>x[1][0]),c={},R=[];
       while(R.length<n){const P=L.slice(0,60),m=Math.min(...P.map(x=>c[x[0]]||0)),x=P.find(y=>(c[y[0]]||0)===m);c[x[0]]=m+1;L.splice(L.indexOf(x),1);R.push(x[1])}return R};
     /* trois événements jamais trop proches dans le temps */
     const D=VUS.trier('dates',DATER,x=>x.t),trois=()=>{const E=[];for(let i=0;i<D.length&&E.length<3;)if(E.every(y=>Math.abs(D[i].a-y.a)>=12))E.push(D.splice(i,1)[0]);else i++;return shuffle(E)};
     const T=[];for(let i=0;i<o.n;i++)T.push(o.niveau!=='mix'?o.niveau:i===o.n-1?'choix':['choix','choix','eclair','estime','choix','ordre','eclair'][i%7]);
-    const nb=t=>T.filter(x=>x===t).length,P={choix:themes(nb('choix')),eclair:tirer('eclair',QZ_ECLAIR,nb('eclair')),estime:tirer('estime',QZ_ESTIME,nb('estime'))};
+    const nb=t=>T.filter(x=>x===t).length,P={choix:themes(nb('choix')),eclair:tirer('eclair',o.banque?o.banque.eclair:QZ_ECLAIR,nb('eclair')),estime:tirer('estime',QZ_ESTIME,nb('estime'))};
     const Q=T.map(t=>{if(t==='ordre'){const E=trois();return{t,q:'Du plus ancien au plus récent',r:E.map(x=>x.t),a:E.map(x=>x.a)}}
       const l=P[t].pop();if(t==='choix'){const r=shuffle(l.slice(1,5));return{t,q:l[0],r,bon:r.indexOf(l[1]),e:l[5]}}
       if(t==='eclair')return{t,q:l[0],bon:l[1]==='v'?0:1,e:l[2]};return{t,q:l[0],bon:+l[1],min:+l[2],max:+l[3],u:l[4],e:l[5]}});

@@ -44,8 +44,8 @@ const DUO=(()=>{
   return{silence,dire,empreinte,quiLit,
     /* un nouvel écran de jeu ; avance : le temps du suspense, en ms */
     ecran(v,g,avance=0){silence();const i=g.i||0,n=v.players.filter(p=>p.on||p.partie).length;
-      SFX.fond(['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
-      MUSIC.hold(true);
+      SFX.fond(!(TOUR.piste(v)&&MUSIC.on)&&['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
+      if(!TOUR.piste(v))MUSIC.hold(true);
       if(g.ph==='intro')return repondre(v.jeu,v,0,1500);
       if(g.ph==='annonce')return repondre(v.jeu==='mega'?'m'+g.t:g.dbl?'finale':g.t,v,i,500);
       if(g.ph==='fin'){const s=Object.values(g.scores),m=Math.max(...s);return repondre(g.erreur?'':n===1?'seul':m<=0?'bredouille':s.filter(x=>x===m).length>1?'egalite':'victoire',v,0,2600)}

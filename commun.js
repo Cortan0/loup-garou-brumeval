@@ -82,8 +82,10 @@ const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=avBase();if(ME.av.m==
 const MUSIC=(()=>{
   /* Vraies pistes orchestrales (Tanner Helland, CC BY 4.0), en fondu enchaîné, plus quelques effets courts synthétisés. */
   const TR={accueil:'musique/accueil.mp3',village:'musique/village.mp3',nuit:'musique/nuit.mp3',jour:'musique/jour.mp3',vote:'musique/vote.mp3',victoire:'musique/victoire.mp3',loups:'musique/loups.mp3'};
-  const VOL={accueil:.6,village:.85,nuit:.8,jour:.6,vote:.62,victoire:.55,loups:.7};
-  let ctx=null,master,fx,on=false,mode='village',cur=null,duck=1,pref=false,held=false;
+  /* le méga quiz a une musique par salle */
+  for(const k of ['tour','portes','quiz','theme','rapide','mise','finale'])TR['mega-'+k]='musique/mega/'+k+'.mp3';
+  const VOL={accueil:.6,village:.85,nuit:.8,jour:.6,vote:.62,victoire:.55,loups:.7},vol=k=>(VOL[k]||.5)*duck*niv;
+  let ctx=null,master,fx,on=false,mode='village',cur=null,duck=1,niv=1,pref=false,held=false;
   try{pref=localStorage.getItem('bv-music')==='1'}catch(e){}
   function init(){
     ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -97,7 +99,7 @@ const MUSIC=(()=>{
     const v={k,a,g,dead:false};
     a.addEventListener('timeupdate',()=>{if(!v.dead&&on&&cur===v&&!held&&a.duration&&a.currentTime>a.duration-5){const n=voice(k,4);stopV(v,5);cur=n}});
     a.addEventListener('ended',()=>{if(cur===v&&on&&!held){cur=voice(k,1.5);stopV(v,.1)}});
-    a.play().then(()=>{if(!v.dead)ramp(g,VOL[k]*duck,fadeIn)}).catch(()=>{});
+    a.play().then(()=>{if(!v.dead)ramp(g,vol(k),fadeIn)}).catch(()=>{});
     return v;
   }
   function stopV(v,s){if(!v||v.dead)return;v.dead=true;ramp(v.g,0,s);setTimeout(()=>{try{v.a.pause();v.a.removeAttribute('src');v.a.load()}catch(e){}v.g.disconnect()},s*1000+200)}
@@ -114,7 +116,11 @@ const MUSIC=(()=>{
     lancer(){pref=true;if(!on)try{start()}catch(e){}},
     hold(b){if(b===held)return;held=b;if(!on)return;if(b){stopV(cur,.6);cur=null}else play()},
     setMode(m){if(!TR[m]||m===mode)return;mode=m;if(on)play()},
-    duck(d){duck=d?.3:1;if(on&&cur&&!cur.dead)ramp(cur.g,VOL[cur.k]*duck,d?.4:1.8)},
+    duck(d){duck=d?.3:1;if(on&&cur&&!cur.dead)ramp(cur.g,vol(cur.k),d?.4:1.8)},
+    /* plus bas pendant qu'on réfléchit */
+    niveau(n){if(n===niv)return;niv=n;if(on&&cur&&!cur.dead)ramp(cur.g,vol(cur.k),1.2)},
+    /* vrai tant que personne n'a choisi entre avec et sans musique */
+    get neutre(){try{return localStorage.getItem('bv-music')===null}catch(e){return false}},
     sting(k){if(!on)return;const t=ctx.currentTime+.05;
       if(k==='death'){bell(45,t,.16);bell(45,t+2.4,.1)}
       else if(k==='wolves'){bell(41,t,.14)}

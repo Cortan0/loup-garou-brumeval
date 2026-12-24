@@ -99,7 +99,9 @@ function act(pid,a){
     case 'bot':{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);H.players.push({id:'bot-'+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:'robot',score:0});return push()}
     case 'kick':if(a.v!==chef()){H.players=H.players.filter(q=>q.id!==a.v)}return push();
     case 'zero':H.players.forEach(q=>q.score=0);return push();
-    case 'start':case 'again':if(H.phase==='lobby'||H.g.ph==='fin')lancer();return push();
+    case 'start':case 'again':if(H.phase==='lobby'||H.g.ph==='fin')lancer();
+      /* le méga quiz se joue en musique, sur le seul écran de l'hôte, sauf s'il l'a coupée */
+      if(H.jeu==='mega'&&!H.tele&&MUSIC.neutre)MUSIC.lancer();return push();
     case 'lobby':H.phase='lobby';H.g=null;return push();
     case 'loup':if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:'loup'});sv('sl-host',H);
       setTimeout(()=>location.replace(lien('loup-garou.html',{ouvrir:H.code})),700);return;
@@ -150,7 +152,7 @@ function pupitres(v,o={}){
   return `<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:''}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:''}>${p.partie}</span>${g?`<em class="${g<0?'moins':''}">${signe(g)}</em>`:''}`,`pup ${o.ok&&o.ok.includes(p.id)?'ok':''} ${o.actif===p.id?'actif':''} ${g>0?'gagne':o.gain&&(g||!o.actif)?'perdu':''} ${p.on?'':'off'}`)}).join('')}</div>`}
 /* le chrono en chiffres, à côté du soleil et de la lune, partout où le temps est compté. L'horloge en bas de ce fichier le fait avancer. */
 const chronoTexte=()=>{const r=S.fin?Math.max(0,Math.ceil((S.fin-Date.now())/1000)):0;return r<60?String(r):fmt(r)};
-const chrono=v=>{const g=v&&v.g;return g&&g.left!=null&&!['intro','annonce','pret','marques','etape','reveal','fin'].includes(g.ph)?`<span class="chrono" role="timer" aria-label="Temps restant">${chronoTexte()}</span>`:''};
+const chrono=v=>{const g=v&&v.g;return g&&g.left!=null&&!['intro','annonce','pret','marques','elu','etape','reveal','fin'].includes(g.ph)?`<span class="chrono" role="timer" aria-label="Temps restant">${chronoTexte()}</span>`:''};
 /* un écran de jeu : en-tête avec l'avancement, le jeu, les pupitres */
 function plateau(titre,corps,o={}){const v=S.view,g=v.g;
   return `<div class="plateau ${o.cl||''}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${chrono(v)}${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:''}<b>${v.mega&&g.ph!=='etape'?`Manche ${v.mega.k}/${v.mega.n} · `:''}${titre}${v.mega&&v.mega.th?` · ${esc(v.mega.th)}`:''}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?'fait':i+1===g.i?'la':''}"></i>`).join('')}</span>`:''}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):''}</div></div>`}

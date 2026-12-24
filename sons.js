@@ -13,7 +13,7 @@ const SFX=(()=>{
   document.addEventListener('keydown',()=>{if(window.TELE&&(on||voix)||c&&c.state==='suspended')try{init()}catch(e){}},{capture:true});
   const pret=()=>c&&c.state==='running';
   /* la musique et les bruitages s'effacent quand on parle */
-  const sourdine=x=>{if(!c)return;for(const g of [bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};
+  const sourdine=x=>{if(document.documentElement.dataset.mega)MUSIC.duck(x);if(!c)return;for(const g of [bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};
   return{muet:false,get on(){return on},get voix(){return voix},
     jouer(k,dans=0){if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=((tour[k]??-1)+1)%VAR[k])):k,t0=c.currentTime;
       piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;if(k==='valide'||k==='elimine')s.playbackRate.value=.94+Math.random()*.12;g.gain.value=FORCE[k];s.connect(g);g.connect(bus);s.start(Math.max(t,c.currentTime))})},

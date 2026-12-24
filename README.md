@@ -46,6 +46,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Chrono** : `plateau()` affiche le temps restant en chiffres dès que la phase a une durée (`phase(nom, ms)`), sauf pendant l'annonce et le résultat. Rien à ajouter dans un nouveau jeu.
 - Un jeu peut décrire lui-même son écran de manette, son commentaire et ce que lisent les présentateurs : voir le haut de `jeux/ambiance.js`.
 - **Le méga quiz** enchaîne des manches. Pour le grand quiz et le blind test, il laisse la main au vrai jeu : `vue()` envoie alors le nom de ce jeu aux écrans, avec `v.mega` pour le numéro de la manche, et `finJeu()` revient au méga quiz. Pour ajouter une manche : la décrire dans `MANCHES`, la placer dans `start()`, et écrire ses points dans `corrige()`.
+- **La tour**, le décor du méga quiz : les salles et les portes de `mega/` sont des images et de courts films fabriqués avec Blender par `outils/mega3d.py`. `TOUR`, à la fin de `jeux/mega.js`, les pose sous l'écran de jeu et choisit la musique de chaque salle (`musique/mega/`). Une nouvelle manche demande donc aussi une salle.
+- **Le niveau** (Nul, Lambda, Génie) est voté au début. `jeux/mega-questions.js` contient trente thèmes de plus, rangés par niveau, et `QZ_RANG`, qui classe les questions du grand quiz par numéro de ligne : une nouvelle question s'ajoute à la fin de son thème.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 

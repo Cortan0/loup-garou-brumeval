@@ -13,3 +13,15 @@ Fichiers réencodés (MP3 112 kbit/s, volume harmonisé, silence de début retir
 Musique de l'accueil de « La grande soirée » : Kevin MacLeod — https://incompetech.com
 Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
 accueil.mp3 = « Hep Cats » (raccourcie, réencodée, volume harmonisé)
+
+Musiques du méga quiz (dossier mega/), licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/),
+réencodées (MP3 96 kbit/s, volume harmonisé, silence de début retiré) :
+Kevin MacLeod — https://incompetech.com
+  quiz.mp3 = « Sock Hop »
+  rapide.mp3 = « Street Party »
+Tanner Helland — https://tannerhelland.com/music.html
+  tour.mp3 = « Cyaron's Gate »
+  portes.mp3 = « Remember »
+  theme.mp3 = « From Here »
+  mise.mp3 = « Deeper »
+  finale.mp3 = « Destiny »
