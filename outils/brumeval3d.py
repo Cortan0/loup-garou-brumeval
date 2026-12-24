@@ -30,7 +30,8 @@ USURE = {'k': 0}  # les cartes ont une peinture passée, tachée et craquelée ;
 
 def user(n, l, s, c, k):
     """la peinture d'un vieux jouet : des taches sombres dans les creux et de fines craquelures"""
-    pos = n.new('ShaderNodeNewGeometry')
+    # dans un film, la peinture suit la figurine qui bouge
+    pos = n.new('ShaderNodeTexCoord' if BRUME else 'ShaderNodeNewGeometry')
     tache, bord, fente, ou = n.new('ShaderNodeTexNoise'), n.new('ShaderNodeMapRange'), n.new('ShaderNodeTexVoronoi'), n.new('ShaderNodeMapRange')
     tache.inputs['Scale'].default_value, tache.inputs['Detail'].default_value = 3.2, 7
     bord.inputs['From Min'].default_value, bord.inputs['From Max'].default_value, bord.inputs['To Min'].default_value = .36, .6, 1 - .62 * k
@@ -38,7 +39,7 @@ def user(n, l, s, c, k):
     fente.inputs['Scale'].default_value = 5.5
     ou.inputs['From Max'].default_value, ou.inputs['To Min'].default_value = .012, 1 - .55 * k
     for x in (tache, fente):
-        l.new(pos.outputs['Position'], x.inputs['Vector'])
+        l.new(pos.outputs['Object' if BRUME else 'Position'], x.inputs['Vector'])
     l.new(tache.outputs[0], bord.inputs['Value'])
     l.new(fente.outputs['Distance'], ou.inputs['Value'])
     m1, m2 = n.new('ShaderNodeMath'), n.new('ShaderNodeVectorMath')
@@ -270,6 +271,7 @@ def oreilles(coul, dedans, h=.4, ecart=.2, larg=.15):
 
 def loup(poil, museau, oeil=JA, tenue=RO, foulard=JA):
     corps(tenue, boutons=None)
+    avant = deja()
     boule(0, 0, 1.47, .39, poil)
     # les joues et le museau
     for s in (-1, 1):
@@ -282,16 +284,18 @@ def loup(poil, museau, oeil=JA, tenue=RO, foulard=JA):
     tube((0, -.25, 1.45), (0, -.62, 1.42), .18, museau, .092)
     boule(0, -.63, 1.465, .068, NO, (1.2, .8, .8), lisse=.12)
     boule(0, -.42, 1.29, .15, '#4a0d0c', (.82, 1.05, .62), lisse=.25)
-    tube((0, -.24, 1.19), (0, -.53, 1.13), .125, museau, .07)
-    boule(0, -.48, 1.215, .06, RO, (.8, 1.5, .35), lisse=.2)
+    machoire = [tube((0, -.24, 1.19), (0, -.53, 1.13), .125, museau, .07), boule(0, -.48, 1.215, .06, RO, (.8, 1.5, .35), lisse=.2)]
     for s in (-1, 1):
         for x, y, h in ((.078, -.6, .135), (.108, -.52, .075), (.125, -.45, .06)):
             tube((s * x, y, 1.365), (s * x * .96, y - .012, 1.365 - h), .021, CR, .001, 10, lisse=.2)
         for x, y, h in ((.052, -.545, .095), (.085, -.47, .06)):
-            tube((s * x, y, 1.17), (s * x, y - .008, 1.17 + h), .017, CR, .001, 10, lisse=.2)
+            machoire.append(tube((s * x, y, 1.17), (s * x, y - .008, 1.17 + h), .017, CR, .001, 10, lisse=.2))
         for i in range(3):  # le poil hérissé des joues
             tube((s * (.33 - i * .01), -.04, 1.5 - i * .1), (s * (.5 - i * .02), .0, 1.4 - i * .12), .07, poil, .002, 10)
     oreilles(poil, museau, .46)
+    # de quoi articuler la tête et la gueule dans les films
+    for o in deja() - avant:
+        o['part'] = 'gueule' if o in machoire else 'tete'
     if foulard:
         boule(0, 0, 1.13, .34, foulard, (1, 1, .36))
         plaque([(-.13, 0), (.13, 0), (.02, -.3)], .06, foulard, 0, -.38, 1.1)
