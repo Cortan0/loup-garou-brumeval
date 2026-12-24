@@ -34,6 +34,8 @@ const LG=(()=>{
   const composition=(o,n)=>{const c=lire(o.c);return o.c&&!faute(n,c)?c:conseil(n)};
 
   const G=(g,id)=>g.J.find(p=>p.id===id),vivants=g=>g.J.filter(p=>p.v),loup=p=>!!p&&LG_ROLES[p.r].camp!=='village';
+  /* « de Isidore » devient « d’Isidore » */
+  const elide=t=>t.replace(/\b([dq]u?)e (?=[aeiouyâàéèêëîïôöûü])/gi,'$1’');
   const nom=(h,id)=>(h.players.find(p=>p.id===id)||{name:'?'}).name;
   const present=(h,p)=>online(p.id),votants=g=>vivants(g).filter(p=>p.id!==g.idiot);
   const note=(g,...L)=>g.recit[g.recit.length-1].L.push(L);
@@ -65,7 +67,7 @@ const LG=(()=>{
   function aube(h){
     const g=h.g,a=g.a,v=a.vic,D=[],N=x=>nom(h,x);
     if(a.cupidon){g.couple=a.cupidon;note(g,'cupidon',`Cupidon unit ${N(a.cupidon[0])} et ${N(a.cupidon[1])}.`)}
-    if(a.vu)note(g,'voyante',`La Voyante découvre la carte de ${N(a.vu)} : ${LG_ROLES[G(g,a.vu).r].n}.`);
+    if(a.vu)note(g,'voyante',elide(`La Voyante découvre la carte de ${N(a.vu)}`)+` : ${LG_ROLES[G(g,a.vu).r].n}.`);
     if(a.flair)note(g,'renard',`Le Renard flaire ${a.flair.ids.map(N).join(', ')} : ${a.flair.oui?'il sent un loup':'rien, il perd son flair'}.`);
     if(a.espion)note(g,'petitefille',`La Petite fille espionne la meute${a.pris?', et se fait surprendre':''}.`);
     if(v){let meurt=true;note(g,'loup',`Les loups choisissent ${N(v)}.`);
@@ -216,7 +218,7 @@ const LG=(()=>{
       voyante:['Je suis la Voyante. J’ai vu la carte de {X} : c’est un loup !','Écoutez-moi bien : je suis la Voyante, et {X} est un loup.'],
       faux:['Croyez-moi, {X} n’est pas net.','Je mettrais ma main au feu que {X} ment.','Votons {X}, on en aura le cœur net.'],
       calme:['Réfléchissons avant de voter.','Quelqu’un a une vraie piste ?','On a déjà perdu trop de monde.','Et si on écoutait ceux qui ne disent rien ?','Je n’ai rien entendu cette nuit.','La Voyante a peut-être quelque chose à dire ?']};
-    const dit=(h,k,x)=>{const g=h.g,L=PH[k].filter(t=>!(g.phr||[]).includes(t)),t=rnd(L.length?L:PH[k]);g.phr=(g.phr||[]).concat(t).slice(-14);return t.replace('{X}',x?nom(h,x):'')};
+    const dit=(h,k,x)=>{const g=h.g,L=PH[k].filter(t=>!(g.phr||[]).includes(t)),t=rnd(L.length?L:PH[k]);g.phr=(g.phr||[]).concat(t).slice(-14);return elide(t.replace('{X}',x?nom(h,x):''))};
     return{
       debut(h){const g=h.g;g.J.forEach(p=>{if(!isBot(p.id))return;const s={};g.J.forEach(q=>{if(q!==p)s[q.id]=.3+Math.random()*.2});g.b[p.id]={s,sait:{},dit:0}});},
       /* à chaque étape, chaque robot prend son temps avant de jouer */
@@ -268,5 +270,5 @@ const LG=(()=>{
           const a=this.joue(h,p);b.t=a?t+(g.ph==='debat'?11000+Math.random()*12000:4000+Math.random()*3000):0;
           if(a)return[].concat(a).forEach(x=>act(id,x))}}};
   })();
-  return{SPECIAUX,conseil,ecrire,lire,faute,nbLoups,total,composition,debut,suivant,agir,voir,ROBOT,G,loup,vivants,voisins,duree,gagnant};
+  return{elide,SPECIAUX,conseil,ecrire,lire,faute,nbLoups,total,composition,debut,suivant,agir,voir,ROBOT,G,loup,vivants,voisins,duree,gagnant};
 })();
