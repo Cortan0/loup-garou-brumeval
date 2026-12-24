@@ -40,7 +40,7 @@ const APP={S:{},render(){},status(t){APP.S.status=t,APP.render()},ns:"veillee-v1
    <label for="nm">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
    <label for="ttl">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||"")}" placeholder="ex : la boulangère" autocomplete="off">
    <button class="ghost" data-a="avrnd" style="margin-top:10px">Portrait au hasard</button></div>
-   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?"on":""}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join("")}</div><div class="tabbody">${body}</div></div></section>`}function drawCrop(){const c=$("#cropc");if(!c||!APP.S.crop)return;const x=c.getContext("2d"),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,W,W),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc),x.save(),x.fillStyle="rgba(10,6,14,.62)",x.beginPath(),x.rect(0,0,W,W),x.arc(W/2,W/2,W*.42,0,Math.PI*2,!0),x.fill("evenodd"),x.restore(),x.strokeStyle="#c9a45e",x.lineWidth=3,x.beginPath(),x.arc(W/2,W/2,W*.42,0,Math.PI*2),x.stroke()}function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement("canvas");o.width=o.height=144;const x=o.getContext("2d"),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,144,144),x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);let q=.85,d=o.toDataURL("image/jpeg",q);for(;d.length>3e4&&q>.3;)q-=.15,d=o.toDataURL("image/jpeg",q);return d}document.addEventListener("change",e=>{if(e.target.id!=="photoin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0},APP.render()},im.onerror=()=>{APP.S.err="Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.",APP.render()},im.src=r.result},r.readAsDataURL(f)}),document.addEventListener("input",e=>{e.target.id==="cropz"&&APP.S.crop&&(APP.S.crop.z=+e.target.value,drawCrop())}),document.addEventListener("pointerdown",e=>{if(e.target.id!=="cropc"||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k,APP.S.crop.oy+=(ev.clientY-ly)*k,lx=ev.clientX,ly=ev.clientY,drawCrop()},up=()=>{c.removeEventListener("pointermove",mv),c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mv),c.addEventListener("pointerup",up)});const CREDIT='<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>';function saveName(){const el=$("#nm");return el&&(ME.name=el.value.trim().slice(0,18),sv("bv-me",ME)),ME.name}const ATUI={avrnd:()=>{const{m,q}=ME.av;ME.av={...randAv(),m,q},ME.usePhoto=!1,sv("bv-me",ME),APP.render()},avset:v=>{const[k,i]=v.split(":"),a=cleanAv(ME.av);k in AVN&&(a[k]=+i,ME.av=cleanAv(a),ME.usePhoto=!1,sv("bv-me",ME),APP.render())},atab:v=>{APP.S.atab=v,APP.render()},cropok:()=>{ME.photo=exportCrop(),ME.usePhoto=!0,ME.av=cleanAv({...ME.av,m:11}),APP.S.crop=null,sv("bv-me",ME),APP.render()},cropno:()=>{APP.S.crop=null,APP.render()},photodel:()=>{ME.photo=null,ME.usePhoto=!1,sv("bv-me",ME),APP.render()}};document.addEventListener("input",e=>{if(e.target.id==="ttl"){ME.title=e.target.value.slice(0,24),sv("bv-me",ME);const t=$(".avname span");t&&(t.textContent=ME.title)}if(e.target.id==="nm"){const t=$(".avname b");t&&(t.textContent=e.target.value.trim()||"Ton prénom")}}),document.addEventListener("change",e=>{e.target.id==="nm"?saveName():e.target.id==="usephoto"&&(ME.usePhoto=e.target.checked&&okPhoto(ME.photo),sv("bv-me",ME),APP.render())});const SFX=(()=>{let c=null,bus=null,lit=null,parole=null,on=ld("sfx")!==!1,voix=ld("voix")!==!1,fondS=null,fondG=null,enVoix=null;const NOMS=["intro","fin","annonce","question","valide","tic","tac","roulement","elimine","bon1","bon2","bon3","rate1","rate2","rate3","neutre","arrive","rideau","rires","bravos","blague","reflexion"],VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},B={},tour={},charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>(delete B[u],null)),piste=n=>charger("sons/"+n+".mp3?v=22"),init=()=>{if(!c){c=new(window.AudioContext||window.webkitAudioContext);const k=c.createDynamicsCompressor();k.threshold.value=-14,k.connect(c.destination),bus=c.createGain(),bus.connect(k),lit=c.createGain(),lit.connect(k),parole=c.createGain(),parole.gain.value=1.15,parole.connect(k),on&&NOMS.forEach(piste)}c.state==="suspended"&&c.resume()};document.addEventListener("pointerdown",()=>{if(on||voix)try{init()}catch(e){}},{capture:!0}),document.addEventListener("keydown",()=>{if(window.TELE&&(on||voix)||c&&c.state==="suspended")try{init()}catch(e){}},{capture:!0});const pret=()=>c&&c.state==="running",sourdine=x=>{if(c)for(const g of[bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};return{muet:!1,get on(){return on},get voix(){return voix},jouer(k,dans=0){var _a;if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=(((_a=tour[k])!=null?_a:-1)+1)%VAR[k])):k,t0=c.currentTime;piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b,(k==="valide"||k==="elimine")&&(s.playbackRate.value=.94+Math.random()*.12),g.gain.value=FORCE[k],s.connect(g),g.connect(bus),s.start(Math.max(t,c.currentTime))})},fond(x){if(x&&(!on||this.muet||!pret())&&(x=!1),!!x==!!fondG)return;if(!x){const s=fondS,g2=fondG;fondS=fondG=null,g2.gain.cancelScheduledValues(c.currentTime),g2.gain.setTargetAtTime(0,c.currentTime,.12),s&&s.stop(c.currentTime+.8);return}const g=fondG=c.createGain();g.gain.value=0,g.gain.setTargetAtTime(.26,c.currentTime+.2,.5),g.connect(lit),piste("reflexion").then(b=>{if(!b||fondG!==g)return;const s=fondS=c.createBufferSource();s.buffer=b,s.loop=!0,s.loopEnd=Math.min(b.duration,3840/116),s.connect(g),s.start()})},async parler(id){if(this.taire(),!voix||this.muet||!pret())return 0;const jeton=enVoix={},b=await charger("voix/"+id+".mp3");if(!b||enVoix!==jeton)return 0;const s=c.createBufferSource();return s.buffer=b,s.connect(parole),jeton.s=s,sourdine(!0),s.onended=()=>{enVoix===jeton&&(enVoix=null,sourdine(!1))},s.start(),b.duration*1e3},taire(){const j=enVoix;if(enVoix=null,j&&j.s)try{j.s.stop()}catch(e){}sourdine(!1)},prevoir(id){voix&&c&&charger("voix/"+id+".mp3")},basculer(){if(on=!on,sv("sfx",on),on)try{init(),NOMS.forEach(piste),this.jouer("valide")}catch(e){}else this.fond(!1)},basculerVoix(){if(voix=!voix,sv("voix",voix),voix)try{init()}catch(e){}else this.taire()}}})(),affiche=(k,large)=>{const P="#f2e6cd",R="#e4472b",B="#1d4e89",J="#f3b32a",N="#1c1b22",V="#1f7a5c",O="#f2b49c",C="#b5d6dc",M='style="mix-blend-mode:multiply"',fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`,profil=(c,x,f,nez="L236 150 ")=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`,loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;return`<svg class="affiche" viewBox="${large?"-160 0 620 400":"0 0 300 400"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${{quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,intrus:()=>{let o="";for(let y=0;y<4;y++)for(let x=-3;x<7;x++){const X=x*82+27+(y%2?41:0),Y=y*80+40;x===2&&y===2||(o+=`<circle cx="${X}" cy="${Y}" r="34" fill="${B}"/><g class="a-regard" style="--k:${(x*7+y*3+40)%5}" fill="${P}"><circle cx="${X+9}" cy="${Y-4}" r="5"/><circle cx="${X-9}" cy="${Y-4}" r="5"/></g>`)}return fond(C)+o+`<g class="a-guette"><g transform="translate(191 204) scale(.52)">${loup(R,P)}</g></g>`},menteurs:()=>fond(R)+`<circle cx="236" cy="96" r="94" fill="${J}"/>${profil(N,-96,0)}<path class="a-nez" d="M150 176L600 184V226L150 232Z" fill="${N}"/><circle cx="106" cy="178" r="12" fill="${P}"/><path d="M100 262h46" stroke="${P}" stroke-width="10"/>`,connais:()=>fond(O)+`<g class="a-vers b">${profil("#3f78b0",428,1)}<path d="M196 180q18-19 36 0" fill="none" stroke="${N}" stroke-width="9"/></g><g class="a-vers" ${M}>${profil("#ea5a3c",-128,0)}</g><g class="a-vers"><circle cx="80" cy="180" r="11" fill="${P}"/></g>`,quidenous:()=>{const b=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle r="40"/><path d="M-62 300V110Q-62 54 0 54T62 110V300Z"/></g>`;return fond("#bcd9c0")+[-160,-60,40,140,240,340,440].map(x=>b(x,120,V)).join("")+[-110,-10,310,410].map(x=>b(x,190,N)).join("")+b(150,196,R,1.35)+`<path class="a-couronne" d="M108 156L98 88 128 114 150 74 172 114 202 88 192 156Z" fill="${J}"/>`},loupgarou:()=>fond(N)+`<circle cx="150" cy="150" r="136" fill="${J}"/><circle class="a-flotte" cx="210" cy="112" r="120" fill="${O}" ${M}/><path d="M-200 330L-150 210-100 330-60 190-10 330 M310 330L356 200 404 330 446 220 500 330" fill="${V}"/><g transform="translate(150 196) scale(1.36)">${loup(B,R)}</g>`,mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond("#f6d27e")+t(92,78,-7,P,B,"M")+t(208,152,6,P,R,"O")+t(98,250,-3,P,V,"T")},frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`}[k]()}</svg>`},JEUX={},ACTIONS={},S={role:null,view:null,photos:{},status:"",send:null,code:"",err:"",inst:null,wl:null,toasts:[],page:"accueil",atelier:!1,patience:0,copie:!1};APP.S=S,APP.render=()=>render(),APP.ns="veillee-v1";let U={},uKey="",H=null,botT=null;const conns={},VUS=(()=>{const M={},dernier={},emp=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)},lire=k=>ld("vus-"+k)||M[k]||[];return{noter(k,...T){const C=T.map(emp),j=C.join();dernier[k]!==j&&(dernier[k]=j,sv("vus-"+k,M[k]=lire(k).filter(x=>!C.includes(x)).concat(C).slice(-2e3)))},trier(k,L,texte=x=>x){const R=new Map(lire(k).map((x,i)=>[x,i])),A=L.map(x=>{var _a;return[(_a=R.get(emp(texte(x))))!=null?_a:-1,x]}),vieux=A.filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),r=shuffle(A.filter(a=>a[0]<0).map(a=>a[1]));for(;vieux.length;)r.push(...shuffle(vieux.splice(0,25)));return r}}})(),hj=id=>H.players.find(p=>p.id===id),isBot=id=>String(id).startsWith("bot-"),GARDE=window.TELE?"tl-host":"sl-host",chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id},online=id=>id===H.hostId||isBot(id)||!!conns[id],okC=c=>/^[A-Z0-9]{4}$/.test(c),moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||"",score:0}),mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};function ouvrirSalon(jeu,seul){H={code:seul?"":rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:"lobby",jeu:JEUX[jeu]?jeu:"quiz",opts:{},players:[moi()],g:null},S.role="host",S.err="",S.photos=H.photos,seul?(S.status="",push()):(S.status="Ouverture du salon…",render(),ecouter())}function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:!0,hostId:"ecran",photos:{},phase:"lobby",jeu:"quiz",opts:{},players:[],g:null},S.role="host",S.err="",S.photos=H.photos,S.status="Ouverture du salon…",render(),ecouter()}function reprendreSalon(){H=ld(GARDE),H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos()),S.role="host",S.photos=H.photos,S.status="Réouverture du salon…",render(),ecouter()}function ecouter(){NET.host(H.code,c=>{let pid=null;c.on("data",m=>{if(!(!m||typeof m!="object"))if(m.t==="hello"){const id=String(m.id||"").slice(0,20),name=String(m.name||"").trim().slice(0,18),photo=okPhoto(m.photo)?m.photo:null;if(!id||!name)return c.send({t:"err",msg:"Prénom manquant."});if(id===H.hostId||isBot(id))return c.send({t:"err",msg:"Cet appareil a déjà ouvert le salon."});let p=hj(id);if(p)online(id)||notify(`${name} est de retour`);else{const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());if(same&&online(same.id))return c.send({t:"err",msg:"Ce prénom est déjà pris dans le salon."});if(H.players.length>=18)return c.send({t:"err",msg:"Le salon est complet."});p={id,name,score:0},H.players.push(p),notify(`${name} a rejoint le salon`)}p.name=name,p.av=cleanAv(m.av);for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;p.title=String(m.title||"").trim().slice(0,24),photo?H.photos[id]=photo:delete H.photos[id],pid=id;const old=conns[pid];if(conns[pid]=c,old&&old!==c)try{old.close()}catch(e){}for(const k in conns)conns[k].send({t:"photos",p:H.photos});push()}else m.t==="act"&&pid&&conns[pid]===c&&hj(pid)&&act(pid,m.a||{})}),c.on("close",()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);q&&notify(`${q.name} s’est déconnecté`,!0),push()}})},()=>{S.status="",push()},()=>{S.status="Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.",render()})}function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4),MUSIC.sting(out?"leave":"join"),setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n),render()},4500)}const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==!1||!isBot(p.id)));function vue(pid){const j=JEUX[H.jeu],g=H.phase==="jeu"?H.g:null,sans=g&&j.robots===!1;return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||"",ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==="intro"?{}:j.view(H,pid)):null}}const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);function push(){if(H){for(const id in conns)hj(id)?conns[id].send({t:"view",v:vue(id)}):(conns[id].send({t:"err",msg:"Tu as été retiré du salon."}),delete conns[id]);recevoir(vue(H.hostId)),H.seul||sv(GARDE,H),H.phase==="jeu"&&!botT&&H.players.some(q=>isBot(q.id))&&(botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=="jeu"||H.g.ph==="intro"||!j.bot)return;const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);a&&act(b.id,a)}},350+Math.random()*1e3))}}function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=="intro"&&g.ph!=="fin")for(const x of j.vu(g))VUS.noter(...x)}S.status="",S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null,S.duree=v.g&&v.g.dur||0,render()}function lancer(){const j=JEUX[H.jeu];j.lien||joueurs().length<j.min&&!(H.seul&&j.solo)||(H.players.forEach(p=>p.partie=0),H.phase="jeu",H.g={},phase("intro",7600))}function suite(){const j=JEUX[H.jeu];H.g.ph==="intro"?(H.g={},j.start(H,optsDe(H.jeu))):j.next(H)}const points=(p,n)=>{p&&(p.partie=(p.partie||0)+n,p.score+=n)};function phase(ph,ms){H.g.ph=ph,H.g.dur=ms||0,H.g.end=ms?Date.now()+ms:0}function act(pid,a){const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(p){if(tv||pid===chef())switch(a.t){case"jeu":return H.phase==="lobby"&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien)&&(H.jeu=a.v),push();case"opt":{const o=JEUX[H.jeu].opts;return H.phase==="lobby"&&a.k in o&&(H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]=="number"?+a.v:a.v})),push()}case"bot":{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);return H.players.push({id:"bot-"+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:"robot",score:0}),push()}case"kick":return a.v!==chef()&&(H.players=H.players.filter(q=>q.id!==a.v)),push();case"zero":return H.players.forEach(q=>q.score=0),push();case"start":case"again":return(H.phase==="lobby"||H.g.ph==="fin")&&lancer(),push();case"lobby":return H.phase="lobby",H.g=null,push();case"loup":if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:"loup"});sv("sl-host",H),setTimeout(()=>location.replace(lien("loup-garou.html",{ouvrir:H.code})),700);return;case"next":return H.phase==="jeu"&&H.g.ph!=="fin"&&suite(),push()}tv&&a.t!=="tout"||H.phase==="jeu"&&H.g.ph!=="intro"&&JEUX[H.jeu].act(H,p,a)!==!1&&push()}}setInterval(()=>{if(!H||H.phase!=="jeu")return;const j=JEUX[H.jeu],g=H.g;(g.end&&Date.now()>=g.end||j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id)))&&(g.end=0,suite(),push())},250);function envoyer(a){S.role==="host"?act(H.hostId,a):S.send&&S.send({t:"act",a})}const bonjour=()=>({t:"hello",id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});function rejoindre(code){S.role="client",S.code=code,S.status="Connexion au salon "+code+"…",S.err="",render(),sv("sl-join",{code});const encore=t=>{S.status=t,render(),setTimeout(()=>{S.role==="client"&&rejoindre(S.code)},2500)},arret=t=>{S.role=null,S.view=null,S.send=null,S.err=t,S.status="",sv("sl-join",null),render()};NET.join(code,send=>{S.send=send,S.status="",S.patience=0,send(bonjour())},m=>{if(m.t==="photos"){const o={};for(const k in m.p||{})okPhoto(m.p[k])&&(o[k]=m.p[k]);S.photos=o,render()}else m.t==="view"&&m.v&&JEUX[m.v.jeu]?recevoir(m.v):m.t==="dessin"?CROQ.recu(m):m.t==="loup"?(S.role=null,sv("sl-join",null),location.replace(lien("loup-garou.html",{rejoindre:code}))):m.t==="err"?arret(m.msg):m.t==="ferme"&&arret("L’hôte a fermé le salon.")},()=>{S.role==="client"&&(S.send=null,encore("Connexion perdue. Nouvelle tentative…"))},e=>{S.role==="client"&&(e==="peer-unavailable"?S.view||Date.now()<S.patience?encore("En attente de l’hôte…"):arret("Salon "+code+" introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte."):e==="lib"&&!window.mqtt?arret("Impossible de charger le module réseau. Vérifie ta connexion internet."):encore("Problème réseau. Nouvelle tentative…"))})}const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:"?",av:{}},pav=(p,sz=28)=>tete(p,sz),de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`,pl=(n,m)=>`${n} ${m}${n>1?"s":""}`,hote=(a,l,c="btn")=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:"",eclipse=g=>{const t=g.left!=null&&g.ph!=="reveal";return`<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':""} style="--r:${t?S.duree?g.left/S.duree:0:1.18}"><i class="soleil">${visage("M")}</i><i class="lune">${visage("N")}</i></div>`};function pupitres(v,o={}){const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;return`<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:""}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:""}>${p.partie}</span>${g?`<em>+${g}</em>`:""}`,`pup ${o.ok&&o.ok.includes(p.id)?"ok":""} ${o.actif===p.id?"actif":""} ${g?"gagne":o.gain&&!o.actif?"perdu":""} ${p.on?"":"off"}`)}).join("")}</div>`}function plateau(titre,corps,o={}){const v=S.view,g=v.g;return`<div class="plateau ${o.cl||""}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:""}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?"fait":i+1===g.i?"la":""}"></i>`).join("")}</span>`:""}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):""}</div></div>`}const verdict=(t,n,suivant="")=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?"bon":""}">${n?`<b>+${n}</b> `:""}${t}</p>${suivant}</div>`;function generique(v){const j=JEUX[v.jeu];return`<div class="generique"><div class="gaff">${affiche(v.jeu,!0)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote("next","C’est parti")}</div>${duo()}</div>`}function finPartie(v,extra=""){const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1,titre=un?`${t[L[0].id]} points`:win.length===1?win[0].id===v.moi?"Tu gagnes la partie !":`${esc(win[0].name)} gagne la partie !`:win.length?"Égalité au sommet !":"Personne n’a marqué",rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);return`<div class="plateau final ${un?"seul":""}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:""}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,"pup")).join("")}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?"":`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join("")}</ol>`}
+   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?"on":""}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join("")}</div><div class="tabbody">${body}</div></div></section>`}function drawCrop(){const c=$("#cropc");if(!c||!APP.S.crop)return;const x=c.getContext("2d"),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,W,W),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc),x.save(),x.fillStyle="rgba(10,6,14,.62)",x.beginPath(),x.rect(0,0,W,W),x.arc(W/2,W/2,W*.42,0,Math.PI*2,!0),x.fill("evenodd"),x.restore(),x.strokeStyle="#c9a45e",x.lineWidth=3,x.beginPath(),x.arc(W/2,W/2,W*.42,0,Math.PI*2),x.stroke()}function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement("canvas");o.width=o.height=144;const x=o.getContext("2d"),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,144,144),x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);let q=.85,d=o.toDataURL("image/jpeg",q);for(;d.length>3e4&&q>.3;)q-=.15,d=o.toDataURL("image/jpeg",q);return d}document.addEventListener("change",e=>{if(e.target.id!=="photoin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0},APP.render()},im.onerror=()=>{APP.S.err="Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.",APP.render()},im.src=r.result},r.readAsDataURL(f)}),document.addEventListener("input",e=>{e.target.id==="cropz"&&APP.S.crop&&(APP.S.crop.z=+e.target.value,drawCrop())}),document.addEventListener("pointerdown",e=>{if(e.target.id!=="cropc"||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k,APP.S.crop.oy+=(ev.clientY-ly)*k,lx=ev.clientX,ly=ev.clientY,drawCrop()},up=()=>{c.removeEventListener("pointermove",mv),c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mv),c.addEventListener("pointerup",up)});const CREDIT='<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>';function saveName(){const el=$("#nm");return el&&(ME.name=el.value.trim().slice(0,18),sv("bv-me",ME)),ME.name}const ATUI={avrnd:()=>{const{m,q}=ME.av;ME.av={...randAv(),m,q},ME.usePhoto=!1,sv("bv-me",ME),APP.render()},avset:v=>{const[k,i]=v.split(":"),a=cleanAv(ME.av);k in AVN&&(a[k]=+i,ME.av=cleanAv(a),ME.usePhoto=!1,sv("bv-me",ME),APP.render())},atab:v=>{APP.S.atab=v,APP.render()},cropok:()=>{ME.photo=exportCrop(),ME.usePhoto=!0,ME.av=cleanAv({...ME.av,m:11}),APP.S.crop=null,sv("bv-me",ME),APP.render()},cropno:()=>{APP.S.crop=null,APP.render()},photodel:()=>{ME.photo=null,ME.usePhoto=!1,sv("bv-me",ME),APP.render()}};document.addEventListener("input",e=>{if(e.target.id==="ttl"){ME.title=e.target.value.slice(0,24),sv("bv-me",ME);const t=$(".avname span");t&&(t.textContent=ME.title)}if(e.target.id==="nm"){const t=$(".avname b");t&&(t.textContent=e.target.value.trim()||"Ton prénom")}}),document.addEventListener("change",e=>{e.target.id==="nm"?saveName():e.target.id==="usephoto"&&(ME.usePhoto=e.target.checked&&okPhoto(ME.photo),sv("bv-me",ME),APP.render())});const SFX=(()=>{let c=null,bus=null,lit=null,parole=null,on=ld("sfx")!==!1,voix=ld("voix")!==!1,fondS=null,fondG=null,enVoix=null;const NOMS=["intro","fin","annonce","question","valide","tic","tac","roulement","elimine","bon1","bon2","bon3","rate1","rate2","rate3","neutre","arrive","rideau","rires","bravos","blague","reflexion"],VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},B={},tour={},charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>(delete B[u],null)),piste=n=>charger("sons/"+n+".mp3?v=23"),init=()=>{if(!c){c=new(window.AudioContext||window.webkitAudioContext);const k=c.createDynamicsCompressor();k.threshold.value=-14,k.connect(c.destination),bus=c.createGain(),bus.connect(k),lit=c.createGain(),lit.connect(k),parole=c.createGain(),parole.gain.value=1.15,parole.connect(k),on&&NOMS.forEach(piste)}c.state==="suspended"&&c.resume()};document.addEventListener("pointerdown",()=>{if(on||voix)try{init()}catch(e){}},{capture:!0}),document.addEventListener("keydown",()=>{if(window.TELE&&(on||voix)||c&&c.state==="suspended")try{init()}catch(e){}},{capture:!0});const pret=()=>c&&c.state==="running",sourdine=x=>{if(c)for(const g of[bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};return{muet:!1,get on(){return on},get voix(){return voix},jouer(k,dans=0){var _a;if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=(((_a=tour[k])!=null?_a:-1)+1)%VAR[k])):k,t0=c.currentTime;piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b,(k==="valide"||k==="elimine")&&(s.playbackRate.value=.94+Math.random()*.12),g.gain.value=FORCE[k],s.connect(g),g.connect(bus),s.start(Math.max(t,c.currentTime))})},fond(x){if(x&&(!on||this.muet||!pret())&&(x=!1),!!x==!!fondG)return;if(!x){const s=fondS,g2=fondG;fondS=fondG=null,g2.gain.cancelScheduledValues(c.currentTime),g2.gain.setTargetAtTime(0,c.currentTime,.12),s&&s.stop(c.currentTime+.8);return}const g=fondG=c.createGain();g.gain.value=0,g.gain.setTargetAtTime(.26,c.currentTime+.2,.5),g.connect(lit),piste("reflexion").then(b=>{if(!b||fondG!==g)return;const s=fondS=c.createBufferSource();s.buffer=b,s.loop=!0,s.loopEnd=Math.min(b.duration,3840/116),s.connect(g),s.start()})},async parler(id){if(this.taire(),!voix||this.muet||!pret())return 0;const jeton=enVoix={},b=await charger("voix/"+id+".mp3");if(!b||enVoix!==jeton)return 0;const s=c.createBufferSource();return s.buffer=b,s.connect(parole),jeton.s=s,sourdine(!0),s.onended=()=>{enVoix===jeton&&(enVoix=null,sourdine(!1))},s.start(),b.duration*1e3},taire(){const j=enVoix;if(enVoix=null,j&&j.s)try{j.s.stop()}catch(e){}sourdine(!1)},prevoir(id){voix&&c&&charger("voix/"+id+".mp3")},basculer(){if(on=!on,sv("sfx",on),on)try{init(),NOMS.forEach(piste),this.jouer("valide")}catch(e){}else this.fond(!1)},basculerVoix(){if(voix=!voix,sv("voix",voix),voix)try{init()}catch(e){}else this.taire()}}})(),affiche=(k,large)=>{const P="#f2e6cd",R="#e4472b",B="#1d4e89",J="#f3b32a",N="#1c1b22",V="#1f7a5c",O="#f2b49c",C="#b5d6dc",M='style="mix-blend-mode:multiply"',fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`,profil=(c,x,f,nez="L236 150 ")=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`,loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;return`<svg class="affiche" viewBox="${large?"-160 0 620 400":"0 0 300 400"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${{quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,intrus:()=>{let o="";for(let y=0;y<4;y++)for(let x=-3;x<7;x++){const X=x*82+27+(y%2?41:0),Y=y*80+40;x===2&&y===2||(o+=`<circle cx="${X}" cy="${Y}" r="34" fill="${B}"/><g class="a-regard" style="--k:${(x*7+y*3+40)%5}" fill="${P}"><circle cx="${X+9}" cy="${Y-4}" r="5"/><circle cx="${X-9}" cy="${Y-4}" r="5"/></g>`)}return fond(C)+o+`<g class="a-guette"><g transform="translate(191 204) scale(.52)">${loup(R,P)}</g></g>`},menteurs:()=>fond(R)+`<circle cx="236" cy="96" r="94" fill="${J}"/>${profil(N,-96,0)}<path class="a-nez" d="M150 176L600 184V226L150 232Z" fill="${N}"/><circle cx="106" cy="178" r="12" fill="${P}"/><path d="M100 262h46" stroke="${P}" stroke-width="10"/>`,connais:()=>fond(O)+`<g class="a-vers b">${profil("#3f78b0",428,1)}<path d="M196 180q18-19 36 0" fill="none" stroke="${N}" stroke-width="9"/></g><g class="a-vers" ${M}>${profil("#ea5a3c",-128,0)}</g><g class="a-vers"><circle cx="80" cy="180" r="11" fill="${P}"/></g>`,quidenous:()=>{const b=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle r="40"/><path d="M-62 300V110Q-62 54 0 54T62 110V300Z"/></g>`;return fond("#bcd9c0")+[-160,-60,40,140,240,340,440].map(x=>b(x,120,V)).join("")+[-110,-10,310,410].map(x=>b(x,190,N)).join("")+b(150,196,R,1.35)+`<path class="a-couronne" d="M108 156L98 88 128 114 150 74 172 114 202 88 192 156Z" fill="${J}"/>`},loupgarou:()=>fond(N)+`<circle cx="150" cy="150" r="136" fill="${J}"/><circle class="a-flotte" cx="210" cy="112" r="120" fill="${O}" ${M}/><path d="M-200 330L-150 210-100 330-60 190-10 330 M310 330L356 200 404 330 446 220 500 330" fill="${V}"/><g transform="translate(150 196) scale(1.36)">${loup(B,R)}</g>`,mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond("#f6d27e")+t(92,78,-7,P,B,"M")+t(208,152,6,P,R,"O")+t(98,250,-3,P,V,"T")},frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`}[k]()}</svg>`},JEUX={},ACTIONS={},S={role:null,view:null,photos:{},status:"",send:null,code:"",err:"",inst:null,wl:null,toasts:[],page:"accueil",atelier:!1,patience:0,copie:!1};APP.S=S,APP.render=()=>render(),APP.ns="veillee-v1";let U={},uKey="",H=null,botT=null;const conns={},VUS=(()=>{const M={},dernier={},emp=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)},lire=k=>ld("vus-"+k)||M[k]||[];return{noter(k,...T){const C=T.map(emp),j=C.join();dernier[k]!==j&&(dernier[k]=j,sv("vus-"+k,M[k]=lire(k).filter(x=>!C.includes(x)).concat(C).slice(-2e3)))},trier(k,L,texte=x=>x){const R=new Map(lire(k).map((x,i)=>[x,i])),A=L.map(x=>{var _a;return[(_a=R.get(emp(texte(x))))!=null?_a:-1,x]}),vieux=A.filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),r=shuffle(A.filter(a=>a[0]<0).map(a=>a[1]));for(;vieux.length;)r.push(...shuffle(vieux.splice(0,25)));return r}}})(),hj=id=>H.players.find(p=>p.id===id),isBot=id=>String(id).startsWith("bot-"),GARDE=window.TELE?"tl-host":"sl-host",chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id},online=id=>id===H.hostId||isBot(id)||!!conns[id],okC=c=>/^[A-Z0-9]{4}$/.test(c),moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||"",score:0}),mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};function ouvrirSalon(jeu,seul){H={code:seul?"":rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:"lobby",jeu:JEUX[jeu]?jeu:"quiz",opts:{},players:[moi()],g:null},S.role="host",S.err="",S.photos=H.photos,seul?(S.status="",push()):(S.status="Ouverture du salon…",render(),ecouter())}function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:!0,hostId:"ecran",photos:{},phase:"lobby",jeu:"quiz",opts:{},players:[],g:null},S.role="host",S.err="",S.photos=H.photos,S.status="Ouverture du salon…",render(),ecouter()}function reprendreSalon(){H=ld(GARDE),H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos()),S.role="host",S.photos=H.photos,S.status="Réouverture du salon…",render(),ecouter()}function ecouter(){NET.host(H.code,c=>{let pid=null;c.on("data",m=>{if(!(!m||typeof m!="object"))if(m.t==="hello"){const id=String(m.id||"").slice(0,20),name=String(m.name||"").trim().slice(0,18),photo=okPhoto(m.photo)?m.photo:null;if(!id||!name)return c.send({t:"err",msg:"Prénom manquant."});if(id===H.hostId||isBot(id))return c.send({t:"err",msg:"Cet appareil a déjà ouvert le salon."});let p=hj(id);if(p)online(id)||notify(`${name} est de retour`);else{const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());if(same&&online(same.id))return c.send({t:"err",msg:"Ce prénom est déjà pris dans le salon."});if(H.players.length>=18)return c.send({t:"err",msg:"Le salon est complet."});p={id,name,score:0},H.players.push(p),notify(`${name} a rejoint le salon`)}p.name=name,p.av=cleanAv(m.av);for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;p.title=String(m.title||"").trim().slice(0,24),photo?H.photos[id]=photo:delete H.photos[id],pid=id;const old=conns[pid];if(conns[pid]=c,old&&old!==c)try{old.close()}catch(e){}for(const k in conns)conns[k].send({t:"photos",p:H.photos});push()}else m.t==="act"&&pid&&conns[pid]===c&&hj(pid)&&act(pid,m.a||{})}),c.on("close",()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);q&&notify(`${q.name} s’est déconnecté`,!0),push()}})},()=>{S.status="",push()},()=>{S.status="Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.",render()})}function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4),MUSIC.sting(out?"leave":"join"),setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n),render()},4500)}const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==!1||!isBot(p.id)));function vue(pid){const j=JEUX[H.jeu],g=H.phase==="jeu"?H.g:null,sans=g&&j.robots===!1;return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||"",ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==="intro"?{}:j.view(H,pid)):null}}const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);function push(){if(H){for(const id in conns)hj(id)?conns[id].send({t:"view",v:vue(id)}):(conns[id].send({t:"err",msg:"Tu as été retiré du salon."}),delete conns[id]);recevoir(vue(H.hostId)),H.seul||sv(GARDE,H),H.phase==="jeu"&&!botT&&H.players.some(q=>isBot(q.id))&&(botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=="jeu"||H.g.ph==="intro"||!j.bot)return;const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);a&&act(b.id,a)}},350+Math.random()*1e3))}}function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=="intro"&&g.ph!=="fin")for(const x of j.vu(g))VUS.noter(...x)}S.status="",S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null,S.duree=v.g&&v.g.dur||0,render()}function lancer(){const j=JEUX[H.jeu];j.lien||joueurs().length<j.min&&!(H.seul&&j.solo)||(H.players.forEach(p=>p.partie=0),H.phase="jeu",H.g={},phase("intro",7600))}function suite(){const j=JEUX[H.jeu];H.g.ph==="intro"?(H.g={},j.start(H,optsDe(H.jeu))):j.next(H)}const points=(p,n)=>{p&&(p.partie=(p.partie||0)+n,p.score+=n)};function phase(ph,ms){H.g.ph=ph,H.g.dur=ms||0,H.g.end=ms?Date.now()+ms:0}function act(pid,a){const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(p){if(tv||pid===chef())switch(a.t){case"jeu":return H.phase==="lobby"&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien)&&(H.jeu=a.v),push();case"opt":{const o=JEUX[H.jeu].opts;return H.phase==="lobby"&&a.k in o&&(H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]=="number"?+a.v:a.v})),push()}case"bot":{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);return H.players.push({id:"bot-"+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:"robot",score:0}),push()}case"kick":return a.v!==chef()&&(H.players=H.players.filter(q=>q.id!==a.v)),push();case"zero":return H.players.forEach(q=>q.score=0),push();case"start":case"again":return(H.phase==="lobby"||H.g.ph==="fin")&&lancer(),push();case"lobby":return H.phase="lobby",H.g=null,push();case"loup":if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:"loup"});sv("sl-host",H),setTimeout(()=>location.replace(lien("loup-garou.html",{ouvrir:H.code})),700);return;case"next":return H.phase==="jeu"&&H.g.ph!=="fin"&&suite(),push()}tv&&a.t!=="tout"||H.phase==="jeu"&&H.g.ph!=="intro"&&JEUX[H.jeu].act(H,p,a)!==!1&&push()}}setInterval(()=>{if(!H||H.phase!=="jeu")return;const j=JEUX[H.jeu],g=H.g;(g.end&&Date.now()>=g.end||j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id)))&&(g.end=0,suite(),push())},250);function envoyer(a){S.role==="host"?act(H.hostId,a):S.send&&S.send({t:"act",a})}const bonjour=()=>({t:"hello",id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});function rejoindre(code){S.role="client",S.code=code,S.status="Connexion au salon "+code+"…",S.err="",render(),sv("sl-join",{code});const encore=t=>{S.status=t,render(),setTimeout(()=>{S.role==="client"&&rejoindre(S.code)},2500)},arret=t=>{S.role=null,S.view=null,S.send=null,S.err=t,S.status="",sv("sl-join",null),render()};NET.join(code,send=>{S.send=send,S.status="",S.patience=0,send(bonjour())},m=>{if(m.t==="photos"){const o={};for(const k in m.p||{})okPhoto(m.p[k])&&(o[k]=m.p[k]);S.photos=o,render()}else m.t==="view"&&m.v&&JEUX[m.v.jeu]?recevoir(m.v):m.t==="dessin"?CROQ.recu(m):m.t==="loup"?(S.role=null,sv("sl-join",null),location.replace(lien("loup-garou.html",{rejoindre:code}))):m.t==="err"?arret(m.msg):m.t==="ferme"&&arret("L’hôte a fermé le salon.")},()=>{S.role==="client"&&(S.send=null,encore("Connexion perdue. Nouvelle tentative…"))},e=>{S.role==="client"&&(e==="peer-unavailable"?S.view||Date.now()<S.patience?encore("En attente de l’hôte…"):arret("Salon "+code+" introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte."):e==="lib"&&!window.mqtt?arret("Impossible de charger le module réseau. Vérifie ta connexion internet."):encore("Problème réseau. Nouvelle tentative…"))})}const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:"?",av:{}},pav=(p,sz=28)=>tete(p,sz),de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`,pl=(n,m)=>`${n} ${m}${n>1?"s":""}`,hote=(a,l,c="btn")=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:"",eclipse=g=>{const t=g.left!=null&&g.ph!=="reveal";return`<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':""} style="--r:${t?S.duree?g.left/S.duree:0:1.18}"><i class="soleil">${visage("M")}</i><i class="lune">${visage("N")}</i></div>`};function pupitres(v,o={}){const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;return`<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:""}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:""}>${p.partie}</span>${g?`<em>+${g}</em>`:""}`,`pup ${o.ok&&o.ok.includes(p.id)?"ok":""} ${o.actif===p.id?"actif":""} ${g?"gagne":o.gain&&!o.actif?"perdu":""} ${p.on?"":"off"}`)}).join("")}</div>`}function plateau(titre,corps,o={}){const v=S.view,g=v.g;return`<div class="plateau ${o.cl||""}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:""}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?"fait":i+1===g.i?"la":""}"></i>`).join("")}</span>`:""}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):""}</div></div>`}const verdict=(t,n,suivant="")=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?"bon":""}">${n?`<b>+${n}</b> `:""}${t}</p>${suivant}</div>`;function generique(v){const j=JEUX[v.jeu];return`<div class="generique"><div class="gaff">${affiche(v.jeu,!0)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote("next","C’est parti")}</div>${duo()}</div>`}function finPartie(v,extra=""){const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1,titre=un?`${t[L[0].id]} points`:win.length===1?win[0].id===v.moi?"Tu gagnes la partie !":`${esc(win[0].name)} gagne la partie !`:win.length?"Égalité au sommet !":"Personne n’a marqué",rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);return`<div class="plateau final ${un?"seul":""}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:""}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,"pup")).join("")}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?"":`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join("")}</ol>`}
    <div class="row fin">${hote("again","Rejouer")}${hote("lobby","Choisir un autre jeu","btn b2")}${v.host?"":`<p>${v.tele&&v.chef?esc(jp(v.chef).name):"L’hôte"} choisit la suite${v.ecran?" sur son téléphone":""}.</p>`}</div>
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join("")}</ol></section>`:""}</div>`:""}</div></div>`}const ORDRE=["quiz","blindtest","croquis","intrus","menteurs","connais","quidenous","loupgarou"];function vSalon(){const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==!1||!p.bot)),manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-P.length),ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo)&&!(v.tele&&JEUX[k].lien));return`<div class="salon">
   <div class="stete"><div class="invit">${v.tele?"<h1>À toi de jouer</h1><p>C’est toi qui commandes la télé.</p>":v.seul?"<h1>En solo</h1><p>Seul, ou contre des robots.</p>":`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn" data-a="inviter">${S.copie?"Lien copié !":"Envoyer le lien"}</button></div>`}</div>
@@ -128,7 +128,6 @@ Ces gens-là|Jacques Brel
 La Foule|Édith Piaf
 Les Cornichons|Nino Ferrer
 Et moi, et moi, et moi|Jacques Dutronc
-Le Chanteur|Daniel Balavoine
 L'Aziza|Daniel Balavoine
 Tous les cris les S.O.S.|Daniel Balavoine
 Quelque chose de Tennessee|Johnny Hallyday
@@ -339,7 +338,154 @@ Un homme debout|Claudio Capéo
 Mamma|Claudio Capéo
 Fou de toi|Claudio Capéo
 Si j'avais su|Claudio Capéo
-Vu du ciel|Claudio Capéo`},annees80:{n:"Années 80",l:`Take On Me|a-ha
+Vu du ciel|Claudio Capéo
+Ton héritage|Benjamin Biolay
+Oh la guitare|Benjamin Biolay
+Comment est ta peine ?|Benjamin Biolay
+Ta douleur|Camille
+Etre à la hauteur|Emmanuel Moire
+Confidentiel|Christophe Willem
+Toi + Moi|Grégoire
+Rue des etoiles|Grégoire
+L'ami intime|Grégoire
+Le soleil donne|Tryo
+Les extrêmes|Tryo
+Il y a ta bouche|Les Ogres de Barback
+P'tit chat|Les Ogres de Barback
+Gino|Têtes Raides
+Fulgurance|Têtes Raides
+Ma faute à toi|La Rue Kétanou
+Almarita|La Rue Kétanou
+Les mots|La Rue Kétanou
+La fin du show|Les Cowboys Fringants
+La reine|Les Cowboys Fringants
+L'Amérique pleure|Les Cowboys Fringants
+Parle-moi|Isabelle Boulay
+Ma liberté|Isabelle Boulay
+Tu trouveras|Natasha St-Pier
+Mourir demain|Natasha St-Pier
+Si j'étais un homme|Diane Tell
+Faire à nouveau connaissance|Diane Tell
+Je voulais te dire que je t'attends|Maurane
+Mentir|Maurane
+Elle oublie|Maurane
+Je veux nager|Arno
+À ma place|Axel Bauer
+Mais je t'aime|Grand Corps Malade
+On a pris le temps|Grand Corps Malade
+Les voyages en train|Grand Corps Malade
+Donnez-moi|Les Frangines
+Dis-moi|Les Frangines
+Pour une seconde|Les Frangines
+Je me dis que toi aussi|Boulevard des Airs
+C'est pas si facile|Boulevard des Airs
+Bruxelles|Boulevard des Airs
+Jimmy|L.E.J
+Encore|L.E.J
+Summer 2015|L.E.J
+Le chant des sirènes|Fréro Delavega
+Ton visage|Fréro Delavega
+Sweet Darling|Fréro Delavega
+Peut-être que peut-être|Patrick Fiori
+J'y vais|Patrick Fiori
+Elles|Patrick Fiori
+Maxou|Vanessa Paradis
+Dès que j'te vois|Vanessa Paradis
+Le temps qui court|Alain Chamfort
+Manureva|Alain Chamfort
+Tombé du ciel|Jacques Higelin
+La croisade des enfants|Jacques Higelin
+Champagne|Jacques Higelin
+Comme un avion sans aile|CharlElie Couture
+Un homme heureux|William Sheller
+Fier et fou de vous|William Sheller
+Le carnet à spirale|William Sheller
+J'ai rêvé New York|Yves Simon
+Bruxelles|Dick Annegarn
+Divague|Arthur H
+Louise|Thomas Fersen
+Pièce montée des grands jours|Thomas Fersen
+Brest|Miossec
+Éléor|Dominique A
+Au revoir mon amour|Dominique A
+La poésie|Dominique A
+Les gens qui doutent|Jeanne Cherhal
+Le Sel|Olivia Ruiz
+La femme chocolat|Olivia Ruiz
+J'traine des pieds|Olivia Ruiz
+Le large|La Grande Sophie
+La lettre|Renan Luce
+Le nécessaire|Aldebert
+L'arnaque|Aldebert
+Pépette|Aldebert
+Le monde est beau|OLDELAF
+La tristitude|OLDELAF
+Les mains froides|OLDELAF
+Les miroirs dans la boue|Emily Loizeau
+Grand Jean-Luc|Sanseverino
+Range ta grange|Sanseverino
+André|Sanseverino
+Allo le monde|Pauline
+Juste après|Pauline
+Si je t'avais pas|Sofia Essaïdi
+Je viens du Sud|Chimène Badi
+Entre nous|Chimène Badi
+Beauté|Willy Denzey
+Ma philosophie|Amel Bent
+1,2,3|Amel Bent
+Pourquoi tu restes|Amel Bent
+Un amour de vacances|Christophe Rippert
+Toc toc|Patrick Sebastien
+La chenille|La Bande à Basile
+Il est vraiment phénoménal|La Bande à Basile
+Les sunlights des tropiques|Gilbert Montagné
+Boule de flipper|Corynne Charby
+Louxor j'adore|Philippe Katerine
+La banane|Philippe Katerine
+Ils S'aiment|Vincent Niclo
+Je Ne Sais Pas|Vincent Niclo
+Prière pour la nuit|Barbara Pravi
+Corps|Yseult
+Un Monde Nouveau|Feu! Chatterton
+Ce qu'on devient|Feu! Chatterton
+Allons Voir|Feu! Chatterton
+Infirmière|FAUVE
+Rub a dub|FAUVE
+Virile|Suzane
+Champagne|Suzane
+Lendemain de fête|Suzane
+Nous deux contre le reste du monde|Ben Mazué
+Rupture|Ben Mazué
+Quand je marche|Ben Mazué
+Les oubliés|Gauvain Sers
+Monter à Paris|Gauvain Sers
+Respire|Gaël Faye
+L'hiver Indien|Gaël Faye
+Balade brésilienne|Gaël Faye
+Moi j'y crois|Mano Solo
+Toujours (Et Toujours)|Massilia Sound System
+Vive la Solidarité|Massilia Sound System
+Au Marché Du Soleil|Massilia Sound System
+Voilà l'été|Les Négresses Vertes
+Sous le soleil de Bodega|Les Négresses Vertes
+Dans la salle du bar-tabac de la rue des Martyrs|Pigalle
+La patate|Pigalle
+Colore|Les Innocents
+Un homme extraordinaire|Les Innocents
+L'autre Finistère|Les Innocents
+Voilà les anges|Gamine
+Loin|L'Affaire Louis' Trio
+Le capitaine|L'Affaire Louis' Trio
+Tout c'qui nous sépare|Jil Caplan
+Natalie Wood|Jil Caplan
+Un jour|Damien Sargue
+Ça ira|Joyce Jonathan
+Je ne sais pas|Joyce Jonathan
+T'en va pas|Joyce Jonathan
+À l'horizontale|Keen' V
+Nation|Tibz
+La tournée du patron|Sébastien Patoche
+La cartouche|Sébastien Patoche`},annees80:{n:"Années 80",l:`Take On Me|a-ha
 Billie Jean|Michael Jackson
 Beat It|Michael Jackson
 Like a Prayer|Madonna
@@ -496,7 +642,147 @@ The Best|Tina Turner
 Irresistible|Stéphanie
 Cœur de loup|Philippe Lafontaine
 Pour le plaisir|Herbert Leonard
-Quand tu m'aimes|Herbert Leonard`},annees90:{n:"Années 90 et 2000",l:`Wannabe|Spice Girls
+Quand tu m'aimes|Herbert Leonard
+Never Let Me Down Again|Depeche Mode
+Personal Jesus|Depeche Mode
+Don't You Want Me|The Human League
+Fade To Grey|Visage
+Cars|Gary Numan
+Hymn|Ultravox
+Temptation|Heaven 17
+Poison Arrow|ABC
+When Smokey Sings|ABC
+Hold Me Now|Thompson Twins
+Things Can Only Get Better|Howard Jones
+What Is Love?|Howard Jones
+Wouldn't It Be Good|Nik Kershaw
+I Won't Let The Sun Go Down On Me|Nik Kershaw
+Never Ending Story|Limahl
+Too Shy|Limahl
+Rock Me Amadeus|Falco
+Vienna Calling|Falco
+Major Tom (Coming Home)|Peter Schilling
+One Night In Bangkok|Murray Head
+The Lady In Red|Chris de Burgh
+Moonlight Shadow|Mike Oldfield
+To France|Mike Oldfield
+Nuclear|Mike Oldfield
+Addicted To Love|Robert Palmer
+In the Air Tonight|Phil Collins
+Another Day in Paradise|Phil Collins
+Against All Odds (Take a Look at Me Now)|Phil Collins
+Don't Stop The Dance|Bryan Ferry
+Slave To Love|Bryan Ferry
+Let's Stick Together|Bryan Ferry
+Virginia Plain|Roxy Music
+Avalon|Roxy Music
+La Isla Bonita|Madonna
+Faith|George Michael
+Freedom! '90|George Michael
+I Get Lonely|Janet Jackson
+Love Is A Battlefield|Pat Benatar
+Heartbreaker|Pat Benatar
+Hit Me With Your Best Shot|Pat Benatar
+Bette Davis Eyes|Kim Carnes
+I'll Be Here Where The Heart Is|Kim Carnes
+Hopelessly Devoted To You|Olivia Newton-John
+Physical|Olivia Newton-John
+Magic|Olivia Newton-John
+For Your Eyes Only|Sheena Easton
+I Think We're Alone Now|Tiffany
+Lost in Your Eyes|Debbie Gibson
+Foolish Beat|Debbie Gibson
+Tell It to My Heart|Taylor Dayne
+Sealed with a Kiss|Jason Donovan
+Buffalo Stance|Neneh Cherry
+Woman|Neneh Cherry
+Fast Car|Tracy Chapman
+Talkin' Bout a Revolution|Tracy Chapman
+Baby Can I Hold You|Tracy Chapman
+Luka|Suzanne Vega
+Tom's Diner|Suzanne Vega
+She Drives Me Crazy|Fine Young Cannibals
+Good Thing|Fine Young Cannibals
+Johnny Come Home|Fine Young Cannibals
+It Must Be Love|Madness
+Ghost Town|The Specials
+A Message to You Rudy|The Specials
+Gangsters|The Specials
+Come On Eileen|Dexys Midnight Runners
+Golden Brown|The Stranglers
+No More Heroes|The Stranglers
+I Want Candy|Bow Wow Wow
+Take My Breath Away|Berlin
+Broken Wings|Mr. Mister
+Kyrie|Mr. Mister
+Nothing's Gonna Change My Love For You|Glenn Medeiros
+Right Here Waiting|Richard Marx
+You're the Voice|John Farnham
+Can't Fight This Feeling|REO Speedwagon
+Keep on Loving You|REO Speedwagon
+Take It On the Run|REO Speedwagon
+You're the Inspiration|Chicago
+25 or 6 to 4|Chicago
+Heat Of The Moment|Asia
+Only Time Will Tell|Asia
+Hot for Teacher|Van Halen
+Panama|Van Halen
+Ain't Talkin' 'Bout Love|Van Halen
+Somebody's Watching Me|Rockwell
+Ghostbusters|Ray Parker Jr.
+A Woman Needs Love (Just Like You Do)|Ray Parker Jr.
+I Like It|DeBarge
+All This Love|DeBarge
+It's Tricky|Run-DMC
+Walk This Way|Run-DMC
+Move This|Technotronic
+No Sleep Till Brooklyn|Beastie Boys
+Fight For Your Right|Beastie Boys
+Big Fun|Inner City
+Good Life|Inner City
+Shattered Dreams|Johnny Hates Jazz
+I Don't Want To Be A Hero|Johnny Hates Jazz
+Turn Back The Clock|Johnny Hates Jazz
+Living in a Box|Living In A Box
+Love Changes (Everything)|Climie Fisher
+We Will Dance Again|Boy George
+The Crying Game|Boy George
+(I Just) Died In Your Arms|Cutting Crew
+I've Been In Love Before|Cutting Crew
+In A Big Country|Big Country
+Kayleigh|Marillion
+Easter|Marillion
+Running Up That Hill (A Deal With God)|Kate Bush
+Fisherman's Blues|The Waterboys
+The Whole of the Moon|The Waterboys
+Orinoco Flow|Enya
+Kinshasa|Bernard Lavilliers
+Stand The Ghetto|Bernard Lavilliers
+Body physical|Buzy
+Pile ou face|Corynne Charby
+À la vie, à l'amour|Jakie Quartz
+Vivre ailleurs|Jakie Quartz
+Ève lève-toi|Julie Piétri
+Magdalena|Julie Piétri
+Le Sampa|Richard Gotainer
+Saperlipopette|Richard Gotainer
+Le Mambo du Décalco|Richard Gotainer
+Nuit sauvage|Les Avions
+Un soir de pluie|Blues Trottoir
+Chante|Les Forbans
+Adélaïde|Arnold Turboust
+Laurie Sky|Arnold Turboust
+Dança Tago Mago|Kaoma
+Le Pull-over blanc|Graziella De Michele
+Je te survivrai|Jean-Pierre François
+Petit Franck|François Feldman
+Les valses de Vienne|François Feldman
+Besoin de rien, envie de toi|Peter & Sloane
+Le coup de folie|Thierry Pastor
+Sur des musiques noires|Thierry Pastor
+La gitane|Félix Gray
+Quand je t'aime|Didier Barbelivien
+Paris Latino|Bandolero`},annees90:{n:"Années 90 et 2000",l:`Wannabe|Spice Girls
 Barbie Girl|Aqua
 What Is Love|Haddaway
 Freed from Desire|Gala
@@ -706,7 +992,208 @@ Right Now (Na Na Na)|Akon
 All The Things She Said|t.A.T.u.
 Not Gonna Get Us|t.A.T.u.
 All About Us|t.A.T.u.
-How Soon Is Now?|t.A.T.u.`},recent:{n:"De 2010 à aujourd’hui",l:`Blinding Lights|The Weeknd
+How Soon Is Now?|t.A.T.u.
+It's All Coming Back to Me Now|Céline Dion
+Fantasy|Mariah Carey
+We Belong Together|Mariah Carey
+Un-Break My Heart|Toni Braxton
+You're Makin' Me High|Toni Braxton
+End Of The Road|Boyz II Men
+On Bended Knee|Boyz II Men
+Nothing Compares 2 U|Sinéad O'Connor
+Ice Ice Baby|Vanilla Ice
+Informer|SNoW
+U Can't Touch This|MC Hammer
+Don't Let Go (Love)|En Vogue
+My Lovin' (You're Never Gonna Get It)|En Vogue
+Weak|SWV
+The Boy Is Mine|Brandy
+I Wanna Be Down|Brandy
+Full Moon|Brandy
+Angel of Mine|Monica
+So Gone|Monica
+Don't Take It Personal (Just One of Dem Days)|Monica
+Get Ur Freak On|Missy Elliott
+Lose Control|Missy Elliott
+Work It|Missy Elliott
+Try Again|Aaliyah
+Are You That Somebody?|Aaliyah
+One In A Million|Aaliyah
+Foolish|Ashanti
+Rain On Me|Ashanti
+Rock Wit U (Awww Baby)|Ashanti
+Happy|Ashanti
+1, 2 Step|Ciara
+Oh|Ciara
+Always On Time|Ja Rule
+Put It On Me|Ja Rule
+Livin' It Up|Ja Rule
+New York|Ja Rule
+I Can Love You|Mary J. Blige
+Real Love|Mary J. Blige
+Caught Out There|Kelis
+Gin and Juice|Snoop Dogg
+Who Am I (What's My Name)?|Snoop Dogg
+Numb / Encore|JAY Z
+03' Bonnie & Clyde|JAY Z
+Regulate|Warren G
+Nobody Does It Better|Warren G
+This D.J.|Warren G
+Insane in the Brain|Cypress Hill
+Dr. Greenthumb|Cypress Hill
+Hits from the Bong|Cypress Hill
+(Rock) Superstar|Cypress Hill
+Jump Around|House of Pain
+N.Y. State of Mind|Nas
+Jazz (We've Got)|A Tribe Called Quest
+Check the Rhime|A Tribe Called Quest
+Electric Relaxation|A Tribe Called Quest
+Me Myself and I|De La Soul
+C.R.E.A.M. (Cash Rules Everything Around Me)|Wu-Tang Clan
+Method Man|Wu-Tang Clan
+Protect Ya Neck|Wu-Tang Clan
+Wu-Tang Clan Ain't Nuthing ta F' Wit|Wu-Tang Clan
+Hip Hop Hooray|Naughty by Nature
+O.P.P|Naughty by Nature
+Ruff Ryders' Anthem|DMX
+Party Up|DMX
+X Gon' Give It To Ya|DMX
+Break Ya Neck|Busta Rhymes
+Touch It|Busta Rhymes
+Ridin'|Chamillionaire
+Beautiful Girls|Sean Kingston
+Fire Burning|Sean Kingston
+Bartender|T-Pain
+Rock Your Body|Justin Timberlake
+Cry Me a River|Justin Timberlake
+My Love|Justin Timberlake
+Give It To Me|Timbaland
+Human Nature|Madonna
+If I Could Turn Back Time|Cher
+All I Wanna Do|Sheryl Crow
+Angel|Sarah McLachlan
+River|Sarah McLachlan
+I Don't Want to Wait|Paula Cole
+One Of Us|Joan Osborne
+I'm Kissing You|Des'ree
+Life|Des'ree
+Out Of Reach|Gabrielle
+Dreams|Gabrielle
+Moving on Up|M People
+Coco Jamboo|Mr. President
+Around the World|ATC
+Butterfly|Crazy Town
+All Star|Smash Mouth
+Walkin' On The Sun|Smash Mouth
+I'm A Believer|Smash Mouth
+The Bad Touch|Bloodhound Gang
+Fire Water Burn|Bloodhound Gang
+Every Morning|Sugar Ray
+Fly|Sugar Ray
+Someday We'll Know|New Radicals
+Kiss Me|Sixpence None the Richer
+There She Goes|Sixpence None the Richer
+MMMBop|Hanson
+Tubthumping|Chumbawamba
+Ready to Go|Republica
+Lovefool|The Cardigans
+Step On Me|The Cardigans
+My Favourite Game|The Cardigans
+Erase / Rewind|The Cardigans
+Stacy's Mom|Fountains of Wayne
+Teenage Dirtbag|Wheatus
+Are You Happy Now?|Michelle Branch
+Everywhere|Michelle Branch
+A Thousand Miles|Vanessa Carlton
+Don't Know Why|Norah Jones
+She Will Be Loved|Maroon 5
+This Love|Maroon 5
+Pump It|Black Eyed Peas
+My Humps|Black Eyed Peas
+When I Grow Up|The Pussycat Dolls
+I Hate This Part|The Pussycat Dolls
+Whole Again|Atomic Kitten
+Never Ever|All Saints
+I Wanna Be the Only One|Eternal
+One Love|Blue
+U Make Me Wanna|Blue
+Superstar|Jamelia
+Stop|Jamelia
+Mercy|Duffy
+Bleeding Love|Leona Lewis
+Better in Time|Leona Lewis
+Suddenly I See|KT Tunstall
+Other Side Of The World|KT Tunstall
+Nine Million Bicycles|Katie Melua
+Just Like Heaven|Katie Melua
+No Air|Jordin Sparks
+One Step At a Time|Jordin Sparks
+Tattoo|Jordin Sparks
+Glamorous|Fergie
+Fergalicious|Fergie
+Big Girls Don't Cry (Personal)|Fergie
+London Bridge|Fergie
+Come Clean|Hilary Duff
+Trackin'|Billy Crawford
+7 Days|Craig David
+Rendezvous|Craig David
+Fill Me In|Craig David
+Walking Away|Craig David
+Beautiful Soul|Jesse McCartney
+It's My Life|Dr. Alban
+Cantaloop (Flip Fantasia)|Us3
+7 Seconds|Youssou N'Dour
+Otra Como Tu|Eros Ramazzotti
+La Cosa Mas Bella|Eros Ramazzotti
+Ameno|Era
+Enae Volare Mezzo|Era
+The Mass|Era
+Return To Innocence|Enigma
+Sadeness|Enigma
+Mea Culpa|Enigma
+Et j'attends|Leslie
+Pardonner|Leslie
+Le bon choix|Leslie
+Accorde-moi|Leslie
+Elle est à toi|Assia
+La-bàs|Assia
+Prenons notre temps|Poetic Lover
+Fier d'avoir ton love|Poetic Lover
+Partir un jour|2 Be 3
+Remind Me (Teardrops)|Tribal Jam
+Je serai là|Teri Moïse
+Les poèmes de Michelle|Teri Moïse
+Quand je vois tes yeux|Dany Brillant
+Suzette|Dany Brillant
+Le lion est mort ce soir|Pow woW
+Le chat|Pow woW
+Déjeuner en paix|Stephan Eicher
+Pas d'ami (comme toi)|Stephan Eicher
+Tu ne me dois rien|Stephan Eicher
+La Vie ne m'apprend rien|Liane Foly
+On a tous le droit|Liane Foly
+Et Si Tu N'existais Pas|Willy Denzey
+Le Mur Du Son (Bounce)|Willy Denzey
+Positif|Matt Houston
+Avec classe|Corneille
+Ensemble|Corneille
+Seul au monde|Corneille
+Quand une fille est love|Kayliah
+Il avait les mots|Sheryfa Luna
+Sensualité|Sheryfa Luna
+PS : Je t'aime|Christophe Willem
+C'est la vie|Christophe Willem
+Marly-Gomont|Kamini
+Ça m'énerve|Helmut Fritz
+Un monde parfait|Ilona Mitrecey
+Axel F|Crazy Frog
+Tricky|Crazy Frog
+Tomber la chemise|Zebda
+Oualalaradime|Zebda
+Tout le bonheur du monde|Sinsemilia
+Je préfère cent fois|Sinsemilia
+La mauvaise réputation|Sinsemilia
+Désolé pour hier soir|Tryo`},recent:{n:"De 2010 à aujourd’hui",l:`Blinding Lights|The Weeknd
 Shape of You|Ed Sheeran
 Uptown Funk|Mark Ronson
 Get Lucky|Daft Punk
@@ -960,7 +1447,257 @@ Never Be the Same|Camila Cabello
 Me Too|Meghan Trainor
 NO|Meghan Trainor
 All About That Bass|Meghan Trainor
-Love Me Like You Do|Ellie Goulding`},rap:{n:"Rap français",l:`Demain, c'est loin|IAM
+Love Me Like You Do|Ellie Goulding
+That's So True|Gracie Abrams
+I Love You, I'm Sorry|Gracie Abrams
+Orbiter|Noah Kahan
+Stick Season|Noah Kahan
+Willing and Able|Noah Kahan
+Stargazing|Myles Smith
+Nice To Meet You|Myles Smith
+Drive Safe|Myles Smith
+Ordinary|Alex Warren
+Eternity|Alex Warren
+Fever dream|Alex Warren
+12 to 12|sombr
+back to friends|sombr
+Messy|Lola Young
+Conceited|Lola Young
+One Thing|Lola Young
+Where is my husband!|Raye
+Escapism.|Raye
+Click Clack Symphony.|Raye
+Family Line|Conan Gray
+Holidays|Conan Gray
+Vodka Cranberry|Conan Gray
+So Easy (To Fall In Love)|Olivia Dean
+Man I Need|Olivia Dean
+A Couple Minutes|Olivia Dean
+2 Be Loved (Am I Ready)|Lizzo
+Good as Hell|Lizzo
+About Damn Time|Lizzo
+Starships|Nicki Minaj
+Super Bass|Nicki Minaj
+Anaconda|Nicki Minaj
+I Like It|Cardi B
+Money|Cardi B
+Lovin On Me|Jack Harlow
+Mood|24kgoldn
+Valentino|24kgoldn
+City of angels|24kgoldn
+STAY|The Kid Laroi
+GIRLS|The Kid Laroi
+Moonlight|XXXTentacion
+Jocelyn Flores|XXXTentacion
+Revenge|XXXTentacion
+Come & Go|Juice Wrld
+Lucid Dreams|Juice Wrld
+All Girls Are The Same|Juice Wrld
+Creepin'|Metro Boomin
+Am I Dreaming|Metro Boomin
+Superhero (Heroes & Villains)|Metro Boomin
+a lot|21 Savage
+Like That|Future
+Mask Off|Future
+Low Life|Future
+Drip Too Hard|Lil Baby
+Redbone|Childish Gambino
+Me and Your Mama|Childish Gambino
+Sticky|Tyler, The Creator
+See You Again|Tyler, The Creator
+Pink + White|Frank Ocean
+Ivy|Frank Ocean
+White Ferrari|Frank Ocean
+Young Dumb & Broke|Khalid
+Love Lies|Khalid
+Location|Khalid
+New Religion|Bebe Rexha
+Meant to Be|Bebe Rexha
+Sad Girls|Bebe Rexha
+2002|Anne-Marie
+Ciao Adios|Anne-Marie
+Let You Love Me|Rita Ora
+Lush Life|Zara Larsson
+Midnight Sun|Zara Larsson
+Never Forget You|Zara Larsson
+Run Away With Me|Carly Rae Jepsen
+Final Song|MØ
+Thrift Shop|Macklemore & Ryan Lewis
+White Walls|Macklemore & Ryan Lewis
+Same Love|Macklemore & Ryan Lewis
+My House|Flo Rida
+Whistle|Flo Rida
+Hangover|Taio Cruz
+Fireflies|Owl City
+We Are Young|fun.
+Some Nights|fun.
+Willow|Passenger
+Wild Love|Passenger
+Say You Won't Let Go|James Arthur
+Car's Outside|James Arthur
+Rewrite The Stars|James Arthur
+Budapest|George Ezra
+Shotgun|George Ezra
+Green Green Grass|George Ezra
+Let It Go|James Bay
+Us|James Bay
+Another Love|Tom Odell
+When I Close My Eyes|Tom Odell
+Black Friday|Tom Odell
+Love Me Again (Again)|John Newman
+Skinny Love|Birdy
+7 Years|Lukas Graham
+How Long|Charlie Puth
+Attention|Charlie Puth
+A Bar Song (Tipsy)|Shaboozey
+Good News|Shaboozey
+Amen|Shaboozey
+I Won't Give Up|Jason Mraz
+Hall of Fame|The Script
+Superheroes|The Script
+Youngblood|5 Seconds Of Summer
+Teeth|5 Seconds Of Summer
+Only Human|Jonas Brothers
+Time|Jonas Brothers
+Pillowtalk|ZAYN
+Dusk Till Dawn|ZAYN
+Die For Me|ZAYN
+Gut Punch|Nick Jonas
+Strip That Down|Liam Payne
+Slow Hands|Niall Horan
+This Town|Niall Horan
+Dinner Party|Niall Horan
+Black Magic|Little Mix
+Salute|Little Mix
+Wings|Little Mix
+Worth It|Fifth Harmony
+Work from Home|Fifth Harmony
+That's My Girl|Fifth Harmony
+Cool for the Summer|Demi Lovato
+Confident|Demi Lovato
+Sorry Not Sorry|Demi Lovato
+Until I Found You|Stephen Sanchez
+High|Stephen Sanchez
+golden hour|Jvke
+this is what falling in love feels like|Jvke
+oh yeah?|Steve Lacy
+nothing|Steve Lacy
+the feeling|Steve Lacy
+Calm Down|Rema
+Oh No|Rema
+Be Alright|Dean Lewis
+Half A Man|Dean Lewis
+I Hate That It's True|Dean Lewis
+Dancing On My Own|Calum Scott
+You Are The Reason|Calum Scott
+Roots|Calum Scott
+Tattoo|Loreen
+Feels Like Heaven|Loreen
+Euphoria|Loreen
+Human|Rag'n'Bone Man
+Skin|Rag'n'Bone Man
+Anywhere Away from Here|Rag'n'Bone Man
+Eté 90|Therapie TAXI
+Candide Crush|Therapie TAXI
+Hit Sale|Therapie TAXI
+Écoute Chérie|Vendredi sur Mer
+Les filles désir|Vendredi sur Mer
+La femme à la peau bleue|Vendredi sur Mer
+Été avec toi|Adèle Castillon
+Sdk|Adèle Castillon
+Impala|Adèle Castillon
+Amour plastique|Videoclub
+Roi|Videoclub
+Mai|Videoclub
+Lonely|Lous and The Yakuza
+Close my eyes|Lous and The Yakuza
+Dilemme|Lous and The Yakuza
+Me Enamore|RIDSA
+Rosa|RIDSA
+Là c'est die|RIDSA
+Bad boy|Marwa Loud
+Ca y est|Marwa Loud
+Fendi Gang|Marwa Loud
+Passe ton chemin|Lynda
+Fini d'espérer|Lynda
+Adieu|Lynda
+1ère fois|Imen Es
+On Se Quitte|Camélia Jordana
+Que Ma Peau|Camélia Jordana
+I Know|Irma
+Tahiti|Keen' V
+Ne pars pas|Keen' V
+French Cancan|Inna MODJA
+C'est la vie|Collectif Métissé
+Laisse tomber tes problèmes|Collectif Métissé
+Beaucoup|Bilal Hassani
+Voilà|Barbara Pravi
+Louis|Barbara Pravi
+Faut que tu m'aimes|Styleto
+Dsl pas dsl|Styleto
+Amour cyclone|Styleto
+Comme un voleur|Madame Monsieur
+Tu me manques|Linh
+J'avoue|Linh
+Feel Good|Charlotte Cardin
+Et Bam|Mentissa
+Mamma Mia|Mentissa
+Désolée|Mentissa
+Tricheur|Marine
+Si j'étais Marin|Marine
+Si j'essaie pas|Marine
+Le jeu|Julien Lieb
+Dis-moi où|Julien Lieb
+Dépassé|Nuit Incolore
+Crush|Nuit Incolore
+La loi du papillon|Nuit Incolore
+à deux|aupinard
+revolver|aupinard
+P&P|aupinard
+J'Suis Pas Bo|Sam Sauvage
+Pas Bourré|Sam Sauvage
+Parfois|Solann
+Rome|Solann
+L'oiseau|Solann
+tu dégages (JTWYA)|miki
+particule|miki
+ça pik un peu quand même|miki
+Si tu m'aimes demain|ILIONA
+Moins joli|ILIONA
+Ce corps.|Zélie
+On danse le dimanche.|Zélie
+Moi|Yoa
+Abysses|Zinee
+Jamais|Joseph Kamel
+Beau|Joseph Kamel
+Ton regard|Joseph Kamel
+Gamins des sables|Jérémy Frerot
+Tout l'or du monde|Jérémy Frerot
+Mr. Rager|Kid Cudi
+À nos souvenirs|Trois Cafés Gourmands
+On t'emmène|Trois Cafés Gourmands
+Évidemment|Trois Cafés Gourmands
+She Will|Lil Wayne
+Stereo Hearts|Gym Class Heroes
+Airplanes|B.o.B
+Nothin' on You|B.o.B
+You Make Me Feel...|Cobra Starship
+Like A G6|Far East Movement
+Living In A Haze|Milky Chance
+U-Turn (Lili)|AaRON
+Blouson Noir|AaRON
+We Cut the Night|AaRON
+Despair, Hangover & Ecstasy|The Dø
+Dust It Off|The Dø
+Keep Your Lips Sealed|The Dø
+Run Boy Run|Woodkid
+Iron|Woodkid
+New Thang|Redfoo
+Jerusalema|Master KG
+Talk|Salvatore Ganacci
+Anissa|Wejdene
+Ensemble|Wejdene
+Je t'aime de ouf|Wejdene`},rap:{n:"Rap français",l:`Demain, c'est loin|IAM
 Je danse le mia|IAM
 Petit frère|IAM
 Ma Benz|Suprême NTM
@@ -1271,7 +2008,130 @@ Tornado|Caballero & JeanJass
 Béatrice|Caballero & JeanJass
 Soleil|Roméo Elvis
 Maquette|Roméo Elvis
-Parano|Roméo Elvis`},rock:{n:"Rock",l:`Bohemian Rhapsody|Queen
+Parano|Roméo Elvis
+Morenas|Lord Kossity
+Affaires de famille|Ärsenik
+J'fais mon job à plein temps|Busta Flex
+Pourquoi?|Busta Flex
+Undaground connexion|Assassin
+Touche d'espoir|Assassin
+Angela|Saïan Supa Crew
+Raz de marée|Saïan Supa Crew
+Le silence n'est pas un oubli|Lunatic
+L'amour|Ideal J
+Hardcore|Ideal J
+Bad Boys de Marseille|Akhenaton
+Samuraï|Shurik'n
+Lettre|Shurik'n
+Partis de rien|Scred Connexion
+On pense tous monnaie monnaie|Scred Connexion
+Ni mal ni bien|La Rumeur
+Shalom salam salut|Seth Gueko
+A Toi...|Mister you
+Maghrebins|Mister you
+Rien|Dosseh
+Habitué|Dosseh
+Changer|Sadek
+Andale|Sadek
+Tout l'monde s'en fout|Sofiane
+Mon p'tit loup|Sofiane
+Tour du monde|Soolking
+Meleğim|Soolking
+Sicario|Timal
+Filtré|Timal
+Bande organisée|Kofs
+Santé & Bonheur|Kofs
+Arrêt du cœur|Kalash Criminel
+Dans la zone|Kalash Criminel
+Mwaka Moon|Kalash
+18h33|Kalash
+La mère des enfants perdus|Keny Arkana
+KYLL|Médine
+Enfant du destin - Ataï|Médine
+Borderline|Columbine
+C'est pas grave|Columbine
+Je vous déteste tous|Lorenzo
+Coco|Lorenzo
+sensuellement vôtre|Krisy
+Basquiat|Georgio
+Full Moon|Georgio
+Fenêtre Sur Rue|Hugo TSR
+Alors Dites Pas|Hugo TSR
+Nouméa|Jok'air
+Bonbon à la menthe|Jok'air
+Afro Trap Pt. 7 (La puissance)|MHD
+Bella|MHD
+Com'dab|DJ Kayz
+Jour J|DJ Kayz
+MD|4Keus
+En bas|4Keus
+Criminel|Bramsito
+Sale mood|Bramsito
+Mafiosa|Lartiste
+Chocolat|Lartiste
+Pour mon ex|Alrima
+Doucement|Alrima
+Elle m'a dit|Still Fresh
+Nouvelle gadji|Still Fresh
+À tes côtés|Djadja & Dinaz
+Distances|Djadja & Dinaz
+Laisse moi|HOUDI
+Médicament|HOUDI
+T'aimerais|Kerchak
+Peur|Kerchak
+Businessman|La Mano 1.9
+ATL|La Mano 1.9
+barcelona92|Green Montana
+Mood|13 Block
+Moto|Mac Tyer
+CARGO|Mac Tyer
+A chaque jour suffit sa peine|Nessbeal
+Nuage qui passe|Nessbeal
+Ballade à deux|Tunisiano
+arrêtez|Despo Rutti
+Balotelli|Prince Waly
+Finis-les|La Fève
+Lyele outro|La Fève
+Love you|Nono La Grinta
+Paris|Nono La Grinta
+Dedans|L2B
+Cybertesla|L2B
+Balek|TRIANGLE DES BERMUDES
+À l'aise|TRIANGLE DES BERMUDES
+Solide|Ronisia
+Cuenta|Ronisia
+Demain|Lyna Mahyem
+Ena W Yek|Lyna Mahyem
+Sur la piste|Eva
+Cœur noir|Eva
+Si j'étais un homme|Chilla
+Shatta Confessions|Meryl
+Instructions|Meryl
+À la Gustavo|Hooss
+Aniki, mon frère|Hooss
+Follow Back|Dabs
+Ouloulou|Dabs
+Michael Jordan|DA Uzi
+Lefric9|DA Uzi
+Chambre d'hôtel|Rsko
+Derecha|Rsko
+Oh mama|Genezio
+OG|Genezio
+2FIK|TIF
+À la base|TIF
+Mosseba|Bouss
+Maniac|Bouss
+Fille à Papa|Vacra
+Himalaya|Vacra
+Wifi|Yamê
+Bécane - A COLORS SHOW|Yamê
+4 Kampé|Joé Dwèt Filé
+Rihanna|Joé Dwèt Filé
+Le bilan|Nèg' Marrons
+Tout le monde debout|Nèg' Marrons
+Bisso Na Bisso|Bisso Na Bisso
+Trankillement|Fatal Bazooka
+Ce matin va être une pure soirée|Fatal Bazooka`},rock:{n:"Rock",l:`Bohemian Rhapsody|Queen
 We Will Rock You|Queen
 Don't Stop Me Now|Queen
 Smells Like Teen Spirit|Nirvana
@@ -1565,7 +2425,289 @@ Crazy Train|Ozzy Osbourne
 No More Tears|Ozzy Osbourne
 Mama, I'm Coming Home|Ozzy Osbourne
 Mr. Crowley|Ozzy Osbourne
-Ace of Spades|Motörhead`},films:{n:"Films",film:["film","De quel film vient cette musique ?"],l:`Star Wars|John Williams|Star Wars
+Ace of Spades|Motörhead
+How Soon Is Now?|The Smiths
+Please, Please, Please, Let Me Get What I Want|The Smiths
+Bigmouth Strikes Again|The Smiths
+There Is a Light That Never Goes Out|The Smiths
+Love Will Tear Us Apart|Joy Division
+Disorder|Joy Division
+Atmosphere|Joy Division
+Shadowplay|Joy Division
+Age of Consent|New Order
+Beds Are Burning|Midnight Oil
+The Dead Heart|Midnight Oil
+Blue Sky Mine|Midnight Oil
+Put Down That Weapon|Midnight Oil
+Where Is My Mind?|Pixies
+Here Comes Your Man|Pixies
+Hey|Pixies
+Monkey Gone to Heaven|Pixies
+Kool Thing|Sonic Youth
+Sugar Kane|Sonic Youth
+Nutshell|Alice in Chains
+Man in the Box|Alice in Chains
+Would?|Alice in Chains
+Rooster|Alice in Chains
+Interstate Love Song|Stone Temple Pilots
+Island In The Sun|Weezer
+Buddy Holly|Weezer
+Beverly Hills|Weezer
+Go Away|Weezer
+Loser|Beck
+Bullet With Butterfly Wings|The Smashing Pumpkins
+1979|The Smashing Pumpkins
+Tonight, Tonight|The Smashing Pumpkins
+Celebrity Skin|Hole
+Doll Parts|Hole
+Malibu|Hole
+Violet|Hole
+Kryptonite|3 Doors Down
+Here Without You|3 Doors Down
+When I'm Gone|3 Doors Down
+How You Remind Me|Nickelback
+Burn It to the Ground|Nickelback
+Animals|Nickelback
+Rockstar|Nickelback
+The Reason|Hoobastank
+Crawling In The Dark|Hoobastank
+Out Of Control|Hoobastank
+You And Me|Lifehouse
+Push|Matchbox Twenty
+Unwell|Matchbox Twenty
+How Far We've Come|Matchbox Twenty
+Hey, Soul Sister|Train
+Drops of Jupiter (Tell Me)|Train
+Drive By|Train
+Closing Time|Semisonic
+Secret Smile|Semisonic
+Lucky Man|The Verve
+The Drugs Don't Work|The Verve
+Sonnet|The Verve
+Disco 2000|Pulp
+Sing|Travis
+Side|Travis
+Why Does It Always Rain On Me?|Travis
+Everybody's Changing|Keane
+Bend & Break|Keane
+Nothing In My Way|Keane
+Is It Any Wonder?|Keane
+Dakota|Stereophonics
+Maybe Tomorrow|Stereophonics
+Have A Nice Day|Stereophonics
+I Wanna Get Lost With You|Stereophonics
+Chasing Cars|Snow Patrol
+Open Your Eyes|Snow Patrol
+Run|Snow Patrol
+Naive|The Kooks
+Bad Habit|The Kooks
+Sweet Emotion|The Kooks
+Get Free|The Vines
+Hate to Say I Told You So|The Hives
+Tick Tick Boom|The Hives
+Walk Idiot Walk|The Hives
+Are You Gonna Be My Girl|Jet
+Look What You've Done|Jet
+Evil|Interpol
+Much Love|Editors
+Call It In|Editors
+Lonely Boy|The Black Keys
+Gold on the Ceiling|The Black Keys
+Fever|The Black Keys
+Trouble|Cage The Elephant
+Pumped Up Kicks|Foster the People
+Sit Next to Me|Foster the People
+Houdini|Foster the People
+Kids|MGMT
+Electric Feel|MGMT
+Little Dark Age|MGMT
+Time to Pretend|MGMT
+1901|Phoenix
+Lisztomania|Phoenix
+If I Ever Feel Better|Phoenix
+We Are The People|Empire of the Sun
+What You Know|Two Door Cinema Club
+Dog Days Are Over|Florence + The Machine
+Cosmic Love|Florence + The Machine
+Dirty Paws|Of Monsters And Men
+Mountain Sound|Of Monsters And Men
+King And Lionheart|Of Monsters And Men
+Ophelia|The Lumineers
+Cleopatra|The Lumineers
+Stubborn Love|The Lumineers
+Way down We Go|KALEO
+All the Pretty Girls|KALEO
+No Good|KALEO
+Lonely Cowboy|KALEO
+Highway Tune|Greta Van Fleet
+Safari Song|Greta Van Fleet
+Do Your Worst|Rival Sons
+Evolution|Nothing But Thieves
+If I Get High|Nothing But Thieves
+Amsterdam|Nothing But Thieves
+Sugar, We're Goin Down|Fall Out Boy
+Dance, Dance|Fall Out Boy
+Thnks fr th Mmrs|Fall Out Boy
+Centuries|Fall Out Boy
+High Hopes|Panic! At the Disco
+House of Memories|Panic! At the Disco
+New Perspective|Panic! At the Disco
+Welcome to the Black Parade|My Chemical Romance
+Teenagers|My Chemical Romance
+Helena|My Chemical Romance
+I'm Not Okay (I Promise)|My Chemical Romance
+The Anthem|Good Charlotte
+Lifestyles of the Rich & Famous|Good Charlotte
+Girls & Boys|Good Charlotte
+Dear Maria, Count Me In|All Time Low
+Monsters|All Time Low
+Ocean Avenue|Yellowcard
+Only One|Yellowcard
+Dirty Little Secret|The All-American Rejects
+Gives You Hell|The All-American Rejects
+Move Along|The All-American Rejects
+The Kill|Thirty Seconds to Mars
+This Is War|Thirty Seconds to Mars
+Kings And Queens|Thirty Seconds to Mars
+I Hate Everything About You|Three Days Grace
+Animal I Have Become|Three Days Grace
+Never Too Late|Three Days Grace
+Pain|Three Days Grace
+The Diary Of Jane|Breaking Benjamin
+I Will Not Bow|Breaking Benjamin
+Dance With The Devil|Breaking Benjamin
+So Cold|Breaking Benjamin
+Down with the Sickness|Disturbed
+The Sound of Silence|Disturbed
+Stricken|Disturbed
+Stupify|Disturbed
+Fake It|Seether
+Broken|Seether
+Fine Again|Seether
+Remedy|Seether
+Duality|Slipknot
+Wait and Bleed|Slipknot
+Psychosocial|Slipknot
+Before I Forget|Slipknot
+Change (In the House of Flies)|Deftones
+My Own Summer (Shove It)|Deftones
+Be Quiet and Drive (Far Away)|Deftones
+Cherry Waves|Deftones
+Drive|Incubus
+Wish You Were Here|Incubus
+Pardon Me|Incubus
+Anna Molly|Incubus
+Like a Stone|Audioslave
+I Am the Highway|Audioslave
+Cochise|Audioslave
+Be Yourself|Audioslave
+Can You Feel My Heart|Bring Me the Horizon
+Throne|Bring Me the Horizon
+A Warrior's Call|Volbeat
+The Devil's Bleeding Crown|Volbeat
+Mary On A Cross|Ghost
+The Last Stand|Sabaton
+Night Witches|Sabaton
+To Hell and Back|Sabaton
+How's the Heart?|Nightwish
+Nemo|Nightwish
+Wish I Had an Angel|Nightwish
+Paradise (What About Us?)|Within Temptation
+Breaking the Law|Judas Priest
+Painkiller|Judas Priest
+You've Got Another Thing Comin'|Judas Priest
+Living After Midnight|Judas Priest
+Pour Some Sugar On Me|Def Leppard
+Love Bites|Def Leppard
+Hysteria|Def Leppard
+Photograph|Def Leppard
+Kickstart My Heart|Mötley Crüe
+Dr. Feelgood|Mötley Crüe
+Girls, Girls, Girls|Mötley Crüe
+Home Sweet Home|Mötley Crüe
+Nothin' But A Good Time|Poison
+More Than a Feeling|Boston
+Peace of Mind|Boston
+Renegade|Styx
+Carry on Wayward Son|Kansas
+Dust in the Wind|Kansas
+I Want You to Want Me|Cheap Trick
+The Flame|Cheap Trick
+Barracuda|Heart
+Alone|Heart
+Crazy On You|Heart
+Bat Out of Hell|Meat Loaf
+Paradise By the Dashboard Light|Meat Loaf
+Heaven|Bryan Adams
+Summer Of '69|Bryan Adams
+Run To You|Bryan Adams
+Love Is A Long Road|Tom Petty
+Free Fallin'|Tom Petty
+I Won't Back Down|Tom Petty
+Runnin' Down A Dream|Tom Petty
+Jack & Diane|John Mellencamp
+Hurts So Good|John Mellencamp
+Midnight Rider|The Allman Brothers Band
+Just Ain't Easy|The Allman Brothers Band
+Magic Carpet Ride|Steppenwolf
+The Pusher|Steppenwolf
+All Right Now|Free
+Aqualung|Jethro Tull
+Locomotive Breath|Jethro Tull
+Owner of a Lonely Heart|Yes
+Roundabout|Yes
+21st Century Schizoid Man|King Crimson
+The Court Of The Crimson King|King Crimson
+Epitaph|King Crimson
+I Talk To The Wind|King Crimson
+Tears in Heaven|Eric Clapton
+Still Got The Blues|Gary Moore
+Bad To The Bone|George Thorogood & The Destroyers
+Lover, You Should've Come Over|Jeff Buckley
+Hallelujah|Jeff Buckley
+Everybody Here Wants You|Jeff Buckley
+Last Goodbye|Jeff Buckley
+I Wanna Be Your Dog|The Stooges
+Sunday Morning|The Velvet Underground
+Pale Blue Eyes|The Velvet Underground
+I'll Be Your Mirror|The Velvet Underground
+This Must Be the Place (Naive Melody)|Talking Heads
+Psycho Killer|Talking Heads
+Once in a Lifetime|Talking Heads
+Burning Down the House|Talking Heads
+Drive|The Cars
+Just What I Needed|The Cars
+Heartbeat City|The Cars
+My Sharona|The Knack
+Try Honesty|Billy Talent
+A Tout Moment La Rue|Eiffel
+DARE|Gorillaz
+On Melancholy Hill|Gorillaz
+Parmi Eux|Deportivo
+La sentinelle|Luke
+Soledad|Luke
+Pense à moi|Luke
+Jeunesse lève-toi|Saez
+Jeune et con|Saez
+S'en aller|Saez
+Les enfants paradis|Saez
+Cayenne|Parabellum
+Salut à toi|Bérurier Noir
+Porcherie|Bérurier Noir
+Vive le feu|Bérurier Noir
+La peau|No One Is Innocent
+Silvera|Gojira
+Flying Whales|Gojira
+Ghost|Skip the Use
+Tout Contre Nature|Skip the Use
+Nameless World|Skip the Use
+Silence|Skip the Use
+Hey you|Pony Pony Run Run
+Take It Easy|Pony Pony Run Run
+Voilà c'est fini|Jean-Louis Aubert
+Bien sûr|Jean-Louis Aubert
+Alter ego|Jean-Louis Aubert
+Demain sera parfait|Jean-Louis Aubert`},films:{n:"Films",film:["film","De quel film vient cette musique ?"],l:`Star Wars|John Williams|Star Wars
 Harry Potter|John Williams|Hedwig's Theme
 Jurassic Park|John Williams|Theme from Jurassic Park
 Indiana Jones|John Williams|Raiders March
@@ -1779,7 +2921,54 @@ American Pie|James|Laid
 Napoléon Dynamite|Jamiroquai|Canned Heat
 Call Me by Your Name|Sufjan Stevens|Mystery of Love
 Juno|The Moldy Peaches|Anyone Else But You
-Once|Glen Hansard|Falling Slowly`},italie:{n:"Musique italienne",l:`L'italiano|Toto Cutugno
+Once|Glen Hansard|Falling Slowly
+La Boum 2|Vladimir Cosma|Your Eyes
+Le Père Noël est une ordure|Guy Marchand|Destinée
+La Soupe aux choux|Raymond Lefèvre|La soupe aux choux
+La Folie des grandeurs|Michel Polnareff|La folie des grandeurs
+Les Visiteurs|ERA|Enae Volare
+Les Bronzés font du ski|Eric Filet|Just Because of You
+Astérix et Obélix : Mission Cléopâtre|Philippe Chany|Astérix et Obélix: Mission Cléopâtre
+Le Dîner de cons|Vladimir Cosma|Le dîner de cons
+La Gloire de mon père|Vladimir Cosma|La gloire de mon père
+Brice de Nice|Bruno Coulais|Le casse de Brice
+L'Histoire sans fin|Limahl|Never Ending Story
+High School Musical|Troy|Breaking Free
+Barbie|Ryan Gosling|I'm Just Ken
+Donnie Darko|Gary Jules|Mad World
+500 jours ensemble|Regina Spektor|Us
+Fight Club|Pixies|Where Is My Mind?
+Shaun of the Dead|Queen|Don't Stop Me Now
+Easy Rider|Steppenwolf|Born to Be Wild
+Rocky IV|Survivor|Burning Heart
+Mannequin|Starship|Nothing's Gonna Stop Us Now
+American Gigolo|Blondie|Call Me
+Jackie Brown|Bobby Womack|Across 110th Street
+Lost in Translation|Phoenix|Too Young
+Virgin Suicides|Air|Playground Love
+Pretty Woman|Roxette|It Must Have Been Love
+Roméo + Juliette|Des'ree|I'm Kissing You
+Sexy Dance|Sean Paul|(When You Gonna) Give It Up to Me
+Le Journal de Bridget Jones|Gabrielle|Out of Reach
+Vendredi 13|Harry Manfredini|Friday the 13th
+Princesse malgré elle|Kelly Clarkson|Breakaway
+Transformers|Linkin Park|What I've Done
+Spider-Man 3|Snow Patrol|Signal Fire
+Iron Man|AC/DC|Back in Black
+Iron Man 2|AC/DC|Shoot to Thrill
+Le Loup de Wall Street|The Lemonheads|Mrs. Robinson
+Hunger Games|Taylor Swift|Safe & Sound
+Divergente|Ellie Goulding|Beating Heart
+Nos étoiles contraires|Ed Sheeran|All of the Stars
+Creed III|Dreamville|Under the Sun
+Paris, Texas|Ry Cooder|Paris, Texas
+Le Troisième Homme|Anton Karas|The Third Man Theme
+Zorba le Grec|Mikis Theodorakis|Zorba's Dance
+Jeux interdits|Narciso Yepes|Jeux interdits
+La Panthère rose|Henry Mancini|The Pink Panther Theme
+Le Pont de la rivière Kwaï|Mitch Miller|Colonel Bogey March
+Les Sept Mercenaires|Elmer Bernstein|The Magnificent Seven
+Le Train sifflera trois fois|Tex Ritter|High Noon`},italie:{n:"Musique italienne",l:`L'italiano|Toto Cutugno
 Felicità|Al Bano
 Ci sarà|Al Bano
 Sarà perché ti amo|Ricchi e Poveri
@@ -1979,7 +3168,81 @@ Storie brevi|Tananai
 Booster|Tananai
 Baby goddamn|Tananai
 Ovunque Sarai|Irama
-Nera|Irama`},dessins:{n:"Dessins animés",film:["dessin animé","De quel dessin animé vient cette musique ?"],l:`La Reine des neiges|Anaïs Delva|Libérée, Délivrée
+Nera|Irama
+Ma il cielo è sempre più blu|Rino Gaetano
+Gianna|Rino Gaetano
+Volevo essere un duro|Lucio Corsi
+Senza fine|Gino Paoli
+Mi sono innamorato di te|Luigi Tenco
+Cento giorni|Caterina Caselli
+Champagne|Peppino Di Capri
+Mambo Italiano|Renato Carosone
+Juke box|Fred Buscaglione
+Amore fermati|Fred Bongusto
+Che vuole questa musica stasera|Peppino Gagliardi
+Magari|Renato Zero
+I Like Chopin|Gazebo
+Lunatic|Gazebo
+Future Brain|Den Harrow
+Minuetto|Mia Martini
+Almeno tu nell'universo|Mia Martini
+Perché lo fai|Marco Masini
+Solo Una Volta|Alex Britti
+Vamos a bailar (Esta vida nueva)|Paola & Chiara
+Furore|Paola & Chiara
+Qualcosa Di Grande|Lùnapop
+Vieni A Ballare In Puglia|Caparezza
+Stavo Pensando A Te|Fabri Fibra
+Goya|Fabri Fibra
+Il mio giorno più bello nel mondo|Francesco Renga
+Dedicato a te|Le Vibrazioni
+Portami via|Fabrizio Moro
+Pensa|Fabrizio Moro
+Canzone d'odio|Lazza
+Zeri in più (locura)|Lazza
+PIOVE|Lazza
+Giovane Fuoriclasse|Capo Plaza
+Non Fare Così|Capo Plaza
+Nuovo range|Rkomi
+La coda del diavolo|Rkomi
+Paprika|Ghali
+Cara Italia|Ghali
+La canzone nostra|Mace
+Volevo capire|Madame
+Io e te|Madame
+fuorilegge|Rose Villain
+Michelle Pfeiffer|Rose Villain
+Cosa mi manchi a fare|Calcutta
+Oroscopo|Calcutta
+2minuti|Calcutta
+Non Avere Paura|Tommaso Paradiso
+Piove in discoteca|Tommaso Paradiso
+I romantici|Tommaso Paradiso
+Zero stare sereno|Thegiornalisti
+Riccione|Thegiornalisti
+Nottetempo|Franco126
+Ciao Ciao|La rappresentante di lista
+Malavita|Coma_Cose
+Playa|Baby K
+Da zero a cento|Baby K
+Bolero|Baby K
+La testa gira|Fred De Palma
+Benihana|ANNA
+30ºC|ANNA
+Taxi sulla luna|Tony Effe
+Bambola|Artie 5ive
+Guasto D'Amore|Bresh
+Dai che fai|Bresh
+Musica leggerissima|Colapesce
+Tarantella|Gabry Ponte
+mariposas|Sangiovanni
+farfalle|Sangiovanni
+Eri solo da incontrare|Alfa
+O' Primmo Ammore|Luche
+Puccini: Nessun dorma!|Luciano Pavarotti
+The Ecstasy of Gold - L'Estasi dell'Oro|Ennio Morricone
+Tornerò|I Santo California
+Io ho in mente te|Equipe 84`},dessins:{n:"Dessins animés",film:["dessin animé","De quel dessin animé vient cette musique ?"],l:`La Reine des neiges|Anaïs Delva|Libérée, Délivrée
 Le Roi lion|Debbie Davis|L'histoire de la vie
 La Petite Sirène|Henri Salvador|Sous l'océan
 Aladdin|Robin Williams|Prince Ali
@@ -2102,7 +3365,27 @@ Phinéas et Ferb|Bowling for Soup|Today Is Gonna Be a Great Day
 Kim Possible|Christina Milian|Call Me, Beep Me!
 Barbapapa|Ricet Barrier|Barbapapa
 Petit Ours Brun|Petit Ours Brun|Petit Ours Brun
-Trotro|Trotro|L'âne Trotro`},animes:{n:"Animés japonais",film:["animé","De quel animé vient cette musique ?"],l:`Neon Genesis Evangelion|Yoko Takahashi|The Cruel Angel's Thesis
+Trotro|Trotro|L'âne Trotro
+Coco|Miguel|Remember Me
+Le Roi lion 2|Lebo M.|He Lives in You
+Les Mondes engloutis|Vladimir Cosma|Les mondes engloutis
+La Bande à Picsou|The Disney Afternoon Studio Chorus|Duck Tales Theme
+Les Douze Travaux d'Astérix|Gérard Calvi|Les 12 travaux d'Astérix
+Anastasia|Liz Callaway|Journey to the Past
+Steven Universe|Steven Universe|Stronger Than You
+Rick et Morty|Rick and Morty|Rick and Morty Theme
+La Reine des neiges 2|Charlotte Hervieux|Dans un autre monde
+Vaiana|Anthony Kavanagh|Pour les hommes
+Aladdin|Richard Darbois|Je suis ton meilleur ami
+Le Livre de la jungle|Louis Prima|I Wan'na Be Like You
+Les Aristochats|Phil Harris|Ev'rybody Wants to Be a Cat
+Moi, moche et méchant 2|Pharrell Williams|Happy
+Les Trolls 3|*NSYNC|Better Place
+Zootopie 2|Shakira|Zoo
+Le Chat potté|Lady Gaga|Americano
+Sing 2|U2|Your Song Saved My Life
+Rio|Jesse Eisenberg|Real in Rio
+Happy Feet|Prince|The Song of the Heart`},animes:{n:"Animés japonais",film:["animé","De quel animé vient cette musique ?"],l:`Neon Genesis Evangelion|Yoko Takahashi|The Cruel Angel's Thesis
 Demon Slayer|LiSA|Gurenge
 Demon Slayer|Aimer|Zankyosanka
 Tokyo Ghoul|TK from Ling tosite sigure|Unravel
@@ -2267,7 +3550,35 @@ Nicky Larson|TM NETWORK|Get Wild
 Yū Yū Hakusho|Matsuko Mawatari|Hohoemi no Bakudan
 Card Captor Sakura|Maaya Sakamoto|Platinum
 Nana|Anna Tsuchiya|rose
-Soul Eater|T.M.Revolution|resonance`},disco:{n:"Soul, funk et disco",l:`I Will Survive|Gloria Gaynor
+Soul Eater|T.M.Revolution|resonance
+Fullmetal Alchemist: Brotherhood|SCANDAL|Shunkan Sentimental
+Steins;Gate|いとうかなこ|Hacking to the Gate
+Cowboy Bebop|Seatbelts|Space Lion
+Les Carnets de l'apothicaire|Ryokuoushoku Shakai|Be a flower
+Fairy Tail|FUNKIST|ft.
+Darling in the Franxx|Mika Nakashima|KISS OF DEATH
+Banana Fish|BLUE ENCOUNT|FREEDOM
+The Promised Neverland|UVERworld|Touch Off
+Fruits Basket|Beverly|Again
+Made in Abyss|MYTH & ROID|FOREVER LOST
+Overlord|MYTH & ROID|VORACITY
+Zankyou no Terror|Yuuki Ozaki|Trigger
+Kids on the Slope|YUKI|Sakamichi no Melody
+Psycho-Pass|Ling Tosite Sigure|abnormalize
+Psycho-Pass|EGOIST|All Alone With You
+Guilty Crown|EGOIST|Departures
+Guilty Crown|supercell|My Dearest
+Black Lagoon|MELL|Red fraction
+Assassination Classroom|Moumoon|Hello, shooting-star
+Record of Ragnarok|Maximum the Hormone|KAMIGAMI
+Baki|Granrodeo|Beastful
+Kengan Ashura|MY FIRST STORY|KING & ASHLEY
+Tower of God|Stray Kids|TOP
+Gachiakuta|Paledusk|HUGs
+Demon Slayer|Aimer|Asa ga Kuru
+Demon Slayer|MY FIRST STORY|MUGEN
+Demon Slayer|Aimer|A World Where the Sun Never Rises
+Bungo Stray Dogs|GRANRODEO|TRASH CANDY`},disco:{n:"Soul, funk et disco",l:`I Will Survive|Gloria Gaynor
 Le Freak|CHIC
 Good Times|CHIC
 September|Earth, Wind & Fire
@@ -2459,7 +3770,136 @@ Canned Heat|Jamiroquai
 Little L|Jamiroquai
 Seven Days in Sunny June|Jamiroquai
 I Need A Dollar|Aloe Blacc
-The Man|Aloe Blacc`},electro:{n:"Électro et dance",l:`Around the World|Daft Punk
+The Man|Aloe Blacc
+Ain't No Stoppin' Us Now|Mcfadden & Whitehead
+Betcha By Golly, Wow|The Stylistics
+Wake Up Everybody|Harold Melvin & The Blue Notes
+The Love I Lost|Harold Melvin & The Blue Notes
+I'll Be Around|The Spinners
+Could It Be I'm Falling in Love|The Spinners
+It's A Shame|The Spinners
+The Rubberband Man|The Spinners
+Didn't I (Blow Your Mind This Time)|The Delfonics
+Ready or Not Here I Come (Can't Hide from Love)|The Delfonics
+Kiss and Say Goodbye|The Manhattans
+Shining Star|The Manhattans
+Boogie Nights|Heatwave
+Wishing on a Star|Rose Royce
+Love Rollercoaster|Ohio Players
+Fire|Ohio Players
+Give Up The Funk (Tear The Roof Off The Sucker)|Parliament
+Flash Light|Parliament
+Can You Get To That|Funkadelic
+Maggot Brain|Funkadelic
+You Dropped A Bomb On Me|The Gap Band
+More Bounce to the Ounce|Zapp
+Word Up|Cameo
+Candy|Cameo
+Forget Me Nots|Patrice Rushen
+Love Come Down|Evelyn "champagne" King
+I'm In Love|Evelyn "champagne" King
+Rock Your Baby|George McCrae
+Keep the Fire Burning|Gwen McCrae
+Kung Fu Fighting|Carl Douglas
+Heaven Must Be Missing An Angel|Tavares
+Rock the Boat|The Hues Corporation
+Fly Robin Fly|Silver Convention
+You Make Me Feel (Mighty Real)|Sylvester
+Last Night a D.J. Saved My Life|Indeep
+Get Down Saturday Night|Oliver Cheatham
+The Breaks|Kurtis Blow
+Close the Door|Teddy Pendergrass
+You'll Never Find Another Love Like Mine|Lou Rawls
+If You Think You're Lonely Now|Bobby Womack
+California Dreamin'|Bobby Womack
+A Song for You|Donny Hathaway
+Someday We'll All Be Free|Donny Hathaway
+The Ghetto|Donny Hathaway
+The Revolution Will Not Be Televised|Gil Scott-Heron
+I'll Take Care of U|Gil Scott-Heron
+Lovin' You|Minnie Riperton
+Les Fleurs|Minnie Riperton
+Baby, This Love I Have|Minnie Riperton
+Let's Hear It for the Boy|Deniece Williams
+Street Life|Randy Crawford
+You Might Need Somebody|Randy Crawford
+Just the Two of Us|Grover Washington, Jr.
+In the Name of Love|Grover Washington, Jr.
+Sweet Love|Anita Baker
+No Ordinary Love|Sade
+Kiss of Life|Sade
+Is It a Crime|Sade
+He Wasn't Man Enough|Toni Braxton
+On & On|Erykah Badu
+Didn't Cha Know|Erykah Badu
+Orange Moon|Erykah Badu
+Lady|D'Angelo
+Brown Sugar|D'Angelo
+Ascension (Don't Ever Wonder)|Maxwell
+I Try|Macy Gray
+Sweet Baby|Macy Gray
+Video|India.Arie
+Favorite Time Of Year|India.Arie
+Wish I Didn't Miss You|Angie Stone
+River|Leon Bridges
+Coming Home|Leon Bridges
+Cold Little Heart|Michael Kiwanuka
+Hero|Michael Kiwanuka
+Love & Hate|Michael Kiwanuka
+Rolling|Michael Kiwanuka
+Heart Don't Stand a Chance|Anderson .Paak
+Fun, Fun, Fun|Pharrell Williams
+I Like That|Janelle Monáe
+Make Me Feel|Janelle Monáe
+Yoga|Janelle Monáe
+Something Keeps Calling|Raphael Saadiq
+Get Involved|Raphael Saadiq
+All of Me|John Legend
+Crazy|Gnarls Barkley
+If I Were Your Woman|Gladys Knight & The Pips
+(Love Is Like A) Heat Wave|Martha Reeves & The Vandellas
+Nowhere To Run|Martha Reeves & The Vandellas
+Ooo Baby Baby|Smokey Robinson & The Miracles
+My Guy|Mary Wells
+War|Edwin Starr
+Hold On, I'm Comin'|Sam & Dave
+Soul Man|Sam & Dave
+Green Onions|Booker T. & the M.G.'s
+Knock on Wood|Eddie Floyd
+Cry to Me|Solomon Burke
+Everybody Needs Somebody to Love|Solomon Burke
+(Your Love Keeps Lifting Me) Higher & Higher|Jackie Wilson
+I Can't Stand the Rain|Ann Peebles
+I'm Gonna Tear Your Playhouse Down|Ann Peebles
+Drift Away|Dobie Gray
+Dancing in the Moonlight|King Harvest
+Low Rider|War
+Why Can't We Be Friends|War
+Everyday People|Sly & The Family Stone
+Family Affair|Sly & The Family Stone
+If You Want Me to Stay|Sly & The Family Stone
+Thank You (Falettinme Be Mice Elf Agin)|Sly & The Family Stone
+Cissy Strut|The Meters
+Right Place Wrong Time|Dr. John
+Rockit|Herbie Hancock
+Watermelon Man|Herbie Hancock
+Think (About It)|Lyn Collins
+Everybody Loves The Sunshine|Roy Ayers
+Young Hearts Run Free|Candi Staton
+So Many Men, So Little Time|Miquel Brown
+Follow Me|Amanda Lear
+Back To Life (However Do You Want Me)|Soul II Soul
+Keep On Movin'|Soul II Soul
+Holding Back the Years|Simply Red
+If You Don't Know Me by Now|Simply Red
+Stars|Simply Red
+Sunrise|Simply Red
+All Around the World|Lisa Stansfield
+The Real Thing|Lisa Stansfield
+Someday (I'm Coming Back)|Lisa Stansfield
+Feel so High|Des'ree
+Kiss from a Rose|Seal
+Crazy|Seal`},electro:{n:"Électro et dance",l:`Around the World|Daft Punk
 Harder, Better, Faster, Stronger|Daft Punk
 Da Funk|Daft Punk
 Titanium|David Guetta
@@ -2720,7 +4160,157 @@ Bellatores|Vladimir Cauchemar
 Aulos|Vladimir Cauchemar
 EYES|The Blaze
 Territory|The Blaze
-DUST|The Blaze`},latino:{n:"Latino et soleil",l:`Despacito|Luis Fonsi
+DUST|The Blaze
+Take Me Home|Armin van Buuren
+Play With The Voice|Armin van Buuren
+For An Angel|Paul van Dyk
+Heroes (we could be)|Alesso
+Fight For Love|Alesso
+Awake Tonight|Afrojack
+Adrenaline|Afrojack
+Azukita|Steve Aoki
+Just Hold On|Steve Aoki
+Thank You (Not So Bad)|Dimitri Vegas & Like Mike
+Tremor|Dimitri Vegas & Like Mike
+Rock My Body|R3HAB
+Believe (Shooting Stars)|R3HAB
+Cutting Shapes|Don Diablo
+Gecko (Overdrive)|Oliver Heldens
+Need That Love|Sam Feldt
+Show Me Love|Sam Feldt
+Bring It Back|Lucas & Steve
+Perfect Strangers|Jonas Blue
+Edge of Desire|Jonas Blue
+Came Here for Love|Sigala
+You Don't Know Me|Jax Jones
+All Day And Night|Jax Jones
+Find Me|Sigma
+Send Shots|Rudimental
+All I Know|Rudimental
+Ocean Drive|Duke Dumont
+Need U (100%)|Duke Dumont
+Only Love|Gorgon City
+Everything Started Changing|Gorgon City
+I Wanna Feel|SecondCity
+Turn Me On|Riton
+Rinse & Repeat|Riton
+Sex|Cheat Codes
+Last Song We Danced To|Cheat Codes
+It's Not Right But It's Okay|Felix Jaehn
+Call It Love|Felix Jaehn
+The Ocean|Mike Perry
+Stay Young|Mike Perry
+Hear Me Now|Alok
+Breaking Me|Topic
+Chain My Heart|Topic
+Do It To It|Acraze
+Believe|Acraze
+Ride It|Regard
+You|Regard
+Be Mine|James Hype
+Where You Are|John Summit
+Danger danger|Dom Dolla
+Make You Fight|Chris Lake
+Mi Amor|Artbat
+Take You There|Artbat
+Gas|Bicep
+Glue|Bicep
+Cirrus|Bonobo
+Avril 14th|Aphex Twin
+Xtal|Aphex Twin
+Angel|Massive Attack
+Teardrop|Massive Attack
+Glory Box|Portishead
+Roads|Portishead
+Rome Wasn't Built in a Day|Morcheeba
+In The Waiting Line|Zero 7
+Show Me Love|Robin S
+Ride on Time|Black Box
+Everybody Everybody|Black Box
+Another Night|Real McCoy
+Run Away|Real McCoy
+Think About the Way|Ice MC
+It's a Rainy Day|Ice MC
+Uh La La La|Alexia
+Let the Dream Come True|DJ BoBo
+Everybody|DJ BoBo
+More And More|Captain Hollywood Project
+I Like to Move It|Reel 2 Real
+Ecuador|Sash!
+Adelante|Sash!
+Kernkraft 400|Zombie Nation
+Castles In The Sky|Ian Van Dahl
+Something|Lasgo
+Alone|Lasgo
+Everytime We Touch|Cascada
+Evacuate The Dancefloor|Cascada
+All I Ever Wanted|Basshunter
+DotA|Basshunter
+Cry for You|September
+Cola Song|INNA
+Amazing|INNA
+Mr. Saxobeat|Alexandra Stan
+Get Back (ASAP)|Alexandra Stan
+Stereo Love|Edward Maya
+We No Speak Americano|Yolanda Be Cool
+I Want Your Soul|Armand van Helden
+U Don't Know Me|Armand van Helden
+Feelings|Junior Jack
+Lucky Star|Superfunk
+Palladium|Alan Braxe
+You Are My High|Demon
+Disco Science|Mirwais
+Naïve Song|Mirwais
+Sacré français|Dimitri From Paris
+Sure Thing|St Germain
+Pont des Arts|St Germain
+Get Up|Joris Delacroix
+Ani Kuni|Polo & Pan
+Nanã|Polo & Pan
+Agitations tropicales|L'Impératrice
+Vanille fraise|L'Impératrice
+The Sun|Myd
+Loverini|Myd
+Le temps est bon|Bon Entendeur
+L'amour, l'amour, l'amour|Bon Entendeur
+Aloha|Møme
+Playground|Møme
+Ego|Willy William
+Ratata|Willy William
+Gold|Antoine Clamaran
+No Stress|Laurent Wolf
+The World Is Mine|Joachim Garraud
+Rise Up|Yves Larock
+Feel It|The Tamperer
+Make Luv|Room 5
+Groovejet (If This Ain't Love)|Spiller
+Go Again|Roger Sanchez
+Hit My Heart|Benassi Bros.
+Loneliness|Tomcraft
+Offshore|Chicane
+Saltwater|Chicane
+Halcyon + on + on|Orbital
+Blind Faith|Chase & Status
+Baddadan|Chase & Status
+Bonfire|Knife Party
+Freaks|Timmy Trumpet
+Make Me Dream|Showtek
+Booyah|Showtek
+Axel F (Take It To The Floor)|W&W
+Bonfire|KSHMR
+More Than A Feeling|KSHMR
+One Day (Vandaag)|Bakermat
+Baby|Bakermat
+Stolen Dance|Milky Chance
+Jamaican (Bam Bam)|HUGEL
+H.o.u.s.e|HUGEL
+Breathing|Ben Böhmer
+Innerbloom|RÜFÜS DU SOL
+You Were Right|RÜFÜS DU SOL
+A Moment Apart|ODESZA
+The Last Goodbye|ODESZA
+World Away|Gryffin
+On Your Mind|Kaskade`},latino:{n:"Latino et soleil",l:`Despacito|Luis Fonsi
 Gasolina|Daddy Yankee
 Limbo|Daddy Yankee
 Dura|Daddy Yankee
@@ -2978,7 +4568,180 @@ Ni Una Sola Palabra|Paulina Rubio
 El Ultimo Adios|Paulina Rubio
 Con la Misma Piedra|Julio Iglesias
 Hasta Que Me Olvides|Luis Miguel
-A Un Paso De La Luna|Ana Mena`},series:{n:"Séries télé",film:["série","De quelle série vient cette musique ?"],l:`Game of Thrones|Ramin Djawadi|Main Title
+A Un Paso De La Luna|Ana Mena
+Periódico De Ayer|Héctor Lavoe
+Amor y Control|Rubén Blades
+En Barranquilla Me Quedo|Joe Arroyo
+La rebelion|Joe Arroyo
+La noche|Joe Arroyo
+We Belong Together|Ritchie Valens
+Come On, Let's Go|Ritchie Valens
+Israelites|Desmond Dekker
+True To Myself|Ziggy Marley
+Welcome To Jamrock|Damian Marley
+Road To Zion|Damian Marley
+Medication|Damian Marley
+Night Nurse|Gregory Isaacs
+Cool Down The Pace|Gregory Isaacs
+1865 (96º In The Shade)|Third World
+Electric Avenue|Eddy Grant
+Gimme Hope Jo'anna|Eddy Grant
+Baby, I Love Your Way|Big Mountain
+World A Music|Ini Kamoze
+Mr. Loverman|Shabba Ranks
+Murder She Wrote|Chaka Demus & Pliers
+Bam Bam|Chaka Demus & Pliers
+Hills And Valleys|Buju Banton
+No Letting Go|Wayne Wonder
+Turn Me On|Kevin Lyttle
+Summer Time|Vybz Kartel
+Silence|Popcaan
+Rasta Love|Protoje
+Rude|Magic!
+No Way No|Magic!
+You and Me|SOJA
+Je sais pas jouer|Pierpoljak
+Faut pas me prendre pour un âne|Raggasonic
+Hotel Room|Lord Kossity
+You and me|Admiral T
+Flamme|Slaï
+Je t'emmène au loin|Slaï
+Wèp|Jocelyne Béroard
+Kay-Manman|Jocelyne Béroard
+Ki Jan Ke Fe|Patrick Saint-Eloi
+West Indies|Patrick Saint-Eloi
+J'ai déposé les clés|Jocelyne Labylle
+Elles demandent|Medhy Custos
+Ancrée à ton port|Fanny J
+Okay|Fanny J
+Que toi|Fanny J
+Alone|Burna Boy
+Last Last|Burna Boy
+Essence|Wizkid
+B4 B4|DaVido
+With You|DaVido
+What You Need|Tems
+Me & U|Tems
+Free Mind|Tems
+Velvet|Rema
+Rush|Ayra Starr
+Heaven Baby|Ayra Starr
+Who's Dat Girl|Ayra Starr
+love nwantiti (ah ah ah)|CKay
+emiliana|CKay
+BODY (danz)|CKay
+Delirium|Fally Ipupa
+Sabali|Amadou & Mariam
+Senegal Fast Food|Amadou & Mariam
+Je pense à toi|Amadou & Mariam
+Soul Makossa|Manu Dibango
+Sodade|Cesária Evora
+Petit pays|Cesária Evora
+Sbaart Ou Tal Adabi|Cheb Hasni
+Latebkiche|Cheb Hasni
+Ghir Enta|Souad Massi
+Water|Tyla
+Chanel|Tyla
+Push 2 start|Tyla
+Qusad Einy|Amr Diab
+Nour El Ein|Amr Diab
+Tamally Maak|Amr Diab
+Amigos Con Derechos|Reik
+Me Niego|Reik
+Ya Me Enteré|Reik
+Reggaetón Lento (Bailemos)|CNCO
+Hey DJ|CNCO
+Pa' Olvidarme De Ella|Piso 21
+Te Vi|Piso 21
+Me Mata|Morat
+Cuando Nadie Ve|Morat
+Colgando en tus manos (con Marta Sánchez)|Carlos Baute
+¡Corre!|Jesse & Joy
+Dueles|Jesse & Joy
+Dígale|David Bisbal
+Aunque no te pueda ver|Álex Ubago
+Sin miedo a nada|Álex Ubago
+Rosas|La Oreja de Van Gogh
+La Playa|La Oreja de Van Gogh
+Jueves|La Oreja de Van Gogh
+Amiga mía|Alejandro Sanz
+El vino de tu boca|Alejandro Sanz
+Corazón partío|Alejandro Sanz
+Destino o casualidad|Melendi
+Un violinista en tu tejado|Melendi
+Tu jardín con enanitos|Melendi
+Morena mía|Miguel Bosé
+Si tú no vuelves|Miguel Bosé
+Black Is Black|Los Bravos
+Bailando Bachata|Chayanne
+No Podrás|Cristian Castro
+Azul|Cristian Castro
+Por Amarte Así|Cristian Castro
+Secreto De Amor|Joan Sebastian
+Tatuajes|Joan Sebastian
+Amor Prohibido|Selena
+Si Una Vez|Selena
+un x100to|Grupo Frontera
+El amor de su vida|Grupo Frontera
+Suzuki|Fuerza Regida
+Marlboro Rojo|Fuerza Regida
+Coqueta|Fuerza Regida
+Me Rehúso|Danny Ocean
+Imagínate|Danny Ocean
+Dembow|Danny Ocean
+La Bachata|Manuel Turizo
+De lunes a lunes|Manuel Turizo
+La Nota|Manuel Turizo
+Neblina|Anuel AA
+Pa' Que La Pases Bien|Arcangel
+La Jumpa|Arcangel
+Tu No Vive Asi|Arcangel
+Yo Voy|Zion & Lennox
+La player (Bandolera)|Zion & Lennox
+Otra Vez|Zion & Lennox
+Fanática Sensual|Plan B
+Ley Seca|JHAYCO
+Passoa|JHAYCO
+Quiero Bailar|Ivy Queen
+Pa' Que Retozen|Tego Calderón
+Al Natural|Tego Calderón
+Atrévete-Te-Te|Calle 13
+Muerte En Hawaii|Calle 13
+Miénteme|TINI
+La Loto|TINI
+Consejo de Amor|TINI
+Malportada|Nathy Peluso
+Tú Me Dejaste De Querer|C. Tangana
+Demasiadas Mujeres|C. Tangana
+Mala Mujer|C. Tangana
+Superestrella|Aitana
+6 de febrero|Aitana
+La Niña de la Escuela|Lola Indigo
+La reina|Lola Indigo
+Una bachata|Lola Indigo
+Loco Enamorado|Abraham Mateo
+Macetando|Ivete Sangalo
+Sozinho|Caetano Veloso
+Fé|Caetano Veloso
+Você É Linda|Caetano Veloso
+Coração Vagabundo|Gal Costa
+Que Pena (Ele Já Não Gosta Mais De Mim)|Gal Costa
+Azul|Gal Costa
+Águas De Março|Elis Regina
+Madalena|Elis Regina
+Feliz, Alegre e Forte|Marisa Monte
+Beija Eu|Marisa Monte
+Não Vá Embora|Marisa Monte
+O Descobridor Dos Sete Mares|Tim Maia
+Que Beleza|Tim Maia
+Azul Da Cor Do Mar|Tim Maia
+Aliança|Tribalistas
+Passe Em Casa|Tribalistas
+Velha Infância|Tribalistas
+Telefone|Luísa Sonza
+Volta logo|Pabllo Vittar
+Amor de Que|Pabllo Vittar
+Leave The World Behind|Axwell`},series:{n:"Séries télé",film:["série","De quelle série vient cette musique ?"],l:`Game of Thrones|Ramin Djawadi|Main Title
 Westworld|Ramin Djawadi|Main Title Theme - Westworld
 Stranger Things|Kyle Dixon & Michael Stein|Stranger Things
 Stranger Things|Kate Bush|Running Up That Hill
@@ -3108,7 +4871,29 @@ Lupin|Mathieu Lamboley|Arsène
 Lupin III|Yuji Ohno|Theme from Lupin III
 Arsène Lupin|Jacques Dutronc|Gentleman cambrioleur
 Thierry la Fronde|Jacques Loussier|Thierry la Fronde
-Les Musclés|Les Musclés|La fête au village`},jeuxvideo:{n:"Jeux vidéo",film:["jeu vidéo","De quel jeu vidéo vient cette musique ?"],l:`The Last of Us|Gustavo Santaolalla|The Last of Us
+Les Musclés|Les Musclés|La fête au village
+Premiers baisers|Emmanuelle|Premier baiser
+La croisière s'amuse|Jack Jones|Love Boat
+Commissaire Moulin|François de Roubaix|Commissaire Moulin
+Les Années coup de cœur|Joe Cocker|With a Little Help from My Friends
+Violetta|Violetta|En mi mundo
+Victorious|Victorious Cast|Make It Shine
+Stranger Things|Limahl|Never Ending Story
+Stranger Things|The Clash|Should I Stay or Should I Go
+Newport Beach|Imogen Heap|Hide and Seek
+Newport Beach|Jeff Buckley|Hallelujah
+La Casa de Papel|Manu Pilas|Bella ciao
+Les Experts : Manhattan|The Who|Baba O'Riley
+Weeds|Malvina Reynolds|Little Boxes
+Entourage|Jane's Addiction|Superhero
+Shameless|The High Strung|The Luck You Got
+Teen Wolf|Dino Meneghin|Teen Wolf Main Title
+Riverdale|Riverdale Cast|Milkshake
+13 Reasons Why|Lord Huron|The Night We Met
+L'Été où je suis devenue jolie|Taylor Swift|This Love
+Emily in Paris|Ashley Park|Mon soleil
+Validé|Hatik|Angela
+Cold Case|E.S. Posthumus|Nara`},jeuxvideo:{n:"Jeux vidéo",film:["jeu vidéo","De quel jeu vidéo vient cette musique ?"],l:`The Last of Us|Gustavo Santaolalla|The Last of Us
 Minecraft|C418|Sweden
 Halo|Martin O'Donnell|Halo
 Skyrim|Jeremy Soule|Dragonborn
@@ -3251,7 +5036,37 @@ Undertale|Toby Fox|Bonetrousle
 Kerbal Space Program|Kevin MacLeod|Monkeys Spinning Monkeys
 Katamari Damacy|Masayuki Tanaka|Katamari on the Rocks
 Secret of Mana|Hiroki Kikuta|Fear of the Heavens
-Pac-Man|Buckner & Garcia|Pac-Man Fever`},noel:{n:"Chansons de Noël",l:`All I Want for Christmas Is You|Mariah Carey
+Pac-Man|Buckner & Garcia|Pac-Man Fever
+Valorant|VALORANT|Die for You
+League of Legends|League of Legends|RISE
+League of Legends|League of Legends|Legends Never Die
+League of Legends|League of Legends|GODS
+Halo 2|Martin O'Donnell|Halo Theme Mjolnir Mix
+Tony Hawk's Pro Skater 3|Motörhead|Ace of Spades
+Tony Hawk's Pro Skater 4|AC/DC|T.N.T.
+Tony Hawk's Pro Skater 2|Papa Roach|Blood Brothers
+FIFA 06|Bloc Party|Helicopter
+FIFA 12|The Naked and Famous|Punching in a Dream
+FIFA 2000|Robbie Williams|It's Only Us
+Grand Theft Auto : Vice City|Laura Branigan|Self Control
+Grand Theft Auto : Vice City|A Flock of Seagulls|I Ran
+Grand Theft Auto : Vice City|Michael Jackson|Billie Jean
+Grand Theft Auto : San Andreas|Rage Against the Machine|Killing in the Name
+Grand Theft Auto V|Stevie Nicks|I Can't Wait
+Guitar Hero II|Kansas|Carry On Wayward Son
+Guitar Hero|Franz Ferdinand|Take Me Out
+Rock Band|Boston|Foreplay / Long Time
+Life Is Strange|Foals|Spanish Sahara
+Final Fantasy VIII|Nobuo Uematsu|Liberi Fatali
+Final Fantasy XVI|Kenshi Yonezu|Tsuki Wo Miteita
+Just Dance|Technotronic|Pump Up the Jam
+Dance Dance Revolution|Smile.dk|Butterfly
+Borderlands|Cage the Elephant|Ain't No Rest for the Wicked
+Borderlands 2|The Heavy|Short Change Hero
+Mafia II|Dean Martin|Let It Snow! Let It Snow! Let It Snow!
+Saints Row : The Third|Kanye West|Power
+The Last of Us Part II|Pearl Jam|Future Days
+Assassin's Creed Unity|Lorde|Everybody Wants to Rule the World`},noel:{n:"Chansons de Noël",l:`All I Want for Christmas Is You|Mariah Carey
 Last Christmas|Wham!
 Petit Papa Noël|Tino Rossi
 Jingle Bell Rock|Bobby Helms
@@ -3394,7 +5209,599 @@ White Christmas|Andrea Bocelli
 C'est Noël|Hugues Aufray
 La Fille du Père Noël|Clara Luciani
 Joyeux Noël|Barbara
-Chanson pour Noël|Charles Trenet`}},Q_CONNAIS=`Un dimanche parfait pour {n}, c’est…|Au lit jusqu’à midi|Dehors, à marcher|À table avec du monde|Devant un écran
+Chanson pour Noël|Charles Trenet
+Christmas in Hollis|Run-DMC
+O Holy Night|Mariah Carey
+Shake Up Christmas|Train
+Christmas Time|Bryan Adams
+Early Christmas Morning|Cyndi Lauper
+Pretty Paper|Roy Orbison
+Hard Candy Christmas|Dolly Parton
+Must Be Santa|Bob Dylan
+Merry Christmas Darling|Carpenters
+Sleigh Ride|Carpenters
+We Wish You the Merriest|Frank Sinatra
+Jingle Bell Rock|aespa
+Christmas Tree|V
+Kiss Me Babe, It's Christmas Time|Owl City
+Christmas Eve|Kelly Clarkson
+Joyeux Noël|Collectif Métissé
+C'est bientôt Noël|Keen'V
+Mon premier sapin blanc|Roch Voisine`},annees60:{n:"Années 60 et 70",l:`California Dreamin'|The Mamas & The Papas
+Capri c'est fini|Hervé Vilard
+Imagine|John Lennon
+Good Vibrations|The Beach Boys
+Wouldn't It Be Nice|The Beach Boys
+The Boxer|Simon & Garfunkel
+Cecilia|Simon & Garfunkel
+Bridge Over Troubled Water|Simon & Garfunkel
+The Only Living Boy in New York|Simon & Garfunkel
+Dream A Little Dream Of Me|The Mamas & The Papas
+Monday, Monday|The Mamas & The Papas
+Dedicated To The One I Love|The Mamas & The Papas
+I'm a Believer|The Monkees
+Daydream Believer|The Monkees
+(I'm Not Your) Steppin' Stone|The Monkees
+You Never Can Tell|Chuck Berry
+Long Tall Sally|Little Richard
+Lucille|Little Richard
+Good Golly Miss Molly|Little Richard
+Great Balls Of Fire|Jerry Lee Lewis
+Everyday|Buddy Holly
+True Love Ways|Buddy Holly
+All I Have to Do Is Dream|The Everly Brothers
+Bye Bye Love|The Everly Brothers
+Wake up Little Susie|The Everly Brothers
+Oh, Pretty Woman|Roy Orbison
+In Dreams|Roy Orbison
+These Boots Are Made for Walkin'|Nancy Sinatra
+Bang Bang|Nancy Sinatra
+Summer Wine|Nancy Sinatra
+Sugar Town|Nancy Sinatra
+She's A Lady|Tom Jones
+It's Not Unusual|Tom Jones
+With These Hands|Tom Jones
+Downtown|Petula Clark
+La nuit n'en finit plus|Petula Clark
+The Look Of Love|Dusty Springfield
+Elenore|The Turtles
+You Showed Me|The Turtles
+Happy Together|The Turtles
+She'd Rather Be With Me|The Turtles
+Mr. Tambourine Man|The Byrds
+She's Not There|The Zombies
+Time of the Season|The Zombies
+A Whiter Shade of Pale|Procol Harum
+Knockin' On Heaven's Door|Bob Dylan
+Like a Rolling Stone|Bob Dylan
+Hurricane|Bob Dylan
+The Night They Drove Old Dixie Down|Joan Baez
+It Ain't Me Babe|Joan Baez
+Me and Bobby McGee|Janis Joplin
+Cry Baby|Janis Joplin
+Move Over|Janis Joplin
+Try (Just a Little Bit Harder)|Janis Joplin
+White Rabbit|Jefferson Airplane
+Somebody to Love|Jefferson Airplane
+Today|Jefferson Airplane
+Comin' Back to Me|Jefferson Airplane
+Season of the Witch|Donovan
+Mellow Yellow|Donovan
+Hurdy Gurdy Man|Donovan
+Catch The Wind|Donovan
+Your Song|Elton John
+Bennie And The Jets|Elton John
+Da Ya Think I'm Sexy?|Rod Stewart
+Maggie May|Rod Stewart
+Take It Easy|Eagles
+One of These Nights|Eagles
+The Chain|Fleetwood Mac
+Dreams|Fleetwood Mac
+Go Your Own Way|Fleetwood Mac
+Ventura Highway|America
+Sister Golden Hair|America
+Lonely People|America
+I Feel the Earth Move|Carole King
+It's Too Late|Carole King
+So Far Away|Carole King
+You've Got a Friend|Carole King
+Heart of Gold|Neil Young
+Old Man|Neil Young
+How?|John Lennon
+Beautiful Boy (Darling Boy)|John Lennon
+My Sweet Lord|George Harrison
+What Is Life|George Harrison
+Isn't It A Pity|George Harrison
+Fire and Rain|James Taylor
+Mexico|James Taylor
+Something in the Way She Moves|James Taylor
+Carolina in My Mind|James Taylor
+Bang a Gong (Get It On)|T. Rex
+Cum On Feel The Noize|Slade
+Coz I Luv You|Slade
+Ballroom Blitz|Sweet
+Love Is Like Oxygen|Sweet
+48 Crash|Suzi Quatro
+Devil Gate Drive|Suzi Quatro
+Venus|Shocking Blue
+In the Summertime|Mungo Jerry
+American Pie|Don McLean
+Vincent|Don McLean
+Seasons in the Sun|Terry Jacks
+You're So Vain|Carly Simon
+Alone Again (Naturally)|Gilbert O'Sullivan
+Clair|Gilbert O'Sullivan
+Piano Man|Billy Joel
+Vienna|Billy Joel
+Right Down the Line|Gerry Rafferty
+Baker Street|Gerry Rafferty
+Mr. Blue Sky|Electric Light Orchestra
+Don't Bring Me Down|Electric Light Orchestra
+Evil Woman|Electric Light Orchestra
+Telephone Line|Electric Light Orchestra
+One Way Or Another|Blondie
+Heart Of Glass|Blondie
+Dancing Barefoot|Patti Smith
+Gloria: In Excelsis Deo|Patti Smith
+Nights In White Satin|The Moody Blues
+I'm Not In Love|10cc
+The Things We Do For Love|10cc
+Dreadlock Holiday|10cc
+(They Long To Be) Close To You|Carpenters
+Everything I Own|Bread
+Make It with You|Bread
+Guitar Man|Bread
+Baby I'm-a Want You|Bread
+Sweet Caroline|Neil Diamond
+Cracklin' Rosie|Neil Diamond
+Girl, You'll Be A Woman Soon|Neil Diamond
+Song Sung Blue|Neil Diamond
+Ring of Fire|Johnny Cash
+I Walk the Line|Johnny Cash
+The Gambler|Kenny Rogers
+Coward Of The County|Kenny Rogers
+Jolene|Dolly Parton
+When The Saints Go Marching In|Louis Armstrong
+Put Your Head On My Shoulder|Paul Anka
+Laughter in the Rain|Neil Sedaka
+Be My Baby|The Ronettes
+Baby, I Love You|The Ronettes
+Will You Love Me Tomorrow|The Shirelles
+Soldier Boy|The Shirelles
+Mama Said|The Shirelles
+Parade Of The Wooden Soldiers|The Crystals
+Then He Kissed Me|The Crystals
+Under the Boardwalk|The Drifters
+I Got You Babe|Sonny & Cher
+The Beat Goes On|Sonny & Cher
+Wild Thing|The Troggs
+Love Is All Around|The Troggs
+With A Girl Like You|The Troggs
+Long Cool Woman (In a Black Dress)|The Hollies
+The Air That I Breathe|The Hollies
+Caroline|Status Quo
+Rockin' All Over The World|Status Quo
+With A Little Help From My Friends|Joe Cocker
+Feelin' Alright|Joe Cocker
+Brown-Eyed Girl|Van Morrison
+Into the Mystic|Van Morrison
+And It Stoned Me|Van Morrison
+Lowdown|Boz Scaggs
+Lido Shuffle|Boz Scaggs
+Listen to the Music|The Doobie Brothers
+What a Fool Believes|The Doobie Brothers
+Long Train Runnin'|The Doobie Brothers
+Black Water|The Doobie Brothers
+Do It Again|Steely Dan
+Dirty Work|Steely Dan
+Reelin' In The Years|Steely Dan
+Peg|Steely Dan
+Let's Twist Again|Chubby Checker
+Amoureux de ma femme|Richard Anthony
+Je suis amoureux de ma femme|Richard Anthony
+Itsy bitsy, petit bikini|Richard Anthony
+Ma biche|Frank Alamo
+Méditerranéenne|Hervé Vilard
+Nous (Donna Donna Mia)|Hervé Vilard
+Elle, Je Ne Veux Qu'elle|Ringo
+Pour La Fin Du Monde|Gerard Palaprat
+Fais-Moi Un Signe|Gerard Palaprat
+Viens, viens|Marie Laforêt
+Il a neigé sur Yesterday|Marie Laforêt
+Ex-fan des sixties|Jane Birkin
+La madrague|Brigitte Bardot
+Rien qu'un ciel|Il était une fois
+Viens faire un tour sous la pluie|Il était une fois
+Que fais-tu ce soir après dîner ?|Il était une fois
+Elle était si jolie|Alain Barrière
+Cathy|Alain Barrière
+Une autre vie|Alain Barrière
+Astérix est là|Plastic Bertrand
+Téléphone-moi|Nicole Croisille
+Parlez-moi de lui|Nicole Croisille
+L'oiseau et l'enfant|Marie Myriam
+Tout est pardonné|Marie Myriam
+Casatschok|Rika Zarai
+La tendresse|Bourvil
+Ballade irlandaise (un oranger)|Bourvil
+C'était bien (Le p'tit bal perdu)|Bourvil
+La fille du pêcheur|Boby Lapointe
+Framboise|Boby Lapointe
+Une chanson douce|Henri Salvador
+J'ai tant rêvé|Henri Salvador
+Big bisous|Carlos
+Les vacances au bord de la mer|Michel Jonasz
+Les fourmis rouges|Michel Jonasz
+Je voulais te dire que je t'attends|Michel Jonasz
+Dites-moi|Michel Jonasz
+Les loups sont entrés dans Paris|Serge Reggiani
+Il suffirait de presque rien|Serge Reggiani
+Bella Ciao|Yves Montand
+Les Feuilles Mortes|Yves Montand
+À bicyclette|Yves Montand
+Sous le ciel de Paris|Juliette Gréco
+Ma solitude|Georges Moustaki
+Le métèque|Georges Moustaki
+Ma Liberté|Georges Moustaki
+Oh ! Chéri Chéri...|Karen Cheryl
+Avant de nous dire adieu|Jeane Manson`},kpop:{n:"K-pop",l:`Gangnam Style|Psy
+Dynamite|BTS
+How You Like That|BLACKPINK
+SWIM|BTS
+Kill This Love|BLACKPINK
+Charmer|Stray Kids
+Chk Chk Boom|Stray Kids
+Strategy|TWICE
+This is for|TWICE
+Super|SEVENTEEN
+Very nice|SEVENTEEN
+Love Shot|EXO
+Monster|EXO
+12월의 기적 Miracles in December|EXO
+Cosmic|Red Velvet
+That's a no no|ITZY
+Wannabe|ITZY
+Lemonade|aespa
+Kiss n tell|aespa
+Whiplash|aespa
+Ditto|NewJeans
+Super Shy|NewJeans
+ETA|NewJeans
+Iconic by mistake|LE SSERAFIM
+Spaghetti|LE SSERAFIM
+CRAZY|LE SSERAFIM
+Bang bang|IVE
+I AM|IVE
+Nxde|i-dle
+Queencard|i-dle
+Good Thing|i-dle
+Angel Bite|TOMORROW X TOGETHER
+Sweetest Escape|TOMORROW X TOGETHER
+Bloody Paradise|ENHYPEN
+Bite Me|ENHYPEN
+Drunk-Dazed|ENHYPEN
+BAD|ATEEZ
+Drip|ATEEZ
+Kick It|NCT 127
+Cherry Bomb|NCT 127
+Candy|NCT DREAM
+Gentleman|Psy
+Fantastic Baby|BIGBANG
+Tonight|BIGBANG
+Run Devil Run|Girls' Generation
+Mr. Simple|SUPER JUNIOR
+I Am The Best|2NE1
+누난 너무 예뻐 Replay|SHINee
+Ring Ding Dong|SHINee
+HIP|MAMAMOO
+Illella|MAMAMOO
+Egotistic|MAMAMOO
+Python|GOT7
+If You Do|GOT7
+Just Right|GOT7
+HERO|Monsta X
+Beautiful Liar|Monsta X
+ICKY|KARD
+Back To Life|KARD
+Cupid|FIFTY FIFTY
+Tell Me|FIFTY FIFTY
+You're Under Arrest|ILLIT
+It's Me|ILLIT
+Magnetic|ILLIT
+Sugar honey ice tea|BABYMONSTER
+Ghost|BABYMONSTER
+Lips Hips Kiss|KISS OF LIFE
+Sticky|KISS OF LIFE
+Igloo|KISS OF LIFE
+Who|Jimin
+Like Crazy|Jimin
+Fri(end)s|V
+Killin' It Girl|j-hope
+Sweet Dreams|j-hope
+Mona lisa|j-hope
+Wild Flower|Rm
+Lonely|Rm
+Haegeum|Agust D
+Daechwita|Agust D
+Amygdala|Agust D
+Don't Say You Love Me|JIN
+Super Tuna|JIN
+Heart on the Window|JIN
+like JENNIE|JENNIE
+ExtraL|JENNIE
+Mantra|JENNIE
+SaWaDiKa|LISA
+Tarantino|LISA
+MONEY|LISA
+earthquake|JISOO
+Addicted|JISOO
+Flower|JISOO
+INVU|TAEYEON
+TAIL|SUNMI
+Gashina|SUNMI
+Dream of You|CHUNG HA
+LILAC|IU
+Love wins all|IU
+Good Goodbye|HWASA
+Maria|HWASA
+SPOT!|Zico
+Any song|Zico
+Too bad|G-DRAGON
+Home sweet home|G-DRAGON
+ZOOM|JESSI
+Gabriela|KATSEYE
+Shoong!|TAEYANG
+VIBE|TAEYANG
+Depends|XG
+Howling|XG
+Hypnotize|XG
+Girls Never Die|tripleS
+Stereotype|STAYC
+BEBE|STAYC
+Heavy Serenade|NMIXX
+Birthday Wish|NMIXX
+Blue Valentine|NMIXX
+Love Me Back|fromis_9
+MAGO|GFRIEND
+Rewind|Wonder Girls
+Tell Me|Wonder Girls
+Bad Girl Good Girl|Miss A
+Masayume chasing|BoA
+Fame|RIIZE
+Boom Boom Bass|RIIZE
+Iconik|ZEROBASEONE
+TOP 5|ZEROBASEONE
+Watch it|THE BOYZ
+Hit 'Em|MEOVV
+Ddi ro ri|MEOVV
+RUDE!|Hearts2Hearts
+FOCUS|Hearts2Hearts
+The Chase|Hearts2Hearts
+Famous|ALLDAY PROJECT
+Look at me|ALLDAY PROJECT
+One more time|ALLDAY PROJECT
+Redred|CORTIS
+GO!|CORTIS
+FaSHioN|CORTIS
+Wrap Me In Plastic|momoland
+Pray (I'll be your man)|BTOB
+Butter|BTS
+Boy With Luv|BTS
+DNA|BTS
+Fake Love|BTS
+Permission to Dance|BTS
+DDU-DU DDU-DU|BLACKPINK
+As If It's Your Last|BLACKPINK
+Lovesick Girls|BLACKPINK
+Boombayah|BLACKPINK
+What Is Love?|TWICE
+Fancy|TWICE
+Feel Special|TWICE
+Cheer Up|TWICE
+Growl|EXO
+Psycho|Red Velvet
+Red Flavor|Red Velvet
+Next Level|aespa
+Supernova|aespa
+Hype Boy|NewJeans
+Attention|NewJeans
+Antifragile|LE SSERAFIM
+Fearless|LE SSERAFIM
+Love Dive|IVE
+After Like|IVE
+Tomboy|(G)I-DLE
+God's Menu|Stray Kids
+S-Class|Stray Kids
+Bang Bang Bang|BIGBANG
+Haru Haru|BIGBANG
+Sorry, Sorry|Super Junior
+Solo|JENNIE
+Lalisa|LISA
+How It's Done|HUNTR/X
+Golden|HUNTR/X
+Standing Next to You|Jung Kook
+Seven|Jung Kook
+3D|Jung Kook`},musicales:{n:"Comédies musicales",film:["comédie musicale","De quelle comédie musicale vient cette chanson ?"],l:`Starmania|Fabienne Thibeault|Le monde est stone
+Notre-Dame de Paris|Patrick Fiori|Belle
+Starmania|Fabienne Thibeault|Les uns contre les autres
+Starmania|Fabienne Thibeault|Un garçon pas comme les autres
+Starmania|Fabienne Thibeault|Complainte de la serveuse automate
+Starmania|Daniel Balavoine|Quand on arrive en ville
+Starmania|Daniel Balavoine|S.O.S. d'un terrien en détresse
+Starmania|Claude Dubois|Le blues du businessman
+Starmania|France Gall|Besoin d'amour
+Notre-Dame de Paris|Bruno Pelletier|Le temps des cathédrales
+Notre-Dame de Paris|Hélène Ségara|Vivre
+Notre-Dame de Paris|Hélène Ségara|Bohémienne
+Notre-Dame de Paris|Daniel Lavoie|Tu vas me détruire
+Notre-Dame de Paris|Garou|Dieu que le monde est injuste
+Roméo et Juliette|Damien Sargue|Les rois du monde
+Roméo et Juliette|Damien Sargue|Aimer
+Roméo et Juliette|Gérard Presgurvic|Vérone
+Roméo et Juliette|Damien Sargue|On dit dans la rue
+Les Dix Commandements|Les dix commandements|L'envie d'aimer
+Les Dix Commandements|Ahmed Mouici|Mon frère
+Le Roi Soleil|Emmanuel Moire|Être à la hauteur
+Le Roi Soleil|Emmanuel Moire|Je fais de toi mon essentiel
+Le Roi Soleil|Emmanuel Moire|Pour arriver à moi
+Le Roi Soleil|Le Roi Soleil|Tant qu'on rêve encore
+Le Roi Soleil|Christophe Maé|Ça marche
+Mozart, l'opéra rock|Mozart Opera Rock|Tatoue-moi
+Mozart, l'opéra rock|Mozart Opera Rock|L'assasymphonie
+Mozart, l'opéra rock|Mozart Opera Rock|Le bien qui fait mal
+Mozart, l'opéra rock|Mozart Opera Rock|Vivre à en crever
+1789, les amants de la Bastille|Rod Janois|Ça ira mon amour
+La Légende du roi Arthur|Florent Mothe|Quelque chose de magique
+La Légende du roi Arthur|Zaho|Mon combat
+Les 3 Mousquetaires|Olivier Dion|Je t'aime c'est tout
+Molière, l'opéra urbain|Molière l'opéra urbain|Rêver j'en ai l'habitude
+Le Soldat rose|Le Soldat Rose|Love, Love, Love
+Émilie Jolie|Séverine Vincent|Chanson du hérisson
+Émilie Jolie|Johnny Hallyday|Chanson d'Émilie Jolie et du grand oiseau
+Dracula|Dracula|L'amour plus fort que la mort
+Je vais t'aimer|Michel Sardou|Je vais t'aimer
+Hair|The 5th Dimension|Aquarius/Let the Sunshine In
+Hair|Julien Clerc|Laissons entrer le soleil
+Les Misérables|Anne Hathaway|I Dreamed a Dream
+Les Misérables|Aaron Tveit|Do You Hear the People Sing?
+Les Misérables|Samantha Barks|On My Own
+Hamilton|Lin-Manuel Miranda|My Shot
+Hamilton|Leslie Odom Jr.|Alexander Hamilton
+Hamilton|Renee Elise Goldsberry|Satisfied
+Hamilton|Phillipa Soo|Burn
+Wicked|Cynthia Erivo|Defying Gravity
+Wicked|Ariana Grande|Popular
+Rent|Rosario Dawson|Seasons of Love
+Annie|Annie|Tomorrow
+Chicago|Catherine Zeta-Jones|Cell Block Tango
+Chicago|Catherine Zeta-Jones|All That Jazz
+The Greatest Showman|Loren Allred|Never Enough
+The Greatest Showman|Keala Settle|This Is Me
+The Greatest Showman|Hugh Jackman|The Greatest Show
+Grease|John Travolta|Greased Lightnin'
+Grease|John Travolta|Summer Nights
+Grease|John Travolta|You're the One That I Want
+Grease|Olivia Newton-John|Hopelessly Devoted to You
+Grease|Frankie Valli|Grease
+West Side Story|Jim Bryant|Tonight
+My Fair Lady|Julie Andrews|I Could Have Danced All Night
+Dear Evan Hansen|Ben Platt|Waving Through a Window
+Fame|Irene Cara|Out Here on My Own
+Fame|Irene Cara|Fame
+Le Fantôme de l'Opéra|Emmy Rossum|The Phantom of the Opera
+Le Fantôme de l'Opéra|Andrew Lloyd Webber|The Music of the Night
+Matilda|Alisha Weir|Naughty
+Mary Poppins|Julie Andrews|Supercalifragilisticexpialidocious
+La Mélodie du bonheur|Julie Andrews|Do-Re-Mi
+La Mélodie du bonheur|Julie Andrews|My Favorite Things
+Cabaret|Liza Minnelli|Cabaret
+Chantons sous la pluie|Gene Kelly|Singin' in the Rain
+Mamma Mia !|Meryl Streep|Mamma Mia
+Mamma Mia !|Amanda Seyfried|Honey, Honey
+Mamma Mia !|Meryl Streep|The Winner Takes It All
+Evita|Madonna|Don't Cry for Me Argentina
+Chess|Murray Head|One Night in Bangkok
+La La Land|Ryan Gosling|City of Stars
+La La Land|La La Land Cast|Another Day of Sun
+Les Demoiselles de Rochefort|Michel Legrand|Chanson des jumelles
+Les Parapluies de Cherbourg|Michel Legrand|Les parapluies de Cherbourg
+The Rocky Horror Picture Show|Richard O'Brien|Time Warp
+Le Magicien d'Oz|Judy Garland|Over the Rainbow
+Hairspray|Nikki Blonsky|Good Morning Baltimore
+Moulin Rouge|Ewan McGregor|Your Song
+Moulin Rouge|Nicole Kidman|Come What May`},enfance:{n:"Chansons d’enfance",l:`Bécassine, c'est ma cousine|Chantal Goya
+Un lapin|Chantal Goya
+Pandi Panda|Chantal Goya
+Voulez-vous danser grand-mère|Chantal Goya
+Monsieur le chat botté|Chantal Goya
+Snoopy|Chantal Goya
+Davy Crockett|Chantal Goya
+Hou ! La menteuse|Dorothée
+La Valise|Dorothée
+Allô allô Monsieur l'ordinateur|Dorothée
+Les Petits Ewoks|Dorothée
+Tremblement de terre|Dorothée
+Attention danger|Dorothée
+Maman|Dorothée
+Pour faire une chanson|Dorothée
+Rox et Rouky|Dorothée
+La Machine avalée|Dorothée
+Les Bêtises à l'école|Henri Dès
+Le Petit Zinzin|Henri Dès
+La Petite Charlotte|Henri Dès
+Polyglotte|Henri Dès
+Quand on revient d'ailleurs|Henri Dès
+On ne verra jamais|Henri Dès
+Veux-tu monter dans mon bateau|Anne Sylvestre
+Les super-pouvoirs pourris|Aldebert
+On ne peut rien faire quand on est petit|Aldebert
+Les Grenouilles|Steve Waring
+La Baleine bleue|Steve Waring
+Les Jolies Colonies de vacances|Pierre Perret
+Le Zizi|Pierre Perret
+Big bisous|Carlos
+Le Tirelipimpon|Carlos
+Papayou|Carlos
+Mickey, Donald et moi|Douchka
+Élémentaire mon cher Baloo|Douchka
+Un monde parfait|Ilona Mitrecey
+Le Papa Pingouin|Pigloo
+La Danse de Titou|Titou Le Lapinou
+Mignon Mignon|René La Taupe
+Pinocchio en hiver|Pinocchio
+Dur dur d'être bébé !|Jordy
+Les Minipouss|Les Minipouss
+Vive le douanier Rousseau|La Compagnie Créole
+Colchiques dans les prés|Dorothée
+On écrit sur les murs|Kids United
+Le lion est mort ce soir|Pow Wow
+La Tactique du gendarme|Bourvil
+Zorro est arrivé|Henri Salvador
+Le travail c'est la santé|Henri Salvador
+Une chanson douce|Henri Salvador
+Scoubidou|Sacha Distel
+La Bonne du curé|Annie Cordy
+Tata Yoyo|Annie Cordy
+Cho ka ka o|Annie Cordy
+La Petite Fugue|Maxime Le Forestier
+Le Chibidibidi|Nestor
+L'Île aux enfants|Anne Germain
+La Danse des canards|J.J. Lionel
+Prendre un enfant|Yves Duteil`},comptines:{n:"Comptines",film:["comptine","Quelle est cette comptine ?"],l:`Baby Shark|Pinkfong|Baby Shark
+Au clair de la lune|Comptines TV|Au clair de la lune
+Frère Jacques|Comptines TV|Frère Jacques
+Une souris verte|La Reine des chansons pour enfants et bébés|Une souris verte
+Alouette, gentille alouette|La Reine des chansons pour enfants et bébés|Alouette, gentille alouette
+Sur le pont d'Avignon|La Reine des chansons pour enfants et bébés|Sur le pont d'Avignon
+Promenons-nous dans les bois|La Reine des chansons pour enfants et bébés|Promenons-nous dans les bois
+Meunier, tu dors|La Reine des chansons pour enfants et bébés|Meunier, tu dors
+Savez-vous planter les choux ?|La Reine des chansons pour enfants et bébés|Savez-vous planter les choux ?
+Ainsi font, font, font|La Reine des chansons pour enfants et bébés|Ainsi font, font, font
+Il était un petit navire|La Reine des chansons pour enfants et bébés|Il était un petit navire
+La Mère Michel|La Reine des chansons pour enfants et bébés|La Mère Michel
+Petit Escargot|Monde des Titounis|Petit Escargot
+Bateau sur l'eau|Monde des Titounis|Bateau sur l'eau
+Dans la forêt lointaine|La Reine des chansons pour enfants et bébés|Dans la forêt lointaine
+J'ai du bon tabac|La Compagnie Créole|J'ai du bon tabac
+Cadet Rousselle|La Reine des chansons pour enfants et bébés|Cadet Rousselle
+À la claire fontaine|La Reine des chansons pour enfants et bébés|À la claire fontaine
+Malbrough s'en va-t-en guerre|La Reine des chansons pour enfants et bébés|Malbrough s'en va-t-en guerre
+Le Bon Roi Dagobert|La Reine des chansons pour enfants et bébés|Le Bon Roi Dagobert
+Il court, il court, le furet|La Reine des chansons pour enfants et bébés|Il court, il court, le furet
+Un éléphant qui se balançait|La Reine des chansons pour enfants et bébés|Un éléphant qui se balançait
+C'est Gugusse avec son violon|Mister Toony|C'est Gugusse avec son violon
+Ah ! Les crocodiles|La Reine des chansons pour enfants et bébés|Ah ! Les crocodiles
+Pomme de reinette et pomme d'api|La Reine des chansons pour enfants et bébés|Pomme de reinette et pomme d'api
+Jean Petit qui danse|The comptine|Jean Petit qui danse
+La Famille Tortue|La Reine des chansons pour enfants et bébés|La Famille Tortue
+L'Araignée Gipsy|La Reine des chansons pour enfants et bébés|L'Araignée Gipsy
+Pirouette, cacahuète|La Reine des chansons pour enfants et bébés|Pirouette, cacahuète
+Mon âne|La Reine des chansons pour enfants et bébés|Mon âne
+Compère Guilleri|Comptines TV|Compère Guilleri
+Nous n'irons plus au bois|Christophe Willem|Nous n'irons plus au bois
+Il pleut bergère|Comptines.net|Il pleut bergère
+Dansons la capucine|Agnès Chaumié|Dansons la capucine
+Vent frais, vent du matin|Gallimard Jeunesse|Vent frais, vent du matin`}},Q_CONNAIS=`Un dimanche parfait pour {n}, c’est…|Au lit jusqu’à midi|Dehors, à marcher|À table avec du monde|Devant un écran
 Le petit défaut {de}, c’est plutôt…|Le retard|La mauvaise foi|L’impatience|La distraction
 Au restaurant, {n}…|Prend toujours la même chose|Goûte le plat le plus étrange|Hésite pendant vingt minutes|Pique dans l’assiette des autres
 Si {n} gagnait au loto, la première dépense serait…|Une maison|Un tour du monde|Un cadeau à ses proches|Rien, tout à la banque
@@ -5912,7 +8319,7 @@ Zythum|Bière de l’Égypte antique`,Q_CROQUIS="abeille,ananas,ancre,araignée,
       ${P.libre?"":`<dl class="stats"><div><dt>Parties</dt><dd>${s.joues}</dd></div><div><dt>Trouvés</dt><dd>${s.joues?Math.round(100*s.gagnes/s.joues):0} %</dd></div><div><dt>Série</dt><dd>${s.serie}</dd></div><div><dt>Record</dt><dd>${s.max}</dd></div></dl><p>Le prochain mot arrive à minuit.</p>`}
       <div class="row" >${P.libre?"":`<button class="btn" data-a="motpart">${S.copie||"Partager mon résultat"}</button>`}<button class="btn ${P.libre?"":"b2"}" data-a="motlibre">${P.libre?"Un autre mot":"Continuer en jeu libre"}</button></div></section>`:"";return`<div class="plateau mot"><div class="avance"><b>Le mot du soir</b><span>${P.libre?"Jeu libre":new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</span></div><p class="aide">${N} lettres, six essais. <span class="lgd c2"></span> bien placée <span class="lgd c1"></span> mal placée</p>
       <div class="grille" style="--n:${N}">${L.join("")}</div><p class="motmsg" role="status">${msg}</p>
-      ${fin||`<div class="clavier">${["azertyuiop","qsdfghjklm","wxcvbn"].map((l,i)=>`<div>${i===2?'<button class="large" data-a="motk" data-v="ok">Valider</button>':""}${[...l].map(c=>`<button data-a="motk" data-v="${c}" class="${c in et?"c"+et[c]:""}">${c}</button>`).join("")}${i===2?'<button class="large" data-a="motk" data-v="eff" aria-label="Effacer">⌫</button>':""}</div>`).join("")}</div>`}</div>`}return document.addEventListener("keydown",e=>{if(!(S.page!=="mot"||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,select")))if(e.key==="Enter"){if(e.target.closest("button")&&!e.target.closest(".clavier"))return;e.preventDefault(),touche("ok")}else if(e.key==="Backspace")touche("eff");else{const k=sans(e.key);/^[a-z]$/.test(k)&&touche(k)}}),{vue:vue2,touche,partage,libre:()=>ouvrir(!0),async aller(){if(S.page="mot",render(),!await loadLib("jeux/mots.js?v=22",()=>typeof MOTS<"u"))return S.page="accueil",S.err="Impossible de charger le dictionnaire. Vérifie ta connexion.",render();!P||!P.libre&&P.j!==jour()?ouvrir():render()},etat(){const s=ld("mot-jour");return s&&s.j===jour()?s.e.length>=6||s.fini?"fini":s.e.length?"encours":"":""},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}}})(),TV=(()=>{const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia("(hover:hover) and (pointer:fine)").matches,manche={choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"},attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||["question","vote","ecrire"].includes(g.ph))},presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==!1||!p.bot));function verdict2(t){const v=S.view,g=v.g;if(["quidenous","intrus"].includes(v.jeu)||v.jeu==="connais"&&g.rep[g.s]==null)return t;const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;return N.length?N.length>1&&N.length===n?"Tout le monde marque !":N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(", ")+" et ":""}${N[N.length-1]} ${N.length>1?"marquent":"marque"} !`:v.jeu==="connais"?"Personne n’a trouvé. Quel mystère !":"Personne n’a trouvé."}const compte=v=>{if(!attend(v))return"";const n=v.g.ok.length,t=presents(v).length;return`<p class="compte" id="compte"><strong>${n}/${t}</strong> ${n===t?"Tout le monde a répondu !":n?(n>1?"réponses":"réponse")+" sur vos téléphones":"Répondez sur vos téléphones"}</p>`};let nOk=0;function maj(v){const c=$("#compte");if(!c||!attend(v)||S.status)return!1;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();if(s!==U.tvs){U.tvs=s;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),c.outerHTML=compte(v),g.ok.length>nOk&&SFX.jouer("valide")}return nOk=g.ok.length,!0}function ajuster(){const z=$(".jeuz");if(nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0,!z)return;z.style.zoom="";const max=720-z.offsetTop;for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;const r=$(".reps,.vf,.defs");if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);h>r.children[0].offsetHeight+4&&(r.style.gridAutoRows=h+"px")}}const lienJoindre=v=>new URL(lien("./",{rejoindre:v.code}),location.href).href;function qr(t){const q=qrcode(0,"M");q.addData(t),q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)q.isDark(y,x)&&(d+=`M${x} ${y}h1v1h-1z`);return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);return`<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL("./",location.href).pathname.replace(/\/$/,""))}</b></p><strong>${esc(v.code)}</strong></section>
+      ${fin||`<div class="clavier">${["azertyuiop","qsdfghjklm","wxcvbn"].map((l,i)=>`<div>${i===2?'<button class="large" data-a="motk" data-v="ok">Valider</button>':""}${[...l].map(c=>`<button data-a="motk" data-v="${c}" class="${c in et?"c"+et[c]:""}">${c}</button>`).join("")}${i===2?'<button class="large" data-a="motk" data-v="eff" aria-label="Effacer">⌫</button>':""}</div>`).join("")}</div>`}</div>`}return document.addEventListener("keydown",e=>{if(!(S.page!=="mot"||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,select")))if(e.key==="Enter"){if(e.target.closest("button")&&!e.target.closest(".clavier"))return;e.preventDefault(),touche("ok")}else if(e.key==="Backspace")touche("eff");else{const k=sans(e.key);/^[a-z]$/.test(k)&&touche(k)}}),{vue:vue2,touche,partage,libre:()=>ouvrir(!0),async aller(){if(S.page="mot",render(),!await loadLib("jeux/mots.js?v=23",()=>typeof MOTS<"u"))return S.page="accueil",S.err="Impossible de charger le dictionnaire. Vérifie ta connexion.",render();!P||!P.libre&&P.j!==jour()?ouvrir():render()},etat(){const s=ld("mot-jour");return s&&s.j===jour()?s.e.length>=6||s.fini?"fini":s.e.length?"encours":"":""},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}}})(),TV=(()=>{const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia("(hover:hover) and (pointer:fine)").matches,manche={choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"},attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||["question","vote","ecrire"].includes(g.ph))},presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==!1||!p.bot));function verdict2(t){const v=S.view,g=v.g;if(["quidenous","intrus"].includes(v.jeu)||v.jeu==="connais"&&g.rep[g.s]==null)return t;const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;return N.length?N.length>1&&N.length===n?"Tout le monde marque !":N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(", ")+" et ":""}${N[N.length-1]} ${N.length>1?"marquent":"marque"} !`:v.jeu==="connais"?"Personne n’a trouvé. Quel mystère !":"Personne n’a trouvé."}const compte=v=>{if(!attend(v))return"";const n=v.g.ok.length,t=presents(v).length;return`<p class="compte" id="compte"><strong>${n}/${t}</strong> ${n===t?"Tout le monde a répondu !":n?(n>1?"réponses":"réponse")+" sur vos téléphones":"Répondez sur vos téléphones"}</p>`};let nOk=0;function maj(v){const c=$("#compte");if(!c||!attend(v)||S.status)return!1;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();if(s!==U.tvs){U.tvs=s;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),c.outerHTML=compte(v),g.ok.length>nOk&&SFX.jouer("valide")}return nOk=g.ok.length,!0}function ajuster(){const z=$(".jeuz");if(nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0,!z)return;z.style.zoom="";const max=720-z.offsetTop;for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;const r=$(".reps,.vf,.defs");if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);h>r.children[0].offsetHeight+4&&(r.style.gridAutoRows=h+"px")}}const lienJoindre=v=>new URL(lien("./",{rejoindre:v.code}),location.href).href;function qr(t){const q=qrcode(0,"M");q.addData(t),q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)q.isDark(y,x)&&(d+=`M${x} ${y}h1v1h-1z`);return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);return`<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL("./",location.href).pathname.replace(/\/$/,""))}</b></p><strong>${esc(v.code)}</strong></section>
     <section class="tvp"><div class="tvm">${ids.map(k=>`<div class="mini ${k===v.jeu?"on":""}" data-v="${k}">${affiche(k)}</div>`).join("")}</div>
      <div class="tvj"><h2>${j.n}</h2><p>${c?manque?`Il manque ${pl(manque,"joueur")} pour ce jeu.`:`${esc(c.name)} choisit le jeu et lance la partie.`:"Le premier arrivé commande la soirée."}</p></div>
      <div class="tvt">${v.players.length?`<ul style="--w:${Math.min(210,Math.round(800/v.players.length))}px">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?"":(U.vus[p.id]=1,"nouveau")}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.id===v.chef?"chef":p.on?"prêt":"parti")}</span>`,p.on?"":"off")}</li>`).join("")}</ul>`:duo()}</div></section></div>`}const rond=(a,on,l,i)=>`<button class="pastille ico ${on?"":"coupe"}" data-a="${a}" aria-pressed="${on}" aria-label="${l}">${i}</button>`,barre=v=>`<header class="haut"><span class="vide"></span>${v&&v.g?`<span class="pastille codeh">${esc(v.code)}</span>`:""}${PC&&!(v&&v.g)?rond("plein",!0,"Plein écran",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'):""}${v&&!v.g?rond("voix",SFX.voix,"Voix de Midi et Minuit",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H11l-5 5v-5H3z"/></svg>')+rond("sfx",SFX.on,"Bruitages",ICO.voice)+rond("music",MUSIC.on,"Musique",ICO.music):""}</header>`;function accueilTele(){const s=ld(GARDE);return`<main class="tva"><i class="soleil"></i><i class="lune"></i>${duo()}<div class="tvh"><h1 class="logo">${["La","grande","soirée"].map(m=>`<span>${m}</span>`).join("")}</h1><p>${PC?"Cet écran":"La télé"} montre le jeu, vos téléphones servent de manettes.</p>
