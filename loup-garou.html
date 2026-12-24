@@ -12,12 +12,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100,900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="commun.css?v=20">
+<link rel="stylesheet" href="commun.css?v=21">
 </head>
 <body>
 <div id="app"><div class="wrap"><h1>La nuit de Brumeval</h1><p class="mut">Chargement…</p></div></div>
-<script src="commun.js?v=20"></script>
-<script src="tetes.js?v=20"></script>
+<script src="commun.js?v=21"></script>
+<script src="tetes.js?v=21"></script>
+<script src="conteur.js?v=21"></script>
 <script>
 {
 /* ====== Données de base ====== */
@@ -500,12 +501,25 @@ function vEnd(){
 }
 
 /* ---------- conteur, vibration, écran allumé ---------- */
-/* ---------- conteur : choix de la plus belle voix, phrases découpées, musique baissée pendant qu'il parle ---------- */
-const VO={rate:+(ld('bv-vrate')||.92),name:ld('bv-vname')||''};
-const frVoices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)):[];
-function vScore(v){const n=v.name.toLowerCase();let s=0;if(/natural|neural/.test(n))s+=60;if(/online/.test(n))s+=15;if(/google/.test(n))s+=35;if(/premium|enhanced|amélior/.test(n))s+=30;if(/thomas|amélie|amelie|audrey|aurélie|marie/.test(n))s+=8;if(/fr-fr/i.test(v.lang))s+=6;if(/henri|remy|rémy|denise|vivienne|eloise|alain|jerome|yves/.test(n))s+=3;return s}
-function pickVoice(){const L=frVoices();if(!L.length)return null;return L.find(v=>v.name===VO.name)||L.slice().sort((a,b)=>vScore(b)-vScore(a))[0]}
-if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{if(S.vmenu)render()})}
+/* ---------- les voix du récit (conteur.js, voix/) et les sons de Brumeval (sons/brumeval/) ---------- */
+const AIR=(()=>{
+  let c=null,parole,fond,enCours=null,volume=ld('bv-vvol')??.9;const B={};
+  const charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>{delete B[u];return null});
+  const init=()=>{if(!c){c=new (window.AudioContext||window.webkitAudioContext)();const k=c.createDynamicsCompressor();k.threshold.value=-12;k.connect(c.destination);parole=c.createGain();parole.gain.value=volume*1.3;parole.connect(k);fond=c.createGain();fond.connect(k);
+      ['nuit','aube','glas','marteau','tir','potion','loups','victoire'].forEach(n=>charger('sons/brumeval/'+n+'.mp3?v=21'))}
+    if(c.state==='suspended')c.resume()};
+  /* les téléphones n'autorisent le son qu'après un premier appui */
+  for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>{try{init()}catch(x){}},{capture:true});
+  const pret=()=>c&&c.state==='running',id=x=>{const s=x[0]+'|'+x[1];let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^(s.charCodeAt(i)&255),16777619)>>>0;return'voix/'+h.toString(16).padStart(8,'0')+'.mp3'};
+  return{id,get volume(){return volume},regler(x){volume=x;sv('bv-vvol',x);if(c)parole.gain.value=x*1.3},
+    prevoir(L){if(c)L.forEach(x=>charger(id(x)))},
+    /* dit une phrase ; rend sa durée en ms, ou 0 si on ne peut pas l'entendre */
+    async dire(x){this.taire();if(!pret())return 0;const j=enCours={},b=await charger(id(x));if(!b||enCours!==j)return 0;const s=c.createBufferSource();s.buffer=b;s.connect(parole);j.s=s;s.start();return b.duration*1000},
+    taire(){const j=enCours;enCours=null;if(j&&j.s)try{j.s.stop()}catch(e){}},
+    /* un son du village ; il s'efface un peu quand une voix commence */
+    async son(n,f=.7){if(!pret()||!S.voice&&!MUSIC.on)return;const t=c.currentTime,b=await charger('sons/brumeval/'+n+'.mp3?v=21');if(!b||c.currentTime-t>1.5)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=f;s.connect(g);g.connect(fond);s.start()},
+    baisser(x){if(c)fond.gain.setTargetAtTime(x?.4:1,c.currentTime,x?.2:.4)}};
+})();
 /* ---------- cinématique d'ouverture : le décor s'anime, les sous-titres suivent le conteur ---------- */
 const CINE={el:null,timer:null,key:null,on:false};
 const cineOff=()=>navigator.webdriver&&!/[?&]cine\b/.test(location.search);
@@ -519,16 +533,15 @@ function cineStart(v){
    <p class="ccap" aria-live="polite"></p><button class="cskip" data-a="cineskip">Passer ›</button>`;
   document.body.appendChild(el);CINE.el=el;
   requestAnimationFrame(()=>el.classList.add('in'));
-  const text=introText(v),parts=text.split(/(?<=[.!?…:])\s+/).filter(Boolean);
-  if(S.voice&&window.speechSynthesis){setTimeout(()=>{if(CINE.on)say(text,{intro:true})},3800)}
-  else{let i=0;const next=()=>{if(!CINE.on)return;if(i>=parts.length){CINE.timer=setTimeout(cineEnd,1800);return}cineCap(parts[i++]);CINE.timer=setTimeout(next,1400+parts[i-1].length*55)};CINE.timer=setTimeout(next,3800)}
+  const recit=introRecit(v);AIR.prevoir(recit);AIR.son('feu',.5);
+  CINE.timer=setTimeout(()=>{if(CINE.on)say(recit,{intro:true})},3800);
   return true;
 }
-function cineCap(t){
+function cineCap(t,q){
   if(!CINE.on||!CINE.el)return;const c=CINE.el.querySelector('.ccap');
   CINE.el.classList.add('story');
-  c.classList.remove('show');setTimeout(()=>{if(!CINE.el)return;c.textContent=t;c.classList.add('show')},180);
-  if(/loups?-garous?|ils ont faim/i.test(t))CINE.el.classList.add('wolves');
+  c.classList.remove('show');setTimeout(()=>{if(!CINE.el)return;c.textContent=t;c.dataset.qui=q||'';c.classList.add('show')},180);
+  if(/loups?-garous?|avons faim|vos prénoms|chez vous/i.test(t))CINE.el.classList.add('wolves');
   if(/vous êtes|d’entre vous/i.test(t))CINE.el.classList.add('close');
 }
 function cineEnd(){
@@ -536,76 +549,55 @@ function cineEnd(){
   if(el){el.classList.add('out');setTimeout(()=>el.remove(),1300)}
 }
 const SQ={q:[],busy:false,intro:false,gen:0};
-function say(t,o={}){
-  if(!S.voice||!window.speechSynthesis)return;
-  const parts=t.replace(/\s+/g,' ').trim().split(/(?<=[.!?…:;])\s+/).filter(Boolean);
-  const wasIntro=SQ.intro;
-  if(o.queue)SQ.q.push(...parts);
-  else{SQ.gen++;SQ.q=parts;SQ.busy=false;SQ.intro=false;try{speechSynthesis.cancel()}catch(e){}}
-  if(o.intro)SQ.intro=true;
+/* L : une suite de [qui, phrase]. Pendant l'introduction, les sous-titres défilent même sans le son. */
+function say(L,o={}){
+  if(!L||!S.voice&&!o.intro)return;
+  const wasIntro=SQ.intro;SQ.gen++;SQ.q=L.slice();SQ.busy=true;SQ.intro=!!o.intro;AIR.taire();AIR.prevoir(L);
   if(SQ.intro!==wasIntro)setTimeout(render,0);
-  if(!SQ.busy)setTimeout(line,150);
+  setTimeout(line,o.dans||150,SQ.gen);
 }
-function line(){
-  const p=SQ.q.shift(),g=SQ.gen;
-  if(!p){SQ.busy=false;MUSIC.duck(false);if(SQ.intro){SQ.intro=false;setTimeout(render,0);setTimeout(cineEnd,1600)}return}
-  if(SQ.intro)cineCap(p);
-  SQ.busy=true;MUSIC.duck(true);
-  const u=new SpeechSynthesisUtterance(p),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='fr-FR';
-  u.rate=VO.rate;u.pitch=.95;
-  const pause=/…$/.test(p)?950:/[.!?]$/.test(p)?450:250;let done=false;
-  const fin=()=>{if(done)return;done=true;clearTimeout(w);if(g!==SQ.gen)return;setTimeout(()=>{if(g===SQ.gen)line()},pause)};
-  const w=setTimeout(fin,4000+p.length*120/VO.rate);
-  u.onend=fin;u.onerror=fin;
-  try{speechSynthesis.speak(u)}catch(e){fin()}
+async function line(g){
+  if(g!==SQ.gen)return;const p=SQ.q.shift();
+  if(!p){SQ.busy=false;MUSIC.duck(false);AIR.baisser(false);if(SQ.intro){SQ.intro=false;setTimeout(render,0);setTimeout(cineEnd,1600)}return}
+  MUSIC.duck(true);AIR.baisser(true);if(SQ.intro)cineCap(p[1],p[0]);
+  const d=S.voice?await AIR.dire(p):0;if(g!==SQ.gen)return;
+  setTimeout(line,d?d+(SQ.q.length&&SQ.q[0][0]!==p[0]?420:260):SQ.intro?1400+p[1].length*55:0,g);
 }
-function hush(){cineEnd();const w=SQ.intro;SQ.gen++;SQ.q=[];SQ.busy=false;SQ.intro=false;try{speechSynthesis.cancel()}catch(e){}MUSIC.duck(false);if(w)setTimeout(render,0)}
-const NB=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'];
-const ART={loupnoir:'le Loup noir',loup:'un loup-garou',villageois:'un simple villageois',voyante:'la Voyante',sorciere:'la Sorcière',garde:'le Garde',chasseur:'le Chasseur',cupidon:'Cupidon',petitefille:'la Petite fille',ancien:'l’Ancien',loupblanc:'le Loup blanc'};
-const POW={voyante:'une voyante qui lit dans les âmes',sorciere:'une sorcière et ses deux potions',garde:'un garde qui veille sur les portes',chasseur:'un chasseur qui ne part jamais seul',cupidon:'Cupidon et ses flèches',petitefille:'une petite fille qui espionne la nuit',ancien:'un ancien qui a survécu à tout'};
-const oneOf=(a,seed)=>a[Math.abs(seed)%a.length];
-function introText(v){
-  const n=v.players.length,c=v.comp||{},w=Math.max(1,(c.loup||0)+(c.loupnoir||0)+(c.loupblanc||0));
-  const pw=Object.keys(POW).filter(r=>c[r]).map(r=>POW[r]);
-  const list=pw.length>1?pw.slice(0,-1).join(', ')+' et '+pw[pw.length-1]:pw[0];
-  return `Il était une fois, au creux d’une vallée que la brume ne quitte jamais, un village nommé Brumeval. On y vivait de peu : le pain du four, le bois de la forêt, et les longues veillées au coin du feu. Mais depuis quelques lunes, des hurlements montent des sapins… Et chaque matin, une porte reste close. Les anciens le murmurent : des loups-garous se cachent parmi les villageois. Le jour, ils ont votre visage. La nuit, ils ont faim. `+
-    (list?`Heureusement, le village n’est pas sans défense : il compte ${list}. `:'')+
-    `Ce soir, vous êtes ${NB[n]||n} autour du feu. `+(w>1?`${NB[w]||w} d’entre vous ne sont pas ceux qu’ils prétendent être.`:'L’un d’entre vous n’est pas celui qu’il prétend être.')+
-    ` Découvrez votre carte en secret… et que la lune vous soit clémente.`;
+function hush(){cineEnd();const w=SQ.intro;SQ.gen++;SQ.q=[];SQ.busy=false;SQ.intro=false;AIR.taire();AIR.baisser(false);MUSIC.duck(false);if(w)setTimeout(render,0)}
+/* tout le monde entend la même version : elle dépend du code, de l'étape et de la nuit */
+const version=(k,v)=>{const L=RECIT[k],n=[...(v.code+k)].reduce((s,c)=>s*31+c.charCodeAt(0)>>>0,7);return L[(n+(v.night||0))%L.length]};
+function introRecit(v){
+  const c=v.comp||{},w=Math.max(1,Math.min(6,(c.loup||0)+(c.loupnoir||0)+(c.loupblanc||0))),pw=Object.keys(RECIT.pouvoir).filter(r=>c[r]),n=v.players.length;
+  return[...version('debut',v),...(pw.length?[RECIT.defense,...pw.map(r=>RECIT.pouvoir[r])]:[]),...(n>3&&n<21?[RECIT.table(n)]:[]),RECIT.loups(w),RECIT.carte];
 }
 function narrate(v){
-  const nm=ids=>ids.map(pname).join(' et ');
-  const roleOf=id=>{const p=v.players.find(q=>q.id===id);return p&&p.role&&ART[p.role]?ART[p.role]:null};
-  const reveal=ids=>ids.map(id=>{const r=roleOf(id);return r?`${pname(id)} était ${r}.`:''}).join(' ');
-  const s=v.night;
+  const role=id=>{const p=v.players.find(q=>q.id===id);return p&&ARTICLE[p.role]?p.role:null};
+  /* les rôles des disparus, si la partie les révèle */
+  const qui=ids=>{const r=ids.map(role).filter(Boolean);return!r.length?[]:ids.length===1?[RECIT.etait(r[0])]:r.map((x,i)=>i?RECIT.aussi(x):RECIT.parmi(x))};
   if(v.phase!=='reveal')cineEnd();
   if(v.phase==='lobby'||v.phase==='end')CINE.key=null;
+  const dire=(L,son,dans=900,force)=>{if(son)AIR.son(son,force);say(L,{dans:son?dans:150})};
   switch(v.phase){
-  case 'reveal':if(!cineStart(v))say(introText(v),{intro:true});return;
-  case 'n1':return say(s===1?'La nuit tombe sur Brumeval. Les volets se ferment, les chandelles s’éteignent une à une. Fermez les yeux… Ceux qui ont un pouvoir, agissez. Et vous, les loups, choisissez votre proie.'
-    :oneOf(['La nuit retombe sur Brumeval. La brume monte du ruisseau et avale les chemins. Chacun joue son tour, en silence.','Encore une nuit. Quelque part dans la forêt, un hurlement répond à la lune. Chacun joue son tour.','Le village s’endort… mais pas tout le monde. Chacun joue son tour.'],s));
-  case 'n2':return say('La Sorcière s’éveille. Elle sait qui les loups ont choisi… Sauvera-t-elle cette âme ?');
-  case 'dawn':return say(v.dead.length
-    ?`Le jour se lève sur Brumeval, et ${v.dead.length>1?'des portes restent closes':'une porte reste close'}. Cette nuit, ${nm(v.dead)} ${v.dead.length>1?'nous ont quittés':'nous a quittés'}. ${reveal(v.dead)}`
-    :oneOf(['Le jour se lève sur Brumeval. Le coq chante, les portes s’ouvrent… et, miracle, personne ne manque à l’appel.','L’aube est grise, mais tout le monde est là. Cette nuit, les loups sont repartis le ventre vide.'],s));
-  case 'capvote':return say('Avant toute chose, le village doit choisir son capitaine. Sa voix comptera double.');
-  case 'day':return say(oneOf(['Le débat est ouvert. Accusez, défendez-vous… mentez s’il le faut.','Que le débat commence. Les loups sont parmi vous, et ils vous écoutent.','Parlez. Chaque mot compte… chaque silence aussi.'],s));
-  case 'vote':return say('Le temps est écoulé. Chacun désigne celui qu’il croit coupable.');
-  case 'verdict':return say(v.out?`Le village a tranché. ${nm(v.dead)} ${v.dead.length>1?'sont conduits':'est conduit'} hors de Brumeval… ${reveal(v.dead)}`:'Les voix se partagent. Personne ne sera éliminé aujourd’hui.');
-  case 'hunter':return say('Le Chasseur s’effondre… mais sa main trouve encore son fusil. Il emporte quelqu’un avec lui.');
-  case 'shot':return say(`Un coup de feu résonne dans la vallée. ${v.shot?nm(v.shot.d)+' tombe à son tour.':''}`);
-  case 'succ':return say('Le capitaine, dans un dernier souffle, désigne son successeur.');
-  case 'end':{const w=WIN[v.win]||WIN.personne;return say(w[0]+'. '+w[1])}
+  case 'reveal':if(!cineStart(v))say(introRecit(v),{intro:true});return;
+  case 'n1':return v.night>1?dire(version('nuit',v),'nuit',1800):v.opts&&v.opts.nofirst?dire(RECIT.nuit[0],'nuit',1800):dire(version('nuit1',v),'loups',2200);
+  case 'n2':return dire(version('sorciere',v),'potion',1300);
+  case 'dawn':return v.dead.length?dire([...version(v.dead.length>1?'aubeN':'aube1',v),...qui(v.dead)],'glas',2600):dire(version('aube0',v),'aube',2400);
+  case 'capvote':return dire(version('capitaine',v));
+  case 'day':return dire(version('debat',v));
+  case 'vote':return dire(version('vote',v),'marteau',1300);
+  case 'verdict':{if(!v.out)return dire(version('grace',v));const r=v.dead.length===1&&role(v.dead[0]),loup=/^loup/.test(r||'');
+    return dire([...version('condamne',v),...qui(v.dead),...(!r?[]:loup?RECIT.loupmort:[RECIT.innocent[v.night%2]])],'glas',2400)}
+  case 'hunter':return dire(version('chasseur',v));
+  case 'shot':return dire([...version('tir',v),...(v.shot?qui(v.shot.d):[])],'tir',1900,.9);
+  case 'succ':return dire(version('succession',v));
+  case 'end':{const L=RECIT.fin[v.win]||RECIT.fin.personne,mal=['loups','loupblanc','personne'].includes(v.win);return dire(L[(v.night||0)%L.length],mal?'loups':'victoire',2600)}
   }
 }
 function voiceMenu(){
-  const L=frVoices(),cur=pickVoice(),best=L.length?Math.max(...L.map(vScore)):0;
-  return `<div class="ov"><div class="card vmenu" role="dialog" aria-label="Réglages du conteur"><h3>Le conteur</h3>
-  <p class="note">Une voix lit les annonces et raconte l’histoire, sur ton appareil uniquement.</p>
-  <label class="tg"><input type="checkbox" id="von" ${S.voice?'checked':''}> Le conteur parle à voix haute</label>
-  ${L.length?`<div class="row"><label for="vsel">Voix</label><select id="vsel">${L.map(v=>`<option value="${esc(v.name)}" ${cur&&v.name===cur.name?'selected':''}>${esc(v.name.replace(/^Microsoft |^Google /,'').replace(/ - .*$/,''))}${vScore(v)>=50?' ★':''}</option>`).join('')}</select></div>`:'<p class="note">Aucune voix française n’est installée sur cet appareil.</p>'}
-  <div class="row"><label for="vrate">Débit</label><input type="range" id="vrate" min=".75" max="1.15" step=".05" value="${VO.rate}"></div>
-  ${best<50?'<p class="note">Pour une voix bien plus naturelle, ouvre le jeu dans Microsoft Edge (voix « Natural ») ou dans Chrome (voix « Google français »).</p>':'<p class="note">★ voix naturelle</p>'}
+  return `<div class="ov"><div class="card vmenu" role="dialog" aria-label="Réglages du conteur"><h3>Les voix du récit</h3>
+  <p class="note">Le Conteur, la Veilleuse et les loups racontent la partie, sur ton appareil uniquement. Si vous jouez dans la même pièce, gardez les voix sur un seul téléphone.</p>
+  <label class="tg"><input type="checkbox" id="von" ${S.voice?'checked':''}> Raconter à voix haute</label>
+  <div class="row"><label for="vvol">Volume des voix</label><input type="range" id="vvol" min=".2" max="1" step=".05" value="${AIR.volume}"></div>
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button data-a="vtest">Écouter</button><button class="btn" data-a="vclose">Fermer</button></div></div></div>`;
 }
 function needsMe(v){const p=v.phase,me=v.me;return (p==='reveal'&&!v.ready)||(p==='n1'&&me.alive&&!v.done)||(p==='n2'&&!!v.pot)||((p==='vote'||p==='capvote')&&me.alive&&!v.voted)||(p==='hunter'&&v.hunter===me.id)||(p==='succ'&&v.succ===me.id)}
@@ -628,8 +620,6 @@ function render(){
     MUSIC.setMode(v.phase==='lobby'?'village':v.phase==='end'?(['loups','loupblanc'].includes(v.win)?'loups':'victoire'):(v.phase==='vote'||v.phase==='capvote')?'vote':isDay(v.phase)?'jour':'nuit');
     const sk=v.phase+v.night;
     if(sk!==S.stingKey){S.stingKey=sk;
-      if((v.phase==='dawn'&&v.dead.length)||(v.phase==='verdict'&&v.out)||v.phase==='shot')MUSIC.sting('death');
-      if(v.phase==='end')MUSIC.sting(v.win==='loups'||v.win==='loupblanc'?'wolves':'village');
       narrate(v);
     }
     if(v.loveNew&&S.loveVib!==sk){S.loveVib=sk;try{navigator.vibrate&&navigator.vibrate([80,40,80,40,200])}catch(e){}MUSIC.sting('village')}
@@ -667,7 +657,7 @@ const UI={
   heal:()=>{U.heal=!U.heal;render()},
   myrole:()=>{U.showRole=!U.showRole;render()},
   music:()=>{MUSIC.toggle();render()},
-  voice:()=>{S.vmenu=true;render()},vclose:()=>{S.vmenu=false;render()},skipintro:()=>{hush();const v=S.view;if(v&&v.phase!=='reveal'&&v.phase!=='lobby')narrate(v)},vtest:()=>{const was=S.voice;S.voice=true;say('Bonsoir. Je suis le conteur de Brumeval. Ce soir, la brume est épaisse… et les loups ont faim.');S.voice=was},
+  voice:()=>{S.vmenu=true;render()},vclose:()=>{S.vmenu=false;render()},skipintro:()=>{hush();const v=S.view;if(v&&v.phase!=='reveal'&&v.phase!=='lobby')narrate(v)},vtest:()=>{const was=S.voice;S.voice=true;say(RECIT.essai);S.voice=was},
   install:()=>{const e=S.inst;S.inst=null;if(e){e.prompt();e.userChoice.finally(render)}render()},
   n1:()=>{const v=S.view;if(v.cupidNight)sendAct({t:'n1',target:U.pair[0],target2:U.pair[1]});else sendAct({t:'n1',target:U.sel||null,target2:U.sel2||null,infect:!!U.infect})},
   spy:()=>sendAct({t:'n1',spy:true}),
@@ -697,7 +687,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.k)S.open[d.dataset.k]=d.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.rules){S.rules=false;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='chatin')U.draft=e.target.value;if(e.target.id==='gravein')U.gdraft=e.target.value;if(e.target.id==='lovein')U.ldraft=e.target.value;});
-document.addEventListener('change',e=>{const id=e.target.id;if(id==='infect'){U.infect=e.target.checked;render();return}if(id==='von'){S.voice=e.target.checked;sv('bv-voice',S.voice);if(!S.voice)hush();render();return}if(id==='vsel'){VO.name=e.target.value;sv('bv-vname',VO.name);return}if(id==='vrate'){VO.rate=+e.target.value;sv('bv-vrate',VO.rate);return}if(id==='tm')sendAct({t:'opt',k:'timer',v:+e.target.value});else if(id.startsWith('o-'))sendAct({t:'opt',k:id.slice(2),v:e.target.checked});});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='infect'){U.infect=e.target.checked;render();return}if(id==='von'){S.voice=e.target.checked;sv('bv-voice',S.voice);if(!S.voice)hush();render();return}if(id==='vvol'){AIR.regler(+e.target.value);return}if(id==='tm')sendAct({t:'opt',k:'timer',v:+e.target.value});else if(id.startsWith('o-'))sendAct({t:'opt',k:id.slice(2),v:e.target.checked});});
 addEventListener('beforeunload',e=>{if(S.role==='host'&&H&&!H.test&&H.phase!=='lobby'&&H.phase!=='end'){e.preventDefault();e.returnValue=''}});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.inst=e;render()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
