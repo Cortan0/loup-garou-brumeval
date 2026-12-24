@@ -40,7 +40,7 @@ const APP={S:{},render(){},status(t){APP.S.status=t,APP.render()},ns:"veillee-v1
    <label for="nm">Prénom</label><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Prénom" autocomplete="off">
    <label for="ttl">Titre (facultatif)</label><input id="ttl" maxlength="24" value="${esc(ME.title||"")}" placeholder="ex : la boulangère" autocomplete="off">
    <button class="ghost" data-a="avrnd" style="margin-top:10px">Portrait au hasard</button></div>
-   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?"on":""}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join("")}</div><div class="tabbody">${body}</div></div></section>`}function drawCrop(){const c=$("#cropc");if(!c||!APP.S.crop)return;const x=c.getContext("2d"),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,W,W),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc),x.save(),x.fillStyle="rgba(10,6,14,.62)",x.beginPath(),x.rect(0,0,W,W),x.arc(W/2,W/2,W*.42,0,Math.PI*2,!0),x.fill("evenodd"),x.restore(),x.strokeStyle="#c9a45e",x.lineWidth=3,x.beginPath(),x.arc(W/2,W/2,W*.42,0,Math.PI*2),x.stroke()}function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement("canvas");o.width=o.height=144;const x=o.getContext("2d"),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,144,144),x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);let q=.85,d=o.toDataURL("image/jpeg",q);for(;d.length>3e4&&q>.3;)q-=.15,d=o.toDataURL("image/jpeg",q);return d}document.addEventListener("change",e=>{if(e.target.id!=="photoin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0},APP.render()},im.onerror=()=>{APP.S.err="Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.",APP.render()},im.src=r.result},r.readAsDataURL(f)}),document.addEventListener("input",e=>{e.target.id==="cropz"&&APP.S.crop&&(APP.S.crop.z=+e.target.value,drawCrop())}),document.addEventListener("pointerdown",e=>{if(e.target.id!=="cropc"||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k,APP.S.crop.oy+=(ev.clientY-ly)*k,lx=ev.clientX,ly=ev.clientY,drawCrop()},up=()=>{c.removeEventListener("pointermove",mv),c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mv),c.addEventListener("pointerup",up)});const CREDIT='<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>';function saveName(){const el=$("#nm");return el&&(ME.name=el.value.trim().slice(0,18),sv("bv-me",ME)),ME.name}const ATUI={avrnd:()=>{const{m,q}=ME.av;ME.av={...randAv(),m,q},ME.usePhoto=!1,sv("bv-me",ME),APP.render()},avset:v=>{const[k,i]=v.split(":"),a=cleanAv(ME.av);k in AVN&&(a[k]=+i,ME.av=cleanAv(a),ME.usePhoto=!1,sv("bv-me",ME),APP.render())},atab:v=>{APP.S.atab=v,APP.render()},cropok:()=>{ME.photo=exportCrop(),ME.usePhoto=!0,ME.av=cleanAv({...ME.av,m:11}),APP.S.crop=null,sv("bv-me",ME),APP.render()},cropno:()=>{APP.S.crop=null,APP.render()},photodel:()=>{ME.photo=null,ME.usePhoto=!1,sv("bv-me",ME),APP.render()}};document.addEventListener("input",e=>{if(e.target.id==="ttl"){ME.title=e.target.value.slice(0,24),sv("bv-me",ME);const t=$(".avname span");t&&(t.textContent=ME.title)}if(e.target.id==="nm"){const t=$(".avname b");t&&(t.textContent=e.target.value.trim()||"Ton prénom")}}),document.addEventListener("change",e=>{e.target.id==="nm"?saveName():e.target.id==="usephoto"&&(ME.usePhoto=e.target.checked&&okPhoto(ME.photo),sv("bv-me",ME),APP.render())});const SFX=(()=>{let c=null,bus=null,lit=null,parole=null,on=ld("sfx")!==!1,voix=ld("voix")!==!1,fondS=null,fondG=null,enVoix=null;const NOMS=["intro","fin","annonce","question","valide","tic","tac","roulement","elimine","bon1","bon2","bon3","rate1","rate2","rate3","neutre","arrive","rideau","rires","bravos","blague","reflexion"],VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},B={},tour={},charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>(delete B[u],null)),piste=n=>charger("sons/"+n+".mp3?v=20"),init=()=>{if(!c){c=new(window.AudioContext||window.webkitAudioContext);const k=c.createDynamicsCompressor();k.threshold.value=-14,k.connect(c.destination),bus=c.createGain(),bus.connect(k),lit=c.createGain(),lit.connect(k),parole=c.createGain(),parole.gain.value=1.15,parole.connect(k),on&&NOMS.forEach(piste)}c.state==="suspended"&&c.resume()};document.addEventListener("pointerdown",()=>{if(on||voix)try{init()}catch(e){}},{capture:!0}),document.addEventListener("keydown",()=>{if(window.TELE&&(on||voix)||c&&c.state==="suspended")try{init()}catch(e){}},{capture:!0});const pret=()=>c&&c.state==="running",sourdine=x=>{if(c)for(const g of[bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};return{muet:!1,get on(){return on},get voix(){return voix},jouer(k,dans=0){var _a;if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=(((_a=tour[k])!=null?_a:-1)+1)%VAR[k])):k,t0=c.currentTime;piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b,(k==="valide"||k==="elimine")&&(s.playbackRate.value=.94+Math.random()*.12),g.gain.value=FORCE[k],s.connect(g),g.connect(bus),s.start(Math.max(t,c.currentTime))})},fond(x){if(x&&(!on||this.muet||!pret())&&(x=!1),!!x==!!fondG)return;if(!x){const s=fondS,g2=fondG;fondS=fondG=null,g2.gain.cancelScheduledValues(c.currentTime),g2.gain.setTargetAtTime(0,c.currentTime,.12),s&&s.stop(c.currentTime+.8);return}const g=fondG=c.createGain();g.gain.value=0,g.gain.setTargetAtTime(.26,c.currentTime+.2,.5),g.connect(lit),piste("reflexion").then(b=>{if(!b||fondG!==g)return;const s=fondS=c.createBufferSource();s.buffer=b,s.loop=!0,s.loopEnd=Math.min(b.duration,3840/116),s.connect(g),s.start()})},async parler(id){if(this.taire(),!voix||this.muet||!pret())return 0;const jeton=enVoix={},b=await charger("voix/"+id+".mp3");if(!b||enVoix!==jeton)return 0;const s=c.createBufferSource();return s.buffer=b,s.connect(parole),jeton.s=s,sourdine(!0),s.onended=()=>{enVoix===jeton&&(enVoix=null,sourdine(!1))},s.start(),b.duration*1e3},taire(){const j=enVoix;if(enVoix=null,j&&j.s)try{j.s.stop()}catch(e){}sourdine(!1)},prevoir(id){voix&&c&&charger("voix/"+id+".mp3")},basculer(){if(on=!on,sv("sfx",on),on)try{init(),NOMS.forEach(piste),this.jouer("valide")}catch(e){}else this.fond(!1)},basculerVoix(){if(voix=!voix,sv("voix",voix),voix)try{init()}catch(e){}else this.taire()}}})(),affiche=(k,large)=>{const P="#f2e6cd",R="#e4472b",B="#1d4e89",J="#f3b32a",N="#1c1b22",V="#1f7a5c",O="#f2b49c",C="#b5d6dc",M='style="mix-blend-mode:multiply"',fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`,profil=(c,x,f,nez="L236 150 ")=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`,loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;return`<svg class="affiche" viewBox="${large?"-160 0 620 400":"0 0 300 400"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${{quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,intrus:()=>{let o="";for(let y=0;y<4;y++)for(let x=-3;x<7;x++){const X=x*82+27+(y%2?41:0),Y=y*80+40;x===2&&y===2||(o+=`<circle cx="${X}" cy="${Y}" r="34" fill="${B}"/><g class="a-regard" style="--k:${(x*7+y*3+40)%5}" fill="${P}"><circle cx="${X+9}" cy="${Y-4}" r="5"/><circle cx="${X-9}" cy="${Y-4}" r="5"/></g>`)}return fond(C)+o+`<g class="a-guette"><g transform="translate(191 204) scale(.52)">${loup(R,P)}</g></g>`},menteurs:()=>fond(R)+`<circle cx="236" cy="96" r="94" fill="${J}"/>${profil(N,-96,0)}<path class="a-nez" d="M150 176L600 184V226L150 232Z" fill="${N}"/><circle cx="106" cy="178" r="12" fill="${P}"/><path d="M100 262h46" stroke="${P}" stroke-width="10"/>`,connais:()=>fond(O)+`<g class="a-vers b">${profil("#3f78b0",428,1)}<path d="M196 180q18-19 36 0" fill="none" stroke="${N}" stroke-width="9"/></g><g class="a-vers" ${M}>${profil("#ea5a3c",-128,0)}</g><g class="a-vers"><circle cx="80" cy="180" r="11" fill="${P}"/></g>`,quidenous:()=>{const b=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle r="40"/><path d="M-62 300V110Q-62 54 0 54T62 110V300Z"/></g>`;return fond("#bcd9c0")+[-160,-60,40,140,240,340,440].map(x=>b(x,120,V)).join("")+[-110,-10,310,410].map(x=>b(x,190,N)).join("")+b(150,196,R,1.35)+`<path class="a-couronne" d="M108 156L98 88 128 114 150 74 172 114 202 88 192 156Z" fill="${J}"/>`},loupgarou:()=>fond(N)+`<circle cx="150" cy="150" r="136" fill="${J}"/><circle class="a-flotte" cx="210" cy="112" r="120" fill="${O}" ${M}/><path d="M-200 330L-150 210-100 330-60 190-10 330 M310 330L356 200 404 330 446 220 500 330" fill="${V}"/><g transform="translate(150 196) scale(1.36)">${loup(B,R)}</g>`,mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond("#f6d27e")+t(92,78,-7,P,B,"M")+t(208,152,6,P,R,"O")+t(98,250,-3,P,V,"T")},frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`}[k]()}</svg>`},JEUX={},ACTIONS={},S={role:null,view:null,photos:{},status:"",send:null,code:"",err:"",inst:null,wl:null,toasts:[],page:"accueil",atelier:!1,patience:0,copie:!1};APP.S=S,APP.render=()=>render(),APP.ns="veillee-v1";let U={},uKey="",H=null,botT=null;const conns={},hj=id=>H.players.find(p=>p.id===id),isBot=id=>String(id).startsWith("bot-"),GARDE=window.TELE?"tl-host":"sl-host",chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id},online=id=>id===H.hostId||isBot(id)||!!conns[id],okC=c=>/^[A-Z0-9]{4}$/.test(c),moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||"",score:0}),mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};function ouvrirSalon(jeu,seul){H={code:seul?"":rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:"lobby",jeu:JEUX[jeu]?jeu:"quiz",opts:{},players:[moi()],g:null},S.role="host",S.err="",S.photos=H.photos,seul?(S.status="",push()):(S.status="Ouverture du salon…",render(),ecouter())}function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:!0,hostId:"ecran",photos:{},phase:"lobby",jeu:"quiz",opts:{},players:[],g:null},S.role="host",S.err="",S.photos=H.photos,S.status="Ouverture du salon…",render(),ecouter()}function reprendreSalon(){H=ld(GARDE),H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos()),S.role="host",S.photos=H.photos,S.status="Réouverture du salon…",render(),ecouter()}function ecouter(){NET.host(H.code,c=>{let pid=null;c.on("data",m=>{if(!(!m||typeof m!="object"))if(m.t==="hello"){const id=String(m.id||"").slice(0,20),name=String(m.name||"").trim().slice(0,18),photo=okPhoto(m.photo)?m.photo:null;if(!id||!name)return c.send({t:"err",msg:"Prénom manquant."});if(id===H.hostId||isBot(id))return c.send({t:"err",msg:"Cet appareil a déjà ouvert le salon."});let p=hj(id);if(p)online(id)||notify(`${name} est de retour`);else{const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());if(same&&online(same.id))return c.send({t:"err",msg:"Ce prénom est déjà pris dans le salon."});if(H.players.length>=18)return c.send({t:"err",msg:"Le salon est complet."});p={id,name,score:0},H.players.push(p),notify(`${name} a rejoint le salon`)}p.name=name,p.av=cleanAv(m.av);for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;p.title=String(m.title||"").trim().slice(0,24),photo?H.photos[id]=photo:delete H.photos[id],pid=id;const old=conns[pid];if(conns[pid]=c,old&&old!==c)try{old.close()}catch(e){}for(const k in conns)conns[k].send({t:"photos",p:H.photos});push()}else m.t==="act"&&pid&&conns[pid]===c&&hj(pid)&&act(pid,m.a||{})}),c.on("close",()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);q&&notify(`${q.name} s’est déconnecté`,!0),push()}})},()=>{S.status="",push()},()=>{S.status="Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.",render()})}function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4),MUSIC.sting(out?"leave":"join"),setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n),render()},4500)}const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==!1||!isBot(p.id)));function vue(pid){const j=JEUX[H.jeu],g=H.phase==="jeu"?H.g:null,sans=g&&j.robots===!1;return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||"",ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==="intro"?{}:j.view(H,pid)):null}}const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);function push(){if(H){for(const id in conns)hj(id)?conns[id].send({t:"view",v:vue(id)}):(conns[id].send({t:"err",msg:"Tu as été retiré du salon."}),delete conns[id]);recevoir(vue(H.hostId)),H.seul||sv(GARDE,H),H.phase==="jeu"&&!botT&&H.players.some(q=>isBot(q.id))&&(botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=="jeu"||H.g.ph==="intro"||!j.bot)return;const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);a&&act(b.id,a)}},350+Math.random()*1e3))}}function recevoir(v){S.view=v,S.status="",S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null,S.duree=v.g&&v.g.dur||0,render()}function lancer(){const j=JEUX[H.jeu];j.lien||joueurs().length<j.min&&!(H.seul&&j.solo)||(H.players.forEach(p=>p.partie=0),H.phase="jeu",H.g={},phase("intro",7600))}function suite(){const j=JEUX[H.jeu];H.g.ph==="intro"?(H.g={},j.start(H,optsDe(H.jeu))):j.next(H)}const points=(p,n)=>{p&&(p.partie=(p.partie||0)+n,p.score+=n)};function phase(ph,ms){H.g.ph=ph,H.g.dur=ms||0,H.g.end=ms?Date.now()+ms:0}function act(pid,a){const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(p){if(tv||pid===chef())switch(a.t){case"jeu":return H.phase==="lobby"&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien)&&(H.jeu=a.v),push();case"opt":{const o=JEUX[H.jeu].opts;return H.phase==="lobby"&&a.k in o&&(H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]=="number"?+a.v:a.v})),push()}case"bot":{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);return H.players.push({id:"bot-"+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:"robot",score:0}),push()}case"kick":return a.v!==chef()&&(H.players=H.players.filter(q=>q.id!==a.v)),push();case"zero":return H.players.forEach(q=>q.score=0),push();case"start":case"again":return(H.phase==="lobby"||H.g.ph==="fin")&&lancer(),push();case"lobby":return H.phase="lobby",H.g=null,push();case"loup":if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:"loup"});sv("sl-host",H),setTimeout(()=>location.replace(lien("loup-garou.html",{ouvrir:H.code})),700);return;case"next":return H.phase==="jeu"&&H.g.ph!=="fin"&&suite(),push()}tv&&a.t!=="tout"||H.phase==="jeu"&&H.g.ph!=="intro"&&JEUX[H.jeu].act(H,p,a)!==!1&&push()}}setInterval(()=>{if(!H||H.phase!=="jeu")return;const j=JEUX[H.jeu],g=H.g;(g.end&&Date.now()>=g.end||j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id)))&&(g.end=0,suite(),push())},250);function envoyer(a){S.role==="host"?act(H.hostId,a):S.send&&S.send({t:"act",a})}const bonjour=()=>({t:"hello",id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});function rejoindre(code){S.role="client",S.code=code,S.status="Connexion au salon "+code+"…",S.err="",render(),sv("sl-join",{code});const encore=t=>{S.status=t,render(),setTimeout(()=>{S.role==="client"&&rejoindre(S.code)},2500)},arret=t=>{S.role=null,S.view=null,S.send=null,S.err=t,S.status="",sv("sl-join",null),render()};NET.join(code,send=>{S.send=send,S.status="",S.patience=0,send(bonjour())},m=>{if(m.t==="photos"){const o={};for(const k in m.p||{})okPhoto(m.p[k])&&(o[k]=m.p[k]);S.photos=o,render()}else m.t==="view"&&m.v&&JEUX[m.v.jeu]?recevoir(m.v):m.t==="dessin"?CROQ.recu(m):m.t==="loup"?(S.role=null,sv("sl-join",null),location.replace(lien("loup-garou.html",{rejoindre:code}))):m.t==="err"?arret(m.msg):m.t==="ferme"&&arret("L’hôte a fermé le salon.")},()=>{S.role==="client"&&(S.send=null,encore("Connexion perdue. Nouvelle tentative…"))},e=>{S.role==="client"&&(e==="peer-unavailable"?S.view||Date.now()<S.patience?encore("En attente de l’hôte…"):arret("Salon "+code+" introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte."):e==="lib"&&!window.mqtt?arret("Impossible de charger le module réseau. Vérifie ta connexion internet."):encore("Problème réseau. Nouvelle tentative…"))})}const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:"?",av:{}},pav=(p,sz=28)=>tete(p,sz),de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`,pl=(n,m)=>`${n} ${m}${n>1?"s":""}`,hote=(a,l,c="btn")=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:"",eclipse=g=>{const t=g.left!=null&&g.ph!=="reveal";return`<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':""} style="--r:${t?S.duree?g.left/S.duree:0:1.18}"><i class="soleil">${visage("M")}</i><i class="lune">${visage("N")}</i></div>`};function pupitres(v,o={}){const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;return`<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:""}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:""}>${p.partie}</span>${g?`<em>+${g}</em>`:""}`,`pup ${o.ok&&o.ok.includes(p.id)?"ok":""} ${o.actif===p.id?"actif":""} ${g?"gagne":o.gain&&!o.actif?"perdu":""} ${p.on?"":"off"}`)}).join("")}</div>`}function plateau(titre,corps,o={}){const v=S.view,g=v.g;return`<div class="plateau ${o.cl||""}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:""}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?"fait":i+1===g.i?"la":""}"></i>`).join("")}</span>`:""}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):""}</div></div>`}const verdict=(t,n,suivant="")=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?"bon":""}">${n?`<b>+${n}</b> `:""}${t}</p>${suivant}</div>`;function generique(v){const j=JEUX[v.jeu];return`<div class="generique"><div class="gaff">${affiche(v.jeu,!0)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote("next","C’est parti")}</div>${duo()}</div>`}function finPartie(v,extra=""){const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1,titre=un?`${t[L[0].id]} points`:win.length===1?win[0].id===v.moi?"Tu gagnes la partie !":`${esc(win[0].name)} gagne la partie !`:win.length?"Égalité au sommet !":"Personne n’a marqué",rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);return`<div class="plateau final ${un?"seul":""}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:""}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,"pup")).join("")}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?"":`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join("")}</ol>`}
+   <div class="atr"><h3>Ton personnage</h3><div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" class="tab ${t===k?"on":""}" aria-selected="${t===k}" data-a="atab" data-v="${k}">${l}</button>`).join("")}</div><div class="tabbody">${body}</div></div></section>`}function drawCrop(){const c=$("#cropc");if(!c||!APP.S.crop)return;const x=c.getContext("2d"),C=APP.S.crop,W=c.width,sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,W,W),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc),x.save(),x.fillStyle="rgba(10,6,14,.62)",x.beginPath(),x.rect(0,0,W,W),x.arc(W/2,W/2,W*.42,0,Math.PI*2,!0),x.fill("evenodd"),x.restore(),x.strokeStyle="#c9a45e",x.lineWidth=3,x.beginPath(),x.arc(W/2,W/2,W*.42,0,Math.PI*2),x.stroke()}function exportCrop(){const C=APP.S.crop,W=480,R=W*.42,o=document.createElement("canvas");o.width=o.height=144;const x=o.getContext("2d"),f=144/(2*R),sc=Math.max(W/C.img.width,W/C.img.height)*C.z;x.fillStyle="#0c0f12",x.fillRect(0,0,144,144),x.setTransform(f,0,0,f,-(W/2-R)*f,-(W/2-R)*f),x.drawImage(C.img,W/2-C.img.width*sc/2+C.ox,W/2-C.img.height*sc/2+C.oy,C.img.width*sc,C.img.height*sc);let q=.85,d=o.toDataURL("image/jpeg",q);for(;d.length>3e4&&q>.3;)q-=.15,d=o.toDataURL("image/jpeg",q);return d}document.addEventListener("change",e=>{if(e.target.id!=="photoin")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{APP.S.crop={img:im,z:1,ox:0,oy:0},APP.render()},im.onerror=()=>{APP.S.err="Cette image ne peut pas être lue. Essaie une photo JPEG ou PNG.",APP.render()},im.src=r.result},r.readAsDataURL(f)}),document.addEventListener("input",e=>{e.target.id==="cropz"&&APP.S.crop&&(APP.S.crop.z=+e.target.value,drawCrop())}),document.addEventListener("pointerdown",e=>{if(e.target.id!=="cropc"||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k,APP.S.crop.oy+=(ev.clientY-ly)*k,lx=ev.clientX,ly=ev.clientY,drawCrop()},up=()=>{c.removeEventListener("pointermove",mv),c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mv),c.addEventListener("pointerup",up)});const CREDIT='<p class="credit">Musique : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>';function saveName(){const el=$("#nm");return el&&(ME.name=el.value.trim().slice(0,18),sv("bv-me",ME)),ME.name}const ATUI={avrnd:()=>{const{m,q}=ME.av;ME.av={...randAv(),m,q},ME.usePhoto=!1,sv("bv-me",ME),APP.render()},avset:v=>{const[k,i]=v.split(":"),a=cleanAv(ME.av);k in AVN&&(a[k]=+i,ME.av=cleanAv(a),ME.usePhoto=!1,sv("bv-me",ME),APP.render())},atab:v=>{APP.S.atab=v,APP.render()},cropok:()=>{ME.photo=exportCrop(),ME.usePhoto=!0,ME.av=cleanAv({...ME.av,m:11}),APP.S.crop=null,sv("bv-me",ME),APP.render()},cropno:()=>{APP.S.crop=null,APP.render()},photodel:()=>{ME.photo=null,ME.usePhoto=!1,sv("bv-me",ME),APP.render()}};document.addEventListener("input",e=>{if(e.target.id==="ttl"){ME.title=e.target.value.slice(0,24),sv("bv-me",ME);const t=$(".avname span");t&&(t.textContent=ME.title)}if(e.target.id==="nm"){const t=$(".avname b");t&&(t.textContent=e.target.value.trim()||"Ton prénom")}}),document.addEventListener("change",e=>{e.target.id==="nm"?saveName():e.target.id==="usephoto"&&(ME.usePhoto=e.target.checked&&okPhoto(ME.photo),sv("bv-me",ME),APP.render())});const SFX=(()=>{let c=null,bus=null,lit=null,parole=null,on=ld("sfx")!==!1,voix=ld("voix")!==!1,fondS=null,fondG=null,enVoix=null;const NOMS=["intro","fin","annonce","question","valide","tic","tac","roulement","elimine","bon1","bon2","bon3","rate1","rate2","rate3","neutre","arrive","rideau","rires","bravos","blague","reflexion"],VAR={bon:3,rate:3},FORCE={intro:.6,fin:.62,annonce:.62,question:.3,valide:.6,tic:.3,tac:.3,roulement:.6,elimine:.45,bon:.55,rate:.42,neutre:.4,arrive:.32,rideau:.35,rires:.5,bravos:.5,blague:.45},B={},tour={},charger=u=>B[u]=B[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,non)=>c.decodeAudioData(b,ok,non))).catch(()=>(delete B[u],null)),piste=n=>charger("sons/"+n+".mp3?v=22"),init=()=>{if(!c){c=new(window.AudioContext||window.webkitAudioContext);const k=c.createDynamicsCompressor();k.threshold.value=-14,k.connect(c.destination),bus=c.createGain(),bus.connect(k),lit=c.createGain(),lit.connect(k),parole=c.createGain(),parole.gain.value=1.15,parole.connect(k),on&&NOMS.forEach(piste)}c.state==="suspended"&&c.resume()};document.addEventListener("pointerdown",()=>{if(on||voix)try{init()}catch(e){}},{capture:!0}),document.addEventListener("keydown",()=>{if(window.TELE&&(on||voix)||c&&c.state==="suspended")try{init()}catch(e){}},{capture:!0});const pret=()=>c&&c.state==="running",sourdine=x=>{if(c)for(const g of[bus,lit])g.gain.setTargetAtTime(x?.38:1,c.currentTime,x?.05:.25)};return{muet:!1,get on(){return on},get voix(){return voix},jouer(k,dans=0){var _a;if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=(((_a=tour[k])!=null?_a:-1)+1)%VAR[k])):k,t0=c.currentTime;piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b,(k==="valide"||k==="elimine")&&(s.playbackRate.value=.94+Math.random()*.12),g.gain.value=FORCE[k],s.connect(g),g.connect(bus),s.start(Math.max(t,c.currentTime))})},fond(x){if(x&&(!on||this.muet||!pret())&&(x=!1),!!x==!!fondG)return;if(!x){const s=fondS,g2=fondG;fondS=fondG=null,g2.gain.cancelScheduledValues(c.currentTime),g2.gain.setTargetAtTime(0,c.currentTime,.12),s&&s.stop(c.currentTime+.8);return}const g=fondG=c.createGain();g.gain.value=0,g.gain.setTargetAtTime(.26,c.currentTime+.2,.5),g.connect(lit),piste("reflexion").then(b=>{if(!b||fondG!==g)return;const s=fondS=c.createBufferSource();s.buffer=b,s.loop=!0,s.loopEnd=Math.min(b.duration,3840/116),s.connect(g),s.start()})},async parler(id){if(this.taire(),!voix||this.muet||!pret())return 0;const jeton=enVoix={},b=await charger("voix/"+id+".mp3");if(!b||enVoix!==jeton)return 0;const s=c.createBufferSource();return s.buffer=b,s.connect(parole),jeton.s=s,sourdine(!0),s.onended=()=>{enVoix===jeton&&(enVoix=null,sourdine(!1))},s.start(),b.duration*1e3},taire(){const j=enVoix;if(enVoix=null,j&&j.s)try{j.s.stop()}catch(e){}sourdine(!1)},prevoir(id){voix&&c&&charger("voix/"+id+".mp3")},basculer(){if(on=!on,sv("sfx",on),on)try{init(),NOMS.forEach(piste),this.jouer("valide")}catch(e){}else this.fond(!1)},basculerVoix(){if(voix=!voix,sv("voix",voix),voix)try{init()}catch(e){}else this.taire()}}})(),affiche=(k,large)=>{const P="#f2e6cd",R="#e4472b",B="#1d4e89",J="#f3b32a",N="#1c1b22",V="#1f7a5c",O="#f2b49c",C="#b5d6dc",M='style="mix-blend-mode:multiply"',fond=c=>`<rect x="-200" y="-10" width="700" height="420" fill="${c}"/>`,profil=(c,x,f,nez="L236 150 ")=>`<path transform="translate(${x} 40) scale(${f?-1.25:1.25} 1.25)" fill="${c}" d="M12 400V292Q18 242 84 236V204Q22 182 22 104 22 16 112 16T202 104${nez}203 153Q204 214 154 217V236Q212 242 218 292V400Z"/>`,loup=(c,o)=>`<path fill="${c}" d="M-88-120L-34-84Q0-96 34-84L88-120C92-40 70 40 0 96-70 40-92-40-88-120Z"/><path class="a-yeux" fill="${o}" d="M-52-26L-14-4Q-38 12-52-26ZM52-26L14-4Q38 12 52-26Z"/>`;return`<svg class="affiche" viewBox="${large?"-160 0 620 400":"0 0 300 400"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${{quiz:()=>fond(B)+`<circle class="a-flotte" cx="330" cy="70" r="150" fill="#3f78b0"/><circle class="a-flotte b" cx="-60" cy="250" r="120" fill="#3f78b0"/><g transform="translate(18 6) scale(.88)"><path d="M72 142A78 78 0 1 1 188 210Q150 232 150 268" fill="none" stroke="${J}" stroke-width="56"/><circle class="a-rebond" cx="150" cy="322" r="34" fill="${R}"/></g>`,blindtest:()=>fond(J)+`<circle cx="128" cy="140" r="168" fill="${N}"/><g fill="none" stroke="#4a4a55" stroke-width="3"><circle cx="128" cy="140" r="150"/><circle cx="128" cy="140" r="124"/><circle cx="128" cy="140" r="98"/></g><g class="a-disque"><circle cx="128" cy="140" r="64" fill="${R}"/><path d="M128 76A64 64 0 0 1 192 140H128Z" fill="${O}"/><path d="M128 14V-10M128 290V266" stroke="#4a4a55" stroke-width="7"/></g><circle cx="128" cy="140" r="10" fill="${J}"/><circle cx="300" cy="60" r="104" fill="${O}" ${M}/><path class="a-bras" d="M282 40V160L206 210" fill="none" stroke="${P}" stroke-width="15"/><circle cx="282" cy="40" r="23" fill="${P}"/>`,croquis:()=>fond(V)+`<path class="a-trait" pathLength="100" d="M-200 250C-100 60 -40 330 40 220S150 60 108 150 220 250 176 246" fill="none" stroke="${P}" stroke-width="17" stroke-linecap="round"/><g class="a-crayon"><g transform="rotate(-52)"><path d="M0 0L62-34V34Z" fill="${P}"/><path d="M0 0L24-13V13Z" fill="${N}"/><path d="M62-34H330V34H62Z" fill="${J}"/><path d="M62 6H330V34H62Z" fill="${R}"/></g></g>`,intrus:()=>{let o="";for(let y=0;y<4;y++)for(let x=-3;x<7;x++){const X=x*82+27+(y%2?41:0),Y=y*80+40;x===2&&y===2||(o+=`<circle cx="${X}" cy="${Y}" r="34" fill="${B}"/><g class="a-regard" style="--k:${(x*7+y*3+40)%5}" fill="${P}"><circle cx="${X+9}" cy="${Y-4}" r="5"/><circle cx="${X-9}" cy="${Y-4}" r="5"/></g>`)}return fond(C)+o+`<g class="a-guette"><g transform="translate(191 204) scale(.52)">${loup(R,P)}</g></g>`},menteurs:()=>fond(R)+`<circle cx="236" cy="96" r="94" fill="${J}"/>${profil(N,-96,0)}<path class="a-nez" d="M150 176L600 184V226L150 232Z" fill="${N}"/><circle cx="106" cy="178" r="12" fill="${P}"/><path d="M100 262h46" stroke="${P}" stroke-width="10"/>`,connais:()=>fond(O)+`<g class="a-vers b">${profil("#3f78b0",428,1)}<path d="M196 180q18-19 36 0" fill="none" stroke="${N}" stroke-width="9"/></g><g class="a-vers" ${M}>${profil("#ea5a3c",-128,0)}</g><g class="a-vers"><circle cx="80" cy="180" r="11" fill="${P}"/></g>`,quidenous:()=>{const b=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle r="40"/><path d="M-62 300V110Q-62 54 0 54T62 110V300Z"/></g>`;return fond("#bcd9c0")+[-160,-60,40,140,240,340,440].map(x=>b(x,120,V)).join("")+[-110,-10,310,410].map(x=>b(x,190,N)).join("")+b(150,196,R,1.35)+`<path class="a-couronne" d="M108 156L98 88 128 114 150 74 172 114 202 88 192 156Z" fill="${J}"/>`},loupgarou:()=>fond(N)+`<circle cx="150" cy="150" r="136" fill="${J}"/><circle class="a-flotte" cx="210" cy="112" r="120" fill="${O}" ${M}/><path d="M-200 330L-150 210-100 330-60 190-10 330 M310 330L356 200 404 330 446 220 500 330" fill="${V}"/><g transform="translate(150 196) scale(1.36)">${loup(B,R)}</g>`,mot:()=>{const t=(x,y,r,c,f,l)=>`<g class="a-carton" style="--k:${l==="M"?0:l==="O"?1:2}"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62-62H62V62H-62Z" fill="${f}"/><text y="38" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="108" fill="${c}">${l}</text></g></g>`;return fond("#f6d27e")+t(92,78,-7,P,B,"M")+t(208,152,6,P,R,"O")+t(98,250,-3,P,V,"T")},frise:()=>fond(B)+`<circle cx="150" cy="170" r="150" fill="#3f78b0"/><g class="a-sablier"><path d="M52 24H248L150 178Z" fill="${J}"/><path d="M52 320H248L150 166Z" fill="${R}"/><path d="M95 92H205L150 178Z" fill="${P}"/><path d="M36 4H264V28H36ZM36 316H264V340H36Z" fill="${N}"/></g>`}[k]()}</svg>`},JEUX={},ACTIONS={},S={role:null,view:null,photos:{},status:"",send:null,code:"",err:"",inst:null,wl:null,toasts:[],page:"accueil",atelier:!1,patience:0,copie:!1};APP.S=S,APP.render=()=>render(),APP.ns="veillee-v1";let U={},uKey="",H=null,botT=null;const conns={},VUS=(()=>{const M={},dernier={},emp=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)},lire=k=>ld("vus-"+k)||M[k]||[];return{noter(k,...T){const C=T.map(emp),j=C.join();dernier[k]!==j&&(dernier[k]=j,sv("vus-"+k,M[k]=lire(k).filter(x=>!C.includes(x)).concat(C).slice(-2e3)))},trier(k,L,texte=x=>x){const R=new Map(lire(k).map((x,i)=>[x,i])),A=L.map(x=>{var _a;return[(_a=R.get(emp(texte(x))))!=null?_a:-1,x]}),vieux=A.filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),r=shuffle(A.filter(a=>a[0]<0).map(a=>a[1]));for(;vieux.length;)r.push(...shuffle(vieux.splice(0,25)));return r}}})(),hj=id=>H.players.find(p=>p.id===id),isBot=id=>String(id).startsWith("bot-"),GARDE=window.TELE?"tl-host":"sl-host",chef=()=>{if(!H.tele)return H.hostId;const p=H.players.find(q=>conns[q.id]);return p&&p.id},online=id=>id===H.hostId||isBot(id)||!!conns[id],okC=c=>/^[A-Z0-9]{4}$/.test(c),moi=()=>({id:ME.id,name:ME.name,av:cleanAv(ME.av),title:ME.title||"",score:0}),mesPhotos=()=>ME.usePhoto&&okPhoto(ME.photo)?{[ME.id]:ME.photo}:{};function ouvrirSalon(jeu,seul){H={code:seul?"":rid(4).toUpperCase(),seul:!!seul,hostId:ME.id,photos:mesPhotos(),phase:"lobby",jeu:JEUX[jeu]?jeu:"quiz",opts:{},players:[moi()],g:null},S.role="host",S.err="",S.photos=H.photos,seul?(S.status="",push()):(S.status="Ouverture du salon…",render(),ecouter())}function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:!0,hostId:"ecran",photos:{},phase:"lobby",jeu:"quiz",opts:{},players:[],g:null},S.role="host",S.err="",S.photos=H.photos,S.status="Ouverture du salon…",render(),ecouter()}function reprendreSalon(){H=ld(GARDE),H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos()),S.role="host",S.photos=H.photos,S.status="Réouverture du salon…",render(),ecouter()}function ecouter(){NET.host(H.code,c=>{let pid=null;c.on("data",m=>{if(!(!m||typeof m!="object"))if(m.t==="hello"){const id=String(m.id||"").slice(0,20),name=String(m.name||"").trim().slice(0,18),photo=okPhoto(m.photo)?m.photo:null;if(!id||!name)return c.send({t:"err",msg:"Prénom manquant."});if(id===H.hostId||isBot(id))return c.send({t:"err",msg:"Cet appareil a déjà ouvert le salon."});let p=hj(id);if(p)online(id)||notify(`${name} est de retour`);else{const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());if(same&&online(same.id))return c.send({t:"err",msg:"Ce prénom est déjà pris dans le salon."});if(H.players.length>=18)return c.send({t:"err",msg:"Le salon est complet."});p={id,name,score:0},H.players.push(p),notify(`${name} a rejoint le salon`)}p.name=name,p.av=cleanAv(m.av);for(let i=0;i<8&&H.players.some(q=>q!==p&&q.av&&q.av.m===p.av.m&&q.av.q===p.av.q);i++)p.av.q=(p.av.q+1)%8;p.title=String(m.title||"").trim().slice(0,24),photo?H.photos[id]=photo:delete H.photos[id],pid=id;const old=conns[pid];if(conns[pid]=c,old&&old!==c)try{old.close()}catch(e){}for(const k in conns)conns[k].send({t:"photos",p:H.photos});push()}else m.t==="act"&&pid&&conns[pid]===c&&hj(pid)&&act(pid,m.a||{})}),c.on("close",()=>{if(pid&&conns[pid]===c){delete conns[pid];const q=hj(pid);q&&notify(`${q.name} s’est déconnecté`,!0),push()}})},()=>{S.status="",push()},()=>{S.status="Impossible de joindre les serveurs de connexion. Vérifie ta connexion internet, puis recharge la page.",render()})}function notify(t,out,cle){const n={t,out,cle,ts:Date.now()};S.toasts=S.toasts.concat(n).slice(-4),MUSIC.sting(out?"leave":"join"),setTimeout(()=>{S.toasts=S.toasts.filter(x=>x!==n),render()},4500)}const joueurs=(h=H)=>h.players.filter(p=>online(p.id)&&(JEUX[h.jeu].robots!==!1||!isBot(p.id)));function vue(pid){const j=JEUX[H.jeu],g=H.phase==="jeu"?H.g:null,sans=g&&j.robots===!1;return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:H.jeu,opts:optsDe(H.jeu),players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||"",ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},g.ph==="intro"?{}:j.view(H,pid)):null}}const optsDe=j=>Object.assign({},JEUX[j].opts,H.opts[j]);function push(){if(H){for(const id in conns)hj(id)?conns[id].send({t:"view",v:vue(id)}):(conns[id].send({t:"err",msg:"Tu as été retiré du salon."}),delete conns[id]);recevoir(vue(H.hostId)),H.seul||sv(GARDE,H),H.phase==="jeu"&&!botT&&H.players.some(q=>isBot(q.id))&&(botT=setTimeout(()=>{botT=null;const j=JEUX[H.jeu];if(H.phase!=="jeu"||H.g.ph==="intro"||!j.bot)return;const b=shuffle(H.players.filter(q=>isBot(q.id))).find(q=>!j.pret(H,q.id));if(b){const a=j.bot(H,b);a&&act(b.id,a)}},350+Math.random()*1e3))}}function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=="intro"&&g.ph!=="fin")for(const x of j.vu(g))VUS.noter(...x)}S.status="",S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null,S.duree=v.g&&v.g.dur||0,render()}function lancer(){const j=JEUX[H.jeu];j.lien||joueurs().length<j.min&&!(H.seul&&j.solo)||(H.players.forEach(p=>p.partie=0),H.phase="jeu",H.g={},phase("intro",7600))}function suite(){const j=JEUX[H.jeu];H.g.ph==="intro"?(H.g={},j.start(H,optsDe(H.jeu))):j.next(H)}const points=(p,n)=>{p&&(p.partie=(p.partie||0)+n,p.score+=n)};function phase(ph,ms){H.g.ph=ph,H.g.dur=ms||0,H.g.end=ms?Date.now()+ms:0}function act(pid,a){const tv=H.tele&&pid===H.hostId,p=hj(pid)||(tv?{id:pid}:null);if(p){if(tv||pid===chef())switch(a.t){case"jeu":return H.phase==="lobby"&&JEUX[a.v]&&!(H.tele&&JEUX[a.v].lien)&&(H.jeu=a.v),push();case"opt":{const o=JEUX[H.jeu].opts;return H.phase==="lobby"&&a.k in o&&(H.opts[H.jeu]=Object.assign({},H.opts[H.jeu],{[a.k]:typeof o[a.k]=="number"?+a.v:a.v})),push()}case"bot":{if(H.players.length>=18)return;const u=H.players.map(q=>q.name);return H.players.push({id:"bot-"+rid(4),name:rnd(BOTS.filter(b=>!u.includes(b))),av:randAv(),title:"robot",score:0}),push()}case"kick":return a.v!==chef()&&(H.players=H.players.filter(q=>q.id!==a.v)),push();case"zero":return H.players.forEach(q=>q.score=0),push();case"start":case"again":return(H.phase==="lobby"||H.g.ph==="fin")&&lancer(),push();case"lobby":return H.phase="lobby",H.g=null,push();case"loup":if(H.seul||H.tele)return;for(const id in conns)conns[id].send({t:"loup"});sv("sl-host",H),setTimeout(()=>location.replace(lien("loup-garou.html",{ouvrir:H.code})),700);return;case"next":return H.phase==="jeu"&&H.g.ph!=="fin"&&suite(),push()}tv&&a.t!=="tout"||H.phase==="jeu"&&H.g.ph!=="intro"&&JEUX[H.jeu].act(H,p,a)!==!1&&push()}}setInterval(()=>{if(!H||H.phase!=="jeu")return;const j=JEUX[H.jeu],g=H.g;(g.end&&Date.now()>=g.end||j.tous&&g.ph===j.tous&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id)))&&(g.end=0,suite(),push())},250);function envoyer(a){S.role==="host"?act(H.hostId,a):S.send&&S.send({t:"act",a})}const bonjour=()=>({t:"hello",id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});function rejoindre(code){S.role="client",S.code=code,S.status="Connexion au salon "+code+"…",S.err="",render(),sv("sl-join",{code});const encore=t=>{S.status=t,render(),setTimeout(()=>{S.role==="client"&&rejoindre(S.code)},2500)},arret=t=>{S.role=null,S.view=null,S.send=null,S.err=t,S.status="",sv("sl-join",null),render()};NET.join(code,send=>{S.send=send,S.status="",S.patience=0,send(bonjour())},m=>{if(m.t==="photos"){const o={};for(const k in m.p||{})okPhoto(m.p[k])&&(o[k]=m.p[k]);S.photos=o,render()}else m.t==="view"&&m.v&&JEUX[m.v.jeu]?recevoir(m.v):m.t==="dessin"?CROQ.recu(m):m.t==="loup"?(S.role=null,sv("sl-join",null),location.replace(lien("loup-garou.html",{rejoindre:code}))):m.t==="err"?arret(m.msg):m.t==="ferme"&&arret("L’hôte a fermé le salon.")},()=>{S.role==="client"&&(S.send=null,encore("Connexion perdue. Nouvelle tentative…"))},e=>{S.role==="client"&&(e==="peer-unavailable"?S.view||Date.now()<S.patience?encore("En attente de l’hôte…"):arret("Salon "+code+" introuvable. Vérifie le code, et que l’hôte a gardé sa page ouverte."):e==="lib"&&!window.mqtt?arret("Impossible de charger le module réseau. Vérifie ta connexion internet."):encore("Problème réseau. Nouvelle tentative…"))})}const jp=id=>S.view.players.find(p=>p.id===id)||{id,name:"?",av:{}},pav=(p,sz=28)=>tete(p,sz),de=n=>/^[aeiouyhàâéèêëîïôùûœ]/i.test(n)?`d’${n}`:`de ${n}`,pl=(n,m)=>`${n} ${m}${n>1?"s":""}`,hote=(a,l,c="btn")=>S.view.host?`<button class="${c}" data-a="${a}">${l}</button>`:"",eclipse=g=>{const t=g.left!=null&&g.ph!=="reveal";return`<div class="ciel" ${t?'id="tps" role="timer" aria-label="Temps restant"':""} style="--r:${t?S.duree?g.left/S.duree:0:1.18}"><i class="soleil">${visage("M")}</i><i class="lune">${visage("N")}</i></div>`};function pupitres(v,o={}){const L=v.players.filter(p=>p.on||p.partie),n=L.length,place=c=>Math.min(457/c,257/Math.ceil(n/c),240),co=window.TELE?[1,2,3,4,5,6,7].reduce((a,c)=>place(c)>place(a)?c:a):n<3?n:n<5?2:n<10?3:n<13?4:5;return`<div class="pupitres" id="pup" style="--co:${co};--ra:${Math.ceil(n/co)};--nb:${n}${window.TELE?`;--w:${Math.round(place(co))}px`:""}">${L.map(p=>{const g=o.gain&&o.gain[p.id];return buste(p,`<b>${esc(p.name)}</b><span ${g?`data-de="${p.partie-g}"`:""}>${p.partie}</span>${g?`<em>+${g}</em>`:""}`,`pup ${o.ok&&o.ok.includes(p.id)?"ok":""} ${o.actif===p.id?"actif":""} ${g?"gagne":o.gain&&!o.actif?"perdu":""} ${p.on?"":"off"}`)}).join("")}</div>`}function plateau(titre,corps,o={}){const v=S.view,g=v.g;return`<div class="plateau ${o.cl||""}"><div class="cote"><div class="fixe">${eclipse(g)}${pupitres(v,o)}</div></div><div class="avance">${g.n>1&&g.i?`<strong>${Math.min(g.i,g.n)}/${g.n}</strong>`:""}<b>${titre}</b>${g.n>1?`<span class="pts" aria-label="${g.i} sur ${g.n}">${Array.from({length:Math.min(g.n,30)},(_,i)=>`<i class="${i+1<g.i?"fait":i+1===g.i?"la":""}"></i>`).join("")}</span>`:""}</div><div class="jeuz">${corps}${v.ecran?TV.compte(v):""}</div></div>`}const verdict=(t,n,suivant="")=>S.view.ecran?`<div class="bilan"><p class="verdict">${TV.verdict(t)}</p></div>`:`<div class="bilan"><p class="verdict ${n?"bon":""}">${n?`<b>+${n}</b> `:""}${t}</p>${suivant}</div>`;function generique(v){const j=JEUX[v.jeu];return`<div class="generique"><div class="gaff">${affiche(v.jeu,!0)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote("next","C’est parti")}</div>${duo()}</div>`}function finPartie(v,extra=""){const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1,titre=un?`${t[L[0].id]} points`:win.length===1?win[0].id===v.moi?"Tu gagnes la partie !":`${esc(win[0].name)} gagne la partie !`:win.length?"Égalité au sommet !":"Personne n’a marqué",rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);return`<div class="plateau final ${un?"seul":""}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:""}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,"pup")).join("")}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?"":`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join("")}</ol>`}
    <div class="row fin">${hote("again","Rejouer")}${hote("lobby","Choisir un autre jeu","btn b2")}${v.host?"":`<p>${v.tele&&v.chef?esc(jp(v.chef).name):"L’hôte"} choisit la suite${v.ecran?" sur son téléphone":""}.</p>`}</div>
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join("")}</ol></section>`:""}</div>`:""}</div></div>`}const ORDRE=["quiz","blindtest","croquis","intrus","menteurs","connais","quidenous","loupgarou"];function vSalon(){const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==!1||!p.bot)),manque=j.lien?0:Math.max(0,(v.seul&&j.solo?1:j.min)-P.length),ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo)&&!(v.tele&&JEUX[k].lien));return`<div class="salon">
   <div class="stete"><div class="invit">${v.tele?"<h1>À toi de jouer</h1><p>C’est toi qui commandes la télé.</p>":v.seul?"<h1>En solo</h1><p>Seul, ou contre des robots.</p>":`<div class="tableau"><span>Code du salon</span><strong>${esc(v.code)}</strong></div><div class="inv"><p>Tes amis ouvrent le site et tapent ce code.</p><button class="btn" data-a="inviter">${S.copie?"Lien copié !":"Envoyer le lien"}</button></div>`}</div>
@@ -1122,7 +1122,142 @@ La plus grande qualité {de}…|L’humour|La générosité|Le calme|Le courage
 En cas d’invasion de zombies, {n}…|Prend la tête du groupe|Se cache très bien|Se fait mordre en premier|Négocie avec les zombies
 Les photos {de}…|Triées par dossier|Quinze mille, jamais regardées|Surtout des selfies|Surtout de la nourriture
 {n} et les surprises…|Adore|Déteste|Devine toujours avant|Fait semblant d’être surpris
-Le style {de}…|Le confort avant tout|Toujours impeccable|Le même pull depuis dix ans|Ça dépend de l’humeur`,Q_QUI=`arriverait en retard à son propre mariage ?
+Le style {de}…|Le confort avant tout|Toujours impeccable|Le même pull depuis dix ans|Ça dépend de l’humeur
+Le premier réflexe {de} en arrivant à l’hôtel…|Tester le lit|Ouvrir le minibar|Regarder la vue|Compter les serviettes
+Dans un parc d’attractions, {n}…|Fait les plus gros manèges|Garde les sacs|Vise la barbe à papa|Fait la queue en râlant
+Si {n} ouvrait un commerce, ce serait…|Une librairie|Un restaurant|Une friperie|Un bar
+La pièce préférée {de} dans une maison…|La cuisine|La chambre|Le salon|La salle de bains
+L’emoji {de}…|Celui qui pleure de rire|Le cœur|Le pouce levé|Le visage qui lève les yeux au ciel
+Face à une araignée, {n}…|Hurle|La met dehors avec un verre|Déménage|Lui donne un prénom
+Quand le téléphone sonne, {n}…|Décroche tout de suite|Regarde sonner|Rappelle trois jours après|Répond par message
+Le grand talent caché {de}…|La danse|La cuisine|L’imitation|Dormir n’importe où
+Au supermarché, {n}…|Suit sa liste à la lettre|Oublie ce qu’il fallait acheter|Repart avec des gâteaux|Goûte tout ce qui est offert
+Le genre musical {de} sous la douche…|Variété française|Rap|Rock|Grand silence
+Le rapport {de} à l’argent…|Tout est compté|Tout est dépensé|Le compte est un mystère|Il y en a toujours pour les amis
+Dans un groupe de travail, {n}…|Prend les commandes|Fait tout la veille|Trouve les idées|Apporte les biscuits
+Une soirée idéale pour {n}…|Un resto|Un jeu de société|Une fête jusqu’à l’aube|Un plaid et un film
+Le petit bruit qui rend {n} fou de rage…|Quelqu’un qui mâche|Un robinet qui goutte|Un moustique|Un réveil qui insiste
+La pizza {de}…|Quatre fromages|Margherita|Avec de l’ananas|La plus chargée de la carte
+Pendant un film, {n}…|Pose des questions|Devine la fin|S’endort|Mange tout le pop-corn
+Le sujet dont {n} peut parler des heures…|Le sport|Les voyages|Les gens|Les séries
+Le jour de son anniversaire, {n}…|Le rappelle à tout le monde|Fait semblant de l’oublier|Veut une grande fête|Préfère un dîner tranquille
+La première chose que {n} sauve d’un incendie…|Ses photos|Son ordinateur|Son animal ou sa plante|Son téléphone
+En randonnée, {n}…|Marche devant|Demande une pause|Photographie chaque fleur|Attend au refuge
+La tenue {de} à la maison…|Pyjama toute la journée|Jogging|La même que pour sortir|Un vieux tee-shirt troué
+L’époque où {n} aurait aimé vivre…|Le Moyen Âge|Les années folles|Les années 80|Le futur
+Le pire métier pour {n}…|Contrôleur des impôts|Dentiste|Animateur de colonie|Dompteur
+Au bureau ou en classe, {n} est la personne qui…|Fait rire tout le monde|Range tout|Arrive en dernier|Connaît tous les secrets
+Pour s’excuser, {n}…|Le dit franchement|Offre quelque chose à manger|Fait comme si de rien n’était|Envoie un long message
+Quand il pleut, {n}…|Reste au lit|Sort quand même|Râle|A oublié son parapluie
+Ce que {n} collectionne sans le vouloir…|Les chargeurs|Les sacs en tissu|Les tasses|Les onglets ouverts
+La chose que {n} ne prête jamais…|Son téléphone|Ses livres|Ses vêtements|Sa nourriture
+Le pire voisin pour {n} serait…|Un batteur|Un cuisinier de poisson|Un bavard|Un matinal
+Pour {n}, un bon ami, c’est quelqu’un qui…|Fait rire|Écoute|Dit la vérité|Aide à déménager
+À la piscine, {n}…|Plonge en bombe|Entre centimètre par centimètre|Fait des longueurs|Reste sur sa serviette
+Le fromage {de}…|Un camembert bien fait|Du comté|Du chèvre|Aucun, merci
+Quand {n} perd ses clés…|Elles sont dans la poche|Elles sont sur la porte|Tout le quartier cherche|Ça n’arrive jamais
+Le dessert {de}…|Au chocolat|Aux fruits|Une glace|Celui des autres
+Quand {n} a une minute d’avance…|Impossible|Un café|Un tour sur le téléphone|Un moment de panique
+Sur une photo de groupe, {n}…|Sourit parfaitement|A les yeux fermés|Fait une grimace|Tient l’appareil
+Le superpouvoir inutile {de}…|Trouver une place de parking|Finir les phrases des autres|Se cogner partout|Connaître l’heure sans montre
+Un animal à adopter pour {n}…|Un chat|Un chien|Un poisson|Un animal bizarre
+Ce que {n} dit le plus souvent…|« J’arrive »|« T’inquiète »|« J’ai faim »|« C’est pas moi »
+En voyage, {n} rapporte…|Des aimants|De la nourriture|Du linge sale|Trois mille photos
+Sur la route, {n} chante…|Très juste|Très faux|Dans une langue inventée|Jamais, il faut se concentrer
+Le niveau {de} en bricolage…|Un pro|Un clou, deux doigts abîmés|Appelle un ami|Du ruban adhésif partout
+Ce que {n} ferait en premier avec une machine à remonter le temps…|Voir les dinosaures|Éviter une gaffe|Jouer les bons numéros|Revoir quelqu’un
+À la plage, {n}…|Bronze sans bouger|Construit un château|Reste dans l’eau|Cherche l’ombre
+Le petit plaisir {de} après une dure journée…|Un bain|Une série|Un verre entre amis|Aller dormir à 21 h
+La résolution {de} au 1er janvier…|Faire du sport|Moins de téléphone|Économiser|Aucune, c’est plus honnête
+Dans un escape game, {n}…|Trouve tous les codes|Casse un accessoire|Panique|Surveille le chrono
+Au restaurant, au moment de l’addition, {n}…|Propose d’inviter|Calcule au centime|Va aux toilettes|Partage en parts égales
+Le meilleur moment de la journée pour {n}…|Le matin tôt|La pause de midi|Le début de soirée|Le milieu de la nuit
+Avec un plan de meuble à monter, {n}…|Suit chaque étape|Jette la notice|Finit avec des vis en trop|Attend qu’on le fasse
+Ce que {n} regarde le plus en ligne…|Des recettes|Des animaux|Du sport|Des vidéos de gens qui rangent
+La chose la plus vieille dans le frigo {de}…|Un pot de moutarde|Un citron|Une sauce mystère|Rien, tout est trié
+Dans une fête costumée, {n} vient…|Avec un costume incroyable|Avec un simple chapeau|Sans déguisement|En pirate, comme toujours
+La langue que {n} aimerait parler…|L’italien|Le japonais|L’espagnol|La langue des animaux
+Au moment de choisir un film, {n}…|Décide en une minute|Lit tous les résumés|Laisse choisir puis critique|S’endort avant
+La plante verte {de}…|Est magnifique|Survit de justesse|Est en plastique|Est morte en mars
+Si {n} avait un bateau, il s’appellerait…|Un prénom de famille|Un jeu de mots|Un nom de héros|Le Titanic 2
+Quand on lui fait un compliment, {n}…|Dit merci|Rougit|Change de sujet|En redemande
+Quand {n} raconte une histoire…|Elle est courte et drôle|Elle dure une heure|Elle change à chaque fois|Il manque toujours la fin
+Le plus grand rêve {de} en ce moment…|Voyager|Trouver le calme|Lancer un projet|Dormir douze heures
+Le jeu préféré {de}…|Les cartes|Les jeux vidéo|Les jeux de société|Les paris stupides
+La mémoire {de}…|N’oublie aucun visage|N’oublie aucune dette|Oublie tous les prénoms|Est restée quelque part
+Au marché, {n}…|Négocie|Goûte tout|Discute avec les vendeurs|Repart avec un bouquet
+Le sandwich {de}…|Jambon-beurre|Poulet crudités|Trois étages au moins|Végétarien
+Face à un buffet à volonté, {n}…|Commence par les desserts|Remplit trois assiettes|Prend un peu de tout|Observe et juge
+Chez le coiffeur, {n}…|Discute sans arrêt|Ferme les yeux|Dit que c’est parfait et pleure ensuite|Coupe tout seul à la maison
+Si {n} devenait invisible une heure…|Écouterait les conversations|Ferait des farces|Entrerait au cinéma|En profiterait pour dormir
+À une question gênante, {n}…|Répond franchement|Répond par une blague|Fait semblant de ne pas entendre|Devient tout rouge
+La soirée jeux avec {n}, c’est…|Beaucoup de rires|Une guerre totale|Une lecture des règles|Des pauses pour manger
+Pour impressionner quelqu’un, {n}…|Cuisine|Fait de l’humour|Raconte ses voyages|Ne fait surtout rien
+Le mot qui résume les matins {de}…|Café|Silence|Course|Énergie
+Dans un vieux carton {de}, on trouverait…|Des lettres|Des dessins d’enfant|Des câbles inconnus|Des peluches
+Pour aller à un rendez-vous, {n}…|Arrive dix minutes avant|Arrive pile à l’heure|Prévient de son retard|Se trompe de jour
+Quand un ami est triste, {n}…|Écoute longtemps|Fait des blagues|Apporte à manger|Propose de sortir
+En camping, {n}…|Monte la tente en deux minutes|Regrette son lit|Fait un feu parfait|Entend des ours partout
+Le côté du lit {de}…|Le gauche|Le droit|Le milieu|En travers
+Le devoir d’école que {n} rendait…|Impeccable|Plein de taches|En retard|Copié sur le voisin
+Si {n} avait une chaîne de vidéos, ce serait sur…|La cuisine|Les jeux|Les blagues|Les voyages
+La décoration {de}…|Très rangée|Un joyeux bazar|Des plantes partout|Des murs encore vides
+À la fin d’un paquet de biscuits, {n}…|Laisse le dernier aux autres|Prend le dernier|Range le paquet vide|En ouvre un autre
+Pour faire peur à {n}, il suffit…|D’un bruit dans le noir|D’une facture|D’un clown|D’un « il faut qu’on parle »
+Les cadeaux {de}…|Trouvés des mois avant|Achetés le 24 au soir|Faits à la main|Toujours une enveloppe
+Avec les enfants, {n}…|Est le plus grand gamin|Raconte des histoires|Donne trop de bonbons|Compte les minutes
+Pour passer le temps dans un train, {n}…|Dort|Lit|Regarde le paysage|Écoute la conversation d’à côté
+La dépense que {n} ne regrette jamais…|Un bon repas|Un concert|Des vêtements|Un voyage
+Un matin sans réseau, {n}…|Ne le remarque pas|Respire enfin|Redémarre tout quinze fois|Sort chercher un signal
+Quand {n} fait une bêtise…|L’avoue tout de suite|Accuse le chat|Répare en secret|En rit avant tout le monde
+Le moyen de transport {de}…|Le vélo|La voiture|Les transports en commun|La marche
+Dans la valise {de}, on trouve toujours…|Un maillot de bain, même en hiver|Une pharmacie complète|Trois livres|Une seule chaussette
+La chose que {n} apprendrait en premier…|Un instrument|Une langue|Piloter un avion|Faire de la magie
+En cas de panne d’électricité, {n}…|Allume des bougies|Raconte des histoires qui font peur|Va se coucher|Mange toute la glace qui fond
+Le héros qui ressemble le plus à {n}…|Sherlock Holmes|Indiana Jones|Obélix|Gaston Lagaffe
+Une nuit blanche avec {n}, c’est à cause…|D’une fête|D’un livre|D’une insomnie|D’une conversation sans fin
+Si {n} dirigeait un pays, la première loi serait…|La sieste obligatoire|Le fromage gratuit|Les week-ends de trois jours|Le silence avant 10 heures
+Le rapport {de} aux horoscopes…|Y croit un peu|En rit|Lit celui des autres|Ne connaît pas son signe
+Dans une chorale, {n}…|Chante le solo|Bouge les lèvres sans bruit|Rit au mauvais moment|Dirige tout le monde
+Le bruit de fond idéal {de}…|La pluie|Une radio|Des conversations|Rien du tout
+Pour {n}, une bonne sieste dure…|Dix minutes|Une heure|Tout l’après-midi|La sieste, c’est pour les autres
+Au zoo, {n} reste devant…|Les singes|Les fauves|Les manchots|La boutique
+La couleur {de}…|Le bleu|Le vert|Le rouge|Le noir
+Le goûter {de} enfant…|Du pain et du chocolat|Des gâteaux industriels|Un fruit|Tout ce qui traînait
+À la fête foraine, {n} file vers…|Les autos tamponneuses|Le tir à la carabine|La maison hantée|Le stand de churros
+Le talent {de} avec les prénoms…|Les retient tous|Les mélange|Appelle tout le monde « toi »|Invente des surnoms
+À un appel inconnu, {n}…|Décroche avec curiosité|Laisse sonner|Cherche le numéro en ligne|Imite un répondeur
+Le pire oubli {de}…|Un anniversaire|Une casserole sur le feu|Un rendez-vous|Ses clés à l’intérieur
+Dans un musée, {n}…|Lit chaque panneau|Fait le tour en vingt minutes|Cherche la cafétéria|Imite les statues
+Pour {n}, le bonheur tient dans…|Un bon lit|Un bon repas|Une bonne compagnie|Un bon silence
+Si {n} avait un perroquet, il répéterait…|Un gros mot|Une chanson|« À table »|« C’est où mon téléphone ? »
+Le style de conduite {de}…|Prudent|Sportif|Bavard|Passager, et c’est très bien
+L’odeur préférée {de}…|Le pain chaud|L’herbe coupée|Le café|La pluie sur le sol chaud
+Au moment de la vaisselle, {n}…|Lave tout de suite|Laisse tremper trois jours|Essuie en chantant|A soudain un appel urgent
+Dans un château hanté, {n}…|Ouvre toutes les portes|Reste collé au groupe|Discute avec le fantôme|Attend dans la voiture
+Le voyage {de} idéal…|Un grand road trip|Un hôtel sans bouger|Un trek au bout du monde|Une ville et ses restaurants
+Ce qui fait craquer {n} au marché de Noël…|Les gaufres|Les petites décorations|Le vin ou le jus chaud|Rien, il fait trop froid
+Le rôle {de} dans un braquage de film…|Le cerveau|Le chauffeur|L’expert en déguisements|La personne qui éternue
+Le mot que {n} utilise trop…|« Genre »|« Du coup »|« Franchement »|« Bref »
+Pour ses 80 ans, {n} aura…|Un vélo de course|Une grande tablée|Des histoires invérifiables|Un groupe de rock
+Le petit-déjeuner {de}…|Sucré|Salé|Un café, c’est tout|Ce qui reste d’hier soir
+À la bibliothèque, {n} prend…|Un gros roman|Une bande dessinée|Un guide de voyage|Une place pour dormir
+La vengeance {de}…|Un regard noir|Une blague bien préparée|Un silence de trois jours|Aucune, tout est oublié
+Le moment où {n} devient sérieux ou sérieuse…|Quand il y a à manger|Quand on joue|Quand on parle d’argent|Jamais vu
+La phobie secrète {de}…|Les pigeons|Les ascenseurs|Les aiguilles|Les appels téléphoniques
+Le cadeau raté reçu par {n}, sa réaction…|« Oh, j’adore ! »|Un silence gênant|« Tu as gardé le ticket ? »|Un fou rire
+La danse {de}…|Le slow|Le rock|La macarena|Un hochement de tête au bar
+Pour {n}, faire du sport, c’est…|Un besoin|Une punition|Porter les courses|Un joli survêtement
+Si {n} avait un restaurant, la spécialité serait…|Les frites|Un plat de famille|Un dessert géant|Les plats livrés par un autre
+La superstition {de}…|Ne passe pas sous une échelle|Touche du bois|Croise les doigts|Aucune
+En voiture, la place {de}…|Au volant|Devant, à côté|Derrière, à la fenêtre|Au milieu, avec les genoux serrés
+La météo intérieure {de} le lundi matin…|Grand soleil|Brouillard|Orage|Neige, tout est fermé
+Le premier concert {de}…|Une grande star|Un groupe du coin|Un spectacle pour enfants|Toujours pas fait
+Dans une file d’attente, {n}…|Discute avec tout le monde|Soupire très fort|Change de file au mauvais moment|Repart sans rien
+Le petit luxe que {n} mérite…|Un massage|Un grand restaurant|Quelqu’un qui fait le ménage|Une semaine sans réveil
+L’objet que {n} emmène partout…|Une gourde|Un chargeur|Un baume à lèvres|Un vieux ticket froissé
+Pour se cacher, {n} choisirait…|Un placard|Derrière un rideau|Un autre pays|Sous la table avec le dessert
+Pour {n}, Noël, c’est surtout…|La famille|Le repas|Les cadeaux|La fin des vacances qui approche`,Q_QUI=`arriverait en retard à son propre mariage ?
 survivrait le plus longtemps sur une île déserte ?
 finirait célèbre sans l’avoir cherché ?
 garderait le mieux un très gros secret ?
@@ -1177,86 +1312,999 @@ garderait son calme dans un ascenseur en panne ?
 casserait un verre ce soir ?
 survivrait à une semaine sans café ni sucre ?
 tomberait dans le piège d’un faux héritage ?
-ferait le meilleur loup-garou ?`,QZ_CHOIX=`Quel est le plus long fleuve de France ?|La Loire|Le Rhône|La Seine|La Garonne
+ferait le meilleur loup-garou ?
+pourrait vivre dans une cabane au fond des bois ?
+passerait la nuit dans une maison hantée pour dix euros ?
+raconterait sa vie à un chauffeur de taxi ?
+ferait la meilleure voix de dessin animé ?
+garderait un caillou parce qu’il est joli ?
+oublierait où est garée la voiture ?
+applaudirait à l’atterrissage de l’avion ?
+gagnerait un concours de grimaces ?
+apprivoiserait un pigeon ?
+finirait un puzzle de cinq mille pièces ?
+tomberait de sa chaise ce soir ?
+arriverait en pyjama à un rendez-vous ?
+inviterait tout l’immeuble à dîner ?
+tiendrait le plus longtemps sans parler ?
+ferait croire n’importe quoi à n’importe qui ?
+adresserait la parole à une célébrité sans la reconnaître ?
+serait capable de se marier à Las Vegas ?
+ouvrirait un bar sur une plage ?
+aurait un chapeau pour chaque occasion ?
+ferait demi-tour pour caresser un chien ?
+se ferait enfermer dans un musée ?
+rirait tout seul en repensant à une blague ?
+serait le meilleur espion ?
+serait le pire espion ?
+ferait la sieste n’importe où ?
+gagnerait un marathon par erreur ?
+dirait « on est presque arrivés » pendant trois heures ?
+mangerait un insecte pour gagner un pari ?
+mettrait du ketchup sur tout ?
+finirait toutes les assiettes ?
+goûterait le plat le plus piquant ?
+rate toujours les pâtes ?
+ferait un gâteau à trois étages un mardi soir ?
+survivrait uniquement avec des céréales ?
+cacherait du chocolat pour ne pas partager ?
+commanderait une pizza après un repas complet ?
+ferait le tour de la ville pour un bon croissant ?
+renverserait son verre sur la nappe blanche ?
+porterait des chaussettes dépareillées sans le savoir ?
+passe le plus de temps devant le miroir ?
+achèterait un vêtement et ne le porterait jamais ?
+aurait le déguisement le plus fou au carnaval ?
+lancerait une mode sans le vouloir ?
+se teindrait les cheveux en bleu demain ?
+se ferait tatouer un prénom avec une faute ?
+a le sac le plus rempli de choses inutiles ?
+marcherait pieds nus en ville ?
+garderait le même manteau pendant vingt ans ?
+serait élu maire de son village ?
+écrirait un roman de mille pages ?
+monterait un groupe de rock à cinquante ans ?
+deviendrait millionnaire avec une idée absurde ?
+perdrait sa fortune en une semaine ?
+gagnerait une émission de cuisine ?
+serait éliminé dès la première semaine d’une télé-réalité ?
+ferait le meilleur commentateur de football ?
+ferait un discours de remerciement de vingt minutes ?
+aurait sa statue sur une place ?
+serait le meilleur professeur ?
+se ferait renvoyer de l’école de magie ?
+dirigerait un équipage de pirates ?
+s’inscrirait au premier voyage vers Mars ?
+trouverait un trésor avec un détecteur de métaux ?
+serait le meilleur détective ?
+résoudrait l’énigme avant tout le monde ?
+tomberait dans un piège évident ?
+serait ami avec un extraterrestre ?
+apprendrait à parler aux dauphins ?
+aurait peur de son ombre ?
+crierait le plus fort dans un train fantôme ?
+monterait sur scène au premier rappel ?
+connaît les pas de toutes les danses ?
+danse le plus mal, mais avec le cœur ?
+chante le plus faux ?
+mettrait la même chanson dix fois de suite ?
+connaît les répliques de films par cœur ?
+pleurerait devant un dessin animé ?
+raconterait la fin du film sans faire exprès ?
+s’attacherait le plus à un personnage de série ?
+regarderait une saison entière en une nuit ?
+resterait bloqué dans un jeu vidéo tout un week-end ?
+triche le mieux aux cartes ?
+lirait les règles en entier avant de jouer ?
+inventerait des règles pour gagner ?
+renverserait le plateau en perdant ?
+fêterait une victoire comme une Coupe du monde ?
+se blesserait en jouant au ping-pong ?
+ferait un marquage au sol avant une partie de pétanque ?
+courrait le plus vite devant un taureau ?
+abandonnerait le sport après une séance ?
+sauterait en parachute sans réfléchir ?
+demanderait une pause au bout de cent mètres ?
+nagerait avec des requins ?
+resterait en bas de la grande roue ?
+raterait son avion ?
+prendrait le train dans le mauvais sens ?
+partirait en voyage sans valise ?
+prendrait trois valises pour deux jours ?
+parlerait français plus fort pour se faire comprendre à l’étranger ?
+se ferait des amis dans un ascenseur ?
+rapporterait le souvenir le plus moche ?
+attraperait un coup de soleil en avril ?
+ferait dix kilomètres à pied pour éviter un bus ?
+planterait la tente à l’envers ?
+allumerait un feu avec deux bouts de bois ?
+serait le chef sur une île déserte ?
+mangerait les provisions en cachette sur l’île ?
+construirait le radeau ?
+se perdrait dans son propre quartier ?
+répond le plus vite aux messages ?
+envoie les messages vocaux les plus longs ?
+a le plus de messages non lus ?
+appellerait au lieu d’écrire ?
+répondrait « ok » à une déclaration d’amour ?
+aimerait par erreur une photo d’il y a six ans ?
+a le mot de passe le plus facile à deviner ?
+passerait la journée à regarder des vidéos de chats ?
+casserait son téléphone pour la troisième fois ?
+croirait un message qui promet un héritage ?
+dit toujours « j’arrive » en étant encore au lit ?
+trouve toujours une bonne raison d’être en retard ?
+arriverait un jour trop tôt ?
+prépare tout trois mois à l’avance ?
+fait tout la veille au soir ?
+range par couleur ?
+a la chambre la plus en désordre ?
+retrouverait un sandwich oublié dans son sac ?
+garde tous les emballages au cas où ?
+répare tout avec du ruban adhésif ?
+monterait un meuble à l’envers ?
+casserait un objet en voulant le réparer ?
+arroserait une plante en plastique ?
+a la main la plus verte ?
+sauverait une araignée ?
+donnerait un prénom à son aspirateur ?
+dormirait avec dix peluches ?
+parle en dormant ?
+ronfle le plus fort ?
+se lève le plus tôt ?
+dormirait jusqu’à quinze heures ?
+est insupportable avant son café ?
+ne sait jamais quel jour on est ?
+fait les meilleurs câlins ?
+fait les plus beaux cadeaux ?
+offrirait un cadeau déjà reçu ?
+se souvient de tous les anniversaires ?
+défendrait un ami contre le monde entier ?
+serait là à quatre heures du matin en cas de problème ?
+dit toujours la vérité, même quand il ne faudrait pas ?
+ment le plus mal ?
+boude le plus longtemps ?
+pardonne le plus vite ?
+a toujours le dernier mot ?
+change d’avis toutes les cinq minutes ?
+met deux heures à choisir un film ?
+dirait oui à n’importe quel défi ?
+regrette toujours ce qu’il vient de commander ?
+ferait rire un garde royal ?
+rirait pendant une minute de silence ?
+raconte les pires blagues ?
+rit de ses propres blagues avant la fin ?
+comprend la blague trois minutes après ?
+ferait le plus beau discours de mariage ?
+attraperait le bouquet de la mariée ?
+aurait cinq enfants ?
+aurait cinq chats ?
+tomberait amoureux en vacances ?
+rédigerait une lettre d’amour à la main ?
+aura le plus d’histoires à raconter à 80 ans ?
+sera le papi ou la mamie la plus drôle ?
+ne changera jamais ?
+serait un excellent fantôme ?
+survivrait au Moyen Âge ?
+serait roi ou reine dans une autre vie ?
+aurait été pirate au dix-huitième siècle ?
+gagnerait un duel de regards ?
+gagnerait un concours de rots ?
+négocierait avec un dragon ?
+adopterait le dragon ?
+provoquerait la fin du monde en appuyant sur un bouton ?
+serait le seul à avoir lu le mode d’emploi ?`,QZ_THEMES={geo:`Quel est le plus long fleuve de France ?|La Loire|Le Rhône|La Seine|La Garonne
 Quelle est la capitale de l’Australie ?|Canberra|Sydney|Melbourne|Perth
 Quelle est la capitale du Canada ?|Ottawa|Toronto|Montréal|Vancouver
-Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre
-Quelle est la plus grande planète du système solaire ?|Jupiter|Saturne|Neptune|Uranus
-Qui a peint « La Nuit étoilée » ?|Vincent van Gogh|Claude Monet|Paul Cézanne|Salvador Dalí
-Qui a peint « Guernica » ?|Pablo Picasso|Joan Miró|Henri Matisse|Francisco de Goya
-Dans quelle ville se trouve la Sagrada Família ?|Barcelone|Madrid|Séville|Valence
 Quel est le plus grand océan ?|Le Pacifique|L’Atlantique|L’océan Indien|L’Arctique
-Combien de cordes possède un violon ?|Quatre|Cinq|Six|Trois
-Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Alexandre Dumas|Gustave Flaubert
-Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Jacques Prévert
-Quel animal est le plus rapide sur terre ?|Le guépard|Le lion|L’antilope|L’autruche
-Combien de cœurs possède une pieuvre ?|Trois|Un|Deux|Huit
-Quel est le symbole chimique de l’or ?|Au|Or|Ag|Go
-Quel gaz les plantes absorbent-elles pour la photosynthèse ?|Le dioxyde de carbone|L’oxygène|L’azote|L’hélium
-Quel os est le plus long du corps humain ?|Le fémur|Le tibia|L’humérus|La colonne
 Quel pays a la forme d’une botte ?|L’Italie|La Grèce|Le Portugal|La Croatie
-De quel pays vient la feta ?|La Grèce|L’Italie|La Bulgarie|Chypre
-Quel est l’ingrédient principal du guacamole ?|L’avocat|Le concombre|Le petit pois|Le poivron vert
-Avec quoi fait-on le houmous ?|Des pois chiches|Des lentilles|Des fèves|Des haricots blancs
-Quelle épice est la plus chère du monde ?|Le safran|La vanille|La cardamome|Le curcuma
 Dans quel pays se trouve le Machu Picchu ?|Le Pérou|La Bolivie|Le Chili|Le Mexique
 Quelle mer borde la ville de Nice ?|La Méditerranée|L’Adriatique|La mer du Nord|La mer Noire
-Qui a réalisé « Titanic » et « Avatar » ?|James Cameron|Steven Spielberg|Ridley Scott|Peter Jackson
-Dans « Astérix », comment s’appelle le chien d’Obélix ?|Idéfix|Milou|Rantanplan|Pif
-Quel est le métier de Tintin ?|Reporter|Détective|Marin|Professeur
-Comment s’appelle le lion héros du « Roi Lion » ?|Simba|Mufasa|Scar|Nala
-Dans quelle maison de Poudlard est Harry Potter ?|Gryffondor|Serpentard|Serdaigle|Poufsouffle
-Combien de joueurs une équipe de football aligne-t-elle ?|Onze|Dix|Douze|Treize
-Combien de joueurs une équipe de rugby à XV aligne-t-elle ?|Quinze|Treize|Onze|Dix-sept
-Quel tournoi du Grand Chelem se joue sur terre battue ?|Roland-Garros|Wimbledon|L’US Open|L’Open d’Australie
-Quelle couleur a le maillot du leader du Tour de France ?|Jaune|Vert|Blanc|Rouge
-Combien y a-t-il de cases sur un échiquier ?|64|81|100|49
-Au Scrabble, quelle lettre vaut dix points en français ?|Le Z|Le J|Le Q|Le H
-Quel instrument Frédéric Chopin pratiquait-il ?|Le piano|Le violon|La flûte|Le violoncelle
-Quel compositeur a écrit « Les Quatre Saisons » ?|Vivaldi|Mozart|Bach|Beethoven
-Quelle langue compte le plus de locuteurs natifs ?|Le mandarin|L’anglais|L’espagnol|L’hindi
-Quelle est la monnaie du Japon ?|Le yen|Le yuan|Le won|Le baht
 Quelle est la capitale de la Turquie ?|Ankara|Istanbul|Izmir|Antalya
 Quelle est la capitale du Brésil ?|Brasilia|Rio de Janeiro|São Paulo|Salvador
 Quel est le plus petit État du monde ?|Le Vatican|Monaco|Saint-Marin|Le Liechtenstein
 Quel désert couvre le nord de l’Afrique ?|Le Sahara|Le Kalahari|Le Gobi|Le Namib
-Qui a découvert la pénicilline ?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch
-Qui a formulé la théorie de la relativité ?|Albert Einstein|Isaac Newton|Niels Bohr|Galilée
-Quel roi était surnommé le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV
+Quel est le plus haut sommet des Alpes ?|Le mont Blanc|Le Cervin|Le mont Rose|L’Eiger
+Quelle ville est traversée par le Danube ?|Vienne|Berlin|Prague|Varsovie
+Quelle est la capitale du Portugal ?|Lisbonne|Porto|Faro|Coimbra
+Quelle est la capitale du Maroc ?|Rabat|Casablanca|Marrakech|Fès
+Quelle est la capitale de la Suisse ?|Berne|Zurich|Genève|Bâle
+Quelle est la capitale du Vietnam ?|Hanoï|Hô Chi Minh-Ville|Hué|Da Nang
+Quelle est la capitale de l’Argentine ?|Buenos Aires|Córdoba|Rosario|Mendoza
+Quelle est la capitale du Kenya ?|Nairobi|Mombasa|Kampala|Dodoma
+Quelle est la capitale de la Norvège ?|Oslo|Bergen|Stockholm|Trondheim
+Quelle est la capitale de l’Islande ?|Reykjavik|Akureyri|Tórshavn|Nuuk
+Quelle est la capitale de la Mongolie ?|Oulan-Bator|Astana|Tachkent|Bichkek
+Quelle est la capitale du Pérou ?|Lima|Cuzco|Quito|La Paz
+Quelle est la capitale de la Nouvelle-Zélande ?|Wellington|Auckland|Christchurch|Hamilton
+Quelle est la capitale du Sénégal ?|Dakar|Bamako|Saint-Louis|Conakry
+Quel est le plus grand pays du monde par la superficie ?|La Russie|Le Canada|La Chine|Les États-Unis
+Quel pays partage la plus longue frontière terrestre avec la France ?|Le Brésil|L’Espagne|La Belgique|L’Allemagne
+Quelle chaîne de montagnes sépare la France de l’Espagne ?|Les Pyrénées|Les Alpes|Le Jura|Les Vosges
+Quel est le plus haut sommet d’Afrique ?|Le Kilimandjaro|Le mont Kenya|Le Toubkal|Le mont Cameroun
+Quel détroit sépare l’Espagne du Maroc ?|Gibraltar|Le Bosphore|Magellan|Ormuz
+Dans quel pays se trouve la ville de Tombouctou ?|Le Mali|Le Niger|Le Tchad|La Mauritanie
+Quelle est la plus grande île de la Méditerranée ?|La Sicile|La Sardaigne|Chypre|La Corse
+À quel pays appartiennent les îles Canaries ?|L’Espagne|Le Portugal|Le Maroc|La France
+Quelle ville française est la préfecture du Bas-Rhin ?|Strasbourg|Colmar|Mulhouse|Metz
+Quel fleuve traverse Bordeaux ?|La Garonne|La Loire|L’Adour|La Charente
+Quel fleuve traverse Londres ?|La Tamise|La Severn|Le Shannon|La Mersey
+Quel fleuve traverse Le Caire ?|Le Nil|Le Tigre|L’Euphrate|Le Jourdain
+Dans quel pays peut-on visiter les temples d’Angkor ?|Le Cambodge|La Thaïlande|Le Laos|La Birmanie
+Quel pays compte le plus d’habitants en Afrique ?|Le Nigeria|L’Égypte|L’Éthiopie|L’Afrique du Sud
+Combien de pays ont une frontière avec le Portugal ?|Un|Deux|Trois|Aucun
+Quel océan borde la côte est des États-Unis ?|L’Atlantique|Le Pacifique|L’Arctique|L’océan Indien
+Quel lac est le plus profond du monde ?|Le lac Baïkal|Le lac Tanganyika|Le lac Supérieur|Le lac Victoria
+Dans quelle région se trouve Quimper ?|La Bretagne|La Normandie|Les Pays de la Loire|La Nouvelle-Aquitaine
+Quelle ville est à cheval sur l’Europe et l’Asie ?|Istanbul|Moscou|Athènes|Tbilissi
+Quel pays entoure entièrement le Lesotho ?|L’Afrique du Sud|La Namibie|Le Botswana|Le Mozambique
+Quelle est la capitale de la Roumanie ?|Bucarest|Budapest|Sofia|Cluj
+Quelle île française est surnommée l’île de Beauté ?|La Corse|La Réunion|Belle-Île|L’île de Ré
+Quel volcan domine la ville de Naples ?|Le Vésuve|L’Etna|Le Stromboli|Le Vulcano
+Quel est le plus long fleuve d’Europe ?|La Volga|Le Danube|Le Rhin|Le Dniepr
+Dans quel pays se trouve la Transylvanie ?|La Roumanie|La Hongrie|La Slovaquie|La Serbie
+Quelle est la capitale de l’Inde ?|New Delhi|Bombay|Calcutta|Bangalore
+Quel désert est réputé le plus aride, au nord du Chili ?|L’Atacama|Le Gobi|Le Sonora|Le Mojave
+Dans quelle ville se trouve la Cannebière ?|Marseille|Toulon|Nice|Montpellier`,monde:`Quelle est la monnaie du Japon ?|Le yen|Le yuan|Le won|Le baht
+Quelle ville est surnommée la Grosse Pomme ?|New York|Los Angeles|Chicago|Boston
+Dans quel pays se déroule la fête de la bière de Munich ?|L’Allemagne|L’Autriche|La Suisse|La Belgique
+Quelle organisation a son siège à Genève ?|La Croix-Rouge internationale|L’OTAN|L’UNESCO|Interpol
+Dans quel pays danse-t-on traditionnellement le flamenco ?|L’Espagne|Le Portugal|L’Argentine|Le Mexique
+Dans quelle ville est né le tango, avec Montevideo ?|Buenos Aires|La Havane|Lima|Séville
+Quelle est la monnaie du Royaume-Uni ?|La livre sterling|L’euro|La couronne|Le dollar
+Quelle est la monnaie de l’Inde ?|La roupie|Le baht|Le dirham|Le yuan
+Quelle est la monnaie de la Suède ?|La couronne|L’euro|Le florin|Le mark
+Quel vêtement traditionnel japonais se ferme avec un obi ?|Le kimono|Le sari|Le poncho|Le boubou
+Quel vêtement traditionnel porte-t-on en Écosse ?|Le kilt|Le dirndl|Le poncho|Le caftan
+Quelle fête mexicaine honore les ancêtres début novembre ?|Le jour des Morts|La Pâque|Le carnaval|La Saint-Patrick
+Quel pays fête la Saint-Patrick, son saint patron, le 17 mars ?|L’Irlande|L’Écosse|Le pays de Galles|L’Australie
+Que lance-t-on pendant la fête indienne de Holi ?|Des poudres colorées|Des tomates|Des pétales séchés|Des lanternes
+Que se lance-t-on à la Tomatina, en Espagne ?|Des tomates|Des oranges|De la farine|Des œufs
+Quel mois est sacré et jeûné chez les musulmans ?|Le ramadan|Le muharram|Le safar|Le rajab
+Quelle ville est célèbre pour son carnaval et ses masques sur les canaux ?|Venise|Bruges|Amsterdam|Vérone
+Quel animal est sacré pour les hindous ?|La vache|Le tigre|Le paon|Le buffle
+Combien de couleurs compte le drapeau de l’Italie ?|Trois|Deux|Quatre|Cinq
+Quel pays a une feuille d’érable sur son drapeau ?|Le Canada|Le Liban|Le Japon|La Suède
+Quel arbre figure sur le drapeau du Liban ?|Le cèdre|L’olivier|Le palmier|Le cyprès
+Quel pays n’a pas un drapeau rectangulaire ?|Le Népal|Le Bhoutan|Le Sri Lanka|Cuba
+Comment dit-on « merci » en japonais ?|Arigato|Sayonara|Konnichiwa|Sushi
+Comment dit-on « bonjour » en grec ?|Kalimera|Efharisto|Yamas|Opa
+Que veut dire « hakuna matata » en swahili ?|Sans souci|Bon voyage|Vive le roi|Bonne chance
+Quelle langue parle-t-on au Brésil ?|Le portugais|L’espagnol|Le brésilien|L’italien
+Combien de langues officielles compte la Belgique ?|Trois|Deux|Une|Quatre
+Dans quel pays offre-t-on des poupées gigognes appelées matriochkas ?|La Russie|La Finlande|La Chine|L’Autriche
+Dans quel pays se trouve la tour de Pise ?|L’Italie|L’Espagne|La Grèce|La Croatie
+Quelle ville est surnommée la Ville éternelle ?|Rome|Athènes|Jérusalem|Le Caire
+Quel monument indien l’empereur Shah Jahan a-t-il fait bâtir pour son épouse ?|Le Taj Mahal|Le Fort Rouge|Le Temple d’or|Le palais des Vents
+Comment s’appelle la danse guerrière des Maoris ?|Le haka|La hula|Le tamouré|La capoeira
+Quel art martial brésilien ressemble à une danse ?|La capoeira|Le judo|Le krav-maga|Le muay-thaï
+De quel archipel vient la hula ?|Hawaï|Les Canaries|Les Philippines|Les Maldives
+Quelle ville est surnommée la Cité des anges ?|Los Angeles|San Francisco|Miami|Las Vegas
+Comment appelle-t-on le bain de vapeur finlandais ?|Le sauna|Le hammam|L’onsen|Le jacuzzi
+Quel jour les Américains célèbrent-ils leur fête nationale ?|Le 4 juillet|Le 14 juillet|Le 1er mai|Le 25 novembre
+Quel fruit sculpte-t-on pour Halloween ?|La citrouille|La pastèque|Le melon|La noix de coco
+Comment appelle-t-on la maison de glace des Inuits ?|L’igloo|Le tipi|La yourte|La case
+Quelle habitation ronde utilisent les nomades de Mongolie ?|La yourte|Le tipi|Le chalet|L’isba`,histoire:`Quel roi était surnommé le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV
 Où Napoléon est-il mort ?|À Sainte-Hélène|À l’île d’Elbe|À Waterloo|À Paris
+Quel pays a offert la statue de la Liberté aux États-Unis ?|La France|Le Royaume-Uni|L’Italie|L’Espagne
+Quelle est la couleur du cheval blanc d’Henri IV ?|Blanc|Gris|Noir|Bai
+Quel roi de France fut guillotiné en 1793 ?|Louis XVI|Louis XV|Charles X|Louis XVIII
+Qui fut la dernière reine de la monarchie d’Ancien Régime ?|Marie-Antoinette|Catherine de Médicis|Anne d’Autriche|Marie de Médicis
+Quel navigateur a dirigé la première expédition autour du monde ?|Magellan|Vasco de Gama|Jacques Cartier|James Cook
+Quel peuple a bâti le Machu Picchu ?|Les Incas|Les Mayas|Les Aztèques|Les Olmèques
+Quelle reine d’Égypte a séduit César et Marc Antoine ?|Cléopâtre|Néfertiti|Hatchepsout|Isis
+Quel chef gaulois a affronté César à Alésia ?|Vercingétorix|Ambiorix|Brennus|Clovis
+Quel général carthaginois a traversé les Alpes avec des éléphants ?|Hannibal|Spartacus|Scipion|Xerxès
+Quel roi des Francs fut baptisé à Reims ?|Clovis|Charlemagne|Dagobert|Pépin le Bref
+Quel cardinal fut le grand ministre de Louis XIII ?|Richelieu|Dubois|Fleury|Retz
+Qui a lancé l’appel du 18 juin 1940 ?|Charles de Gaulle|Jean Moulin|Philippe Pétain|Léon Blum
+Quelle pucelle a libéré Orléans des Anglais ?|Jeanne d’Arc|Jeanne Hachette|Geneviève|Aliénor d’Aquitaine
+Quel empire a construit le Colisée ?|L’Empire romain|L’Empire ottoman|L’Empire perse|L’Empire byzantin
+Quel président américain a aboli l’esclavage aux États-Unis ?|Abraham Lincoln|George Washington|Thomas Jefferson|Ulysses Grant
+Qui fut le premier président des États-Unis ?|George Washington|Abraham Lincoln|Benjamin Franklin|John Adams
+Quel mur a coupé une capitale européenne en deux de 1961 à 1989 ?|Le mur de Berlin|Le mur d’Hadrien|Le mur de Vienne|Le mur de l’Atlantique
+Quelle guerre a opposé la France et l’Angleterre à la fin du Moyen Âge ?|La guerre de Cent Ans|La guerre de Trente Ans|La guerre de Sept Ans|La guerre des Deux-Roses
+Quel château Louis XIV a-t-il transformé en immense palais ?|Versailles|Chambord|Fontainebleau|Chenonceau
+Quelle maladie a ravagé l’Europe au milieu du XIVe siècle ?|La peste noire|Le choléra|La variole|La grippe espagnole
+Quel peuple nordique naviguait sur des drakkars ?|Les Vikings|Les Huns|Les Celtes|Les Wisigoths
+Qui menait les Huns au Ve siècle ?|Attila|Gengis Khan|Alaric|Tamerlan
+Quel conquérant mongol a fondé un immense empire au XIIIe siècle ?|Gengis Khan|Attila|Saladin|Darius
+En quelle année a commencé la Révolution française ?|1789|1799|1776|1815
+Quelle pierre a permis à Champollion de déchiffrer les hiéroglyphes ?|La pierre de Rosette|La pierre de Bologne|La pierre philosophale|La pierre de Ré
+Quel roi d’Angleterre a eu six épouses ?|Henri VIII|Richard Cœur de Lion|Charles Ier|Jacques II
+Quelle ville fut ensevelie par le Vésuve en 79 ?|Pompéi|Syracuse|Ostie|Carthage
+Quel paquebot a coulé après avoir heurté un iceberg en 1912 ?|Le Titanic|Le Lusitania|Le Normandie|Le France
+Quel explorateur vénitien a raconté son voyage en Chine ?|Marco Polo|Amerigo Vespucci|Jean Cabot|Casanova
+Quel était le métier de Robespierre avant la Révolution ?|Avocat|Médecin|Boulanger|Imprimeur
+Où fut exilé Napoléon en 1814, avant les Cent-Jours ?|L’île d’Elbe|Sainte-Hélène|La Corse|Malte
+Quelle femme a refusé de céder sa place dans un bus de Montgomery en 1955 ?|Rosa Parks|Angela Davis|Coretta King|Harriet Tubman
+Qui a prononcé le discours « I have a dream » ?|Martin Luther King|Malcolm X|John F. Kennedy|Nelson Mandela
+Quelle ville fut la capitale de l’Empire byzantin ?|Constantinople|Athènes|Antioche|Alexandrie
+Quel prisonnier légendaire de Louis XIV avait le visage caché ?|Le Masque de fer|Le comte de Monte-Cristo|Vidocq|Cartouche
+Quel hors-la-loi volait les riches dans la forêt de Sherwood ?|Robin des Bois|Zorro|Mandrin|Billy the Kid
+Quelle année marque la fin de la Seconde Guerre mondiale ?|1945|1944|1943|1946
+Quel droit les Françaises ont-elles exercé pour la première fois en 1945 ?|Le droit de vote|Le droit au divorce|Le droit de conduire|Le droit de travailler`,espace:`Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre
+Quelle est la plus grande planète du système solaire ?|Jupiter|Saturne|Neptune|Uranus
+Combien de temps met la lumière du Soleil pour nous atteindre ?|Environ 8 minutes|Environ 8 secondes|Environ 1 heure|Environ 1 jour
+Quelle planète est surnommée la planète rouge ?|Mars|Vénus|Jupiter|Mercure
+Quelle planète est célèbre pour ses grands anneaux brillants ?|Saturne|Mars|Vénus|Mercure
+Combien de planètes compte le système solaire ?|Huit|Neuf|Sept|Dix
+Quel astre a perdu son statut de planète en 2006 ?|Pluton|Cérès|Neptune|Éris
+Dans quelle galaxie vivons-nous ?|La Voie lactée|Andromède|Le Triangle|La galaxie du Sombrero
+Qui fut le premier humain dans l’espace ?|Youri Gagarine|Neil Armstrong|John Glenn|Alexeï Leonov
+Qui a marché le premier sur la Lune ?|Neil Armstrong|Buzz Aldrin|Michael Collins|Youri Gagarine
+Quel animal nommé Laïka est parti dans l’espace en 1957 ?|Une chienne|Une guenon|Une chatte|Une souris
+Quelle mission a posé les premiers humains sur la Lune ?|Apollo 11|Apollo 13|Gemini 4|Soyouz 1
+Quelle est la planète la plus chaude du système solaire ?|Vénus|Mercure|Mars|Jupiter
+Comment s’appelle l’étoile la plus proche de la Terre ?|Le Soleil|Proxima du Centaure|Sirius|L’étoile polaire
+Combien de temps met la Terre pour faire le tour du Soleil ?|Environ 365 jours|Environ 30 jours|Environ 24 heures|Environ 100 jours
+Qu’est-ce qui provoque surtout les marées ?|L’attraction de la Lune|Le vent|La rotation des pôles|Les courants chauds
+Comment appelle-t-on une étoile filante arrivée jusqu’au sol ?|Une météorite|Une comète|Un astéroïde|Un satellite
+Quelle comète célèbre revient environ tous les 76 ans ?|Halley|Hale-Bopp|Tchouri|Encke
+Quel télescope spatial a été lancé en 1990 ?|Hubble|James-Webb|Kepler|Spitzer
+Quel phénomène colore le ciel polaire de vert ?|L’aurore boréale|L’arc-en-ciel|La foudre|Le mirage
+Que se passe-t-il pendant une éclipse solaire ?|La Lune passe devant le Soleil|La Terre passe devant le Soleil|Le Soleil s’éteint un instant|Vénus cache la Lune
+Quel Français a passé six mois dans l’ISS en 2016 et 2017 ?|Thomas Pesquet|Jean-Loup Chrétien|Patrick Baudry|Philippe Perrin
+Comment s’appelle le robot de la NASA posé sur Mars en 2012 ?|Curiosity|Philae|Rosetta|Cassini
+Quelle constellation contient l’étoile polaire ?|La Petite Ourse|Orion|Cassiopée|Le Cygne
+Quelle est la planète la plus éloignée du Soleil ?|Neptune|Uranus|Saturne|Jupiter
+Quelle grande tache Jupiter porte-t-elle depuis des siècles ?|Une tempête rouge|Un océan noir|Un cratère blanc|Une forêt verte
+De quoi le Soleil est-il surtout composé ?|D’hydrogène|De lave|D’oxygène|De fer
+Quel astre tourne autour de la Terre ?|La Lune|Le Soleil|Mars|Vénus
+Comment appelle-t-on la phase où la Lune est invisible ?|La nouvelle lune|La pleine lune|Le premier quartier|La lune rousse
+D’où décollent les fusées Ariane ?|Kourou|Toulouse|Cap Canaveral|Baïkonour
+Quel savant italien a observé les lunes de Jupiter en 1610 ?|Galilée|Copernic|Léonard de Vinci|Volta
+Quelle unité mesure les distances entre les étoiles ?|L’année-lumière|Le nœud|Le mille marin|Le mégamètre
+Qui a placé le Soleil au centre du système au XVIe siècle ?|Copernic|Ptolémée|Newton|Aristote
+Comment s’appellent les deux lunes de Mars ?|Phobos et Déimos|Io et Europe|Titan et Rhéa|Castor et Pollux
+Quel trou a une gravité si forte que la lumière n’en sort pas ?|Le trou noir|Le trou de ver|Le trou d’ozone|Le trou blanc
+Autour de quelle planète tourne Titan ?|Saturne|Jupiter|Neptune|Mars`,arts:`Qui a peint « La Nuit étoilée » ?|Vincent van Gogh|Claude Monet|Paul Cézanne|Salvador Dalí
+Qui a peint « Guernica » ?|Pablo Picasso|Joan Miró|Henri Matisse|Francisco de Goya
+Dans quelle ville se trouve la Sagrada Família ?|Barcelone|Madrid|Séville|Valence
 Dans quelle ville se trouve le Colisée ?|Rome|Athènes|Naples|Vérone
-Qui était la déesse grecque de la sagesse ?|Athéna|Aphrodite|Héra|Artémis
-Quel dieu grec règne sur les mers ?|Poséidon|Hadès|Apollon|Arès
+Quelle ville accueille un grand festival de théâtre en juillet ?|Avignon|Lyon|Arles|Nîmes
+Qui a peint « La Joconde » ?|Léonard de Vinci|Raphaël|Michel-Ange|Botticelli
+Qui a peint « La Naissance de Vénus » ?|Botticelli|Titien|Léonard de Vinci|Le Caravage
+Qui a peint le plafond de la chapelle Sixtine ?|Michel-Ange|Raphaël|Giotto|Donatello
+Qui a peint une célèbre série de nymphéas à Giverny ?|Claude Monet|Edgar Degas|Auguste Renoir|Camille Pissarro
+Qui a peint « Le Cri » ?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+Qui a peint « Le Baiser » couvert de feuilles d’or ?|Gustav Klimt|Alfons Mucha|Edvard Munch|Marc Chagall
+Qui a sculpté « Le Penseur » ?|Auguste Rodin|Camille Claudel|Michel-Ange|Alberto Giacometti
+Qui a peint « La Jeune Fille à la perle » ?|Johannes Vermeer|Rembrandt|Rubens|Jan van Eyck
+Quel peintre surréaliste a peint des montres molles ?|Salvador Dalí|René Magritte|Joan Miró|Max Ernst
+Quel artiste belge a écrit « Ceci n’est pas une pipe » ?|René Magritte|Hergé|Paul Delvaux|James Ensor
+Quel artiste a peint des boîtes de soupe Campbell ?|Andy Warhol|Roy Lichtenstein|Keith Haring|Jackson Pollock
+Quel artiste de rue a vu son œuvre se déchirer aux enchères en 2018 ?|Banksy|Invader|JR|Shepard Fairey
+Quel musée parisien occupe une ancienne gare ?|Le musée d’Orsay|Le Louvre|Le Centre Pompidou|Le musée Rodin
+Dans quel musée est exposée la « Vénus de Milo » ?|Le Louvre|Le British Museum|Le Prado|Les Offices
+Qui a conçu la pyramide du Louvre ?|Ieoh Ming Pei|Jean Nouvel|Renzo Piano|Le Corbusier
+Quel architecte a dessiné la Sagrada Família ?|Antoni Gaudí|Gustave Eiffel|Frank Gehry|Oscar Niemeyer
+Quel peintre s’est coupé un morceau d’oreille ?|Vincent van Gogh|Paul Gauguin|Paul Cézanne|Toulouse-Lautrec
+Quel peintre est parti vivre à Tahiti ?|Paul Gauguin|Henri Matisse|Georges Seurat|Édouard Manet
+Quelle artiste mexicaine est connue pour ses autoportraits ?|Frida Kahlo|Tamara de Lempicka|Georgia O’Keeffe|Berthe Morisot
+Quel mouvement Claude Monet a-t-il contribué à lancer ?|L’impressionnisme|Le cubisme|Le surréalisme|Le pop art
+Quel mouvement Picasso et Braque ont-ils créé ?|Le cubisme|Le fauvisme|Le dadaïsme|Le futurisme
+Quelles couleurs mélange-t-on pour obtenir du vert ?|Le bleu et le jaune|Le bleu et le rouge|Le rouge et le jaune|Le violet et le jaune
+Quelles sont les couleurs primaires en peinture ?|Bleu, rouge, jaune|Vert, orange, violet|Noir, blanc, gris|Rouge, vert, blanc
+Comment appelle-t-on l’art japonais du papier plié ?|L’origami|L’ikebana|Le kabuki|Le haïku
+Comment appelle-t-on l’art de la belle écriture ?|La calligraphie|La typographie|La sténographie|La graphologie
+Quel photographe a pris « Le Baiser de l’hôtel de ville » ?|Robert Doisneau|Henri Cartier-Bresson|Willy Ronis|Brassaï
+Quel couturier a imaginé la petite robe noire et le parfum N° 5 ?|Coco Chanel|Christian Dior|Yves Saint Laurent|Hubert de Givenchy
+Quel ballet de Tchaïkovski oppose un jouet au roi des souris ?|Casse-Noisette|Pétrouchka|Coppélia|Giselle
+Comment appelle-t-on une peinture faite sur un enduit frais ?|Une fresque|Une aquarelle|Une gouache|Une estampe
+Qui a peint « La Liberté guidant le peuple » ?|Eugène Delacroix|Théodore Géricault|Jacques-Louis David|Ingres
+Qui a peint « Le Radeau de la Méduse » ?|Théodore Géricault|Eugène Delacroix|Gustave Courbet|Nicolas Poussin
+Qui a gravé « La Grande Vague de Kanagawa » ?|Hokusai|Hiroshige|Murakami|Utamaro
+Quel peintre a collectionné les danseuses en tutu sur ses toiles ?|Edgar Degas|Paul Signac|Alfred Sisley|Eugène Boudin
+Quelle technique consiste à peindre par petits points ?|Le pointillisme|Le lavis|Le pochoir|Le glacis
+Quel matériau travaille un souffleur de Murano ?|Le verre|Le marbre|Le bronze|Le bois
+Quel monument de Paris Gustave Eiffel a-t-il construit ?|La tour Eiffel|L’Arc de triomphe|Le Sacré-Cœur|Le Panthéon`,musique:`Combien de cordes possède un violon ?|Quatre|Cinq|Six|Trois
+Quel instrument Frédéric Chopin pratiquait-il ?|Le piano|Le violon|La flûte|Le violoncelle
+Quel compositeur a écrit « Les Quatre Saisons » ?|Vivaldi|Mozart|Bach|Beethoven
+Quel groupe a chanté « Hey Jude » ?|The Beatles|The Rolling Stones|Queen|ABBA
+De quel pays vient le groupe ABBA ?|La Suède|La Norvège|Le Danemark|Les Pays-Bas
+Combien de cordes a une guitare classique ?|Six|Quatre|Cinq|Huit
+Combien de touches noires y a-t-il dans une octave de piano ?|Cinq|Sept|Quatre|Six
+Quel compositeur devenu sourd a écrit la « Neuvième Symphonie » avec l’« Ode à la joie » ?|Beethoven|Mozart|Brahms|Schubert
+Qui a composé « La Flûte enchantée » ?|Mozart|Verdi|Haydn|Rossini
+Qui a composé le « Boléro » ?|Maurice Ravel|Claude Debussy|Erik Satie|Hector Berlioz
+Qui a composé l’opéra « Carmen » ?|Georges Bizet|Giuseppe Verdi|Jules Massenet|Charles Gounod
+Qui a composé « Le Lac des cygnes » ?|Tchaïkovski|Stravinsky|Prokofiev|Rachmaninov
+Quel chanteur était surnommé le King ?|Elvis Presley|Michael Jackson|Chuck Berry|Johnny Cash
+Quel chanteur était surnommé le roi de la pop ?|Michael Jackson|Prince|Elvis Presley|Stevie Wonder
+Qui chantait « La Vie en rose » ?|Édith Piaf|Barbara|Dalida|Juliette Gréco
+Qui chantait « Ne me quitte pas » ?|Jacques Brel|Georges Brassens|Léo Ferré|Charles Trenet
+Quel était le groupe de Freddie Mercury ?|Queen|Genesis|Pink Floyd|The Who
+De quel pays venait Bob Marley ?|La Jamaïque|Cuba|Haïti|Trinité-et-Tobago
+Quel duo français portait des casques de robots ?|Daft Punk|Justice|Air|Cassius
+De quel pays vient la chanteuse Björk ?|L’Islande|La Suède|La Finlande|Le Danemark
+De quel pays vient le groupe U2 ?|L’Irlande|L’Écosse|L’Australie|Les États-Unis
+De quel pays vient le groupe AC/DC ?|L’Australie|Le Royaume-Uni|Les États-Unis|Le Canada
+De quel pays vient la K-pop ?|La Corée du Sud|Le Japon|La Chine|La Thaïlande
+Quel chanteur belge a interprété « Papaoutai » ?|Stromae|Damso|Roméo Elvis|Arno
+Quel instrument Louis Armstrong jouait-il ?|La trompette|Le saxophone|La clarinette|La contrebasse
+Quel instrument a des pédales, des cordes et se joue assis entre les bras ?|La harpe|La mandoline|Le luth|La viole
+À quelle famille appartient le saxophone ?|Les bois|Les cuivres|Les cordes|Les percussions
+Quelle voix d’homme est la plus grave ?|La basse|Le baryton|Le ténor|Le contre-ténor
+Quelle voix de femme est la plus aiguë ?|La soprano|L’alto|La mezzo-soprano|La contralto
+Combien de lignes compte une portée musicale ?|Cinq|Quatre|Six|Sept
+Quelle note suit le « fa » dans la gamme ?|Sol|La|Mi|Si
+Quel instrument est typique de l’Écosse ?|La cornemuse|L’accordéon|Le banjo|Le bandonéon
+Quel instrument indien Ravi Shankar a-t-il fait connaître ?|Le sitar|Le tabla|Le koto|L’oud
+Quel festival américain a marqué l’été 1969 ?|Woodstock|Coachella|Lollapalooza|Burning Man
+Quel chanteur est l’auteur de « La Bohème » ?|Charles Aznavour|Yves Montand|Gilbert Bécaud|Serge Reggiani
+Quel pays a remporté l’Eurovision 1974 avec « Waterloo » ?|La Suède|Le Royaume-Uni|La France|Israël
+Quel groupe anglais a sorti l’album « The Dark Side of the Moon » ?|Pink Floyd|Led Zeppelin|The Beatles|The Clash
+Quel rocker français chantait « Allumer le feu » ?|Johnny Hallyday|Eddy Mitchell|Jacques Dutronc|Alain Bashung
+Quelle chanteuse québécoise a interprété « My Heart Will Go On » ?|Céline Dion|Lara Fabian|Isabelle Boulay|Garou
+Quel mot italien indique de jouer doucement ?|Piano|Forte|Presto|Allegro
+Que fait un chef d’orchestre avec son bras droit, le plus souvent ?|Il bat la mesure|Il tourne les pages|Il accorde le violon|Il joue du triangle`,livres:`Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Alexandre Dumas|Gustave Flaubert
+Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Jacques Prévert
+Dans quelle maison de Poudlard est Harry Potter ?|Gryffondor|Serpentard|Serdaigle|Poufsouffle
+Qui a écrit « Le Comte de Monte-Cristo » ?|Alexandre Dumas|Victor Hugo|Honoré de Balzac|Théophile Gautier
+Qui a écrit « Vingt mille lieues sous les mers » ?|Jules Verne|H. G. Wells|Robert Louis Stevenson|Pierre Loti
+Qui a écrit « Germinal » ?|Émile Zola|Guy de Maupassant|Stendhal|Victor Hugo
+Qui a écrit « Madame Bovary » ?|Gustave Flaubert|Honoré de Balzac|George Sand|Marcel Proust
+Qui a écrit « Les Fleurs du mal » ?|Charles Baudelaire|Arthur Rimbaud|Paul Verlaine|Alfred de Musset
+Qui a écrit « L’Étranger » ?|Albert Camus|Jean-Paul Sartre|Boris Vian|André Gide
+Qui a écrit « Le Malade imaginaire » ?|Molière|Racine|Corneille|Marivaux
+Qui a écrit « Le Cid » ?|Corneille|Racine|Molière|Beaumarchais
+Qui a écrit « Le Corbeau et le Renard » en vers français ?|Jean de La Fontaine|Charles Perrault|Jean Racine|Pierre de Ronsard
+Qui a écrit « Hamlet » ?|William Shakespeare|Oscar Wilde|Christopher Marlowe|Charles Dickens
+Qui a écrit « 1984 » ?|George Orwell|Aldous Huxley|Ray Bradbury|Philip K. Dick
+Qui a écrit « Le Seigneur des anneaux » ?|J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett
+Qui a créé Sherlock Holmes ?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Maurice Leblanc
+Qui a créé Arsène Lupin ?|Maurice Leblanc|Gaston Leroux|Georges Simenon|Eugène Sue
+Qui a créé le commissaire Maigret ?|Georges Simenon|Fred Vargas|San-Antonio|Maurice Leblanc
+Quel est le prénom du détective Poirot ?|Hercule|Achille|Hector|Auguste
+Qui a écrit « Frankenstein » ?|Mary Shelley|Bram Stoker|Jane Austen|Emily Brontë
+Qui a écrit « Dracula » ?|Bram Stoker|Mary Shelley|Edgar Allan Poe|Stephen King
+Qui a écrit « Orgueil et Préjugés » ?|Jane Austen|Charlotte Brontë|Virginia Woolf|Agatha Christie
+Qui a écrit « Don Quichotte » ?|Cervantès|Lope de Vega|García Lorca|Borges
+Qui a écrit « Cent ans de solitude » ?|Gabriel García Márquez|Pablo Neruda|Paulo Coelho|Isabel Allende
+Qui a écrit « Le Vieil Homme et la mer » ?|Ernest Hemingway|John Steinbeck|Herman Melville|Jack London
+Quelle baleine poursuit le capitaine Achab ?|Moby Dick|Willy|Monstro|Bruce
+Qui a écrit « Guerre et Paix » ?|Léon Tolstoï|Fiodor Dostoïevski|Anton Tchekhov|Alexandre Pouchkine
+Qui dit au Petit Prince qu’on ne voit bien qu’avec le cœur ?|Le renard|La rose|Le serpent|L’allumeur de réverbères
+Comment s’appelle le voisin de cellule qui instruit Edmond Dantès ?|L’abbé Faria|Le père Goriot|L’abbé Mouret|Caderousse
+Combien sont les mousquetaires du roman de Dumas, d’Artagnan compris ?|Quatre|Trois|Cinq|Sept
+Quel personnage des « Misérables » vole un pain ?|Jean Valjean|Javert|Marius|Thénardier
+Quel conte met en scène une pantoufle de verre ?|Cendrillon|Peau d’âne|Blanche-Neige|Raiponce
+Qui a écrit « La Petite Sirène » ?|Hans Christian Andersen|Les frères Grimm|Charles Perrault|Lewis Carroll
+Qui a écrit « Alice au pays des merveilles » ?|Lewis Carroll|James Barrie|Roald Dahl|Rudyard Kipling
+Qui a écrit « Le Livre de la jungle » ?|Rudyard Kipling|Jack London|Daniel Defoe|Mark Twain
+Qui a écrit « Charlie et la Chocolaterie » ?|Roald Dahl|J. K. Rowling|Enid Blyton|Michael Ende
+Quel prix littéraire français est remis chaque automne chez Drouant ?|Le Goncourt|Le Nobel|Le César|Le Booker
+Que cherche Harry Potter au quai neuf trois quarts ?|Le train pour Poudlard|La banque des sorciers|Une baguette|La carte du Maraudeur
+Dans quel roman les pompiers brûlent-ils les livres ?|Fahrenheit 451|1984|Dune|Le Meilleur des mondes
+Comment appelle-t-on un poème japonais de dix-sept syllabes ?|Un haïku|Un sonnet|Une ode|Une ballade
+Combien de vers compte un sonnet ?|Quatorze|Douze|Dix|Seize`,animaux:`Quel animal est le plus rapide sur terre ?|Le guépard|Le lion|L’antilope|L’autruche
+Combien de cœurs possède une pieuvre ?|Trois|Un|Deux|Huit
 Quel animal est un cétacé ?|Le dauphin|Le requin|Le phoque|Le lamantin
 Comment appelle-t-on le petit du sanglier ?|Le marcassin|Le faon|Le levraut|Le goret
 Comment appelle-t-on la femelle du cerf ?|La biche|La chevrette|La laie|La hase
 Quel oiseau pond les plus gros œufs ?|L’autruche|L’aigle|L’émeu|Le cygne
 De quoi se nourrit surtout le panda géant ?|De bambou|De feuilles d’eucalyptus|De fourmis|De poisson
+Quel est le plus grand animal du monde ?|La baleine bleue|L’éléphant d’Afrique|Le requin-baleine|Le cachalot
+Quel mammifère sait vraiment voler ?|La chauve-souris|L’écureuil volant|Le lémurien|Le galago
+Quel mammifère pond des œufs ?|L’ornithorynque|Le pangolin|Le tatou|Le hérisson
+Combien de pattes a une araignée ?|Huit|Six|Dix|Douze
+Combien de pattes a un insecte ?|Six|Huit|Quatre|Dix
+Comment appelle-t-on le petit de la jument ?|Le poulain|Le veau|L’ânon|Le chevreau
+Comment appelle-t-on le petit de l’oie ?|L’oison|Le caneton|Le dindonneau|L’aiglon
+Comment appelle-t-on la femelle du sanglier ?|La laie|La truie|La biche|La hase
+Comment appelle-t-on la femelle du lièvre ?|La hase|La lapine|La laie|La renarde
+Quel cri pousse la chouette ?|Elle hulule|Elle croasse|Elle cancane|Elle glapit
+Quel cri pousse le corbeau ?|Il croasse|Il coasse|Il jacasse|Il roucoule
+Quel cri pousse l’éléphant ?|Il barrit|Il brame|Il blatère|Il meugle
+Quel animal brame ?|Le cerf|Le bœuf|L’âne|Le loup
+Quel animal change de couleur et bouge ses yeux séparément ?|Le caméléon|Le gecko|L’iguane|La salamandre
+Quel oiseau vole à reculons ?|Le colibri|L’hirondelle|Le martinet|Le faucon
+Quel est l’oiseau le plus rapide en piqué ?|Le faucon pèlerin|L’aigle royal|Le martinet|L’albatros
+Quel animal a le plus long cou ?|La girafe|L’autruche|Le lama|Le chameau
+Combien de bosses a un dromadaire ?|Une|Deux|Trois|Aucune
+Où vivent les kangourous à l’état sauvage ?|En Australie|En Afrique du Sud|En Argentine|En Inde
+Quel animal construit des barrages ?|Le castor|La loutre|Le ragondin|Le raton laveur
+Quel poisson porte les petits dans la poche du mâle ?|L’hippocampe|Le poisson-clown|La raie|Le saumon
+Quel poisson remonte les rivières pour pondre là où il est né ?|Le saumon|Le thon|La sole|La sardine
+Où les manchots empereurs couvent-ils leurs œufs ?|Sur leurs pattes|Dans un terrier|Dans l’eau|Dans un arbre
+Qui couve l’œuf chez le manchot empereur ?|Le mâle|La femelle|Les deux ensemble|Personne
+Quel animal est un marsupial ?|Le koala|Le paresseux|Le panda roux|Le lémurien
+Que produit le ver à soie ?|Un cocon|Du miel|De la cire|De la nacre
+Comment appelle-t-on la maison des abeilles élevées ?|La ruche|Le guêpier|La fourmilière|Le clapier
+Quel reptile perd sa queue pour s’échapper ?|Le lézard|La vipère|La tortue|Le crocodile
+Quel est le plus grand félin sauvage ?|Le tigre|Le lion|Le jaguar|La panthère
+Quel animal est l’emblème du WWF ?|Le panda|Le tigre|L’ours polaire|La baleine
+Que mange surtout un koala ?|De l’eucalyptus|Du bambou|Des insectes|Des racines
+Quel animal rit, dit-on, dans la savane ?|La hyène|Le chacal|Le babouin|Le phacochère
+Quel animal est réputé le plus lent des mammifères ?|Le paresseux|Le tatou|Le blaireau|Le porc-épic
+Comment s’appelle un groupe de loups ?|Une meute|Un troupeau|Un essaim|Une harde
+Comment s’appelle un groupe d’abeilles en vol ?|Un essaim|Une meute|Un banc|Une nuée
+Quelle race de chien a une langue bleue ?|Le chow-chow|Le dalmatien|Le husky|Le carlin
+De quelle couleur est la peau de l’ours polaire sous ses poils ?|Noire|Blanche|Rose|Grise
+Quel grand singe roux vit à Bornéo et à Sumatra ?|L’orang-outan|Le gorille|Le chimpanzé|Le gibbon`,sciences:`Quel est le symbole chimique de l’or ?|Au|Or|Ag|Go
+Quel gaz les plantes absorbent-elles pour la photosynthèse ?|Le dioxyde de carbone|L’oxygène|L’azote|L’hélium
+Qui a découvert la pénicilline ?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch
+Qui a formulé la théorie de la relativité ?|Albert Einstein|Isaac Newton|Niels Bohr|Galilée
+Combien de faces possède un cube ?|Six|Quatre|Huit|Douze
+Que mesure un sismographe ?|Les tremblements de terre|Le vent|La pression|La pluie
+Que mesure un anémomètre ?|La vitesse du vent|L’humidité|L’altitude|La température
+Quel est le point d’ébullition de l’eau au niveau de la mer ?|100 °C|90 °C|80 °C|120 °C
+Quelle est la formule chimique de l’eau ?|H2O|CO2|O2|NaCl
+Quel est le symbole chimique du fer ?|Fe|Fr|F|Ir
+Quel est le symbole chimique de l’argent ?|Ag|Ar|Au|At
+Quel est le nom chimique du sel de table ?|Chlorure de sodium|Bicarbonate de soude|Sulfate de cuivre|Nitrate de potassium
+Quel gaz est le plus abondant dans l’air ?|L’azote|L’oxygène|Le dioxyde de carbone|L’argon
+Quel gaz fait flotter les ballons de fête ?|L’hélium|Le néon|L’oxygène|Le méthane
+Quel métal est liquide à température ambiante ?|Le mercure|L’étain|Le plomb|Le zinc
+Avec quel métal fabrique-t-on surtout les canettes ?|L’aluminium|Le cuivre|Le plomb|L’or
+Quelle est l’unité de la force ?|Le newton|Le watt|Le volt|Le pascal
+Quelle est l’unité de la puissance électrique ?|Le watt|L’ampère|L’ohm|Le lumen
+Quelle est l’unité de fréquence ?|Le hertz|Le joule|Le tesla|Le décibel
+Que mesure un baromètre ?|La pression de l’air|Le vent|La pluie|La lumière
+Que mesure-t-on en décibels ?|L’intensité du son|La lumière|La vitesse|La chaleur
+Quel est l’angle d’un angle droit ?|90 degrés|45 degrés|180 degrés|60 degrés
+Combien vaut la somme des angles d’un triangle ?|180 degrés|360 degrés|90 degrés|270 degrés
+Combien de côtés a un hexagone ?|Six|Cinq|Huit|Sept
+Combien de côtés a un dodécagone ?|Douze|Dix|Vingt|Deux
+Quelle est la racine carrée de 144 ?|12|14|11|16
+Combien font 7 fois 8 ?|56|54|48|64
+Quel nombre vaut environ 3,14 ?|Pi|Le nombre d’or|Phi|Epsilon
+Que donne un nombre multiplié par zéro ?|Zéro|Le même nombre|Un|L’infini
+Quel est le plus petit nombre premier ?|2|1|3|0
+Quel nombre s’écrit L en chiffres romains ?|50|100|500|5
+Quel nombre s’écrit D en chiffres romains ?|500|50|1000|100
+Quelle savante a reçu deux prix Nobel, en physique et en chimie ?|Marie Curie|Irène Joliot-Curie|Rosalind Franklin|Lise Meitner
+Quel savant aurait crié « Eurêka » dans son bain ?|Archimède|Pythagore|Euclide|Thalès
+Quel savant est lié à la chute d’une pomme ?|Isaac Newton|Galilée|Albert Einstein|Blaise Pascal
+Qui a proposé la théorie de l’évolution par la sélection naturelle ?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carl von Linné
+Qui a mis au point le vaccin contre la rage ?|Louis Pasteur|Alexander Fleming|Edward Jenner|Robert Koch
+Quel savant a classé les éléments chimiques en tableau ?|Mendeleïev|Lavoisier|Dalton|Bohr
+Quel est l’état de l’eau à −10 °C, normalement ?|Solide|Liquide|Gazeux|Plasma
+Comment appelle-t-on le passage de l’état solide à l’état liquide ?|La fusion|La condensation|La sublimation|L’évaporation
+Quelle pierre précieuse est verte ?|L’émeraude|Le rubis|Le saphir|L’améthyste
+Quelle pierre précieuse est rouge ?|Le rubis|L’opale|La topaze|Le jade
+Quel est le minéral naturel le plus dur ?|Le diamant|Le quartz|Le granite|Le marbre
+Quelle roche volcanique flotte sur l’eau ?|La pierre ponce|Le basalte|L’obsidienne|Le granite
+Quelle échelle classe les séismes ?|L’échelle de Richter|L’échelle de Beaufort|L’échelle de Scoville|L’échelle de Mohs
+Que mesure l’échelle de Scoville ?|Le piquant du piment|La dureté des roches|Le vent|Le sucre`,corps:`Quel os est le plus long du corps humain ?|Le fémur|Le tibia|L’humérus|La colonne
+Combien de dents de lait a un enfant ?|20|16|24|32
+Quel est l’organe le plus étendu du corps humain ?|La peau|Le foie|Les poumons|L’intestin
+Quel organe pompe le sang ?|Le cœur|Le foie|Le poumon|La rate
+Quel organe filtre le sang et fabrique l’urine ?|Le rein|L’estomac|Le pancréas|La vessie
+Quel est le plus petit os du corps humain ?|L’étrier, dans l’oreille|La rotule|Le coccyx|L’os du petit doigt
+Où se trouve la rotule ?|Au genou|Au coude|À l’épaule|À la cheville
+Où se trouve le tympan ?|Dans l’oreille|Dans l’œil|Dans la gorge|Dans le nez
+Où se trouve la clavicule ?|Près de l’épaule|Dans le pied|Dans le bassin|Au poignet
+Quelle partie colorée de l’œil entoure la pupille ?|L’iris|La rétine|La cornée|Le cristallin
+Quelle vitamine le soleil aide-t-il à fabriquer ?|La vitamine D|La vitamine C|La vitamine A|La vitamine K
+Quelle vitamine trouve-t-on surtout dans les agrumes ?|La vitamine C|La vitamine D|La vitamine B12|La vitamine K
+Quel manque causait le scorbut chez les marins ?|La vitamine C|Le fer|Le sel|Le calcium
+Combien de côtes a normalement un être humain ?|24|12|20|30
+Quel muscle permet surtout de respirer ?|Le diaphragme|Le biceps|Le deltoïde|Le quadriceps
+Où se trouve le biceps ?|Dans le bras|Dans la cuisse|Dans le dos|Dans le mollet
+Où se trouvent les quadriceps ?|Dans la cuisse|Dans le bras|Dans le ventre|Dans le cou
+Combien de temps dure en moyenne une grossesse ?|Neuf mois|Sept mois|Onze mois|Six mois
+Quel sens utilise-t-on avec les papilles ?|Le goût|L’odorat|Le toucher|L’ouïe
+Quelle est la température normale du corps, environ ?|37 °C|35 °C|39 °C|33 °C
+Quelles cellules transportent l’oxygène dans le sang ?|Les globules rouges|Les globules blancs|Les plaquettes|Les neurones
+Quelles cellules transmettent les messages nerveux ?|Les neurones|Les plaquettes|Les globules rouges|Les cellules grasses
+Quel groupe sanguin est dit donneur universel ?|O négatif|AB positif|A positif|B négatif
+Quelle hormone fait baisser le sucre dans le sang ?|L’insuline|L’adrénaline|La mélatonine|La cortisone
+Quelle hormone aide à s’endormir ?|La mélatonine|L’adrénaline|L’insuline|La dopamine
+Que soigne un cardiologue ?|Le cœur|La peau|Les os|Les yeux
+Que soigne un dermatologue ?|La peau|Les dents|Le cœur|Les reins
+Que soigne un ophtalmologue ?|Les yeux|Les oreilles|Les pieds|Les poumons
+Que soigne un podologue ?|Les pieds|Les enfants|Les mains|Les poumons
+Que soigne un pédiatre ?|Les enfants|Les pieds|Les animaux|Les nerfs
+Quelle maladie d’enfance donne des boutons qui grattent ?|La varicelle|L’otite|L’angine|La bronchite
+Quel est le nom savant du mal de tête ?|La céphalée|La myalgie|L’otite|La gastralgie
+Que n’arrive pas à faire un insomniaque ?|Dormir|Manger|Marcher|Entendre
+Combien de paires de chromosomes a un être humain ?|23|46|12|32
+Où se trouvent les cordes vocales ?|Dans le larynx|Dans les poumons|Sur la langue|Dans le nez
+Quel os protège le cerveau ?|Le crâne|Le sternum|L’omoplate|Le bassin
+Que lave-t-on dans un pédiluve ?|Les pieds|Les mains|Les cheveux|Le dos`,cuisine:`De quel pays vient la feta ?|La Grèce|L’Italie|La Bulgarie|Chypre
+Quel est l’ingrédient principal du guacamole ?|L’avocat|Le concombre|Le petit pois|Le poivron vert
+Avec quoi fait-on le houmous ?|Des pois chiches|Des lentilles|Des fèves|Des haricots blancs
+Quelle épice est la plus chère du monde ?|Le safran|La vanille|La cardamome|Le curcuma
 Quel fruit donne les pruneaux ?|La prune|Le raisin|La figue|La datte
 Quelle pâte entoure les éclairs ?|La pâte à choux|La pâte feuilletée|La pâte sablée|La pâte à brioche
 Avec quoi fait-on traditionnellement le saké ?|Du riz|Du blé|Des pommes de terre|De l’orge
-Quelle ville est surnommée la Grosse Pomme ?|New York|Los Angeles|Chicago|Boston
-Quel pays a offert la statue de la Liberté aux États-Unis ?|La France|Le Royaume-Uni|L’Italie|L’Espagne
-Quel est le plus haut sommet des Alpes ?|Le mont Blanc|Le Cervin|Le mont Rose|L’Eiger
+Quel légume donne sa couleur au bortsch ?|La betterave|La tomate|La carotte|Le chou rouge
+Quel est l’ingrédient principal de la ratatouille, avec la courgette et la tomate ?|L’aubergine|La pomme de terre|Le poireau|Le navet
+Quelle ville est célèbre pour la bouillabaisse ?|Marseille|Bordeaux|Lyon|Brest
+De quelle région vient la quiche au lard ?|La Lorraine|La Bretagne|Le Pays basque|L’Auvergne
+De quelle région vient le kouign-amann ?|La Bretagne|L’Alsace|La Provence|La Corse
+De quelle région vient la choucroute garnie ?|L’Alsace|La Normandie|La Savoie|Le Limousin
+Quel haricot entre dans le cassoulet ?|Le haricot blanc|Le haricot vert|Le haricot rouge|Le soja
+Quel fromage met-on dans une vraie tartiflette ?|Le reblochon|Le camembert|Le roquefort|Le chèvre
+Avec quel lait fait-on le roquefort ?|De brebis|De vache|De chèvre|De bufflonne
+Avec quel lait fait-on la vraie mozzarella de Campanie ?|De bufflonne|De brebis|De chèvre|De jument
+De quel pays vient le gouda ?|Les Pays-Bas|La Suisse|Le Danemark|L’Allemagne
+De quel pays vient la paella ?|L’Espagne|Le Portugal|L’Italie|Le Mexique
+Quel pays est célèbre pour son ceviche, du poisson mariné au citron vert ?|Le Pérou|Le Japon|La Grèce|Le Maroc
+De quel pays vient la poutine, frites et fromage en grains ?|Le Canada|La Belgique|La Russie|L’Irlande
+De quel pays viennent les sushis ?|Le Japon|La Chine|La Corée|Le Vietnam
+De quel pays vient la soupe phở ?|Le Vietnam|Le Japon|La Thaïlande|L’Indonésie
+De quel pays vient le kimchi ?|La Corée|La Chine|L’Inde|Le Népal
+De quel pays vient la moussaka la plus célèbre ?|La Grèce|L’Espagne|La Hongrie|La Pologne
+Quel plat hongrois est un ragoût au paprika ?|Le goulasch|Le bortsch|Le strudel|Le chili
+Quelle herbe domine dans le pesto à la génoise ?|Le basilic|Le persil|La menthe|La coriandre
+Quelle herbe domine dans le taboulé libanais ?|Le persil|Le thym|L’aneth|Le romarin
+Quel alcool parfume un mojito ?|Le rhum|La vodka|Le gin|La tequila
+De quelle plante vient la tequila ?|L’agave|La canne à sucre|Le maïs|Le riz
+De quoi est faite la polenta ?|De maïs|De blé|De riz|De pois chiches
+Avec quoi fait-on le tofu ?|Du soja|Du riz|Du lait|Du blé
+Avec quelle graine fait-on le tahini ?|Le sésame|Le tournesol|Le lin|Le pavot
+Quel dessert italien mélange café, mascarpone et biscuits ?|Le tiramisu|La panna cotta|Le panettone|Le cannolo
+Quel dessert doit son nom à deux sœurs qui auraient raté une tarte ?|La tarte Tatin|La pavlova|Le paris-brest|La crêpe Suzette
+Quel gâteau en forme de roue rend hommage à une course cycliste ?|Le paris-brest|Le saint-honoré|L’opéra|Le baba
+Quelle spécialité bordelaise est un petit gâteau caramélisé et cannelé ?|Le canelé|La madeleine|Le calisson|Le macaron
+Quelle ville est célèbre pour ses calissons ?|Aix-en-Provence|Montélimar|Dijon|Cambrai
+Quelle ville est célèbre pour son nougat ?|Montélimar|Aix-en-Provence|Vichy|Nancy
+Quelle ville est célèbre pour sa moutarde ?|Dijon|Reims|Troyes|Tours
+Quelle ville est célèbre pour ses bêtises, des bonbons à la menthe ?|Cambrai|Lille|Amiens|Arras
+Quelle sauce mélange jaune d’œuf, huile et moutarde ?|La mayonnaise|La béchamel|La hollandaise|La vinaigrette
+Quelle sauce se fait avec du beurre, de la farine et du lait ?|La béchamel|La béarnaise|La mayonnaise|L’aïoli
+Que contient surtout l’aïoli ?|De l’ail|De l’oignon|Du piment|Du citron
+Que veut dire « al dente » pour des pâtes ?|Encore fermes|Très salées|Sans sauce|Trop cuites
+Quel fruit sec est un raisin ?|Le raisin de Corinthe|Le pruneau|L’abricot sec|La canneberge
+Avec quel fruit fait-on le cidre ?|La pomme|La poire|Le raisin|La cerise`,cinema:`Qui a réalisé « Titanic » et « Avatar » ?|James Cameron|Steven Spielberg|Ridley Scott|Peter Jackson
+Comment s’appelle le lion héros du « Roi Lion » ?|Simba|Mufasa|Scar|Nala
 Quelle ville accueille le Festival international du film en mai ?|Cannes|Deauville|Nice|Annecy
-Quelle ville accueille un grand festival de théâtre en juillet ?|Avignon|Lyon|Arles|Nîmes
-Combien de faces possède un cube ?|Six|Quatre|Huit|Douze
+Quel acteur joue Jack dans « Titanic » ?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp
+Qui a réalisé « Les Dents de la mer » ?|Steven Spielberg|George Lucas|Alfred Hitchcock|Martin Scorsese
+Qui a réalisé « Pulp Fiction » ?|Quentin Tarantino|Joel Coen|Martin Scorsese|David Fincher
+Qui a réalisé « Psychose » et « Les Oiseaux » ?|Alfred Hitchcock|Orson Welles|Stanley Kubrick|Billy Wilder
+Qui a réalisé « Le Grand Bleu » et « Le Cinquième Élément » ?|Luc Besson|Jean-Jacques Annaud|Claude Lelouch|Jean-Pierre Jeunet
+Qui joue Amélie Poulain ?|Audrey Tautou|Marion Cotillard|Mélanie Laurent|Cécile de France
+Dans quel quartier de Paris vit Amélie Poulain ?|Montmartre|Le Marais|Belleville|Bastille
+Qui joue Édith Piaf dans « La Môme » ?|Marion Cotillard|Audrey Tautou|Isabelle Adjani|Vanessa Paradis
+Quel duo d’acteurs mène « Intouchables » ?|Omar Sy et François Cluzet|Jean Dujardin et Gilles Lellouche|Kad Merad et Dany Boon|Gad Elmaleh et Alain Chabat
+Quel film de Dany Boon se passe à Bergues ?|Bienvenue chez les Ch’tis|Rien à déclarer|Supercondriaque|Radin !
+Dans « La Grande Vadrouille », avec qui Louis de Funès traverse-t-il la France ?|Bourvil|Fernandel|Jean Gabin|Yves Montand
+Quelle comédie se passe chez SOS Détresse Amitié un soir de réveillon ?|Le père Noël est une ordure|Les Bronzés|Papy fait de la résistance|Tandem
+Dans « Le Dîner de cons », avec quoi François Pignon fait-il ses maquettes ?|Des allumettes|Des bouchons|Des Lego|Des cure-dents
+Quel film muet français a gagné l’Oscar du meilleur film en 2012 ?|The Artist|Hugo Cabret|Les Choristes|Un prophète
+Quel robot fait équipe avec R2-D2 ?|C-3PO|Wall-E|RoboCop|HAL 9000
+Qui est le père de Luke Skywalker ?|Dark Vador|Obi-Wan Kenobi|Yoda|Han Solo
+Quelle voiture voyage dans le temps dans « Retour vers le futur » ?|Une DeLorean|Une Mustang|Une Cadillac|Une Coccinelle
+Quel archéologue a peur des serpents ?|Indiana Jones|Benjamin Gates|Allan Quatermain|Rick O’Connell
+Quel numéro porte James Bond ?|007|001|009|700
+Dans « Matrix », quelle pilule Neo choisit-il ?|La rouge|La bleue|La verte|La noire
+Quel objet Frodon doit-il détruire ?|Un anneau|Une épée|Une couronne|Un livre
+Quel ogre vert est ami avec un âne ?|Shrek|Hulk|Grinch|Fiona
+Quel animal est le héros de « Babe » ?|Un cochon|Un chien|Un mouton|Un canard
+Quel gorille grimpe sur l’Empire State Building ?|King Kong|Donkey Kong|César|Mighty Joe
+Que voit l’enfant de « Sixième Sens » ?|Des morts|L’avenir|Des couleurs|Des extraterrestres
+Quel acteur joue le Joker dans « The Dark Knight » ?|Heath Ledger|Joaquin Phoenix|Jack Nicholson|Jared Leto
+Quel acteur joue le capitaine Jack Sparrow ?|Johnny Depp|Orlando Bloom|Javier Bardem|Geoffrey Rush
+Quel acteur joue Terminator ?|Arnold Schwarzenegger|Sylvester Stallone|Bruce Willis|Jean-Claude Van Damme
+Quel boxeur monte les marches du musée de Philadelphie ?|Rocky|Creed|Raging Bull|Ali
+Dans quel café se retrouvent les amis de « Friends » ?|Au Central Perk|Au MacLaren’s|Au Luke’s|Au Bada Bing
+Quelle série se déroule dans le royaume de Westeros ?|Game of Thrones|Vikings|The Witcher|Kaamelott
+Quel métier exerce Walter White au début de « Breaking Bad » ?|Professeur de chimie|Pharmacien|Policier|Avocat
+Dans « Kaamelott », qui joue le roi Arthur ?|Alexandre Astier|Lionel Astier|Franck Pitiot|Thomas Cousseau
+Quel masque portent les braqueurs de « La Casa de papel » ?|Salvador Dalí|Guy Fawkes|Un clown|Pablo Picasso
+Dans « Stranger Things », quel nombre sert de prénom à l’héroïne ?|Onze|Sept|Treize|Neuf
+Quel trophée récompense le cinéma français ?|Le César|Le Molière|L’Ours|Le Lion
+Quel trophée remet le Festival de Cannes ?|La Palme d’or|Le Lion d’or|L’Ours d’or|Le Léopard d’or`,dessins:`Dans « Astérix », comment s’appelle le chien d’Obélix ?|Idéfix|Milou|Rantanplan|Pif
+Quel est le métier de Tintin ?|Reporter|Détective|Marin|Professeur
+Quel personnage vit dans un ananas sous la mer ?|Bob l’éponge|Nemo|Ariel|Popeye
+Comment s’appelle le druide du village d’Astérix ?|Panoramix|Abraracourcix|Assurancetourix|Ordralfabétix
+Que transporte Obélix sur son dos ?|Un menhir|Un tonneau|Un sanglier vivant|Une enclume
+Comment s’appelle le barde du village d’Astérix ?|Assurancetourix|Cétautomatix|Agecanonix|Panoramix
+Comment s’appelle le chien de Tintin ?|Milou|Idéfix|Rantanplan|Snoopy
+Dans quel château vit le capitaine Haddock ?|Moulinsart|Cheverny|Chambord|Hautecombe
+Quel savant distrait est l’ami de Tintin ?|Tournesol|Mortimer|Champignac|Géo Trouvetou
+De quelle couleur sont les Schtroumpfs ?|Bleus|Verts|Rouges|Jaunes
+Qui poursuit les Schtroumpfs ?|Gargamel|Gaston|Olrik|Rastapopoulos
+Comment s’appelle le chat de Gargamel ?|Azraël|Lucifer|Garfield|Figaro
+Quel cow-boy tire plus vite que son ombre ?|Lucky Luke|Blueberry|Buffalo Bill|Woody
+Comment s’appelle le cheval de Lucky Luke ?|Jolly Jumper|Tornado|Petit Tonnerre|Pégase
+Combien sont les frères Dalton ?|Quatre|Trois|Cinq|Deux
+Quel gaffeur travaille au journal de Spirou ?|Gaston Lagaffe|Fantasio|Achille Talon|Boule
+Quel est le cri du Marsupilami ?|Houba !|Hourra !|Youpi !|Waouh !
+Comment s’appelle le chien de Boule ?|Bill|Pif|Milou|Cubitus
+Quel chat orange adore les lasagnes ?|Garfield|Félix|Tom|Le Chat
+Quel est l’oncle le plus riche de Donald ?|Picsou|Gontran|Géo|Pat
+Comment s’appellent les trois neveux de Donald ?|Riri, Fifi et Loulou|Tic, Tac et Toc|Pif, Paf et Pouf|Athos, Porthos et Aramis
+Dans « Toy Story », quel jouet est un ranger de l’espace ?|Buzz l’Éclair|Woody|Rex|Zigzag
+Quel poisson bleu perd sans cesse la mémoire ?|Dory|Nemo|Marin|Polochon
+Quel rat rêve de devenir chef cuisinier ?|Rémy|Bernard|Splinter|Ratigan
+Comment s’appelle la reine des neiges ?|Elsa|Anna|Aurore|Merida
+Comment s’appelle le bonhomme de neige de « La Reine des neiges » ?|Olaf|Sven|Kristoff|Hans
+Quelle princesse Disney a de très longs cheveux magiques ?|Raiponce|Belle|Tiana|Jasmine
+Quel fruit empoisonne Blanche-Neige ?|Une pomme|Une poire|Une prune|Une fraise
+Dans « La Belle et la Bête », quel objet Lumière est-il devenu ?|Un chandelier|Une horloge|Une théière|Un miroir
+Comment s’appelle l’éléphant de Disney qui vole avec ses oreilles ?|Dumbo|Babar|Horton|Elmer
+Quel ours adore le miel et a un ami nommé Porcinet ?|Winnie l’ourson|Baloo|Paddington|Petit Ours brun
+Dans « Vice-versa », de quelle couleur est Colère ?|Rouge|Bleue|Verte|Violette
+Quel est le prénom du père de Bart Simpson ?|Homer|Ned|Barney|Moe
+Dans quelle ville vivent les Simpson ?|Springfield|South Park|Quahog|Bikini Bottom
+Quel studio a produit « Le Voyage de Chihiro » ?|Ghibli|Toei|Pixar|Madhouse
+Combien de boules de cristal faut-il réunir dans « Dragon Ball » ?|Sept|Cinq|Neuf|Douze
+Que veut devenir Luffy dans « One Piece » ?|Le roi des pirates|Un ninja|Maître Pokémon|Champion de boxe
+Quel légume donne sa force à Popeye ?|L’épinard|La carotte|Le brocoli|Le chou
+Quel super-héros vient de la planète Krypton ?|Superman|Thor|Batman|Green Lantern
+Quelle ville Batman protège-t-il ?|Gotham City|Metropolis|New York|Star City
+Quel animal a mordu Peter Parker ?|Une araignée|Une chauve-souris|Un serpent|Une fourmi
+Quel est le métal du bouclier de Captain America ?|Le vibranium|L’adamantium|Le mithril|Le titane`,sport:`Combien de joueurs une équipe de football aligne-t-elle ?|Onze|Dix|Douze|Treize
+Combien de joueurs une équipe de rugby à XV aligne-t-elle ?|Quinze|Treize|Onze|Dix-sept
+Quel tournoi du Grand Chelem se joue sur terre battue ?|Roland-Garros|Wimbledon|L’US Open|L’Open d’Australie
+Quelle couleur a le maillot du leader du Tour de France ?|Jaune|Vert|Blanc|Rouge
 Combien de minutes dure un match de football, hors prolongation ?|90|80|60|100
-Que mesure un sismographe ?|Les tremblements de terre|Le vent|La pression|La pluie
-Que mesure un anémomètre ?|La vitesse du vent|L’humidité|L’altitude|La température
-Qu’étudie un ornithologue ?|Les oiseaux|Les insectes|Les poissons|Les serpents
-Quel groupe a chanté « Hey Jude » ?|The Beatles|The Rolling Stones|Queen|ABBA
-De quel pays vient le groupe ABBA ?|La Suède|La Norvège|Le Danemark|Les Pays-Bas
-Quelle est la couleur du cheval blanc d’Henri IV ?|Blanc|Gris|Noir|Bai
-Combien de temps met la lumière du Soleil pour nous atteindre ?|Environ 8 minutes|Environ 8 secondes|Environ 1 heure|Environ 1 jour
-Quel est le point d’ébullition de l’eau au niveau de la mer ?|100 °C|90 °C|80 °C|120 °C
 Dans quel sport marque-t-on un « strike » en renversant dix quilles ?|Le bowling|La pétanque|Le curling|Le croquet
+Combien de joueurs compte une équipe de basket sur le terrain ?|Cinq|Six|Sept|Quatre
+Combien de joueurs compte une équipe de handball sur le terrain ?|Sept|Six|Huit|Cinq
+Combien de joueurs compte une équipe de volley sur le terrain ?|Six|Cinq|Sept|Huit
+Combien de points vaut un essai au rugby à XV ?|Cinq|Trois|Sept|Quatre
+Combien d’anneaux compte le drapeau olympique ?|Cinq|Quatre|Six|Sept
+Tous les combien d’années ont lieu les Jeux d’été ?|Quatre ans|Deux ans|Cinq ans|Trois ans
+Quelle ville a accueilli les Jeux d’été 2016 ?|Rio de Janeiro|Londres|Tokyo|Athènes
+Quelle ville a accueilli les Jeux d’été 2012 ?|Londres|Pékin|Sydney|Madrid
+Quel pays a gagné la Coupe du monde de football 2022 ?|L’Argentine|La France|Le Brésil|La Croatie
+Quel pays a gagné la Coupe du monde de football 2018 ?|La France|La Croatie|L’Allemagne|La Belgique
+Quel pays a remporté cinq Coupes du monde de football entre 1958 et 2002 ?|Le Brésil|L’Allemagne|L’Italie|L’Argentine
+Quel joueur a marqué deux buts de la tête en finale du Mondial 1998 ?|Zinédine Zidane|Thierry Henry|Youri Djorkaeff|Didier Deschamps
+Quel sprinteur jamaïcain a couru le 100 mètres en 9 s 58 ?|Usain Bolt|Yohan Blake|Asafa Powell|Carl Lewis
+Quel nageur a gagné huit médailles d’or à Pékin en 2008 ?|Michael Phelps|Ian Thorpe|Mark Spitz|Alain Bernard
+Quel judoka français détient le record de titres mondiaux ?|Teddy Riner|David Douillet|Lucie Décosse|Djamel Bouras
+Quel tennisman espagnol a gagné quatorze fois Roland-Garros ?|Rafael Nadal|Carlos Alcaraz|Sergi Bruguera|Carlos Moyà
+Sur quelle surface joue-t-on Wimbledon ?|Le gazon|La terre battue|Le parquet|La moquette
+Quel score suit 30 au tennis ?|40|45|50|35
+Comment dit-on zéro au tennis en anglais ?|Love|Zero|Duck|Nil
+Quel basketteur portait le 23 aux Chicago Bulls ?|Michael Jordan|Larry Bird|Magic Johnson|Scottie Pippen
+Quel boxeur se comparait à un papillon et à une abeille ?|Mohamed Ali|Mike Tyson|Joe Frazier|Rocky Marciano
+Quelle distance court-on sur un tour de piste d’athlétisme ?|400 m|200 m|500 m|800 m
+Sur quelle distance se court le steeple olympique ?|3 000 m|5 000 m|1 500 m|800 m
+Combien d’épreuves compte le décathlon ?|Dix|Sept|Cinq|Douze
+Quels sports composent le triathlon ?|Natation, vélo, course|Ski, tir, course|Escrime, tir, équitation|Aviron, vélo, natation
+Quels sports composent le biathlon ?|Ski de fond et tir|Ski alpin et luge|Natation et course|Patinage et tir
+Quel sport pratique-t-on avec un fleuret ?|L’escrime|Le golf|La pêche|Le tir à l’arc
+Dans quel sport fait-on un « birdie » ?|Le golf|Le badminton|Le cricket|Le baseball
+Dans quel sport parle-t-on de mêlée ?|Le rugby|Le handball|Le hockey|Le water-polo
+Dans quel sport balaie-t-on la glace ?|Le curling|Le hockey|Le patinage|Le bobsleigh
+Quelle ceinture est au-dessus de la marron au judo ?|La noire|La bleue|La verte|La violette
+De quel pays vient le sumo ?|Le Japon|La Mongolie|La Chine|La Corée
+Quelle course automobile dure 24 heures dans la Sarthe ?|Les 24 Heures du Mans|Le Rallye de Monte-Carlo|Le Dakar|Le Bol d’or
+Quel pilote allemand a gagné sept titres en Formule 1 ?|Michael Schumacher|Sebastian Vettel|Nico Rosberg|Niki Lauda
+Quel maillot récompense le meilleur grimpeur du Tour de France ?|Le maillot à pois|Le maillot vert|Le maillot blanc|Le maillot arc-en-ciel
+Quelle course à la voile en solitaire part des Sables-d’Olonne ?|Le Vendée Globe|La Route du Rhum|La Transat Jacques Vabre|La Coupe de l’America
+De quelle ville part la Route du Rhum ?|Saint-Malo|Brest|La Rochelle|Le Havre
+À la pétanque, comment s’appelle la petite boule visée ?|Le cochonnet|Le bouchon rouge|Le palet|Le mille
+Que veut dire un carton rouge au football ?|L’expulsion|Un avertissement|Un but refusé|La mi-temps`,jeux:`Combien y a-t-il de cases sur un échiquier ?|64|81|100|49
+Au Scrabble, quelle lettre vaut dix points en français ?|Le Z|Le J|Le Q|Le H
 Quel jeu vidéo met en scène un plombier moustachu ?|Super Mario|Sonic|Zelda|Pac-Man
 Quelle entreprise a créé la PlayStation ?|Sony|Nintendo|Sega|Microsoft
-Quel personnage vit dans un ananas sous la mer ?|Bob l’éponge|Nemo|Ariel|Popeye
-Dans quel pays se déroule la fête de la bière de Munich ?|L’Allemagne|L’Autriche|La Suisse|La Belgique
-Quelle organisation a son siège à Genève ?|La Croix-Rouge internationale|L’OTAN|L’UNESCO|Interpol
-Quelle ville est traversée par le Danube ?|Vienne|Berlin|Prague|Varsovie`,QZ_ECLAIR=`Une araignée est un insecte.|f
+Quelle est la rue la plus chère du Monopoly français classique ?|La rue de la Paix|Les Champs-Élysées|Le boulevard de Belleville|L’avenue Foch
+Combien reçoit-on en passant par la case départ au Monopoly classique ?|200|100|400|50
+Quelle pièce d’échecs se déplace en L ?|Le cavalier|Le fou|La tour|La dame
+Quelle pièce d’échecs se déplace en diagonale seulement ?|Le fou|La tour|Le roi|Le cavalier
+Quelle pièce faut-il menacer sans issue pour gagner aux échecs ?|Le roi|La dame|Le fou|La tour
+Combien de cartes compte un jeu classique sans jokers ?|52|54|32|48
+Combien de cartes utilise-t-on à la belote ?|32|52|24|40
+Quelle est la plus forte main au poker ?|La quinte flush royale|Le carré|Le full|La couleur
+Combien de points font deux dés à six faces, au maximum ?|12|10|11|18
+Combien de points font ensemble deux faces opposées d’un dé ?|7|6|8|5
+Dans quel jeu dit-on « touché, coulé » ?|La bataille navale|Les dames|Le mikado|Les petits chevaux
+Dans quel jeu cherche-t-on le colonel Moutarde ?|Le Cluedo|La Bonne Paye|Le Risk|Le Mille Bornes
+Dans quel jeu conquiert-on le monde avec des armées ?|Le Risk|Le Scrabble|Le Uno|Le Trivial Pursuit
+Dans quel jeu dit-on son nom quand il reste une carte ?|Le Uno|Le tarot|La belote|Le rami
+Dans quel jeu faut-il retirer des baguettes sans bouger les autres ?|Le mikado|Le Jenga|Le puissance 4|Le morpion
+Combien de jetons faut-il aligner au Puissance 4 ?|Quatre|Trois|Cinq|Six
+Quel jeu utilise la crevaison et la botte de l’increvable ?|Le Mille Bornes|Le Risk|Le Monopoly|Le Docteur Maboul
+Combien de couleurs a un Rubik’s Cube classique ?|Six|Quatre|Huit|Neuf
+Combien de cases a une grille de sudoku classique ?|81|64|100|49
+Quel jeu utilise des pierres noires et blanches sur un plateau quadrillé, en Asie ?|Le go|Le mah-jong|Le shogi|Le backgammon
+De quel pays vient le mah-jong ?|La Chine|L’Inde|La Thaïlande|Le Vietnam
+Que vaut le roi au tarot français ?|4,5 points|1 point|10 points|3 points
+Comment s’appelle le frère de Mario ?|Luigi|Wario|Toad|Yoshi
+Quelle princesse Mario sauve-t-il le plus souvent ?|Peach|Zelda|Daisy|Harmonie
+Quel héros porte une tunique verte et sauve Zelda ?|Link|Ganon|Kirby|Epona
+Quel hérisson bleu court très vite ?|Sonic|Tails|Knuckles|Crash
+Quel Pokémon jaune accompagne Sacha ?|Pikachu|Salamèche|Bulbizarre|Psykokwak
+En quoi évolue Salamèche ?|Reptincel|Dracaufeu|Carapuce|Herbizarre
+Dans quel jeu mange-t-on des points en fuyant des fantômes ?|Pac-Man|Tetris|Space Invaders|Pong
+De quel pays vient le jeu Tetris ?|L’Union soviétique|Le Japon|Les États-Unis|La Finlande
+Dans quel jeu creuse-t-on et construit-on avec des cubes ?|Minecraft|Fortnite|Fifa|Candy Crush
+Quelle créature verte explose dans Minecraft ?|Le creeper|L’enderman|Le zombie|Le ghast
+Dans « Les Sims », de quelle couleur est le losange au-dessus des têtes ?|Vert|Bleu|Rose|Blanc
+Quelle entreprise a créé la Game Boy ?|Nintendo|Sega|Sony|Atari
+Quelle entreprise fabrique la Xbox ?|Microsoft|Sony|Apple|Nintendo
+De quel pays vient Lego ?|Le Danemark|La Suède|L’Allemagne|Les Pays-Bas
+Quel objet rend invincible dans Mario Kart ?|L’étoile|La banane|La carapace verte|L’encre
+Dans « Among Us », comment appelle-t-on le traître ?|L’imposteur|Le fantôme|Le mutant|Le capitaine`,langue:`Quelle langue compte le plus de locuteurs natifs ?|Le mandarin|L’anglais|L’espagnol|L’hindi
+Qu’étudie un ornithologue ?|Les oiseaux|Les insectes|Les poissons|Les serpents
+Quel est le pluriel de « cheval » ?|Chevaux|Chevals|Chevauls|Cheveaux
+Quel est le pluriel de « festival » ?|Festivals|Festivaux|Festivaus|Festival
+Quel mot est bien orthographié ?|Accueil|Acceuil|Acueil|Accueuil
+Quel mot est bien écrit ?|Dilemme|Dilemne|Dilème|Dillemme
+Lequel de ces mots s’écrit correctement ?|Millénaire|Milénaire|Millennaire|Millénnaire
+Quel est le féminin de « bouc » ?|Chèvre|Bouquette|Brebis|Biche
+Quel est le contraire de « prolixe » ?|Concis|Bavard|Généreux|Lent
+Quel est le contraire de « opaque » ?|Transparent|Sombre|Épais|Lourd
+Quel mot est un synonyme de « véloce » ?|Rapide|Courageux|Doux|Bruyant
+Quel mot est un synonyme de « pusillanime » ?|Craintif|Minuscule|Orgueilleux|Bavard
+Quel mot est un synonyme de « cocasse » ?|Drôle|Cassé|Sucré|Triste
+Que veut dire « procrastiner » ?|Remettre à plus tard|Manger trop vite|Parler tout seul|Répéter sans cesse
+Que veut dire « avoir un chat dans la gorge » ?|Être enroué|Être jaloux|Mentir|Avoir faim
+Que veut dire « poser un lapin » ?|Ne pas venir au rendez-vous|Offrir un cadeau|Courir très vite|Gagner au jeu
+Que veut dire « tomber dans les pommes » ?|S’évanouir|Avoir de la chance|Se tromper|Tomber amoureux
+Que veut dire « avoir le cafard » ?|Être triste|Être sale|Avoir peur|Être fauché
+Que veut dire « mettre la charrue avant les bœufs » ?|Brûler les étapes|Travailler dur|Être têtu|Partir en voyage
+Que veut dire « coûter les yeux de la tête » ?|Coûter très cher|Être invisible|Faire pleurer|Être gratuit
+Que veut dire « avoir la main verte » ?|Savoir jardiner|Être jaloux|Être malade|Dépenser vite
+Complète : « Pierre qui roule… »|n’amasse pas mousse|gagne le gros lot|finit en sable|ne dort jamais
+Complète : « Qui vole un œuf… »|vole un bœuf|mange l’omelette|craint la poule|finit au four
+Complète : « Tant va la cruche à l’eau… »|qu’à la fin elle se casse|qu’elle finit pleine|qu’elle apprend à nager|qu’elle en a soif
+Complète : « Quand le chat n’est pas là… »|les souris dansent|le chien dort|le lait déborde|les oiseaux chantent
+Complète : « L’habit… »|ne fait pas le moine|cache la misère|vaut un sourire|fait le roi
+Complète : « Les cordonniers… »|sont les plus mal chaussés|marchent toujours pieds nus|courent les plus vite|ne perdent pas le nord
+De quelle langue vient le mot « tsunami » ?|Du japonais|Du chinois|De l’arabe|Du hawaïen
+De quelle langue vient le mot « algèbre » ?|De l’arabe|Du grec|Du latin|De l’hébreu
+De quelle langue vient le mot « paparazzi » ?|De l’italien|De l’espagnol|Du portugais|Du roumain
+De quelle langue vient le mot « sauna » ?|Du finnois|Du suédois|Du russe|Du danois
+De quelle langue vient le mot « chocolat » ?|Du nahuatl|Du portugais|Du swahili|Du turc
+Combien de voyelles, y compris le y, compte l’alphabet français ?|Six|Cinq|Sept|Huit
+Quel mot se lit dans les deux sens ?|Kayak|Radis|Canot|Tapis
+Comment appelle-t-on un mot qui se lit dans les deux sens ?|Un palindrome|Une anagramme|Un oxymore|Un acronyme
+Quelle figure de style est « une obscure clarté » ?|Un oxymore|Une métaphore|Une litote|Un pléonasme
+Quelle lettre est la plus fréquente en français ?|Le E|Le A|Le S|Le T
+Quel signe place-t-on sous le C de « garçon » ?|Une cédille|Un tréma|Un tilde|Une virgule
+Qu’étudie un entomologiste ?|Les insectes|Les mots|Les volcans|Les étoiles
+Qu’étudie un paléontologue ?|Les fossiles|Les écritures|Les champignons|Les nuages
+Que collectionne un philatéliste ?|Les timbres|Les pièces|Les papillons|Les cartes postales
+Que collectionne un numismate ?|Les pièces de monnaie|Les timbres|Les clés|Les montres
+Qu’étudie un œnologue ?|Le vin|Les œufs|Les nuages|Les abeilles`,mythes:`Qui était la déesse grecque de la sagesse ?|Athéna|Aphrodite|Héra|Artémis
+Quel dieu grec règne sur les mers ?|Poséidon|Hadès|Apollon|Arès
+Quel est le roi des dieux grecs ?|Zeus|Cronos|Apollon|Hermès
+Quel est le nom romain de Zeus ?|Jupiter|Mars|Neptune|Vulcain
+Quel est le nom romain d’Aphrodite ?|Vénus|Junon|Diane|Minerve
+Quel est le dieu grec des enfers ?|Hadès|Arès|Héphaïstos|Dionysos
+Quel est le dieu grec de la guerre ?|Arès|Hermès|Apollon|Pan
+Quel est le dieu grec du vin ?|Dionysos|Hermès|Éole|Héphaïstos
+Quel dieu porte des sandales ailées ?|Hermès|Zeus|Poséidon|Hadès
+Quelle créature a des serpents à la place des cheveux ?|Méduse|La Chimère|Le Sphinx|Circé
+Quel monstre vit dans le Labyrinthe ?|Le Minotaure|Le Cyclope|L’Hydre|Le Centaure
+Qui a tué le Minotaure ?|Thésée|Persée|Héraclès|Achille
+Qui a donné un fil à Thésée ?|Ariane|Pénélope|Phèdre|Hélène
+Combien de travaux Hercule a-t-il accomplis ?|Douze|Dix|Sept|Neuf
+Quel chien garde l’entrée des enfers ?|Cerbère|Argos|Anubis|Fenrir
+Combien de têtes a Cerbère, le plus souvent ?|Trois|Deux|Sept|Neuf
+Quel héros est faible du talon ?|Achille|Hector|Ajax|Ulysse
+Combien d’yeux a un cyclope ?|Un|Deux|Trois|Aucun
+Quel cheval ailé est né du sang de Méduse ?|Pégase|Bucéphale|Sleipnir|Incitatus
+Quel animal a une tête d’homme et un corps de cheval ?|Le centaure|Le satyre|Le griffon|Le sphinx
+Qui s’est approché trop près du Soleil avec des ailes de cire ?|Icare|Dédale|Phaéton|Orphée
+Qui est tombé amoureux de son propre reflet ?|Narcisse|Adonis|Apollon|Pâris
+Qui a ouvert une boîte pleine de malheurs ?|Pandore|Cassandre|Psyché|Médée
+Par quelle ruse les Grecs sont-ils entrés dans Troie ?|Un cheval de bois|Un tunnel|Un faux mariage|Un pont flottant
+Quelle épouse d’Ulysse défaisait son tissage la nuit ?|Pénélope|Calypso|Circé|Nausicaa
+Quel oiseau renaît de ses cendres ?|Le phénix|Le griffon|L’aigle|Le corbeau
+Quel dieu nordique manie un marteau ?|Thor|Odin|Loki|Baldr
+Quel dieu nordique est célèbre pour ses ruses ?|Loki|Thor|Tyr|Freyr
+Où vont les guerriers vikings morts au combat ?|Au Valhalla|À l’Olympe|À Avalon|Aux champs Élysées
+Quel dieu égyptien a une tête de chacal ?|Anubis|Horus|Thot|Sobek
+Quel dieu égyptien a une tête de faucon ?|Horus|Anubis|Sobek|Bès
+Quel est le dieu égyptien du Soleil ?|Rê|Seth|Osiris|Anubis
+Qui a retiré l’épée du rocher ?|Arthur|Lancelot|Merlin|Perceval
+Comment s’appelle l’épée du roi Arthur ?|Excalibur|Durandal|Joyeuse|Narsil
+Comment s’appelle l’épée de Roland ?|Durandal|Excalibur|Tizona|Joyeuse
+Que cherchent les chevaliers de la Table ronde ?|Le Graal|La Toison d’or|L’Atlantide|La pierre philosophale
+Quel monstre vivrait dans un lac écossais ?|Nessie|Le Kraken|Le Yéti|La Tarasque
+Quels jumeaux une louve a-t-elle nourris, selon la légende ?|Romulus et Rémus|Castor et Pollux|Énée et Anchise|César et Brutus
+Quel héros a conduit les Argonautes ?|Jason|Persée|Ulysse|Énée`,quotidien:`Combien de jours compte le mois de février une année ordinaire ?|28|29|30|27
+Combien de semaines compte une année, environ ?|52|48|60|45
+Combien de zéros faut-il pour écrire un milliard ?|Neuf|Six|Douze|Huit
+Quelle fleur offre-t-on en France le 1er mai ?|Le muguet|La rose|Le mimosa|Le coquelicot
+Quel cadeau symbolise dix ans de mariage ?|L’étain|L’or|Le papier|Le coton
+Combien d’années de mariage fête-t-on pour les noces d’or ?|50|25|60|40
+Combien d’années de mariage fête-t-on pour les noces d’argent ?|25|50|10|40
+Quel jour fête-t-on les amoureux ?|Le 14 février|Le 14 mars|Le 1er février|Le 24 juin
+Quel indicatif téléphonique est celui de la France ?|+33|+32|+34|+44
+Quel numéro d’urgence fonctionne dans toute l’Union européenne ?|112|911|999|118
+Quel numéro appelle les pompiers en France ?|18|15|17|19
+Quel numéro appelle le SAMU en France ?|15|17|18|12
+Dans quel meuble dort-on ?|Un clic-clac|Un bahut|Un vaisselier|Un guéridon
+Quel nœud porte-t-on au cou avec un smoking ?|Le nœud papillon|Le nœud marin|Le nœud coulant|Le nœud plat
+Que signifie le « S » d’un vêtement ?|Small|Super|Standard|Slim
+Quel outil sert à enfoncer un clou ?|Le marteau|La lime|Le rabot|L’équerre
+Quel outil sert à vérifier qu’une étagère est droite ?|Le niveau à bulle|Le pied-de-biche|La perceuse|Le compas
+Quel objet protège le doigt en couture ?|Le dé|L’ourlet|La bobine|L’épingle
+Que mesure-t-on avec un pèse-lettre ?|Un poids|Une longueur|Une température|Une vitesse
+Que veut dire un panneau triangulaire à bord rouge sur la route ?|Un danger|Une interdiction|Une obligation|Un parking
+Quelle forme a le panneau stop ?|Un octogone|Un triangle|Un rond|Un carré
+Quelle couleur vient après l’orange sur un feu tricolore français ?|Le rouge|Le vert|Le bleu|Le jaune
+De quelle couleur est la bande centrale du drapeau français ?|Blanche|Bleue|Rouge|Jaune
+Quelle femme symbolise la République française ?|Marianne|Jeanne|Madelon|Bécassine
+Quel est l’hymne national français ?|La Marseillaise|Le Chant du départ|La Madelon|Le Chant des partisans
+Quel animal est un symbole de la France ?|Le coq|L’aigle|Le lion|Le taureau
+Combien de signes compte l’horoscope chinois ?|Douze|Dix|Treize|Sept
+Quel signe du zodiaque suit le Bélier ?|Le Taureau|Les Gémeaux|Les Poissons|Le Lion
+Quel signe du zodiaque a deux jumeaux ?|Les Gémeaux|Les Poissons|Le Bélier|Le Cancer
+Dans quel sens tournent les aiguilles d’une montre, vues de face ?|Vers la droite depuis midi|Vers la gauche depuis midi|Au hasard|Dans les deux sens
+Quelle heure est-il à New York quand il est midi à Paris, en hiver ?|6 heures du matin|18 heures|Minuit|9 heures du matin
+Combien de feuilles a un trèfle porte-bonheur ?|Quatre|Trois|Cinq|Six
+Combien d’années de malheur promet un miroir brisé ?|Sept|Trois|Dix|Treize
+Que trouve-t-on caché dans une galette des Rois ?|Une fève|Une pièce de 2 euros|Un raisin|Un message
+Que chasse-t-on dans le jardin à Pâques ?|Les œufs en chocolat|Les papillons|Les trèfles|Les escargots
+Combien de bougies compte une couronne de l’Avent traditionnelle ?|Quatre|Douze|Vingt-quatre|Six`,inventions:`Qui a mis au point l’imprimerie à caractères mobiles en Europe ?|Gutenberg|Léonard de Vinci|Érasme|Galilée
+Qui a popularisé l’ampoule électrique à la fin du XIXe siècle ?|Thomas Edison|Alexander Graham Bell|Benjamin Franklin|Samuel Morse
+Qui a inventé la dynamite ?|Alfred Nobel|Marie Curie|Antoine Lavoisier|Enrico Fermi
+Qui a inventé le paratonnerre ?|Benjamin Franklin|Thomas Edison|Alessandro Volta|Michael Faraday
+Qui a inventé un code de points et de traits ?|Samuel Morse|Louis Braille|Alan Turing|Claude Chappe
+Qui a inventé l’écriture en relief pour les aveugles ?|Louis Braille|Samuel Morse|Valentin Haüy|Abbé de L’Épée
+Quels frères ont fait voler une montgolfière en 1783 ?|Les Montgolfier|Les Lumière|Les Wright|Les Michelin
+Quels frères ont fait voler le premier avion à moteur, en 1903 ?|Les Wright|Les Montgolfier|Les Farman|Les Voisin
+Quels frères ont inventé le cinématographe ?|Les Lumière|Les Wright|Les Pathé|Les Montgolfier
+Qui a traversé la Manche en avion le premier, en 1909 ?|Louis Blériot|Clément Ader|Roland Garros|Charles Lindbergh
+Qui a inventé la pile électrique ?|Alessandro Volta|Luigi Galvani|André-Marie Ampère|Nikola Tesla
+Quel préfet a imposé des boîtes à ordures aux Parisiens ?|Eugène Poubelle|Baron Haussmann|Joseph Fouché|Jean Chiappe
+Quel médecin a donné son nom à une machine à exécuter ?|Guillotin|Charcot|Laennec|Pinel
+Quel instrument Laennec a-t-il inventé pour écouter le cœur ?|Le stéthoscope|Le thermomètre|Le microscope|L’oscilloscope
+Quel Hongrois a donné son nom à un stylo ?|Bíró|Rubik|Bartók|Puskás
+Quel objet le Hongrois Ernő Rubik a-t-il inventé ?|Un cube à tourner|Un stylo|Un parapluie|Un yo-yo
+Quel mathématicien a aidé à casser le code Enigma ?|Alan Turing|John von Neumann|Kurt Gödel|Henri Poincaré
+Quelle comtesse anglaise est considérée comme la première programmeuse ?|Ada Lovelace|Jane Austen|Mary Shelley|Emmeline Pankhurst
+Qui a cofondé Apple avec Steve Wozniak ?|Steve Jobs|Bill Gates|Larry Page|Elon Musk
+Qui a cofondé Microsoft ?|Bill Gates|Steve Jobs|Mark Zuckerberg|Jeff Bezos
+Qui a inventé le Web au CERN ?|Tim Berners-Lee|Vint Cerf|Bill Gates|Linus Torvalds
+Que veut dire « www » ?|World Wide Web|World Web Wire|Wide World Wave|Web Way World
+Combien de bits compte un octet ?|Huit|Dix|Quatre|Seize
+Dans quel système comptent les ordinateurs ?|Le binaire|Le décimal|Le romain|Le ternaire
+Quel animal donne son nom à l’accessoire qui déplace le curseur ?|La souris|Le hérisson|La puce|Le ver
+Que veut dire le sigle GPS ?|Système de positionnement mondial|Guide pour satellites|Grand plan des stations|Groupe de pilotage spatial
+Que veut dire « Wi-Fi » en pratique ?|Une connexion sans fil|Un fil très fin|Un fichier image|Un mot de passe
+Quel peuple a inventé la poudre à canon et la boussole ?|Les Chinois|Les Romains|Les Vikings|Les Grecs
+Quel peuple a tracé les premiers hiéroglyphes sur papyrus ?|Les Égyptiens|Les Perses|Les Celtes|Les Mayas
+Quel train français à grande vitesse roule depuis 1981 ?|Le TGV|L’Orient-Express|Le Transilien|Le Capitole
+Quel avion franco-britannique volait plus vite que le son ?|Le Concorde|La Caravelle|L’Airbus A380|Le Mirage
+Dans quelle ville se trouve le siège d’Airbus ?|Toulouse|Nantes|Bordeaux|Marseille
+Quel constructeur a produit la 2 CV ?|Citroën|Renault|Peugeot|Simca
+Quel constructeur a produit la 4L ?|Renault|Citroën|Peugeot|Panhard
+De quel pays vient la marque Ferrari ?|L’Italie|L’Allemagne|La France|Le Royaume-Uni
+Quel tunnel relie la France à l’Angleterre ?|Le tunnel sous la Manche|Le tunnel du Mont-Blanc|Le tunnel du Fréjus|Le tunnel de la Mersey
+Quel inventeur serbo-américain a défendu le courant alternatif ?|Nikola Tesla|Thomas Edison|Guglielmo Marconi|Heinrich Hertz
+Qui a fait progresser la radio sans fil et traversé l’Atlantique avec un signal ?|Guglielmo Marconi|Alexander Bell|Samuel Morse|Louis Lumière`,nature:`Quel arbre produit des glands ?|Le chêne|Le hêtre|L’orme|Le bouleau
+Quel arbre produit des marrons d’Inde ?|Le marronnier|Le châtaignier|Le noyer|Le platane
+Quel arbre a une écorce blanche ?|Le bouleau|Le chêne|L’if|Le noyer
+Quel conifère perd ses aiguilles en hiver ?|Le mélèze|Le sapin|Le cèdre|L’épicéa
+Quel arbre géant d’Afrique a un tronc énorme ?|Le baobab|Le séquoia|L’eucalyptus|Le teck
+Quel arbre peut dépasser cent mètres de haut ?|Le séquoia|Le chêne|L’olivier|Le bouleau
+De quel arbre vient le liège ?|Du chêne-liège|Du pin|Du peuplier|Du cerisier
+De quel arbre vient la sève du sirop canadien ?|L’érable|Le bouleau|Le hêtre|Le frêne
+Quel insecte pollinise les fleurs et fait du miel ?|L’abeille|La guêpe|Le frelon|Le taon
+Quel pigment rend les feuilles vertes ?|La chlorophylle|La mélanine|Le carotène|L’hémoglobine
+Quelle fleur se tourne vers le soleil ?|Le tournesol|La tulipe|Le lilas|L’iris
+Quelle fleur est le symbole des Pays-Bas ?|La tulipe|La rose|Le lys|L’œillet
+Quelle fleur blanche se trouve en haute montagne ?|L’edelweiss|Le nénuphar|Le lotus|Le dahlia
+De quelle fleur extrait-on le safran ?|Le crocus|La jonquille|La pensée|Le souci
+Quelle plante pique quand on la touche ?|L’ortie|La fougère|La menthe|Le trèfle
+Quelle plante carnivore se referme sur les insectes ?|La dionée|Le nénuphar|L’orchidée|Le cactus
+De quelle plante vient la vanille ?|D’une orchidée|D’un palmier|D’un cactus|D’un bambou
+Où pousse la pomme de terre ?|Sous terre|Sur un arbre|Sur une liane|Dans l’eau
+Où pousse l’arachide ?|Sous terre|Sur un arbre|Dans l’eau|Sur un cactus
+Quel champignon rouge à points blancs est toxique ?|L’amanite tue-mouches|Le cèpe|La girolle|La morille
+Quel champignon les cochons aidaient-ils à trouver ?|La truffe|Le pleurote|Le cèpe|Le bolet
+Quel nuage annonce l’orage ?|Le cumulonimbus|Le cirrus|Le stratus|L’altocumulus
+Combien de couleurs compte l’arc-en-ciel selon la tradition ?|Sept|Cinq|Six|Neuf
+Quelle couleur est tout en haut de l’arc-en-ciel ?|Le rouge|Le violet|Le vert|Le jaune
+Quel vent froid souffle dans la vallée du Rhône ?|Le mistral|Le sirocco|Le foehn|L’alizé
+Quel vent chaud vient du Sahara ?|Le sirocco|Le mistral|La tramontane|La bise
+Comment appelle-t-on la glace qui pend d’un toit ?|Une stalactite|Une stalagmite|Une congère|Un névé
+Qu’est-ce qui monte du sol dans une grotte ?|Les stalagmites|Les stalactites|Les icebergs|Les dunes
+Comment appelle-t-on une forêt de palétuviers au bord de l’eau ?|Une mangrove|Une toundra|Une garrigue|Une steppe
+Comment appelle-t-on un anneau de corail autour d’un lagon ?|Un atoll|Un fjord|Un delta|Un isthme
+Comment appelle-t-on une vallée glaciaire envahie par la mer ?|Un fjord|Un atoll|Un delta|Un canyon
+Au large de quel pays se trouve la Grande Barrière de corail ?|L’Australie|L’Indonésie|Le Mexique|Madagascar
+Quelle forêt est la plus grande forêt tropicale ?|L’Amazonie|La forêt du Congo|La forêt de Bornéo|La forêt noire
+Quel canyon le fleuve Colorado a-t-il creusé ?|Le Grand Canyon|Les gorges du Verdon|Bryce Canyon|Le canyon de Colca
+Dans quel département se trouvent surtout les gorges du Verdon, avec le Var ?|Les Alpes-de-Haute-Provence|La Drôme|L’Ardèche|La Lozère
+Quelle dune géante se trouve près d’Arcachon ?|La dune du Pilat|La dune de Bray|La dune Marchand|La dune de Merzouga
+Quel jour est le plus long de l’année dans l’hémisphère Nord ?|Le solstice d’été|L’équinoxe de printemps|Le 15 août|Le solstice d’hiver
+Quel oiseau migrateur annonce le printemps ?|L’hirondelle|Le moineau|La pie|Le pigeon`},QZ_CHOIX=Object.values(QZ_THEMES).join(`
+`),QZ_ECLAIR=`Une araignée est un insecte.|f
 La tomate est un fruit au sens botanique.|v
 La Grande Muraille de Chine se voit à l’œil nu depuis la Lune.|f
 Le Groenland appartient au royaume du Danemark.|v
@@ -1293,7 +2341,255 @@ La Joconde est peinte sur du bois.|v
 Les flamants roses naissent roses.|f
 L’Angleterre a déjà gagné la Coupe du monde de football masculine.|v
 La mer Morte est en réalité un lac.|v
-Le homard a le sang bleu.|v`,QZ_ESTIME=`Combien de marches faut-il pour monter à pied du sol au 2e étage de la tour Eiffel ?|674|200|1500|marches
+Le homard a le sang bleu.|v
+Le Sahara est le plus grand désert du monde, déserts froids compris.|f
+L’Australie est plus large que la Lune.|v
+Le Canada compte plus de lacs que n’importe quel autre pays.|v
+La Turquie a pour capitale Istanbul.|f
+Le Vatican est un État indépendant.|v
+Monaco est plus grand que Paris.|f
+L’Alaska appartient au Canada.|f
+Le mont Blanc dépasse 4 000 mètres.|v
+L’Égypte est en Afrique.|v
+Le Chili et le Brésil ont une frontière commune.|f
+La Loire se jette dans la Méditerranée.|f
+Le Rhin passe par Strasbourg.|v
+La Réunion se trouve dans l’océan Indien.|v
+La Martinique se trouve dans l’océan Pacifique.|f
+Le Danube est plus long que la Seine.|v
+L’Irlande du Nord fait partie du Royaume-Uni.|v
+La mer Caspienne communique directement avec l’océan.|f
+Il existe une ville nommée Paris au Texas.|v
+Le Japon est un archipel.|v
+La Finlande a une frontière avec la Russie.|v
+L’Autriche a un accès à la mer.|f
+Le Luxembourg est membre de l’Union européenne.|v
+Madagascar est la plus grande île du monde.|f
+Le lac Titicaca se trouve entre le Pérou et la Bolivie.|v
+Le drapeau de la Suisse est carré.|v
+L’Équateur doit son nom à la ligne de l’équateur.|v
+Le fleuve Amazone se jette dans le Pacifique.|f
+Une pieuvre a trois cœurs.|v
+Une vache a un estomac à quatre poches.|v
+Un escargot peut se déplacer sur une lame de rasoir sans se couper.|v
+Les poissons rouges ont une mémoire de trois secondes.|f
+Les autruches enfouissent la tête dans le sable quand elles ont peur.|f
+Les chats voient dans le noir total.|f
+Les taureaux sont énervés par la couleur rouge.|f
+Les girafes ont le même nombre de vertèbres au cou que nous.|v
+La langue de la baleine bleue peut peser autant qu’un éléphant.|v
+Les fourmis dorment.|v
+Un cafard peut vivre plusieurs jours sans tête.|v
+Le crapaud est le mâle de la grenouille.|f
+Le hibou est le mâle de la chouette.|f
+Les dauphins dorment avec une moitié du cerveau éveillée.|v
+Le panda roux est un bébé panda géant.|f
+Un ours polaire peut croiser un manchot dans la nature.|f
+Les serpents ont des paupières.|f
+Les chevaux peuvent dormir debout.|v
+Le lama crache quand il est contrarié.|v
+Le colibri peut voler sur place.|v
+Les moustiques mâles piquent les humains.|f
+Le dragon de Komodo est un vrai animal.|v
+La licorne de mer, ou narval, a une longue dent.|v
+Une coccinelle a autant de points que d’années.|f
+Les hippocampes mâles portent les petits.|v
+Les éléphants savent sauter à pieds joints.|f
+Le tigre a des rayures aussi sur la peau.|v
+Les loups hurlent seulement à la pleine lune.|f
+Le castor a les dents orange.|v
+Certaines tortues vivent plus de cent ans.|v
+Les os d’un bébé sont plus nombreux que ceux d’un adulte.|v
+Le cœur se trouve complètement à droite.|f
+Les ongles continuent vraiment à pousser après la mort.|f
+On peut éternuer en gardant les yeux ouverts.|v
+Le sang dans nos veines est bleu.|f
+L’estomac contient de l’acide.|v
+Le fémur est l’os le plus long du corps.|v
+Se raser rend les poils plus épais.|f
+La langue est divisée en zones qui ne sentent qu’un seul goût.|f
+Craquer ses doigts donne forcément de l’arthrose.|f
+Le corps humain contient plus d’eau que de graisse.|v
+On a chacun des empreintes digitales différentes, même entre jumeaux.|v
+On perd toute sa chaleur par la tête.|f
+L’intestin grêle est plus long que le gros intestin.|v
+Le foie peut se régénérer en partie.|v
+La Terre est parfaitement ronde.|f
+Saturne est moins dense que l’eau.|v
+Il y a du son dans le vide spatial.|f
+Le Soleil est une étoile.|v
+La Lune produit sa propre lumière.|f
+On voit toujours la même face de la Lune depuis la Terre.|v
+Mars a des calottes glaciaires.|v
+Les empreintes de pas laissées sur la Lune y sont encore.|v
+Jupiter est une planète rocheuse.|f
+La foudre peut tomber deux fois au même endroit.|v
+La foudre est plus chaude que la surface du Soleil.|v
+Le verre est fabriqué à partir de sable.|v
+L’or rouille.|f
+L’eau chaude et l’eau froide ont toujours la même densité.|f
+La glace flotte parce qu’elle est moins dense que l’eau.|v
+Un kilo de plumes pèse moins qu’un kilo de plomb.|f
+Le zéro est un nombre pair.|v
+Le chiffre 1 est un nombre premier.|f
+Un carré est aussi un rectangle.|v
+L’acier est un alliage de fer et de carbone.|v
+Le bronze contient du cuivre.|v
+Le platine est un gaz.|f
+L’ambre est une résine fossile.|v
+La perle naturelle est fabriquée par un mollusque.|v
+Napoléon a gagné la bataille de Waterloo.|f
+Napoléon a gagné la bataille d’Austerlitz.|v
+Napoléon était minuscule pour son époque.|f
+Les Vikings portaient des casques à cornes au combat.|f
+Christophe Colomb a découvert l’Australie.|f
+La guerre de Cent Ans a duré exactement cent ans.|f
+Louis XIV est devenu roi à quatre ans.|v
+Marie Curie est née en Pologne.|v
+Cléopâtre a vécu plus près de nous que de la construction de la pyramide de Khéops.|v
+Le Titanic a coulé pendant son premier voyage.|v
+La guillotine a été utilisée en France jusqu’en 1977.|v
+Jeanne d’Arc a été brûlée à Rouen.|v
+La Bastille était une prison.|v
+Les Gaulois construisaient des menhirs.|f
+Charlemagne a inventé l’école.|f
+Les pyramides d’Égypte ont été bâties par les Romains.|f
+La statue de la Liberté a d’abord été montée à Paris.|v
+Einstein était nul en maths à l’école.|f
+Le Royaume-Uni a eu un roi nommé George VI.|v
+Molière est mort sur scène, en plein milieu d’une réplique.|f
+Christophe Colomb était un marin génois.|v
+Paris s’appelait autrefois Lutèce.|v
+Le premier marathon moderne a eu lieu à Athènes en 1896.|v
+La Première Guerre mondiale a commencé en 1914.|v
+John Lennon était membre des Beatles.|v
+La trompette fait partie des cuivres.|v
+Le piano a 88 touches en général.|v
+Beethoven était aveugle.|f
+Mozart a composé dès l’enfance.|v
+La flûte traversière est classée parmi les bois.|v
+Une blanche dure deux fois plus longtemps qu’une noire.|v
+Le violoncelle est plus petit que le violon.|f
+Édith Piaf était surnommée « la Môme ».|v
+Le reggae est né au Brésil.|f
+ABBA est un groupe norvégien.|f
+Le ukulélé a normalement quatre cordes.|v
+« Carmen » se passe en Espagne.|v
+Vincent van Gogh a vendu des centaines de tableaux de son vivant.|f
+Léonard de Vinci est mort en France.|v
+La Vénus de Milo a perdu ses bras.|v
+Le musée du Louvre était un palais royal.|v
+Pablo Picasso était portugais.|f
+Le jaune et le bleu donnent du orange.|f
+Victor Hugo a écrit « Notre-Dame de Paris ».|v
+Sherlock Holmes habite au 221B Baker Street.|v
+« Les Trois Mousquetaires » a été écrit par Balzac.|f
+Agatha Christie a créé Miss Marple.|v
+Pinocchio est un conte italien.|v
+Jules Verne a écrit « Le Tour du monde en quatre-vingts jours ».|v
+Roméo et Juliette vivent à Vérone.|v
+Frankenstein est le nom du monstre dans le roman.|f
+Harry Potter a une cicatrice en forme d’éclair.|v
+La baguette magique d’Harry Potter contient une plume de phénix.|v
+Tintin apparaît d’abord dans un voyage au pays des Soviets.|v
+Hergé était belge.|v
+Astérix a été créé par Goscinny et Uderzo.|v
+Le chien d’Obélix s’appelle Milou.|f
+Mickey a une queue.|v
+Donald porte un pantalon.|f
+Bambi est une biche femelle.|f
+Pixar a créé « Toy Story ».|v
+Dark Vador dit exactement « Luke, je suis ton père » dans la version anglaise.|f
+E.T. veut téléphoner à la maison.|v
+Le film « Titanic » a gagné onze Oscars.|v
+Charlie Chaplin a joué dans des films muets.|v
+Alfred Hitchcock apparaît souvent dans ses propres films.|v
+Homer Simpson travaille dans une centrale nucléaire.|v
+Bob l’éponge vit dans une pomme de pin.|f
+Pikachu est de type eau.|f
+Mario est apparu dans le jeu « Donkey Kong ».|v
+Le jeu d’échecs a été inventé aux États-Unis.|f
+Un échiquier compte 32 cases noires.|v
+Au poker, un full bat une couleur.|v
+Au Monopoly classique, il y a quatre gares.|v
+Un dé classique a un total de 21 points.|v
+Le jeu de tarot français a 78 cartes.|v
+Au bowling, un strike renverse toutes les quilles d’un coup.|v
+Les Jeux olympiques d’été ont lieu tous les deux ans.|f
+La France a gagné la Coupe du monde de football en 1998.|v
+Un match de basket NBA se joue en quatre quarts-temps.|v
+Le golf a déjà été joué sur la Lune.|v
+Au tennis, un set se gagne toujours en sept jeux.|f
+Le judo est né en Chine.|f
+Le maillot vert du Tour de France récompense le meilleur grimpeur.|f
+Un ballon de rugby est ovale.|v
+Le water-polo se joue à cheval.|f
+Un marathon mesure un peu plus de 42 kilomètres.|v
+Le badminton se joue avec un volant.|v
+La carotte rend les yeux capables de voir la nuit comme un chat.|f
+La cacahuète est une légumineuse, comme le haricot.|v
+La fraise est une vraie baie au sens botanique.|f
+La banane est une baie au sens botanique.|v
+Le chocolat blanc contient du beurre de cacao.|v
+Le croissant a une lointaine origine autrichienne.|v
+Les frites ont été inventées en Chine.|f
+Le wasabi est une sorte de fromage.|f
+Le caviar est fait d’œufs de poisson.|v
+Le piment se calme mieux avec du lait qu’avec de l’eau.|v
+Le café contient de la caféine naturellement.|v
+Le thé vert et le thé noir viennent de la même plante.|v
+Le champagne est produit en Bourgogne.|f
+Les pâtes contiennent toujours des œufs.|f
+Le sel conserve les aliments.|v
+La pizza Margherita porte les couleurs du drapeau italien.|v
+Le vin rouge se fait avec du raisin blanc uniquement.|f
+Le kiwi contient de la vitamine C.|v
+La vanille pousse sur une orchidée.|v
+La rhubarbe se mange par ses feuilles.|f
+Le concombre est composé surtout d’eau.|v
+Les cactus ne fleurissent jamais.|f
+Le bambou peut pousser de plusieurs dizaines de centimètres par jour.|v
+Le bambou est une herbe géante.|v
+On peut lire l’âge d’un arbre dans ses cernes.|v
+Le muguet est toxique.|v
+Les champignons sont des plantes.|f
+La mousse pousse toujours uniquement au nord des arbres.|f
+Un arc-en-ciel apparaît avec du soleil et de la pluie.|v
+Les nuages sont faits d’eau.|v
+Un flocon de neige a le plus souvent six branches.|v
+Le mot « week-end » vient de l’anglais.|v
+Le mot « amour » est masculin au singulier et souvent féminin au pluriel.|v
+« Aujourd’hui » contient une apostrophe.|v
+Le mot « oiseau » contient cinq voyelles différentes.|v
+L’espagnol et l’italien viennent du latin.|v
+L’arabe s’écrit de gauche à droite.|f
+Le japonais utilise plusieurs systèmes d’écriture.|v
+L’espéranto est une langue inventée.|v
+La lettre W est une voyelle en français.|f
+Le premier téléphone portable date des années 1970.|v
+Bill Gates a cofondé Apple.|f
+Le premier message électronique a été envoyé en 2005.|f
+Un mégaoctet est plus grand qu’un gigaoctet.|f
+Le code Morse utilise des points et des traits.|v
+La fermeture éclair existait avant la Seconde Guerre mondiale.|v
+Le micro-ondes est né d’une découverte faite par hasard.|v
+La Tour de Pise penche depuis sa construction.|v
+Le Concorde volait plus vite que le son.|v
+L’autoroute française a une limite générale à 130 km/h par temps sec.|v
+La boîte noire d’un avion est orange.|v
+Au Royaume-Uni, on roule à gauche.|v
+Au Japon, on roule à droite.|f
+Les billets en euros sont faits en coton.|v
+Un siècle dure cent ans.|v
+L’an 2000 était une année bissextile.|v
+L’année 1900 était une année bissextile.|f
+Le vendredi 13 arrive au moins une fois par an.|v
+La Saint-Valentin est le 14 février.|v
+Les pharaons mettaient des momies de chats dans des tombes.|v
+Cerbère est un chien à trois têtes.|v
+Dans la mythologie, Zeus est le fils de Poséidon.|f
+Ulysse met vingt ans à rentrer chez lui, guerre comprise.|v
+Thor manie un marteau.|v`,QZ_ESTIME=`Combien de marches faut-il pour monter à pied du sol au 2e étage de la tour Eiffel ?|674|200|1500|marches
 En quelle année la tour Eiffel a-t-elle été inaugurée ?|1889|1800|1950|
 Combien d’os compte un squelette humain adulte ?|206|100|400|os
 Quelle est l’altitude de l’Everest ?|8849|5000|12000|m
@@ -1322,7 +2618,136 @@ Quelle est la hauteur d’un panier de basket ?|305|200|400|cm
 Combien d’étoiles sur le drapeau des États-Unis ?|50|10|90|étoiles
 En quelle année le mur de Berlin est-il tombé ?|1989|1950|2010|
 Combien de pièces y a-t-il au début d’une partie d’échecs ?|32|16|64|pièces
-Combien de minutes dans une journée ?|1440|600|3000|minutes`,DATES=`Construction de la pyramide de Khéops|-2560
+Combien de minutes dans une journée ?|1440|600|3000|minutes
+Quelle est l’altitude du mont Blanc, environ ?|4806|2500|7000|m
+Combien de kilomètres mesure la Seine, environ ?|777|300|1500|km
+Combien de kilomètres mesure la Grande Muraille de Chine, toutes sections comprises ?|21000|3000|40000|km
+Combien de kilomètres mesure le tunnel sous la Manche ?|50|15|120|km
+Quelle est la circonférence de la Terre à l’équateur ?|40075|15000|80000|km
+Quelle est la profondeur de la fosse des Mariannes, environ ?|11000|3000|20000|m
+Quelle est l’altitude du Kilimandjaro ?|5895|3000|8500|m
+Quelle hauteur fait la tour Burj Khalifa à Dubaï ?|828|300|1300|m
+Quelle hauteur fait la statue de la Liberté, socle compris ?|93|30|200|m
+Quelle hauteur fait la tour Montparnasse ?|210|80|400|m
+Quelle hauteur fait la dune du Pilat, environ ?|100|20|300|m
+De combien de degrés penche la tour de Pise, environ ?|4|1|20|degrés
+Combien de pays y a-t-il en Afrique, selon l’ONU ?|54|25|80|pays
+Combien de régions compte la France, outre-mer compris ?|18|8|40|régions
+Combien de cantons compte la Suisse ?|26|8|50|cantons
+Combien d’arrondissements compte Paris ?|20|8|40|arrondissements
+Combien de stations compte le métro de Paris, environ ?|320|100|700|stations
+Combien de ponts traversent la Seine dans Paris ?|37|10|80|ponts
+Combien de marches mènent au sommet de l’Arc de triomphe ?|284|100|600|marches
+Combien de communes compte la France, environ ?|35000|5000|70000|communes
+En quelle année a été fondé Québec ?|1608|1450|1850|
+En quelle année a eu lieu la bataille de Marignan ?|1515|1300|1750|
+En quelle année Christophe Colomb a-t-il atteint l’Amérique ?|1492|1350|1650|
+En quelle année a été signée la Déclaration d’indépendance américaine ?|1776|1650|1900|
+En quelle année a eu lieu la bataille de Waterloo ?|1815|1750|1900|
+En quelle année le Titanic a-t-il coulé ?|1912|1880|1950|
+En quelle année est mort Louis XIV ?|1715|1600|1800|
+En quelle année les Françaises ont-elles obtenu le droit de vote ?|1944|1880|1975|
+En quelle année la peine de mort a-t-elle été abolie en France ?|1981|1920|2005|
+En quelle année a été inauguré Disneyland Paris ?|1992|1975|2010|
+En quelle année les pièces en euros sont-elles arrivées dans nos poches ?|2002|1985|2015|
+En quelle année est sorti le premier iPhone ?|2007|1995|2018|
+En quelle année a été lancée la première Game Boy ?|1989|1975|2005|
+En quelle année Google a-t-il été fondé ?|1998|1985|2010|
+En quelle année YouTube a-t-il été lancé ?|2005|1995|2015|
+En quelle année est sorti « Titanic » de James Cameron, aux États-Unis ?|1997|1980|2010|
+En quelle année est sorti « Le Roi lion » en dessin animé ?|1994|1975|2010|
+En quelle année est sorti « Blanche-Neige » de Disney ?|1937|1915|1970|
+En quelle année les Beatles se sont-ils séparés ?|1970|1955|1990|
+En quelle année est mort Michael Jackson ?|2009|1995|2020|
+En quelle année a eu lieu le premier Tour de France ?|1903|1870|1950|
+En quelle année a eu lieu la première Coupe du monde de football ?|1930|1890|1970|
+En quelle année ont eu lieu les premiers Jeux olympiques modernes ?|1896|1850|1940|
+En quelle année a commencé le métro parisien ?|1900|1850|1960|
+En quelle année a volé pour la première fois le Concorde ?|1969|1945|1990|
+En quelle année le premier TGV Paris-Lyon a-t-il roulé avec des voyageurs ?|1981|1955|2000|
+À quel âge est mort Mozart ?|35|20|80|ans
+À quel âge est mort Napoléon ?|51|30|90|ans
+À quel âge est mort Victor Hugo ?|83|40|100|ans
+À quel âge Louis XIV est-il devenu roi ?|4|1|30|ans
+Combien d’années Louis XIV a-t-il régné, environ ?|72|20|90|ans
+À quel âge est morte Jeanne Calment, doyenne de l’humanité ?|122|95|140|ans
+Combien d’années a duré la guerre de Cent Ans ?|116|50|200|ans
+Combien de tomes compte la série de livres « Harry Potter » ?|7|3|15|tomes
+Combien de fables a écrites Jean de La Fontaine, environ ?|240|50|600|fables
+Combien de pièces a écrites Shakespeare, environ ?|38|10|120|pièces
+Combien de symphonies a composées Beethoven ?|9|3|40|symphonies
+Combien d’albums de Tintin sont terminés ?|23|10|60|albums
+Combien de Schtroumpfs vivent au village au début de la série ?|100|20|400|Schtroumpfs
+Combien de Pokémon comptait la première génération ?|151|50|400|Pokémon
+Combien de rayons a la couronne de la statue de la Liberté ?|7|3|20|rayons
+Combien d’oscars a gagnés « Titanic » ?|11|3|20|oscars
+Combien pèse un éléphant d’Afrique mâle, environ ?|6000|1000|15000|kg
+Combien pèse une baleine bleue adulte, environ ?|150|20|400|tonnes
+Combien pèse le cerveau humain adulte, environ ?|1400|500|3000|g
+Combien pèse un œuf d’autruche, environ ?|1500|300|4000|g
+À quelle vitesse peut courir un guépard ?|110|50|180|km/h
+À quelle vitesse peut courir une autruche ?|70|25|120|km/h
+À quelle vitesse plonge un faucon pèlerin, au maximum ?|390|100|600|km/h
+Combien de temps dure la gestation d’une éléphante, environ ?|22|6|36|mois
+Combien de temps dure la gestation d’une chatte, environ ?|63|20|150|jours
+Combien d’heures par jour dort un koala, environ ?|20|6|24|heures
+Combien de dents a un chien adulte ?|42|20|70|dents
+Combien de vertèbres a le cou d’une girafe ?|7|3|30|vertèbres
+Combien d’œufs pond une poule par an, environ, en élevage ?|300|80|600|œufs
+Combien de litres de lait produit une vache par jour, environ ?|28|5|80|litres
+Combien de fleurs visite une abeille pour faire un kilo de miel, en millions ?|4|1|20|millions
+Combien de muscles compte le corps humain, environ ?|640|150|1200|muscles
+Combien de litres de sang a un adulte, environ ?|5|1|15|litres
+Combien de fois bat un cœur au repos en une minute, environ ?|70|30|150|battements
+Combien de cheveux a-t-on sur la tête, environ ?|120000|20000|400000|cheveux
+Combien de mètres mesure l’intestin grêle, environ ?|6|1|20|m
+Combien de vertèbres a un être humain à la naissance ?|33|12|60|vertèbres
+Combien d’éléments compte le tableau périodique ?|118|60|200|éléments
+À quelle vitesse va le son dans l’air, environ ?|340|100|1000|m/s
+À quelle température fond l’or, environ ?|1064|300|3000|°C
+À quelle température fond le fer, environ ?|1538|500|4000|°C
+Quel record de froid a été mesuré en Antarctique, en dessous de zéro ?|89|40|150|°C
+Combien de jours met la Lune pour faire le tour de la Terre, environ ?|27|10|60|jours
+Combien de jours dure une année sur Mars, en jours terrestres ?|687|200|1500|jours
+Combien de lunes a Mars ?|2|0|20|lunes
+Quel est le diamètre de la Terre, environ ?|12742|5000|30000|km
+Combien de degrés compte un cercle ?|360|100|600|degrés
+Combien font 12 fois 12 ?|144|100|200|
+Combien font 17 fois 6 ?|102|60|160|
+Quelle est la somme des nombres de 1 à 20 ?|210|80|400|
+Combien de grammes dans une livre anglaise, environ ?|454|200|900|g
+Combien de centimètres mesure un pied anglais, environ ?|30|10|80|cm
+Combien de mètres mesure un mile, environ ?|1609|800|3000|m
+Combien de litres contient un baril de pétrole, environ ?|159|50|400|litres
+Combien de bouteilles classiques dans un nabuchodonosor de champagne ?|20|4|60|bouteilles
+Combien de grains de café faut-il pour un expresso, environ ?|50|10|200|grains
+Combien de litres de lait faut-il pour un kilo de comté, environ ?|10|2|40|litres
+Combien de fleurs de crocus faut-il pour un gramme de safran, environ ?|150|20|500|fleurs
+Combien de grammes pèse une baguette classique ?|250|80|600|g
+Combien de trous compte un parcours de golf complet ?|18|6|40|trous
+Combien de mètres mesure une piscine olympique ?|50|20|120|m
+Quelle est la largeur d’un but de football ?|732|300|1200|cm
+Combien de minutes dure un match de rugby, hors arrêts de jeu ?|80|40|150|minutes
+Combien de fois Rafael Nadal a-t-il gagné Roland-Garros ?|14|3|25|fois
+Combien de cordes a une harpe de concert ?|47|15|100|cordes
+Combien de musiciens compte un grand orchestre symphonique, environ ?|90|20|250|musiciens
+Combien de dominos compte un jeu classique ?|28|12|60|dominos
+Combien de cartes compte un jeu de Uno classique ?|108|50|200|cartes
+Combien de points marque un jeu complet au bowling, au maximum ?|300|100|600|points
+Combien de cases compte un damier international ?|100|36|200|cases
+Combien de points contient au total un jeu de belote, avec le dix de der ?|162|80|300|points
+Combien de jours dure la grossesse humaine à partir de la conception, environ ?|266|150|400|jours
+Combien de kilomètres séparent Paris et Marseille à vol d’oiseau, environ ?|660|250|1300|km
+Combien de kilomètres séparent Paris et New York à vol d’oiseau, environ ?|5840|2000|12000|km
+Combien de kilomètres séparent Paris et Tokyo à vol d’oiseau, environ ?|9700|4000|18000|km
+À quelle vitesse roule un TGV en service commercial, au maximum ?|320|150|600|km/h
+Combien de passagers peut transporter un Airbus A380, au maximum ?|853|300|1500|passagers
+Combien de jours durait le voyage d’Apollo 11, aller et retour ?|8|2|40|jours
+Combien de tours du monde boucle l’ISS en une journée, environ ?|16|2|50|tours
+À quelle altitude vole l’ISS, environ ?|400|50|2000|km
+Combien de marches compte l’escalier de la place d’Espagne à Rome, environ ?|135|40|300|marches
+Combien d’hectares compte Central Park, environ ?|341|50|900|hectares
+Combien de cheminées compte le château de Chambord ?|282|50|600|cheminées`,DATES=`Construction de la pyramide de Khéops|-2560
 Premiers Jeux olympiques antiques|-776
 Assassinat de Jules César|-44
 Éruption du Vésuve sur Pompéi|79
@@ -1390,7 +2815,201 @@ Sortie du premier iPhone|2007
 Première élection de Barack Obama|2008
 Sortie de Minecraft en version complète|2011
 Incendie de Notre-Dame de Paris|2019
-Jeux olympiques de Paris avec épreuve de breaking|2024`,Q_INTRUS=`Café|Thé
+Jeux olympiques de Paris avec épreuve de breaking|2024
+Apparition de l’écriture en Mésopotamie, environ|-3300
+Règne de Toutânkhamon, environ|-1330
+Fondation légendaire de Rome|-753
+Bataille de Marathon|-490
+Achèvement du Parthénon, environ|-432
+Mort de Socrate|-399
+Mort d’Alexandre le Grand|-323
+Unification de la Chine par Qin Shi Huang|-221
+Hannibal traverse les Alpes|-218
+Siège d’Alésia|-52
+Mort de Cléopâtre|-30
+Grand incendie de Rome sous Néron|64
+Inauguration du Colisée|80
+Début du mur d’Hadrien|122
+Fondation de Constantinople comme capitale|330
+Mort d’Attila|453
+Fin des travaux de Sainte-Sophie|537
+Départ de Mahomet pour Médine|622
+Bataille de Poitiers menée par Charles Martel|732
+Partage de l’empire de Charlemagne à Verdun|843
+Siège de Paris par les Vikings|885
+Hugues Capet devient roi des Francs|987
+Appel à la première croisade|1095
+Début du règne de Saladin en Égypte|1171
+Richard Cœur de Lion devient roi|1189
+Gengis Khan devient chef de tous les Mongols|1206
+Bataille de Bouvines|1214
+Départ de Marco Polo pour la Chine|1271
+Arrestation des Templiers en France|1307
+Arrivée de la peste noire à Marseille|1347
+Bataille d’Azincourt|1415
+Fin de la guerre de Cent Ans|1453
+Impression de la Bible de Gutenberg, environ|1455
+Naissance de Léonard de Vinci|1452
+Vasco de Gama atteint l’Inde|1498
+Michel-Ange termine le « David »|1504
+Luther publie ses 95 thèses|1517
+Départ de l’expédition de Magellan|1519
+Début du chantier de Chambord|1519
+Jacques Cartier arrive au Canada|1534
+Copernic publie sa théorie du système solaire|1543
+Bataille de Lépante|1571
+Défaite de l’Invincible Armada|1588
+Assassinat d’Henri IV|1610
+Galilée observe les lunes de Jupiter|1610
+Première représentation du « Cid »|1637
+Achèvement du Taj Mahal, environ|1653
+Mort de Molière|1673
+Newton publie la loi de la gravitation|1687
+Mort de Louis XIV|1715
+Fondation de Saint-Pétersbourg|1703
+Tremblement de terre de Lisbonne|1755
+Première version connue du sandwich, environ|1762
+James Cook aborde la côte est de l’Australie|1770
+Mort de Louis XVI|1793
+Découverte de la pierre de Rosette|1799
+Bataille d’Austerlitz|1805
+Première ligne de train de voyageurs à vapeur, en Angleterre|1825
+Champollion déchiffre les hiéroglyphes|1822
+Les Trois Glorieuses à Paris|1830
+Début du règne de la reine Victoria|1837
+Publication des « Trois Mousquetaires »|1844
+Première exposition universelle, à Londres|1851
+Publication de « Madame Bovary »|1857
+Darwin publie « L’Origine des espèces »|1859
+Parution des « Misérables »|1862
+Début de la guerre de Sécession|1861
+Création de la Croix-Rouge|1863
+Assassinat d’Abraham Lincoln|1865
+Mendeleïev publie son tableau des éléments|1869
+Proclamation de la Troisième République|1870
+Première exposition des impressionnistes|1874
+Première de « Carmen » à Paris|1875
+Edison présente son phonographe|1877
+Lois de Jules Ferry sur l’école obligatoire|1882
+Pasteur vaccine un enfant contre la rage|1885
+Première apparition de Sherlock Holmes|1887
+Van Gogh peint « La Nuit étoilée »|1889
+Ouverture de l’Olympia à Paris|1893
+« J’accuse… ! » d’Émile Zola|1898
+Premier vol motorisé des frères Wright|1903
+Loi de séparation des Églises et de l’État|1905
+Séisme et incendie de San Francisco|1906
+Traversée de la Manche par Louis Blériot|1909
+Vol de « La Joconde » au Louvre|1911
+Amundsen atteint le pôle Sud|1911
+Révolution russe|1917
+Ouverture du tombeau de Toutânkhamon|1922
+Premières 24 Heures du Mans|1923
+Premiers Jeux olympiques d’hiver, à Chamonix|1924
+Première aventure de Tintin|1929
+Découverte de la pénicilline|1928
+Premier film avec Mickey et du son|1928
+Krach de Wall Street|1929
+Inauguration de l’Empire State Building|1931
+Sortie de « King Kong »|1933
+Première édition du Monopoly par Parker|1935
+Sortie du film « Autant en emporte le vent »|1939
+Appel du 18 juin|1940
+Attaque de Pearl Harbor|1941
+Publication du « Petit Prince »|1943
+Premier vote des Françaises|1945
+Création de la Sécurité sociale française|1945
+Premier Festival de Cannes|1946
+Indépendance de l’Inde|1947
+Lancement de la 2 CV au Salon de Paris|1948
+Déclaration universelle des droits de l’homme|1948
+Naissance du championnat du monde de Formule 1|1950
+Couronnement d’Élisabeth II|1953
+Ouverture du premier Disneyland, en Californie|1955
+Sortie de la Citroën DS|1955
+Traité de Rome, début du Marché commun|1957
+Naissance de la brique Lego moderne|1958
+Naissance de la poupée Barbie|1959
+Début de la Cinquième République|1958
+Première apparition d’Astérix dans « Pilote »|1959
+Lancement du paquebot France|1960
+Youri Gagarine dans l’espace|1961
+Fin de la guerre d’Algérie|1962
+Premier album des Beatles|1963
+Première greffe du cœur|1967
+Barricades de Mai 68|1968
+Festival de Woodstock|1969
+Premier numéro de Charlie Hebdo|1970
+Mort de Jim Morrison à Paris|1971
+Sortie du jeu vidéo Pong|1972
+Inauguration de la tour Montparnasse|1973
+Victoire d’ABBA à l’Eurovision|1974
+Fin de la guerre du Viêt Nam|1975
+Sortie des « Dents de la mer »|1975
+Fondation d’Apple|1976
+Sortie du premier « Star Wars »|1977
+Mort d’Elvis Presley|1977
+Ouverture du Centre Pompidou|1977
+Sortie du Walkman|1979
+Sortie du jeu Pac-Man|1980
+Premier TGV entre Paris et Lyon|1981
+Sortie d’« E.T., l’extra-terrestre »|1982
+Première Fête de la musique|1982
+Sortie de l’album « Thriller »|1982
+Lancement de Canal+|1984
+Sortie de Tetris|1984
+Sortie de « Super Mario Bros. » au Japon|1985
+Découverte de l’épave du Titanic|1985
+Accident de la navette Challenger|1986
+Ouverture du musée d’Orsay|1986
+Sortie du « Grand Bleu »|1988
+Inauguration de la pyramide du Louvre|1989
+Proposition du Web par Tim Berners-Lee|1989
+Lancement du télescope Hubble|1990
+Fin de l’Union soviétique|1991
+Jeux olympiques d’hiver d’Albertville|1992
+Sortie de « Jurassic Park »|1993
+Élection de Nelson Mandela à la présidence|1994
+Sortie de la première PlayStation au Japon|1994
+Première diffusion de « Friends »|1994
+Sortie de « Toy Story »|1995
+Naissance des Pokémon au Japon|1996
+Mort de la princesse Diana|1997
+Sortie de « Titanic » aux États-Unis|1997
+Fondation de Google|1998
+Tempêtes Lothar et Martin en France|1999
+Naufrage du pétrolier Erika|1999
+Première saison de « Loft Story »|2001
+Lancement de Wikipédia|2001
+Sortie du « Fabuleux Destin d’Amélie Poulain »|2001
+Premier « Star Academy » en France|2001
+Dernier vol commercial du Concorde|2003
+Canicule historique en France|2003
+Ouverture du viaduc de Millau|2004
+Coup de tête de Zidane en finale du Mondial|2006
+Naissance de Twitter|2006
+Interdiction de fumer dans les bars français|2008
+Sortie de « Bienvenue chez les Ch’tis »|2008
+Mort de Michael Jackson|2009
+Sortie du premier « Avatar »|2009
+Lancement d’Instagram|2010
+Ouverture du Burj Khalifa|2010
+Sortie d’« Intouchables »|2011
+Première de la série « Game of Thrones »|2011
+Curiosity se pose sur Mars|2012
+Sortie de « La Reine des neiges »|2013
+Loi sur le mariage pour tous en France|2013
+Première photo rapprochée de Pluton|2015
+Premier envol de Thomas Pesquet vers l’ISS|2016
+Sortie de Pokémon Go|2016
+Lancement de la Nintendo Switch|2017
+Deuxième étoile de l’équipe de France de football|2018
+Première image d’un trou noir|2019
+Premier confinement en France|2020
+Lancement du télescope James-Webb|2021
+Finale de Coupe du monde Argentine-France au Qatar|2022
+Couronnement de Charles III|2023
+Réouverture de Notre-Dame de Paris|2024`,Q_INTRUS=`Café|Thé
 Plage|Piscine
 Chat|Tigre
 Pizza|Tarte
@@ -1441,7 +3060,313 @@ Rivière|Lac
 Espion|Détective
 Poupée|Peluche
 Shampoing|Dentifrice
-Zoo|Cirque`,Q_DICO=`Nycthémère|Durée d’un jour et d’une nuit, soit vingt-quatre heures
+Zoo|Cirque
+Chocolat|Caramel
+Pomme|Poire
+Fraise|Framboise
+Banane|Ananas
+Pastèque|Melon
+Tomate|Poivron
+Carotte|Navet
+Oignon|Ail
+Riz|Semoule
+Pâtes|Pommes de terre
+Crêpe|Gaufre
+Glace|Sorbet
+Soupe|Ragoût
+Beurre|Margarine
+Sel|Poivre
+Sucre|Farine
+Moutarde|Ketchup
+Raclette|Fondue
+Kebab|Tacos
+Sushi|Nem
+Macaron|Madeleine
+Bonbon|Chewing-gum
+Lait|Eau
+Jus d’orange|Limonade
+Vin|Cidre
+Whisky|Rhum
+Pique-nique|Barbecue
+Restaurant|Cantine
+Apéritif|Dessert
+Petit-déjeuner|Goûter
+Couteau|Hache
+Casserole|Poêle
+Four|Micro-ondes
+Réfrigérateur|Congélateur
+Lave-vaisselle|Lave-linge
+Verre|Tasse
+Bouteille|Gourde
+Balai|Aspirateur
+Éponge|Serviette
+Savon|Lessive
+Brosse à dents|Peigne
+Douche|Baignoire
+Miroir|Fenêtre
+Porte|Portail
+Escalier|Ascenseur
+Cave|Grenier
+Garage|Parking
+Balcon|Terrasse
+Jardin|Parc
+Potager|Verger
+Mur|Clôture
+Toit|Plafond
+Tapis|Moquette
+Rideau|Volet
+Oreiller|Coussin
+Couverture|Couette
+Chaise|Tabouret
+Table|Bureau
+Armoire|Commode
+Étagère|Bibliothèque
+Horloge|Réveil
+Montre|Bracelet
+Bague|Collier
+Chapeau|Casquette
+Bonnet|Cagoule
+Écharpe|Cravate
+Manteau|Imperméable
+Chemise|Tee-shirt
+Pantalon|Short
+Jupe|Robe
+Pyjama|Peignoir
+Bottes|Sandales
+Baskets|Chaussons
+Ceinture|Bretelles
+Sac à dos|Valise
+Portefeuille|Tirelire
+Clé|Cadenas
+Téléphone|Ordinateur
+Télévision|Radio
+Appareil photo|Caméra
+Tablette|Console de jeux
+Clavier|Souris d’ordinateur
+Casque audio|Enceinte
+Mail|Lettre
+Timbre|Carte postale
+Dictionnaire|Encyclopédie
+Roman|Bande dessinée
+Magazine|Catalogue
+Stylo|Crayon
+Gomme|Correcteur
+Cahier|Agenda
+Ciseaux|Cutter
+Colle|Scotch
+Marteau|Tournevis
+Perceuse|Tronçonneuse
+Échelle|Escabeau
+Pelle|Râteau
+Brouette|Chariot
+Arrosoir|Tuyau d’arrosage
+Rose|Tulipe
+Cactus|Palmier
+Sapin|Chêne
+Forêt|Jungle
+Champignon|Trèfle
+Herbe|Mousse
+Désert|Savane
+Grotte|Tunnel
+Montagnes russes|Grande roue
+Cascade|Fontaine
+Océan|Mer
+Île|Presqu’île
+Orage|Tempête
+Grêle|Verglas
+Brouillard|Fumée
+Arc-en-ciel|Aurore boréale
+Printemps|Automne
+Été|Vacances
+Matin|Soir
+Nuit|Éclipse
+Étoile filante|Comète
+Planète|Étoile
+Astronaute|Pilote
+Extraterrestre|Robot
+Chien|Loup
+Lapin|Écureuil
+Souris|Hamster
+Cheval|Âne
+Vache|Mouton
+Cochon|Sanglier
+Poule|Canard
+Coq|Paon
+Pigeon|Mouette
+Aigle|Vautour
+Hibou|Chauve-souris
+Perroquet|Pie
+Lion|Panthère
+Ours|Panda
+Éléphant|Rhinocéros
+Girafe|Zèbre
+Singe|Gorille
+Kangourou|Lièvre
+Crocodile|Lézard
+Serpent|Ver de terre
+Grenouille|Crapaud
+Tortue|Escargot
+Requin|Baleine
+Pieuvre|Méduse
+Crabe|Homard
+Abeille|Guêpe
+Papillon|Libellule
+Fourmi|Termite
+Mouche|Moustique
+Araignée|Scorpion
+Dragon|Dinosaure
+Licorne|Poney
+Aquarium|Terrarium
+Cirque|Fête foraine
+Manège|Autos tamponneuses
+Discothèque|Karaoké
+Concert|Festival
+Opéra|Ballet
+Musée|Galerie
+Église|Cathédrale
+Cimetière|Crypte
+Prison|Couvent
+Hôpital|Pharmacie
+Commissariat|Tribunal
+Mairie|Ambassade
+Banque|Casino
+Supermarché|Marché
+Librairie|Papeterie
+Gare|Aéroport
+Bus|Tramway
+Taxi|Ambulance
+Camion|Tracteur
+Voiture|Camping-car
+Trottinette|Skateboard
+Bateau|Sous-marin
+Voilier|Radeau
+Montgolfière|Dirigeable
+Parachute|Parapente
+Pont|Passerelle
+Autoroute|Piste cyclable
+Feu rouge|Panneau stop
+Essence|Électricité
+Policier|Gendarme
+Pompier|Secouriste
+Facteur|Livreur
+Professeur|Entraîneur
+Avocat|Juge
+Boulanger|Boucher
+Fermier|Jardinier
+Peintre|Sculpteur
+Photographe|Cinéaste
+Acteur|Mannequin
+Chanteur|Rappeur
+Danseur|Patineur
+Journaliste|Écrivain
+Architecte|Maçon
+Plombier|Électricien
+Vétérinaire|Chirurgien
+Psychologue|Voyant
+Bébé|Adolescent
+Grand-mère|Tante
+Frère|Cousin
+Voisin|Colocataire
+Ami|Collègue
+Reine|Princesse
+Chevalier|Mousquetaire
+Ninja|Samouraï
+Cow-boy|Shérif
+Voleur|Pickpocket
+Momie|Squelette
+Lutin|Nain
+Génie|Sorcier
+Père Noël|Père Fouettard
+Halloween|Carnaval
+Réveillon|Soirée pyjama
+Cadeau|Surprise
+Feu d’artifice|Pétard
+Ballon|Bulle de savon
+Puzzle|Mots croisés
+Échecs|Dames
+Poker|Belote
+Dé|Toupie
+Cache-cache|Chat perché
+Corde à sauter|Trampoline
+Toboggan|Balançoire
+Cerf-volant|Drone
+Lego|Pâte à modeler
+Marionnette|Déguisement
+Piano|Accordéon
+Batterie|Tambour
+Trompette|Saxophone
+Flûte|Harmonica
+Micro|Mégaphone
+Rock|Jazz
+Valse|Tango
+Basket|Handball
+Volley|Ping-pong
+Boxe|Judo
+Natation|Plongée
+Surf|Planche à voile
+Escalade|Randonnée
+Golf|Pétanque
+Bowling|Billard
+Course à pied|Marche
+Yoga|Sieste
+Médaille|Trophée
+Arbitre|Capitaine
+Rire|Sourire
+Bisou|Câlin
+Chatouille|Massage
+Larme|Sueur
+Rêve|Cauchemar
+Secret|Mensonge
+Blague|Devinette
+Dispute|Débat
+Peur|Stress
+Amour|Amitié
+Jalousie|Colère
+Fatigue|Paresse
+Chance|Destin
+Nez|Oreille
+Main|Pied
+Coude|Genou
+Barbe|Moustache
+Cheveux|Sourcils
+Tatouage|Cicatrice
+Maquillage|Vernis à ongles
+Parfum|Déodorant
+Coup de soleil|Bronzage
+Rhume|Allergie
+Piqûre|Vaccin
+Pansement|Plâtre
+Hoquet|Éternuement
+Tour Eiffel|Arc de triomphe
+Paris|Londres
+Italie|Espagne
+Pôle Nord|Sibérie
+Pyramide|Temple
+Rome antique|Moyen Âge
+Diamant|Or
+Trésor|Butin
+Pièce de monnaie|Billet de banque
+Loterie|Tombola
+Impôt|Amende
+Examen|Entretien d’embauche
+Diplôme|Permis de conduire
+Récréation|Pause café
+Devoirs|Corvée
+Embouteillage|File d’attente
+Déménagement|Grand ménage
+Panne|Accident
+Passeport|Carte d’identité
+Carte routière|GPS
+Souvenir|Photo
+Selfie|Autoportrait
+Mot de passe|Code secret
+Réseau social|Site de rencontre
+Série|Film
+Dessin animé|Film muet
+Superman|Batman
+Harry Potter|Merlin
+Astérix|Obélix
+Blanche-Neige|Cendrillon`,Q_DICO=`Nycthémère|Durée d’un jour et d’une nuit, soit vingt-quatre heures
 Zythologie|Étude de la bière et de sa fabrication
 Callipyge|Qui a de belles fesses
 Coquecigrue|Créature imaginaire et burlesque
@@ -1488,36 +3413,190 @@ Pangramme|Phrase qui contient toutes les lettres de l’alphabet
 Hapax|Mot que l’on ne trouve qu’une seule fois
 Zain|Se dit d’un cheval sans aucun poil blanc
 Pertuisane|Arme ancienne proche de la hallebarde
-Abstème|Qui ne boit pas d’alcool`,Q_CROQUIS="abeille,ananas,ancre,araignée,arc-en-ciel,arrosoir,aspirateur,avion,baleine,ballon,banane,barbecue,bateau,biberon,bonhomme de neige,bougie,boussole,brosse à dents,cactus,cadenas,camion,canard,carotte,casque,castor,cerf-volant,cerise,chaise,champignon,chapeau,château,chat,chaussette,cheminée,cheval,chouette,ciseaux,citrouille,clé,cloche,clown,coccinelle,cochon,couronne,crabe,crocodile,cœur,dauphin,dentiste,diamant,dinosaure,dragon,échelle,éclair,église,éléphant,épée,escalier,escargot,étoile,extraterrestre,fantôme,fenêtre,feu d’artifice,flamant rose,fleur,forêt,fourchette,fourmi,fraise,frites,fromage,fusée,gâteau,girafe,glace,guitare,hamac,hamburger,hélicoptère,hérisson,horloge,igloo,île,jongleur,journal,kangourou,koala,lampe,lapin,licorne,lion,livre,loup,lunettes,lune,maison,manège,marteau,méduse,micro,momie,montagne,montgolfière,moto,moulin,mouton,nid,ninja,nuage,œuf,ours,palmier,panda,papillon,parachute,parapluie,parasol,peigne,perroquet,phare,piano,pieuvre,pingouin,pirate,piscine,pizza,plage,poisson,pomme,pont,poubelle,princesse,pyramide,raquette,renard,requin,réveil,robot,roi,roue,sandwich,sapin de Noël,scie,serpent,sirène,skateboard,soleil,sorcière,souris,sous-marin,squelette,stylo,sushi,tambour,tasse,téléphone,tente,thermomètre,tigre,toboggan,tortue,tour Eiffel,tracteur,train,trampoline,trompette,vache,valise,vampire,vélo,violon,volcan,voiture,zèbre".split(","),SON=(()=>{var _a;const a=new Audio;a.preload="auto",a.volume=(_a=ld("bt-vol"))!=null?_a:.8;let url="",veut=!1,bloque=!1;const MUET="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";document.addEventListener("pointerdown",function f(){document.removeEventListener("pointerdown",f,!0),url||(a.src=MUET,a.play().catch(()=>{}))},!0);const jouer=()=>a.play().then(()=>{bloque&&(bloque=!1,APP.render())}).catch(e=>{e.name==="NotAllowedError"&&veut&&(bloque=!0,APP.render())});return{get bloque(){return bloque},get volume(){return a.volume},regler(u,on){u&&u!==url&&(url=u,a.src=u,a.load(),veut=!1),on!==veut&&(veut=on,on?jouer():a.pause())},stop(){url&&(a.pause(),url="",veut=!1,bloque=!1)},debloquer(){bloque=!1,jouer()},vol(x){a.volume=x,sv("bt-vol",x)}}})(),DZ=(()=>{let n=0;const appel=q=>new Promise(res=>{const cb="dz"+ ++n+rid(4),e=document.createElement("script"),fin=r=>{clearTimeout(t),window[cb]=()=>{},e.remove(),res(r)},t=setTimeout(()=>fin(null),8e3);window[cb]=r=>fin(r&&!r.error&&Array.isArray(r.data)?r.data:null),e.onerror=()=>fin(null),e.src="https://api.deezer.com/search?limit=15&output=jsonp&callback="+cb+"&q="+encodeURIComponent(q),document.head.appendChild(e)}),ok=u=>typeof u=="string"&&/^https:\/\/[a-z0-9.-]+\.(dzcdn\.net|deezer\.com)\//.test(u)?u:"",bof=x=>/\b(live|alive|remix|mix|acoustic|acoustique|instrumental|reprise|demo)\b/i.test(x.title),choisir=(L,t,ar)=>{const T=BT.norm(t),A=BT.norm(ar).split(" ")[0],c=(L||[]).filter(x=>ok(x.preview)&&!/karaok|tribute|made famous|originally|cover|8.?bit|lullab|lo-?fi|nightcore|sped up|music box|ringtone/i.test(x.title+" "+x.artist.name+" "+(x.album&&x.album.title))),s=x=>{const xt=BT.norm(x.title_short||x.title),xa=BT.norm(x.artist.name);return(xt===T?4:xt.startsWith(T+" ")||T.length>7&&xt.includes(T)||T.startsWith(xt+" ")&&xt.length>3?2:-9)+(xa===BT.norm(ar)?3:xa.includes(A)||BT.norm(x.title).includes(A)?1:-9)-(bof(x)?4:0)},b=c.map(x=>[s(x),x]).sort((p,q)=>q[0]-p[0])[0];return b&&b[0]>0?b[1]:null};return{ok,async chercher(t,ar){let L=await appel(`artist:"${ar}" track:"${t}"`),x=choisir(L,t,ar);if(!x||bof(x)){const M=await appel(ar+" "+t);if(!L&&!M)return{panne:!0};x=choisir([...L||[],...M||[]],t,ar)}return x?{url:x.preview,img:ok(x.album&&x.album.cover_medium),lien:/^https:\/\/www\.deezer\.com\//.test(x.link)?x.link:"https://www.deezer.com/"}:null}}})(),maj1=s=>s[0].toUpperCase()+s.slice(1),BT={norm:s=>String(s).toLowerCase().replace(/œ/g,"oe").replace(/\([^)]*\)/g," ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," et ").replace(/[^a-z0-9]+/g," ").trim(),pareil(a,b){const f=s=>BT.norm(s).replace(/^(le|la|les|l|the|un|une|a) /,"").replace(/ /g,""),x=f(a),y=f(b);if(!x||!y)return!1;if(x===y||x.length>=5&&x.length>=y.length*.6&&y.includes(x)||y.length>=4&&x.includes(y)&&x.length<=y.length*1.6)return!0;if(Math.abs(x.length-y.length)>2)return!1;let d=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=y.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(x[i-1]!==y[j-1])),p=t}}return d[y.length]<=(y.length<5?0:y.length<9?1:2)},liste(k){const T=TITRES[k];return T.l.split(`
-`).map(l=>{const[a,b,c]=l.split("|");return T.film?{t:a,ar:"",qt:c,qa:b}:{t:a,ar:b,qt:c||a,qa:b}})},cle:x=>x.k+"|"+x.qa+"|"+x.qt};JEUX.blindtest={n:"Blind test",qui:"Dès 1 joueur · 5 à 15 min",min:1,solo:!0,tous:"ecoute",d:"Reconnais le morceau avant les autres.",regles:"Un extrait démarre sur tous les écrans. Trouve le titre avant les autres : 100 points pour la bonne réponse, et jusqu’à 100 de plus pour la vitesse.",opts:{theme:"tout",n:10,mode:"choix",son:"tous"},champs:(o,h)=>champ("theme","Thème",o.theme,[["tout","Tout mélangé"],...Object.entries(TITRES).map(([k,t])=>[k,t.n])],h)+champ("n","Morceaux",o.n,[[5,"5"],[10,"10"],[15,"15"],[20,"20"]],h)+champ("mode","Réponses",o.mode,[["choix","Quatre propositions"],["libre","À taper au clavier"]],h)+(S.view.tele?"":champ("son","Le son sort",o.son,[["tous","Sur tous les écrans"],["hote","Seulement chez l’hôte"]],h)),start(h,o){const themes=TITRES[o.theme]?[o.theme]:Object.keys(TITRES),vus=ld("bt-vus")||[],T=themes.flatMap(k=>BT.liste(k).map(x=>Object.assign(x,{k}))),rang=x=>vus.indexOf(BT.cle(x)),vieux=T.filter(x=>rang(x)>=0).sort((a,b)=>rang(a)-rang(b)),L=[...shuffle(T.filter(x=>rang(x)<0)),...shuffle(vieux.slice(0,o.n+5)),...vieux.slice(o.n+5)];h.g={L,n:Math.min(o.n,L.length),i:0,mode:o.mode,son:o.son,panne:0,id:rid(6)},phase("prepa"),this.charger(h)},async charger(h){const g=h.g;if(!(g.cherche||g.suite)){for(g.cherche=!0;H===h&&h.g===g&&g.L.length;){const x=g.L.shift(),r=await DZ.chercher(x.qt,x.qa);if(r&&r.panne){if(++g.panne>=3)break;continue}if(r){g.panne=0;const F=BT.liste(x.k).filter(y=>y.t!==x.t&&(x.ar?y.ar!==x.ar:!0)),noms=new Set([x.ar||x.t]),faux=[];for(const y of shuffle(F)){if(faux.length>2)break;const q=y.ar||y.t;noms.has(q)||(noms.add(q),faux.push(y))}g.suite=Object.assign(r,{t:x.t,ar:x.ar,k:x.k,c:BT.cle(x),choix:shuffle([x,...faux]).map(y=>[y.t,y.ar])});break}}g.cherche=!1,!(H!==h||h.g!==g)&&(g.suite||(g.vide=!0),g.ph==="prepa"&&(this.tour(h),push()))}},tour(h){const g=h.g;if(g.i>=g.n)return phase("fin");if(!g.suite){if(g.vide)return g.erreur=g.i===0,phase("fin");phase("prepa"),this.charger(h);return}g.m=g.suite,g.suite=null,g.i++;{const c=g.m.c,V=(ld("bt-vus")||[]).filter(x=>x!==c);V.push(c),sv("bt-vus",V.slice(-2e3))}g.rep={},phase("pret",3e3),g.i<g.n&&this.charger(h)},next(h){const g=h.g;if(g.ph==="pret")phase("ecoute",g.mode==="libre"?28e3:2e4);else if(g.ph==="ecoute"){for(const id in g.rep)points(hj(id),g.rep[id].pts);phase("reveal",8e3)}else g.ph==="reveal"&&this.tour(h)},pret(h,id){const g=h.g,r=g.rep&&g.rep[id];return g.ph!=="ecoute"||!!r&&(g.mode==="choix"||r.t&&(r.a||!g.m.ar))},act(h,p,a){const g=h.g;if(a.t!=="rep"||g.ph!=="ecoute")return!1;const vite=Math.round(Math.max(0,(g.end-Date.now())/g.dur)*10)*10;if(g.mode==="choix"){if(g.rep[p.id]||!g.m.choix[+a.v])return!1;const bon=g.m.choix[+a.v][0]===g.m.t;g.rep[p.id]={v:+a.v,t:bon,pts:bon?100+vite:0};return}const r=g.rep[p.id]=g.rep[p.id]||{t:!1,a:!1,pts:0,n:0},x=String(a.v||"").slice(0,80);r.n++,r.dit=x;const ta=!r.t&&BT.pareil(x,g.m.t),aa=!r.a&&g.m.ar&&g.m.ar.split(/ & | et | and /).concat(g.m.ar).some(y=>BT.pareil(x,y)),deux=!ta&&!aa&&g.m.ar&&(BT.norm(x).includes(BT.norm(g.m.t))||BT.norm(x).includes(BT.norm(g.m.ar))),nt=ta||deux&&!r.t&&BT.norm(x).includes(BT.norm(g.m.t)),na=aa||deux&&!r.a&&BT.norm(x).includes(BT.norm(g.m.ar));nt&&(r.t=!0,r.pts+=100+vite),na&&(r.a=!0,r.pts+=50),r.rate=!nt&&!na},bot(h){const g=h.g;return g.ph!=="ecoute"?null:g.mode==="choix"?{t:"rep",v:Math.random()<.45?g.m.choix.findIndex(c=>c[0]===g.m.t):ri(4)}:Math.random()<.2?{t:"rep",v:g.m.t}:null},view(h,pid){const g=h.g,m=g.m,o={i:g.i,n:g.n,mode:g.mode};if(g.ph==="fin")return o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o.erreur=!!g.erreur,o;if(g.ph==="prepa"||(o.son=h.tele?pid===h.hostId:g.son==="tous"||pid===h.hostId,o.son&&(o.url=m.url),g.ph==="pret"))return o;o.film=TITRES[m.k].film,g.mode==="choix"&&(o.choix=m.choix);const r=g.rep[pid];return r&&(o.ma={v:r.v,t:g.mode==="libre"||g.ph==="reveal"?r.t:void 0,a:r.a,rate:r.rate,dit:r.dit,pts:g.ph==="reveal"?r.pts:void 0}),o.ok=Object.keys(g.rep).filter(id=>this.pret(h,id)),g.ph==="reveal"&&Object.assign(o,{t:m.t,ar:m.ar,img:m.img,lien:m.lien,ok:[],gain:Object.fromEntries(h.players.filter(p=>g.rep[p.id]&&g.rep[p.id].pts).map(p=>[p.id,g.rep[p.id].pts]))}),o},son(v){const g=v&&v.phase==="jeu"&&v.jeu==="blindtest"?v.g:null;MUSIC.hold(!!g&&g.ph!=="fin"),g&&g.url&&DZ.ok(g.url)?SON.regler(g.url,g.ph==="ecoute"||g.ph==="reveal"):SON.stop()},render(v){const g=v.g,rv=g.ph==="reveal",titre=`Morceau ${g.i}`;if(g.ph==="fin"&&g.erreur)return`<div class="plateau"><div class="jeuz"><h1>La musique ne répond pas</h1><p>Impossible de charger les extraits depuis Deezer. Vérifie la connexion de l’hôte, ou un bloqueur de publicité qui arrêterait deezer.com.</p><div class="row fin">${hote("again","Réessayer")}${hote("lobby","Choisir un autre jeu","btn b2")}</div></div></div>`;if(g.ph==="fin"){let rec="";if(v.players.length===1){const b=ld("bt-best")||{},k=g.n+g.mode,s=g.scores[v.moi];(!b[k]||s>b[k])&&(b[k]=s,sv("bt-best",b)),rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p><p>sur ${g.n} morceaux</p></section>`}return finPartie(v,rec)}if(g.ph==="prepa")return plateau("Blind test",'<h1 class="q">On cherche le bon disque…</h1>'+disque(!1));const son=SON.bloque&&g.son?'<button class="btn" data-a="son">Activer le son</button>':"",vol=`<p class="pied">${g.son?`<label class="volume">Volume <input type="range" id="btvol" min="0" max="1" step="0.05" value="${SON.volume}"></label>`:S.view.tele?"Le son sort de la télé.":"Le son sort chez l’hôte."} <span>Extraits fournis par Deezer</span></p>`;if(g.ph==="pret")return plateau(titre,`<h1 class="q">Tends l’oreille…</h1>${disque(!1)}${son}${vol}`);let c="";return rv?c=`<div class="pochette">${DZ.ok(g.img)?`<img src="${esc(g.img)}" alt="" width="180" height="180">`:""}<div><h1>${esc(g.t)}</h1>${g.ar?`<p>${esc(g.ar)}</p>`:""}${/^https:\/\/www\.deezer\.com\//.test(g.lien)?`<a href="${esc(g.lien)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:""}</div></div>`:c=`<h1 class="q">${g.film?g.film[1]:g.mode==="libre"?"Quel est ce titre, et par qui ?":"Quel est ce titre ?"}</h1>${disque(!0)}`,g.mode==="choix"?c+=reponses(g.choix.map(([t,a])=>({t,s:a})),{ma:g.ma?g.ma.v:null,bon:rv?g.choix.findIndex(x=>x[0]===g.t):null,fige:!!g.ma}):rv||(c+=saisie("btin",g.film?maj1(g.film[0]):"Titre ou artiste",80)+`<p class="trouve" role="status"><span class="${g.ma&&g.ma.t?"ok":""}">${g.film?maj1(g.film[0]):"Titre"}</span>${g.film?"":`<span class="${g.ma&&g.ma.a?"ok":""}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:""}</p>`),rv&&(c+=verdict(g.ma&&g.ma.pts?"Bien entendu !":g.ma?"Fausse note…":"Trop tard !",g.ma&&g.ma.pts,hote("next",g.i<g.n?"Morceau suivant":"Voir les résultats"))),plateau(titre,c+son+vol,{ok:g.ok,gain:g.gain})}};const SIGNES=['<circle cx="100" cy="100" r="46"/><path d="M92 38L100 2 108 38zM136 52L161 25 148 60zM162 92L198 100 162 108zM148 140L175 161 140 148zM108 162L100 198 92 162zM64 148L39 175 52 140zM38 108L2 100 38 92zM52 60L25 39 60 52z"/>','<path d="M120 0L40 112H92L70 200 164 80H108Z"/>','<path d="M100 4L126 72 198 76 142 122 161 192 100 152 39 192 58 122 2 76 74 72Z"/>','<path d="M130 10A92 92 0 1 0 190 140 78 78 0 0 1 130 10Z"/>'].map(s=>`<svg class="signe" viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`),reponses=(L,o)=>`<div class="reps ${o.bon!=null?"fini":""}">${L.map((x,i)=>`<button data-a="rep" data-v="${i}" ${o.bon!=null||o.fige?"disabled":""} class="${o.bon===i?"bon":""} ${o.ma===i?"on":""}" aria-pressed="${o.ma===i}">${SIGNES[i%4]}<span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:""}</span>${x.qui?`<span class="qui">${x.qui.map(p=>pav(p,30)).join("")}</span>`:""}</button>`).join("")}</div>`,saisie=(id,ph,max,btn="Valider")=>`<form class="saisie" data-f="rep"><input id="${id}" maxlength="${max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" aria-label="${ph}"><button class="btn">${btn}</button></form>`,disque=on=>`<div class="disque ${on?"on":""}" aria-hidden="true"><svg viewBox="0 0 200 200"><g ${on?`style="${lag(4)}"`:""} class="tourne"><circle cx="100" cy="100" r="98" fill="#1c1b22"/>${[84,68,52].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#4a4a55" stroke-width="2"/>`).join("")}<circle cx="100" cy="100" r="36" fill="#e4472b"/><path d="M100 64A36 36 0 0 1 136 100H100Z" fill="#f2b49c"/><circle cx="100" cy="100" r="6" fill="#f2e6cd"/></g></svg></div>`;(()=>{const lire=l=>{const[q,...r]=l.split("|");return{q,r}},dire=(q,n)=>q.replace(/\{de\}/g,de(n)).replace(/\{n\}/g,n);JEUX.connais={n:"Tu me connais ?",qui:"Dès 2 joueurs · 10 min",min:2,tous:"question",d:"L’un répond en secret, les autres devinent.",regles:"Chacun passe à son tour sur la sellette et répond en secret à une question sur lui. Les autres devinent sa réponse : 100 points s’ils tombent juste, et 50 pour lui à chaque ami qui le connaît bien.",opts:{tours:2,temps:45},champs:(o,h)=>champ("tours","Passages par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"],[5,"5"]],h)+champ("temps","Temps par question",o.temps,[[20,"20 secondes"],[45,"45 secondes"],[90,"1 min 30"]],h),start(h,o){const J=joueurs(h).map(p=>p.id),file=[];for(let i=0;i<o.tours;i++)file.push(...shuffle(J.slice()));for(let i=1;i<file.length;i++)file[i]===file[i-1]&&i+1<file.length&&([file[i],file[i+1]]=[file[i+1],file[i]]);const dit=new Set(h.vuC||[]);let Q=Q_CONNAIS.split(`
-`).map((_,i)=>i).filter(i=>!dit.has(i));Q.length<file.length&&(Q=Q_CONNAIS.split(`
-`).map((_,i)=>i),h.vuC=[]),shuffle(Q),h.g={file,Q,i:-1,duo:{},temps:o.temps},this.tour(h)},tour(h){const g=h.g;do g.i++;while(g.i<g.file.length&&!(hj(g.file[g.i])&&online(g.file[g.i])));if(g.i>=g.file.length)return phase("fin");g.q=g.Q[g.i%g.Q.length],(h.vuC=h.vuC||[]).push(g.q),g.rep={},phase("question",g.temps*1e3)},next(h){const g=h.g;if(g.ph==="question"){const s=g.file[g.i],vrai=g.rep[s];if(g.gain={},vrai!=null&&hj(s)){for(const p of h.players)if(p.id!==s&&g.rep[p.id]!=null){const k=[p.id,s].sort().join("+"),d=g.duo[k]=g.duo[k]||[0,0];d[1]++,g.rep[p.id]===vrai&&(d[0]++,points(p,100),points(hj(s),50),g.gain[p.id]=100,g.gain[s]=(g.gain[s]||0)+50)}}phase("reveal",12e3)}else g.ph==="reveal"&&this.tour(h)},pret:(h,id)=>h.g.ph!=="question"||h.g.rep[id]!=null,act(h,p,a){const g=h.g,v=+a.v;if(a.t!=="rep"||g.ph!=="question"||!(v>=0&&v<4))return!1;g.rep[p.id]=v},bot:()=>({t:"rep",v:ri(4)}),view(h,pid){var _a;const g=h.g,o={i:g.i+1,n:g.file.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o.duos=Object.entries(g.duo).map(([k,[a,b]])=>({k:k.split("+"),a,b})).filter(d=>d.k.every(x=>hj(x))).sort((x,y)=>y.a/y.b-x.a/x.b||y.a-x.a),o):(Object.assign(o,{s:g.file[g.i],q:g.q,ma:(_a=g.rep[pid])!=null?_a:null,ok:Object.keys(g.rep)}),g.ph==="reveal"&&(o.rep=g.rep,o.gain=g.gain),o)},render(v){const g=v.g;if(g.ph==="fin"){const b=g.duos[0];return finPartie(v,b&&b.a?`<section class="pan duo"><h3>${g.duos.length>1?"Le duo le plus complice":"Votre complicité"}</h3><div class="deux">${pav(jp(b.k[0]),92)}${pav(jp(b.k[1]),92)}</div><p class="gros">${esc(jp(b.k[0]).name)} et ${esc(jp(b.k[1]).name)}</p><p>${b.a} bonne${b.a>1?"s":""} réponse${b.a>1?"s":""} sur ${b.b}</p></section>`:"")}const c=lire(Q_CONNAIS.split(`
+Abstème|Qui ne boit pas d’alcool
+Abscons|Difficile à comprendre
+Acrimonie|Mauvaise humeur qui s’exprime par des propos blessants
+Alopécie|Chute des cheveux
+Amphigouri|Discours embrouillé et incompréhensible
+Anosmie|Perte de l’odorat
+Aporie|Difficulté logique sans issue
+Aptère|Qui n’a pas d’ailes
+Atrabilaire|Qui est facilement irritable
+Barguigner|Hésiter longtemps avant de se décider
+Bathyscaphe|Engin qui explore les grands fonds marins
+Bélître|Homme de rien, en vieux français
+Bélinographe|Ancien appareil pour envoyer des photos à distance
+Billevesée|Parole vide de sens
+Bistouille|Café mélangé à de l’alcool, dans le Nord
+Bobèche|Petit disque qui recueille la cire d’une bougie
+Boustrophédon|Écriture qui change de sens à chaque ligne
+Brimborion|Petit objet sans valeur
+Cacochyme|De santé fragile, en parlant d’une personne âgée
+Calame|Roseau taillé pour écrire
+Canthus|Coin de l’œil
+Capiteux|Qui monte à la tête, comme un parfum ou un vin
+Caquelon|Poêlon dans lequel on prépare la fondue
+Carminatif|Qui aide à chasser les gaz de l’intestin
+Céladon|Vert pâle tirant sur le bleu
+Cérumen|Matière jaune produite dans l’oreille
+Chafouin|Qui a un air rusé et sournois
+Chryséléphantin|Fait d’or et d’ivoire
+Clepsydre|Horloge à eau
+Clinomanie|Envie excessive de rester couché
+Colophane|Résine que l’on frotte sur l’archet d’un violon
+Compendieusement|En peu de mots
+Concupiscent|Qui désire vivement les plaisirs
+Contrepèterie|Inversion de lettres ou de sons à effet comique
+Coruscant|Qui brille d’un vif éclat
+Cynorhodon|Fruit de l’églantier
+Dactylonomie|Art de compter sur ses doigts
+Débonder|Retirer le bouchon d’un tonneau ou d’un évier
+Dipsomane|Qui a des crises d’envie irrésistible de boire
+Dirimant|Qui annule ou rend impossible
+Drosophile|Petite mouche attirée par les fruits
+Ecchymose|Bleu sur la peau
+Égrotant|Qui est souvent malade
+Émonctoire|Organe qui élimine les déchets du corps
+Engoulevent|Oiseau nocturne au bec largement fendu
+Épectase|Élan de l’âme vers Dieu
+Épigastre|Creux de l’estomac
+Épistaxis|Saignement de nez
+Ergastule|Prison souterraine pour esclaves romains
+Escarcelle|Grande bourse portée à la ceinture
+Escogriffe|Homme grand et mal bâti
+Faconde|Grande facilité à parler
+Faquin|Homme méprisable et prétentieux
+Fesse-mathieu|Personne très avare
+Flavescent|Qui tire sur le jaune
+Flagorneur|Flatteur bas et intéressé
+Fuligineux|Qui a la couleur de la suie
+Galéjade|Histoire exagérée, en Provence
+Galimatias|Discours confus
+Gargote|Restaurant bon marché où l’on mange mal
+Gibbeux|Qui a une bosse
+Gnomonique|Art de fabriquer des cadrans solaires
+Gougnafier|Personne qui travaille mal ou se conduit mal
+Haruspice|Devin romain qui lisait dans les entrailles
+Héliotrope|Plante dont la fleur suit le soleil
+Hebdomadier|Religieux de service pendant une semaine
+Homoncule|Petit être humain fabriqué par un alchimiste
+Houppelande|Long manteau ample et ouvert devant
+Ichtyologie|Étude des poissons
+Impéritie|Manque de capacité dans son métier
+Inénarrable|Trop drôle ou étrange pour être raconté
+Ipséité|Ce qui fait qu’une personne est elle-même
+Jaboter|Bavarder en parlant des oiseaux ou des gens
+Jaculatoire|Se dit d’une prière courte et ardente
+Janotisme|Construction maladroite qui rend une phrase ridicule
+Jocrisse|Benêt qui se laisse mener
+Kakémono|Peinture japonaise suspendue verticalement
+Kleptomane|Qui vole sans pouvoir se retenir
+Lallation|Babillage d’un bébé
+Lapalissade|Vérité évidente
+Lapidaire|Artisan qui taille les pierres précieuses
+Libation|Offrande d’un liquide versé pour un dieu
+Lipogramme|Texte écrit en évitant une lettre
+Logorrhée|Flot de paroles interminable
+Lycanthrope|Homme qui se change en loup
+Malandrin|Voleur ou brigand
+Maroufler|Coller une toile sur un mur ou un panneau
+Mascaron|Tête sculptée qui décore une façade
+Matutinal|Qui a lieu le matin
+Mirliflore|Jeune élégant très content de lui
+Misonéiste|Qui déteste la nouveauté
+Myrmécologie|Étude des fourmis
+Nasarde|Chiquenaude sur le nez
+Nitescence|Lueur ou clarté
+Nomophobie|Peur d’être séparé de son téléphone
+Nullipare|Qui n’a jamais accouché
+Nyctalope|Qui voit bien la nuit
+Obombrer|Couvrir d’ombre
+Obsidional|Qui concerne le siège d’une ville
+Œnophile|Amateur de vin
+Oïdium|Maladie de la vigne due à un champignon
+Omphalos|Nombril, ou pierre sacrée marquant le centre du monde
+Oniromancie|Divination par les rêves
+Orpailleur|Chercheur d’or dans les rivières
+Panurgisme|Tendance à suivre le groupe sans réfléchir
+Paréidolie|Fait de voir un visage dans un nuage ou un objet
+Parangon|Modèle parfait
+Patibulaire|Qui a une tête à faire peur
+Pédiluve|Bain de pieds
+Pétaudière|Lieu où règne le désordre
+Phasme|Insecte qui ressemble à une brindille
+Philtre|Boisson censée rendre amoureux
+Phylactère|Bulle où parlent les personnages de bande dessinée
+Pléthore|Très grande abondance
+Podagre|Qui souffre de la goutte au pied
+Pogonophobie|Peur des barbes
+Pogonotomie|Action de se raser soi-même
+Polatouche|Écureuil volant
+Pusillanime|Qui manque de courage
+Quérulence|Tendance à se plaindre sans cesse en justice
+Quidam|Personne dont on ignore le nom
+Remugle|Odeur de renfermé
+Ripaille|Repas où l’on mange énormément
+Rodomontade|Vantardise ridicule
+Rubigineux|Couvert de rouille
+Salmigondis|Mélange de choses très diverses
+Saturnales|Fêtes romaines où les esclaves prenaient la place des maîtres
+Sérendipité|Art de trouver ce que l’on ne cherchait pas
+Sigillographie|Étude des sceaux
+Sigisbée|Chevalier servant d’une dame mariée, en Italie
+Spéculoos|Biscuit belge à la cannelle
+Spumeux|Qui est couvert d’écume
+Stochastique|Qui dépend du hasard
+Strabisme|Défaut de parallélisme des yeux
+Stylite|Ermite qui vivait en haut d’une colonne
+Sybarite|Personne qui aime le luxe et le confort
+Tarabiscoté|Trop compliqué ou trop chargé
+Tautogramme|Texte dont tous les mots commencent par la même lettre
+Thaumaturge|Qui fait des miracles
+Torchère|Grand chandelier sur pied
+Trébuchet|Petite balance pour peser l’or, ou machine de siège
+Tribologie|Science des frottements et de l’usure
+Ubuesque|Absurde et cruel jusqu’au grotesque
+Urticant|Qui provoque des démangeaisons
+Valétudinaire|De santé toujours fragile
+Vésanie|Folie
+Vespéral|Qui concerne le soir
+Vulpin|Qui se rapporte au renard
+Xérophile|Qui aime les milieux secs
+Xylophage|Qui mange du bois
+Zeugme|Tournure qui relie des mots mal assortis à un même verbe
+Zinzolin|D’un violet rougeâtre
+Zoïle|Critique méchant et jaloux
+Zythum|Bière de l’Égypte antique`,Q_CROQUIS="abeille,ananas,ancre,araignée,arc-en-ciel,arrosoir,aspirateur,avion,baleine,ballon,banane,barbecue,bateau,biberon,bonhomme de neige,bougie,boussole,brosse à dents,cactus,cadenas,camion,canard,carotte,casque,castor,cerf-volant,cerise,chaise,champignon,chapeau,château,chat,chaussette,cheminée,cheval,chouette,ciseaux,citrouille,clé,cloche,clown,coccinelle,cochon,couronne,crabe,crocodile,cœur,dauphin,dentiste,diamant,dinosaure,dragon,échelle,éclair,église,éléphant,épée,escalier,escargot,étoile,extraterrestre,fantôme,fenêtre,feu d’artifice,flamant rose,fleur,forêt,fourchette,fourmi,fraise,frites,fromage,fusée,gâteau,girafe,glace,guitare,hamac,hamburger,hélicoptère,hérisson,horloge,igloo,île,jongleur,journal,kangourou,koala,lampe,lapin,licorne,lion,livre,loup,lunettes,lune,maison,manège,marteau,méduse,micro,momie,montagne,montgolfière,moto,moulin,mouton,nid,ninja,nuage,œuf,ours,palmier,panda,papillon,parachute,parapluie,parasol,peigne,perroquet,phare,piano,pieuvre,pingouin,pirate,piscine,pizza,plage,poisson,pomme,pont,poubelle,princesse,pyramide,raquette,renard,requin,réveil,robot,roi,roue,sandwich,sapin de Noël,scie,serpent,sirène,skateboard,soleil,sorcière,souris,sous-marin,squelette,stylo,sushi,tambour,tasse,téléphone,tente,thermomètre,tigre,toboggan,tortue,tour Eiffel,tracteur,train,trampoline,trompette,vache,valise,vampire,vélo,violon,volcan,voiture,zèbre,aigle,aimant,allumette,ambulance,ampoule,anniversaire,antenne,apiculteur,appareil photo,aquarium,arbre,arc,archer,armoire,armure,artichaut,ascenseur,asperge,assiette,astronaute,aubergine,autobus,autoroute,autruche,avocat,bague,baignoire,balai,balançoire,balcon,balle de tennis,bandeau,banc,banque,barbe,barrage,basket,batterie,béquille,berceau,bébé,bibliothèque,bijou,billard,blaireau,bol,bombe,bonnet,botte,bouche,bouclier,boulanger,bouquet,bouteille,bouton,bowling,bracelet,bretelles,brique,brocoli,brouette,bulle,cabane,cadeau,café,cage,cahier,caisse,calculatrice,calendrier,caméra,caméléon,camping,canapé,canne à pêche,canoë,caravane,carte au trésor,cascade,casserole,cathédrale,ceinture,centaure,cerf,cerveau,chameau,chandelier,chanteur,chariot,charrue,chauve-souris,chemise,chenille,chevalier,chien,cible,cigogne,cirque,citron,clavier,clou,coffre-fort,colibri,collier,colombe,comète,compas,concombre,coq,coquillage,corbeau,corde à sauter,cor de chasse,cornichon,costume,coude,coussin,couteau,cow-boy,crayon,crêpe,croissant,croix,cuillère,cuisinier,cube,cupcake,cycliste,cygne,danseuse,dé,dent,désert,détective,diable,dindon,diplôme,domino,donut,douche,drapeau,dromadaire,drone,écharpe,échiquier,école,écureuil,élastique,électricité,engrenage,enveloppe,épouvantail,éponge,escalade,escrime,espion,esquimau,éventail,extincteur,facteur,fauteuil,fée,fer à cheval,fer à repasser,ferme,feu de camp,feu rouge,feuille,flèche,flocon,flûte,football,fossile,foudre,four,funambule,gant,garage,gare,génie,genou,geyser,gilet,gladiateur,glaçon,globe terrestre,golf,gomme,gorille,goutte,grenouille,griffe,grille-pain,grotte,grue,guépard,guêpe,guirlande,hache,haltère,hameçon,haricot,harpe,hibou,hippocampe,hippopotame,homard,hot-dog,hôpital,huître,iceberg,iguane,immeuble,imprimante,insecte,invitation,jardin,jet d’eau,jonquille,judoka,jumelles,jungle,jupe,jus d’orange,kayak,ketchup,labyrinthe,lac,laisse,lama,lance-pierre,langue,lanterne,larme,lasso,lézard,libellule,ligne d’arrivée,lit,loupe,luge,lustre,lutin,machine à laver,magicien,maillot de bain,maïs,main,mammouth,marche,mariage,marin,marionnette,marmite,masque,matelas,médaille,mégaphone,melon,menottes,métro,microscope,miel,minotaure,miroir,moineau,montagnes russes,montre,morse,mouche,moufle,moustache,moustique,mur,muscle,musée,natation,navette spatiale,neige,nénuphar,nez,nœud papillon,noix de coco,nuit,œil,oignon,oiseau,olive,oreille,oreiller,orgue,os,otarie,ouragan,oursin,paille,pain,palette de peinture,panier,panneau,pantalon,paon,papier toilette,paquebot,parapente,parfum,passeport,pastèque,patinage,patte,peinture,pélican,pelle,pelote de laine,pendule,perle,phoque,photo,pied,pilote,piment,pinceau,pique-nique,plante,planète,plongeoir,plongeur,pluie,plume,poire,pop-corn,porte,portefeuille,poule,poulet rôti,poupée,poussette,poussin,prison,professeur,puits,puzzle,pyjama,quille,radeau,radio,radis,raie,raisin,rameur,rat,rayon laser,réfrigérateur,reine,ressort,rhinocéros,rideau,robinet,rocher,rose,ruche,sablier,sac à dos,salade,sanglier,sapeur-pompier,saucisse,saumon,savon,saxophone,scarabée,scorpion,seau,sel,selle,serrure,sifflet,singe,ski,smartphone,soucoupe volante,spaghettis,sphinx,stade,statue de la Liberté,steak,stéthoscope,sucette,sumo,surf,tableau,table,taille-crayon,talon aiguille,tapis volant,taureau,taxi,télescope,télévision,tempête,théière,ticket,timbre,tire-bouchon,tiroir,toit,tomate,tondeuse,tonneau,tornade,totem,toucan,tour de Pise,tournesol,tournevis,traîneau,trèfle,trésor,triangle,tricycle,trident,tronçonneuse,trophée,trottinette,tunnel,tuyau d’arrosage,usine,vaisselle,vague,vautour,ventilateur,ver de terre,verre,veste,viking,village,visage,voilier,xylophone,yaourt,yéti,yo-yo,zombie,dormir,pleurer,nager,éternuer,pêcher,danser,cuisiner,téléphoner,tomber,courir,le Petit Chaperon rouge,les Trois Petits Cochons,la Joconde,cheval de Troie,avoir la tête dans les nuages,poser un lapin,cadran solaire,boule à neige,boîte aux lettres,boule de cristal,barbe à papa,bouée,arrêt de bus,passage piéton,rond-point,station-service,château de sable,saut à l’élastique,lancer de javelot,course en sac,tir à la corde,chaise à bascule,fermeture éclair,poupée russe,machine à café,baguette magique,chapeau de paille,chat noir,poisson rouge,pomme de pin".split(","),SON=(()=>{var _a;const a=new Audio;a.preload="auto",a.volume=(_a=ld("bt-vol"))!=null?_a:.8;let url="",veut=!1,bloque=!1;const MUET="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";document.addEventListener("pointerdown",function f(){document.removeEventListener("pointerdown",f,!0),url||(a.src=MUET,a.play().catch(()=>{}))},!0);const jouer=()=>a.play().then(()=>{bloque&&(bloque=!1,APP.render())}).catch(e=>{e.name==="NotAllowedError"&&veut&&(bloque=!0,APP.render())});return{get bloque(){return bloque},get volume(){return a.volume},regler(u,on){u&&u!==url&&(url=u,a.src=u,a.load(),veut=!1),on!==veut&&(veut=on,on?jouer():a.pause())},stop(){url&&(a.pause(),url="",veut=!1,bloque=!1)},debloquer(){bloque=!1,jouer()},vol(x){a.volume=x,sv("bt-vol",x)}}})(),DZ=(()=>{let n=0;const appel=q=>new Promise(res=>{const cb="dz"+ ++n+rid(4),e=document.createElement("script"),fin=r=>{clearTimeout(t),window[cb]=()=>{},e.remove(),res(r)},t=setTimeout(()=>fin(null),8e3);window[cb]=r=>fin(r&&!r.error&&Array.isArray(r.data)?r.data:null),e.onerror=()=>fin(null),e.src="https://api.deezer.com/search?limit=15&output=jsonp&callback="+cb+"&q="+encodeURIComponent(q),document.head.appendChild(e)}),ok=u=>typeof u=="string"&&/^https:\/\/[a-z0-9.-]+\.(dzcdn\.net|deezer\.com)\//.test(u)?u:"",bof=x=>/\b(live|alive|remix|mix|acoustic|acoustique|instrumental|reprise|demo)\b/i.test(x.title),choisir=(L,t,ar)=>{const T=BT.norm(t),A=BT.norm(ar).split(" ")[0],c=(L||[]).filter(x=>ok(x.preview)&&!/karaok|tribute|made famous|originally|cover|8.?bit|lullab|lo-?fi|nightcore|sped up|music box|ringtone/i.test(x.title+" "+x.artist.name+" "+(x.album&&x.album.title))),s=x=>{const xt=BT.norm(x.title_short||x.title),xa=BT.norm(x.artist.name);return(xt===T?4:xt.startsWith(T+" ")||T.length>7&&xt.includes(T)||T.startsWith(xt+" ")&&xt.length>3?2:-9)+(xa===BT.norm(ar)?3:xa.includes(A)||BT.norm(x.title).includes(A)?1:-9)-(bof(x)?4:0)},b=c.map(x=>[s(x),x]).sort((p,q)=>q[0]-p[0])[0];return b&&b[0]>0?b[1]:null};return{ok,async chercher(t,ar){let L=await appel(`artist:"${ar}" track:"${t}"`),x=choisir(L,t,ar);if(!x||bof(x)){const M=await appel(ar+" "+t);if(!L&&!M)return{panne:!0};x=choisir([...L||[],...M||[]],t,ar)}return x?{url:x.preview,img:ok(x.album&&x.album.cover_medium),lien:/^https:\/\/www\.deezer\.com\//.test(x.link)?x.link:"https://www.deezer.com/"}:null}}})(),maj1=s=>s[0].toUpperCase()+s.slice(1),BT={norm:s=>String(s).toLowerCase().replace(/œ/g,"oe").replace(/\([^)]*\)/g," ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," et ").replace(/[^a-z0-9]+/g," ").trim(),pareil(a,b){const f=s=>BT.norm(s).replace(/^(le|la|les|l|the|un|une|a) /,"").replace(/ /g,""),x=f(a),y=f(b);if(!x||!y)return!1;if(x===y||x.length>=5&&x.length>=y.length*.6&&y.includes(x)||y.length>=4&&x.includes(y)&&x.length<=y.length*1.6)return!0;if(Math.abs(x.length-y.length)>2)return!1;let d=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=y.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(x[i-1]!==y[j-1])),p=t}}return d[y.length]<=(y.length<5?0:y.length<9?1:2)},liste(k){const T=TITRES[k];return T.l.split(`
+`).map(l=>{const[a,b,c]=l.split("|");return T.film?{t:a,ar:"",qt:c,qa:b}:{t:a,ar:b,qt:c||a,qa:b}})},cle:x=>x.k+"|"+x.qa+"|"+x.qt};JEUX.blindtest={n:"Blind test",qui:"Dès 1 joueur · 5 à 15 min",min:1,solo:!0,tous:"ecoute",d:"Reconnais le morceau avant les autres.",regles:"Un extrait démarre sur tous les écrans. Trouve le titre avant les autres : 100 points pour la bonne réponse, et jusqu’à 100 de plus pour la vitesse.",opts:{theme:"tout",n:10,mode:"choix",son:"tous"},champs:(o,h)=>champ("theme","Thème",o.theme,[["tout","Tout mélangé"],...Object.entries(TITRES).map(([k,t])=>[k,t.n])],h)+champ("n","Morceaux",o.n,[[5,"5"],[10,"10"],[15,"15"],[20,"20"]],h)+champ("mode","Réponses",o.mode,[["choix","Quatre propositions"],["libre","À taper au clavier"]],h)+(S.view.tele?"":champ("son","Le son sort",o.son,[["tous","Sur tous les écrans"],["hote","Seulement chez l’hôte"]],h)),start(h,o){const themes=TITRES[o.theme]?[o.theme]:Object.keys(TITRES),vus=ld("bt-vus")||[],T=themes.flatMap(k=>BT.liste(k).map(x=>Object.assign(x,{k}))),rang=x=>vus.indexOf(BT.cle(x)),vieux=T.filter(x=>rang(x)>=0).sort((a,b)=>rang(a)-rang(b)),L=[...shuffle(T.filter(x=>rang(x)<0)),...shuffle(vieux.slice(0,o.n+5)),...vieux.slice(o.n+5)];h.g={L,n:Math.min(o.n,L.length),i:0,mode:o.mode,son:o.son,panne:0,id:rid(6)},phase("prepa"),this.charger(h)},async charger(h){const g=h.g;if(!(g.cherche||g.suite)){for(g.cherche=!0;H===h&&h.g===g&&g.L.length;){const x=g.L.shift(),r=await DZ.chercher(x.qt,x.qa);if(r&&r.panne){if(++g.panne>=3)break;continue}if(r){g.panne=0;const F=BT.liste(x.k).filter(y=>y.t!==x.t&&(x.ar?y.ar!==x.ar:!0)),noms=new Set([x.ar||x.t]),faux=[];for(const y of shuffle(F)){if(faux.length>2)break;const q=y.ar||y.t;noms.has(q)||(noms.add(q),faux.push(y))}g.suite=Object.assign(r,{t:x.t,ar:x.ar,k:x.k,c:BT.cle(x),choix:shuffle([x,...faux]).map(y=>[y.t,y.ar])});break}}g.cherche=!1,!(H!==h||h.g!==g)&&(g.suite||(g.vide=!0),g.ph==="prepa"&&(this.tour(h),push()))}},tour(h){const g=h.g;if(g.i>=g.n)return phase("fin");if(!g.suite){if(g.vide)return g.erreur=g.i===0,phase("fin");phase("prepa"),this.charger(h);return}g.m=g.suite,g.suite=null,g.i++;{const c=g.m.c,V=(ld("bt-vus")||[]).filter(x=>x!==c);V.push(c),sv("bt-vus",V.slice(-2e3))}g.rep={},phase("pret",3e3),g.i<g.n&&this.charger(h)},next(h){const g=h.g;if(g.ph==="pret")phase("ecoute",g.mode==="libre"?28e3:2e4);else if(g.ph==="ecoute"){for(const id in g.rep)points(hj(id),g.rep[id].pts);phase("reveal",8e3)}else g.ph==="reveal"&&this.tour(h)},pret(h,id){const g=h.g,r=g.rep&&g.rep[id];return g.ph!=="ecoute"||!!r&&(g.mode==="choix"||r.t&&(r.a||!g.m.ar))},act(h,p,a){const g=h.g;if(a.t!=="rep"||g.ph!=="ecoute")return!1;const vite=Math.round(Math.max(0,(g.end-Date.now())/g.dur)*10)*10;if(g.mode==="choix"){if(g.rep[p.id]||!g.m.choix[+a.v])return!1;const bon=g.m.choix[+a.v][0]===g.m.t;g.rep[p.id]={v:+a.v,t:bon,pts:bon?100+vite:0};return}const r=g.rep[p.id]=g.rep[p.id]||{t:!1,a:!1,pts:0,n:0},x=String(a.v||"").slice(0,80);r.n++,r.dit=x;const ta=!r.t&&BT.pareil(x,g.m.t),aa=!r.a&&g.m.ar&&g.m.ar.split(/ & | et | and /).concat(g.m.ar).some(y=>BT.pareil(x,y)),deux=!ta&&!aa&&g.m.ar&&(BT.norm(x).includes(BT.norm(g.m.t))||BT.norm(x).includes(BT.norm(g.m.ar))),nt=ta||deux&&!r.t&&BT.norm(x).includes(BT.norm(g.m.t)),na=aa||deux&&!r.a&&BT.norm(x).includes(BT.norm(g.m.ar));nt&&(r.t=!0,r.pts+=100+vite),na&&(r.a=!0,r.pts+=50),r.rate=!nt&&!na},bot(h){const g=h.g;return g.ph!=="ecoute"?null:g.mode==="choix"?{t:"rep",v:Math.random()<.45?g.m.choix.findIndex(c=>c[0]===g.m.t):ri(4)}:Math.random()<.2?{t:"rep",v:g.m.t}:null},view(h,pid){const g=h.g,m=g.m,o={i:g.i,n:g.n,mode:g.mode};if(g.ph==="fin")return o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o.erreur=!!g.erreur,o;if(g.ph==="prepa"||(o.son=h.tele?pid===h.hostId:g.son==="tous"||pid===h.hostId,o.son&&(o.url=m.url),g.ph==="pret"))return o;o.film=TITRES[m.k].film,g.mode==="choix"&&(o.choix=m.choix);const r=g.rep[pid];return r&&(o.ma={v:r.v,t:g.mode==="libre"||g.ph==="reveal"?r.t:void 0,a:r.a,rate:r.rate,dit:r.dit,pts:g.ph==="reveal"?r.pts:void 0}),o.ok=Object.keys(g.rep).filter(id=>this.pret(h,id)),g.ph==="reveal"&&Object.assign(o,{t:m.t,ar:m.ar,img:m.img,lien:m.lien,ok:[],gain:Object.fromEntries(h.players.filter(p=>g.rep[p.id]&&g.rep[p.id].pts).map(p=>[p.id,g.rep[p.id].pts]))}),o},son(v){const g=v&&v.phase==="jeu"&&v.jeu==="blindtest"?v.g:null;MUSIC.hold(!!g&&g.ph!=="fin"),g&&g.url&&DZ.ok(g.url)?SON.regler(g.url,g.ph==="ecoute"||g.ph==="reveal"):SON.stop()},render(v){const g=v.g,rv=g.ph==="reveal",titre=`Morceau ${g.i}`;if(g.ph==="fin"&&g.erreur)return`<div class="plateau"><div class="jeuz"><h1>La musique ne répond pas</h1><p>Impossible de charger les extraits depuis Deezer. Vérifie la connexion de l’hôte, ou un bloqueur de publicité qui arrêterait deezer.com.</p><div class="row fin">${hote("again","Réessayer")}${hote("lobby","Choisir un autre jeu","btn b2")}</div></div></div>`;if(g.ph==="fin"){let rec="";if(v.players.length===1){const b=ld("bt-best")||{},k=g.n+g.mode,s=g.scores[v.moi];(!b[k]||s>b[k])&&(b[k]=s,sv("bt-best",b)),rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p><p>sur ${g.n} morceaux</p></section>`}return finPartie(v,rec)}if(g.ph==="prepa")return plateau("Blind test",'<h1 class="q">On cherche le bon disque…</h1>'+disque(!1));const son=SON.bloque&&g.son?'<button class="btn" data-a="son">Activer le son</button>':"",vol=`<p class="pied">${g.son?`<label class="volume">Volume <input type="range" id="btvol" min="0" max="1" step="0.05" value="${SON.volume}"></label>`:S.view.tele?"Le son sort de la télé.":"Le son sort chez l’hôte."} <span>Extraits fournis par Deezer</span></p>`;if(g.ph==="pret")return plateau(titre,`<h1 class="q">Tends l’oreille…</h1>${disque(!1)}${son}${vol}`);let c="";return rv?c=`<div class="pochette">${DZ.ok(g.img)?`<img src="${esc(g.img)}" alt="" width="180" height="180">`:""}<div><h1>${esc(g.t)}</h1>${g.ar?`<p>${esc(g.ar)}</p>`:""}${/^https:\/\/www\.deezer\.com\//.test(g.lien)?`<a href="${esc(g.lien)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:""}</div></div>`:c=`<h1 class="q">${g.film?g.film[1]:g.mode==="libre"?"Quel est ce titre, et par qui ?":"Quel est ce titre ?"}</h1>${disque(!0)}`,g.mode==="choix"?c+=reponses(g.choix.map(([t,a])=>({t,s:a})),{ma:g.ma?g.ma.v:null,bon:rv?g.choix.findIndex(x=>x[0]===g.t):null,fige:!!g.ma}):rv||(c+=saisie("btin",g.film?maj1(g.film[0]):"Titre ou artiste",80)+`<p class="trouve" role="status"><span class="${g.ma&&g.ma.t?"ok":""}">${g.film?maj1(g.film[0]):"Titre"}</span>${g.film?"":`<span class="${g.ma&&g.ma.a?"ok":""}">Artiste</span>`}${g.ma&&g.ma.rate?`<em>« ${esc(g.ma.dit)} » ? Non.</em>`:""}</p>`),rv&&(c+=verdict(g.ma&&g.ma.pts?"Bien entendu !":g.ma?"Fausse note…":"Trop tard !",g.ma&&g.ma.pts,hote("next",g.i<g.n?"Morceau suivant":"Voir les résultats"))),plateau(titre,c+son+vol,{ok:g.ok,gain:g.gain})}};const SIGNES=['<circle cx="100" cy="100" r="46"/><path d="M92 38L100 2 108 38zM136 52L161 25 148 60zM162 92L198 100 162 108zM148 140L175 161 140 148zM108 162L100 198 92 162zM64 148L39 175 52 140zM38 108L2 100 38 92zM52 60L25 39 60 52z"/>','<path d="M120 0L40 112H92L70 200 164 80H108Z"/>','<path d="M100 4L126 72 198 76 142 122 161 192 100 152 39 192 58 122 2 76 74 72Z"/>','<path d="M130 10A92 92 0 1 0 190 140 78 78 0 0 1 130 10Z"/>'].map(s=>`<svg class="signe" viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`),reponses=(L,o)=>`<div class="reps ${o.bon!=null?"fini":""}">${L.map((x,i)=>`<button data-a="rep" data-v="${i}" ${o.bon!=null||o.fige?"disabled":""} class="${o.bon===i?"bon":""} ${o.ma===i?"on":""}" aria-pressed="${o.ma===i}">${SIGNES[i%4]}<span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:""}</span>${x.qui?`<span class="qui">${x.qui.map(p=>pav(p,30)).join("")}</span>`:""}</button>`).join("")}</div>`,saisie=(id,ph,max,btn="Valider")=>`<form class="saisie" data-f="rep"><input id="${id}" maxlength="${max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" aria-label="${ph}"><button class="btn">${btn}</button></form>`,disque=on=>`<div class="disque ${on?"on":""}" aria-hidden="true"><svg viewBox="0 0 200 200"><g ${on?`style="${lag(4)}"`:""} class="tourne"><circle cx="100" cy="100" r="98" fill="#1c1b22"/>${[84,68,52].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#4a4a55" stroke-width="2"/>`).join("")}<circle cx="100" cy="100" r="36" fill="#e4472b"/><path d="M100 64A36 36 0 0 1 136 100H100Z" fill="#f2b49c"/><circle cx="100" cy="100" r="6" fill="#f2e6cd"/></g></svg></div>`;(()=>{const lire=l=>{const[q,...r]=l.split("|");return{q,r}},dire=(q,n)=>q.replace(/\{de\}/g,de(n)).replace(/\{n\}/g,n);JEUX.connais={n:"Tu me connais ?",qui:"Dès 2 joueurs · 10 min",min:2,tous:"question",d:"L’un répond en secret, les autres devinent.",regles:"Chacun passe à son tour sur la sellette et répond en secret à une question sur lui. Les autres devinent sa réponse : 100 points s’ils tombent juste, et 50 pour lui à chaque ami qui le connaît bien.",opts:{tours:2,temps:45},champs:(o,h)=>champ("tours","Passages par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"],[5,"5"]],h)+champ("temps","Temps par question",o.temps,[[20,"20 secondes"],[45,"45 secondes"],[90,"1 min 30"]],h),start(h,o){const J=joueurs(h).map(p=>p.id),file=[];for(let i=0;i<o.tours;i++)file.push(...shuffle(J.slice()));for(let i=1;i<file.length;i++)file[i]===file[i-1]&&i+1<file.length&&([file[i],file[i+1]]=[file[i+1],file[i]]);const L=Q_CONNAIS.split(`
+`),Q=VUS.trier("connais",L.map((_,i)=>i),i=>L[i]);h.g={file,Q,i:-1,duo:{},temps:o.temps},this.tour(h)},vu:g=>[["connais",Q_CONNAIS.split(`
+`)[g.q]]],tour(h){const g=h.g;do g.i++;while(g.i<g.file.length&&!(hj(g.file[g.i])&&online(g.file[g.i])));if(g.i>=g.file.length)return phase("fin");g.q=g.Q[g.i%g.Q.length],g.rep={},phase("question",g.temps*1e3)},next(h){const g=h.g;if(g.ph==="question"){const s=g.file[g.i],vrai=g.rep[s];if(g.gain={},vrai!=null&&hj(s)){for(const p of h.players)if(p.id!==s&&g.rep[p.id]!=null){const k=[p.id,s].sort().join("+"),d=g.duo[k]=g.duo[k]||[0,0];d[1]++,g.rep[p.id]===vrai&&(d[0]++,points(p,100),points(hj(s),50),g.gain[p.id]=100,g.gain[s]=(g.gain[s]||0)+50)}}phase("reveal",12e3)}else g.ph==="reveal"&&this.tour(h)},pret:(h,id)=>h.g.ph!=="question"||h.g.rep[id]!=null,act(h,p,a){const g=h.g,v=+a.v;if(a.t!=="rep"||g.ph!=="question"||!(v>=0&&v<4))return!1;g.rep[p.id]=v},bot:()=>({t:"rep",v:ri(4)}),view(h,pid){var _a;const g=h.g,o={i:g.i+1,n:g.file.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o.duos=Object.entries(g.duo).map(([k,[a,b]])=>({k:k.split("+"),a,b})).filter(d=>d.k.every(x=>hj(x))).sort((x,y)=>y.a/y.b-x.a/x.b||y.a-x.a),o):(Object.assign(o,{s:g.file[g.i],q:g.q,ma:(_a=g.rep[pid])!=null?_a:null,ok:Object.keys(g.rep)}),g.ph==="reveal"&&(o.rep=g.rep,o.gain=g.gain),o)},render(v){const g=v.g;if(g.ph==="fin"){const b=g.duos[0];return finPartie(v,b&&b.a?`<section class="pan duo"><h3>${g.duos.length>1?"Le duo le plus complice":"Votre complicité"}</h3><div class="deux">${pav(jp(b.k[0]),92)}${pav(jp(b.k[1]),92)}</div><p class="gros">${esc(jp(b.k[0]).name)} et ${esc(jp(b.k[1]).name)}</p><p>${b.a} bonne${b.a>1?"s":""} réponse${b.a>1?"s":""} sur ${b.b}</p></section>`:"")}const c=lire(Q_CONNAIS.split(`
 `)[g.q]),s=jp(g.s),toi=g.s===v.moi,rv=g.ph==="reveal",vrai=rv?g.rep[g.s]:null;return plateau(`Question ${g.i}`,`<div class="sellette">${pav(s,96)}<p>${toi?"À toi ! Réponds sincèrement, les autres vont deviner.":`${esc(s.name)} répond en secret. ${v.ecran?"À vous":"À toi"} de deviner.`}</p></div>
      <h1 class="q">${esc(dire(c.q,s.name))}</h1>
      ${reponses(c.r.map((t,i)=>({t,qui:rv?v.players.filter(p=>p.id!==g.s&&g.rep[p.id]===i):null})),{ma:g.ma,bon:rv?vrai!=null?vrai:-1:null})}
-     ${rv?verdict(vrai==null?`${esc(s.name)} n’a pas répondu à temps, la question ne compte pas.`:toi?g.gain[v.moi]?"On te connaît bien.":"Personne n’a trouvé. Quel mystère !":g.gain[v.moi]?"Rien ne t’échappe.":"Raté ! Il faut vous revoir plus souvent.",g.gain[v.moi],hote("next","Suivant")):`<p class="aide">${g.ma!=null?"C’est noté. Tu peux encore changer.":"&nbsp;"}</p>`}`,{ok:g.ok,gain:rv?g.gain:null,actif:g.s})}},JEUX.quidenous={n:"Qui de nous ?",qui:"Dès 3 joueurs · 10 min",min:3,tous:"question",d:"Tout le monde vote, et il faut assumer.",regles:"Une question, et chacun désigne en secret un joueur (toi compris). Ceux qui ont voté comme la majorité gagnent 100 points. À la fin, chacun repart avec ses titres de gloire.",opts:{n:10,qui:"oui"},champs:(o,h)=>champ("n","Questions",o.n,[[6,"6"],[10,"10"],[15,"15"],[20,"20"]],h)+champ("qui","Montrer qui a voté pour qui",o.qui,[["oui","Oui"],["non","Non, garder le secret"]],h),start(h,o){const T=Q_QUI.split(`
-`).map((_,i)=>i);let Q=T.filter(i=>!(h.vuQ||[]).includes(i));Q.length<o.n&&(Q=T,h.vuQ=[]),h.g={Q:shuffle(Q).slice(0,o.n),i:-1,montre:o.qui==="oui",titres:{}},this.tour(h)},tour(h){const g=h.g;if(++g.i>=g.Q.length)return phase("fin");(h.vuQ=h.vuQ||[]).push(g.Q[g.i]),g.rep={},phase("question",4e4)},next(h){const g=h.g;if(g.ph==="question"){const c={};Object.values(g.rep).forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(0,...Object.values(c));g.c=c,g.elus=m>=2?Object.keys(c).filter(k=>c[k]===m):[],g.gain=Object.keys(g.rep).filter(p=>g.elus.includes(g.rep[p])),g.gain.forEach(p=>points(hj(p),100)),g.elus.length===1&&(g.titres[g.elus[0]]=g.titres[g.elus[0]]||[]).push(g.Q[g.i]),phase("reveal",12e3)}else g.ph==="reveal"&&this.tour(h)},pret:(h,id)=>h.g.ph!=="question"||!!h.g.rep[id],act(h,p,a){const g=h.g;if(a.t!=="rep"||g.ph!=="question"||!hj(a.v))return!1;g.rep[p.id]=a.v},bot:h=>({t:"rep",v:rnd(h.players).id}),view(h,pid){const g=h.g,o={i:g.i+1,n:g.Q.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o.titres=g.titres,o):(Object.assign(o,{q:g.Q[g.i],ma:g.rep[pid]||null,ok:Object.keys(g.rep)}),g.ph==="reveal"&&(o.c=g.c,o.elus=g.elus,o.gagne=g.gain.includes(pid),o.gain=Object.fromEntries(g.gain.map(p=>[p,100])),g.montre&&(o.rep=g.rep)),o)},render(v){const g=v.g,Q=Q_QUI.split(`
+     ${rv?verdict(vrai==null?`${esc(s.name)} n’a pas répondu à temps, la question ne compte pas.`:toi?g.gain[v.moi]?"On te connaît bien.":"Personne n’a trouvé. Quel mystère !":g.gain[v.moi]?"Rien ne t’échappe.":"Raté ! Il faut vous revoir plus souvent.",g.gain[v.moi],hote("next","Suivant")):`<p class="aide">${g.ma!=null?"C’est noté. Tu peux encore changer.":"&nbsp;"}</p>`}`,{ok:g.ok,gain:rv?g.gain:null,actif:g.s})}},JEUX.quidenous={n:"Qui de nous ?",qui:"Dès 3 joueurs · 10 min",min:3,tous:"question",d:"Tout le monde vote, et il faut assumer.",regles:"Une question, et chacun désigne en secret un joueur (toi compris). Ceux qui ont voté comme la majorité gagnent 100 points. À la fin, chacun repart avec ses titres de gloire.",opts:{n:10,qui:"oui"},champs:(o,h)=>champ("n","Questions",o.n,[[6,"6"],[10,"10"],[15,"15"],[20,"20"]],h)+champ("qui","Montrer qui a voté pour qui",o.qui,[["oui","Oui"],["non","Non, garder le secret"]],h),start(h,o){const L=Q_QUI.split(`
+`);h.g={Q:VUS.trier("qui",L.map((_,i)=>i),i=>L[i]).slice(0,o.n),i:-1,montre:o.qui==="oui",titres:{}},this.tour(h)},vu:g=>[["qui",Q_QUI.split(`
+`)[g.q]]],tour(h){const g=h.g;if(++g.i>=g.Q.length)return phase("fin");g.rep={},phase("question",4e4)},next(h){const g=h.g;if(g.ph==="question"){const c={};Object.values(g.rep).forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(0,...Object.values(c));g.c=c,g.elus=m>=2?Object.keys(c).filter(k=>c[k]===m):[],g.gain=Object.keys(g.rep).filter(p=>g.elus.includes(g.rep[p])),g.gain.forEach(p=>points(hj(p),100)),g.elus.length===1&&(g.titres[g.elus[0]]=g.titres[g.elus[0]]||[]).push(g.Q[g.i]),phase("reveal",12e3)}else g.ph==="reveal"&&this.tour(h)},pret:(h,id)=>h.g.ph!=="question"||!!h.g.rep[id],act(h,p,a){const g=h.g;if(a.t!=="rep"||g.ph!=="question"||!hj(a.v))return!1;g.rep[p.id]=a.v},bot:h=>({t:"rep",v:rnd(h.players).id}),view(h,pid){const g=h.g,o={i:g.i+1,n:g.Q.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o.titres=g.titres,o):(Object.assign(o,{q:g.Q[g.i],ma:g.rep[pid]||null,ok:Object.keys(g.rep)}),g.ph==="reveal"&&(o.c=g.c,o.elus=g.elus,o.gagne=g.gain.includes(pid),o.gain=Object.fromEntries(g.gain.map(p=>[p,100])),g.montre&&(o.rep=g.rep)),o)},render(v){const g=v.g,Q=Q_QUI.split(`
 `),rv=g.ph==="reveal";if(g.ph==="fin"){const T=Object.entries(g.titres).filter(([k])=>v.players.some(p=>p.id===k));return finPartie(v,T.length?`<section class="pan"><h3>Titres de gloire</h3><ul class="titres">${T.map(([k,q])=>`<li>${pav(jp(k),40)}<span><b>${esc(jp(k).name)}</b>${q.map(i=>`<small>${esc(Q[i].replace(/ \?$/,""))}</small>`).join("")}</span></li>`).join("")}</ul></section>`:"")}const E=rv?g.elus:[];return plateau(`Question ${g.i}`,`<h1 class="q"><small>Qui de nous</small> ${esc(Q[g.q])}</h1>
      <div class="gens ${rv?"fini":""}">${v.players.map(p=>{const n=rv&&g.c[p.id]||0,par=rv&&g.rep?v.players.filter(q=>g.rep[q.id]===p.id):[];return`<button ${rv?"disabled":""} data-a="rep" data-v="${esc(p.id)}" class="${E.includes(p.id)?"bon":""} ${g.ma===p.id?"on":""}" aria-pressed="${g.ma===p.id}">${pav(p,72)}<b>${esc(p.name)}</b>${rv?`<span class="nv">${n?n+" voix":"–"}</span><span class="qui">${par.map(q=>pav(q,26)).join("")}</span>`:""}</button>`}).join("")}</div>
      ${rv?verdict(E.length===1?E[0]===v.moi?"C’est toi, à la majorité !":`C’est ${esc(jp(E[0]).name)}, à la majorité.`:E.length?"Égalité : le débat est ouvert.":"Aucune majorité, chacun son avis.",g.gagne?100:0,hote("next","Suivant")):`<p class="aide">${g.ma?"C’est noté. Tu peux encore changer.":"&nbsp;"}</p>`}`,{ok:g.ok,gain:rv?g.gain:null})}}})();const DATER=DATES.split(`
-`).map(l=>{const[t,a]=l.split("|");return{t,a:+a}}),enAnnee=a=>a<0?`${-a} av. J.-C.`:String(a);JEUX.quiz={n:"Le grand quiz",qui:"Dès 1 joueur · 5 à 15 min",min:1,solo:!0,tous:"question",d:"Quatre types de manches, un final qui compte double.",regles:"Culture générale en rafale : quatre réponses, vrai ou faux éclair, estimation au plus près et événements à remettre dans l’ordre. Les rapides marquent plus, et la dernière question compte double.",opts:{n:12,niveau:"mix"},champs:(o,h)=>champ("n","Questions",o.n,[[8,"8, format court"],[12,"12"],[20,"20, grande soirée"]],h)+champ("niveau","Manches",o.niveau,[["mix","Toutes les manches"],["choix","Seulement quatre réponses"],["eclair","Seulement vrai ou faux"]],h),start(h,o){const vus=new Set(h.vuG||[]),tirer=(k,B,n)=>{let L=B.split(`
-`).map((l,i)=>[k+i,l.split("|")]),N=L.filter(x=>!vus.has(x[0]));return N.length<n&&(L.forEach(x=>vus.delete(x[0])),N=L),shuffle(N).slice(0,n)},T=[];for(let i=0;i<o.n;i++)T.push(o.niveau!=="mix"?o.niveau:i===o.n-1?"choix":["choix","choix","eclair","estime","choix","ordre","eclair"][i%7]);const nb=t=>T.filter(x=>x===t).length,P={choix:tirer("c",QZ_CHOIX,nb("choix")),eclair:tirer("e",QZ_ECLAIR,nb("eclair")),estime:tirer("s",QZ_ESTIME,nb("estime"))},Q=T.map(t=>{if(t==="ordre"){let E;do E=shuffle(DATER.slice()).slice(0,3);while(E.some((x,i)=>E.some((y,j)=>i<j&&Math.abs(x.a-y.a)<12)));return{t,q:"Du plus ancien au plus récent",r:E.map(x=>x.t),a:E.map(x=>x.a)}}const[id,l]=P[t].pop();if(vus.add(id),t==="choix"){const r=shuffle(l.slice(1));return{t,q:l[0],r,bon:r.indexOf(l[1])}}return t==="eclair"?{t,q:l[0],bon:l[1]==="v"?0:1}:{t,q:l[0],bon:+l[1],min:+l[2],max:+l[3],u:l[4]}});h.vuG=[...vus],h.g={Q,i:0},this.tour(h)},tour(h){const g=h.g;if(g.i>=g.Q.length)return phase("fin");g.q=g.Q[g.i++],g.rep={};const t=g.q.t,der=g.i===g.Q.length&&g.i>1;if(g.vuT=g.vuT||{},der||!g.vuT[t]&&new Set(g.Q.map(q=>q.t)).size>1)return g.vuT[t]=1,phase("annonce",der?5600:3400);this.poser(h)},poser(h){phase("question",{choix:22e3,eclair:11e3,estime:3e4,ordre:3e4}[h.g.q.t])},next(h){const g=h.g;if(g.ph==="reveal")return this.tour(h);if(g.ph==="annonce")return this.poser(h);if(g.ph!=="question")return;const q=g.q,k=g.i===g.Q.length&&g.i>1?2:1,vite=r=>Math.round(r.r*10)*10;g.gain={};const R=Object.entries(g.rep);if(q.t==="estime"){const pr=R.map(([id,r])=>[id,Math.abs(r.v-q.bon)]).sort((a,b)=>a[1]-b[1]);pr.forEach(([id,d])=>{let n=Math.round(Math.max(0,1-d/(q.max-q.min)*4)*15)*10;d===pr[0][1]&&pr.length>1&&(n+=50),d||(n+=50),n&&(g.gain[id]=n*k)})}else q.t==="ordre"?R.forEach(([id,r])=>{const A=r.v.map(i=>q.a[i]);A[0]<=A[1]&&A[1]<=A[2]&&(g.gain[id]=(150+vite(r))*k)}):R.forEach(([id,r])=>{r.v===q.bon&&(g.gain[id]=((q.t==="eclair"?60:100)+vite(r))*k)});for(const id in g.gain)points(hj(id),g.gain[id]);phase("reveal",q.t==="eclair"?8e3:10500)},pret:(h,id)=>h.g.ph!=="question"||!!h.g.rep[id],act(h,p,a){const g=h.g,q=g.q;if(a.t!=="rep"||g.ph!=="question"||g.rep[p.id])return!1;let v=a.v;if(q.t==="ordre"){if(!Array.isArray(v)||v.length!==3||[0,1,2].some(i=>!v.includes(i)))return!1}else{if(v=Number(v),!Number.isFinite(v))return!1;q.t==="estime"&&(v=Math.max(q.min,Math.min(q.max,Math.round(v))))}g.rep[p.id]={v,r:Math.max(0,(g.end-Date.now())/g.dur)}},bot(h){const q=h.g.q,b=Math.random()<.5;return{t:"rep",v:q.t==="choix"?b?q.bon:ri(4):q.t==="eclair"?b?q.bon:ri(2):q.t==="estime"?Math.round(q.bon+(Math.random()-.5)*(q.max-q.min)*.5):shuffle([0,1,2])}},view(h,pid){const g=h.g,o={i:g.i,n:g.Q.length};if(g.ph==="fin")return o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o;if(g.ph==="annonce")return Object.assign(o,{t:g.q.t,dbl:g.i===g.Q.length&&g.i>1});const q=g.q,m=g.rep[pid];return Object.assign(o,{t:q.t,q:q.q,r:q.r,min:q.min,max:q.max,u:q.u,ma:m?m.v:null,ok:Object.keys(g.rep),dbl:g.i===g.Q.length&&g.i>1}),g.ph==="reveal"&&(o.gain=g.gain,o.bon=q.bon,o.a=q.a,o.ok=[],o.rep=Object.fromEntries(Object.entries(g.rep).map(([k,r])=>[k,r.v]))),o},render(v){var _a;const g=v.g,rv=g.ph==="reveal";if(g.ph==="fin"){let rec="";if(v.players.length===1){const s=g.scores[v.moi],k=[v.opts.n,v.opts.niveau].join("-"),b=ld("qz-best")||{};b[k]>=s||(b[k]=s,sv("qz-best",b)),rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p></section>`}return finPartie(v,rec)}if(g.ph==="annonce")return`<div class="annonce ${g.dbl?"der":""}"><div><p>${g.dbl?"Les points sont doublés":`Question ${g.i} sur ${g.n}`}</p><h1>${g.dbl?"Dernière question":{choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"}[g.t]}</h1>${hote("next","On y va")}</div>${duo("large")}</div>`;const nom=g.dbl?"Dernière question, points doublés":{choix:"Quatre réponses",eclair:"Vrai ou faux, vite !",estime:"Au plus près",ordre:"Dans l’ordre"}[g.t],qui=i=>rv?v.players.filter(p=>g.rep[p.id]===i):null;let c=`<h1 class="q ${g.q.length>70?"long":""}">${esc(insec(g.q))}</h1>`,n=rv&&g.gain[v.moi];if(g.t==="choix")c+=reponses(g.r.map((t,i)=>({t,qui:qui(i)})),{ma:g.ma,bon:rv?g.bon:null,fige:g.ma!=null});else if(g.t==="eclair")c+=`<div class="vf ${rv?"fini":""}">${["Vrai","Faux"].map((t,i)=>`<button data-a="rep" data-v="${i}" ${rv||g.ma!=null?"disabled":""} class="${rv&&g.bon===i?"bon":""} ${g.ma===i?"on":""}">${t}${rv?`<span class="qui">${qui(i).map(p=>pav(p,30)).join("")}</span>`:""}</button>`).join("")}</div>`;else if(g.t==="estime"){const f=x=>g.min>=1e3&&g.max<=2100&&!g.u?String(x):x.toLocaleString("fr-FR"),pc=x=>(x-g.min)/(g.max-g.min)*100;if(rv)c+=`<p class="gros reponse">${f(g.bon)} ${g.u}</p><div class="regle"><i class="juste" style="left:${pc(g.bon)}%"></i>${v.players.filter(p=>g.rep[p.id]!=null).map((p,i)=>`<span style="left:${pc(g.rep[p.id])}%;--h:${i%3}">${pav(p,38)}<small>${f(g.rep[p.id])}</small></span>`).join("")}</div>`;else if(v.ecran)c+=TV.echelle(g,f);else{const x=(_a=g.ma)!=null?_a:Math.round((g.min+g.max)/2);c+=`<p class="gros reponse"><output id="esto">${f(x)}</output> ${g.u}</p><input type="range" class="curseur" id="estim" min="${g.min}" max="${g.max}" step="1" value="${x}" ${g.ma!=null?"disabled":""} aria-label="Ton estimation"><div class="bornes"><button class="rond" data-a="estpm" data-v="-1" aria-label="Moins">−</button><button class="btn" data-a="estok" ${g.ma!=null?"disabled":""}>${g.ma!=null?"C’est noté":"Je valide"}</button><button class="rond" data-a="estpm" data-v="1" aria-label="Plus">+</button></div>`}}else{const O=g.ma||U.ordre||[],tri=[0,1,2].sort((a,b)=>rv?g.a[a]-g.a[b]:a-b);c+=`<div class="ordre ${rv?"fini":""}">${tri.map((i,z)=>{const pos=O.indexOf(i);return`<button data-a="ordre" data-v="${i}" ${rv||g.ma?"disabled":""} class="${pos>=0?"on":""} ${rv&&pos===z?"bon":""}"><i>${rv?z+1:pos>=0?pos+1:"?"}</i><span>${esc(g.r[i])}</span>${rv?`<strong>${enAnnee(g.a[i])}</strong>`:""}</button>`}).join("")}</div>`}return c+=rv?verdict(n?g.t==="estime"?"Joli flair !":"Bonne réponse !":g.ma==null?"Trop tard !":"Eh non…",n,hote("next",g.i<g.n?"Question suivante":"Voir les résultats")):`<p class="aide">${g.t==="ordre"&&g.ma==null?"Touche les événements dans l’ordre.":g.ma!=null&&v.players.length>1?"Réponse verrouillée. On attend les autres.":"&nbsp;"}</p>`,plateau(nom,c,{ok:g.ok,gain:g.gain,cl:g.dbl?"double":""})}},Object.assign(ACTIONS,{ordre:x=>{const O=U.ordre=U.ordre||[],i=+x;O.includes(i)?O.splice(O.indexOf(i),1):O.push(i),SFX.jouer("valide"),O.length===3?envoyer({t:"rep",v:O.slice()}):render()},estok:()=>{const e=$("#estim");e&&envoyer({t:"rep",v:+e.value})},estpm:x=>{const e=$("#estim");!e||e.disabled||(e.value=+e.value+ +x*Math.max(1,Math.round((e.max-e.min)/200)),e.dispatchEvent(new Event("input",{bubbles:!0})))}}),document.addEventListener("input",e=>{e.target.id==="estim"&&estAff()});function estAff(){const e=$("#estim"),o=$("#esto"),g=S.view&&S.view.g;!e||!o||!g||(o.textContent=g.min>=1e3&&g.max<=2100&&!g.u?e.value:(+e.value).toLocaleString("fr-FR"),e.style.setProperty("--p",(e.value-e.min)/(e.max-e.min)*100+"%"))}const CROQ=(()=>{const PAPIER="#fffdf6",COL=["#1c1730","#ff5a3c","#2f7cf6","#18a56b","#ffc21a","#a24bd6","#a4673c",PAPIER],TAI=[5,14,34];let cv=null,cx=null,T=[],id="",col=COL[0],tai=TAI[0],trace=null,file=[],env=0;const toile=()=>(cv||(cv=document.createElement("canvas"),cv.width=800,cv.height=560,cv.className="toile",cx=cv.getContext("2d"),cx.lineCap=cx.lineJoin="round",cv.addEventListener("pointerdown",bas)),cv),seg=t=>{const p=t.p;if(cx.strokeStyle=t.c,cx.fillStyle=t.c,cx.lineWidth=t.w,p.length===2){cx.beginPath(),cx.arc(p[0],p[1],t.w/2,0,7),cx.fill();return}cx.beginPath(),cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke()},tout=()=>{toile(),cx.fillStyle=PAPIER,cx.fillRect(0,0,800,560),T.forEach(seg)},peut=()=>{const v=S.view;return v&&v.jeu==="croquis"&&v.g&&v.g.ph==="dessin"&&v.g.s===v.moi},pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*800),Math.round((e.clientY-r.top)/r.height*560)].map((x,i)=>Math.max(0,Math.min(i?560:800,x)))};function bas(e){if(!peut()||e.button>0)return;e.preventDefault();const p=pos(e);trace={n:rid(4),pid:e.pointerId,d:p},pousser(p)}function pousser(p){file.push(...p);const l=T[T.length-1];seg({c:col,w:tai,p:l&&trace.vu?[...trace.d,...p]:p}),trace.vu=!0,trace.d=p,!l||l.n!==trace.n||l.fini?T.push({n:trace.n,c:col,w:tai,p:[...p]}):l.p.push(...p),env||(env=setTimeout(vider,110))}function vider(){if(env=0,!file.length||!trace&&!T.length)return;const n=(trace||T[T.length-1]).n;envoyer({t:"trait",n,c:col,w:tai,p:file}),file=[]}document.addEventListener("pointermove",e=>{if(!(!trace||e.pointerId!==trace.pid)){if(!peut()){trace=null;return}(e.getCoalescedEvents?e.getCoalescedEvents():[e]).concat(e).forEach(q=>{const p=pos(q);Math.hypot(p[0]-trace.d[0],p[1]-trace.d[1])>3&&pousser(p)})}});const haut=e=>{trace&&e.pointerId===trace.pid&&(clearTimeout(env),vider(),trace=null)};document.addEventListener("pointerup",haut),document.addEventListener("pointercancel",haut);const ajoute=(L,t)=>{const l=L.find(x=>x.n===t.n);l?l.p.push(...t.p):L.push({n:t.n,c:t.c,w:t.w,p:t.p.slice()})};return{W:800,H0:560,COL,TAI,ajoute,recu(m){if(!S.view||S.view.jeu!=="croquis"||peut()&&!m.force)return;if(m.tout){T=m.tout,tout();return}if(m.k!==T.reduce((s,t)=>s+t.p.length,0)){envoyer({t:"tout"});return}const l=T.find(x=>x.n===m.d.n);seg({c:m.d.c,w:m.d.w,p:l?[...l.p.slice(-2),...m.d.p]:m.d.p}),ajoute(T,m.d)},poser(v){const z=$("#toile");if(!z)return;const k=v.code+v.g.i+v.g.s;k!==id?(id=k,T=[],tout(),(v.g.ph!=="dessin"||v.g.k)&&envoyer({t:"tout"})):cv||tout(),z.appendChild(toile()),cv.classList.toggle("actif",peut())},couleur(c){col=c,this.outils()},taille(t){tai=+t,this.outils()},outils(){document.querySelectorAll("[data-a=ccol]").forEach(b=>b.classList.toggle("on",b.dataset.v===col)),document.querySelectorAll("[data-a=ctai]").forEach(b=>b.classList.toggle("on",+b.dataset.v===tai))},palette:()=>`<div class="outils"><div>${COL.map((c,i)=>`<button data-a="ccol" data-v="${c}" style="--c:${c}" class="${c===col?"on":""}" aria-label="${["Noir","Rouge","Bleu","Vert","Jaune","Violet","Marron","Gomme"][i]}">${i===7?'<svg viewBox="0 0 24 24"><path d="M8 20h12M5 15l9-10 6 5-9 10H8z" fill="none" stroke="#1c1730" stroke-width="2" stroke-linejoin="round"/></svg>':""}</button>`).join("")}</div><div>${TAI.map((t,i)=>`<button data-a="ctai" data-v="${t}" class="tai ${t===tai?"on":""}" aria-label="${["Fin","Moyen","Épais"][i]}"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`).join("")}<button class="mot" data-a="cop" data-v="annule">Annuler</button><button class="mot" data-a="cop" data-v="efface">Tout effacer</button></div></div>`}})();JEUX.croquis={n:"Croquis",qui:"Dès 2 joueurs · 10 min",min:2,robots:!1,tous:null,d:"L’un dessine, les autres devinent.",regles:"Chacun dessine à son tour un mot secret, au doigt ou à la souris. Plus tu devines vite, plus tu marques, et le dessinateur gagne 50 points par ami qui trouve.",opts:{tours:1,temps:80},champs:(o,h)=>champ("tours","Dessins par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"]],h)+champ("temps","Temps de dessin",o.temps,[[60,"1 min"],[80,"1 min 20"],[120,"2 min"]],h),start(h,o){const J=joueurs(h).map(p=>p.id),L=[];for(let i=0;i<o.tours;i++)L.push(...J);let M=Q_CROQUIS.filter(m=>!(h.vuD||[]).includes(m));M.length<L.length*3&&(M=Q_CROQUIS.slice(),h.vuD=[]),h.g={L,M:shuffle(M),i:0,temps:o.temps},this.tour(h)},tour(h){const g=h.g;for(;g.i<g.L.length&&!(hj(g.L[g.i])&&online(g.L[g.i]));)g.i++;if(g.i>=g.L.length)return phase("fin");g.s=g.L[g.i++],g.c=g.M.splice(0,3),g.mot=null,g.T=[],g.k=0,g.fil=[],g.rep={},g.gain={},phase("choix",15e3)},next(h){const g=h.g;g.ph==="choix"?this.va(h,rnd(g.c)):g.ph==="dessin"?phase("reveal",8e3):g.ph==="reveal"&&this.tour(h)},va(h,m){h.g.mot=m,(h.vuD=h.vuD||[]).push(...h.g.c),phase("dessin",h.g.temps*1e3)},pret:()=>!1,relais(h,m,sauf){for(const id in conns)id!==sauf&&conns[id].send(m);sauf!==h.hostId&&CROQ.recu(m)},act(h,p,a){const g=h.g;if(a.t==="tout"){const m={t:"dessin",tout:g.T||[],force:!0};return p.id===h.hostId?CROQ.recu({t:"dessin",tout:JSON.parse(JSON.stringify(m.tout)),force:!0}):conns[p.id]&&conns[p.id].send(m),!1}if(a.t==="mot"&&g.ph==="choix"&&p.id===g.s&&g.c.includes(a.v)){this.va(h,a.v);return}if(a.t==="trait"&&g.ph==="dessin"&&p.id===g.s){if(!Array.isArray(a.p)||a.p.length>600||!CROQ.COL.includes(a.c)||!CROQ.TAI.includes(a.w)||g.k>4e4)return!1;const d={n:String(a.n).slice(0,6),c:a.c,w:a.w,p:a.p.map(x=>Math.max(0,Math.min(800,Math.round(+x)||0)))};return this.relais(h,{t:"dessin",k:g.k,d},p.id),CROQ.ajoute(g.T,d),g.k+=d.p.length,!1}if(a.t==="cop"&&g.ph==="dessin"&&p.id===g.s)return a.v==="efface"?g.T=[]:g.T.pop(),g.k=g.T.reduce((s,t)=>s+t.p.length,0),this.relais(h,{t:"dessin",tout:JSON.parse(JSON.stringify(g.T)),force:!0}),!1;if(a.t==="rep"&&g.ph==="dessin"&&p.id!==g.s&&!g.rep[p.id]){const x=String(a.v||"").trim().slice(0,40);if(!x)return!1;if(BT.norm(x)===BT.norm(g.mot)||BT.pareil(x,g.mot)&&BT.norm(x).length>=BT.norm(g.mot).length-1){const n=50+Math.round(Math.max(0,g.end-Date.now())/g.dur*10)*10;g.rep[p.id]=n,points(p,n),points(hj(g.s),50),g.gain[p.id]=n,g.gain[g.s]=(g.gain[g.s]||0)+50,g.fil.push({p:p.id,ok:1}),joueurs(h).every(q=>q.id===g.s||g.rep[q.id])&&phase("reveal",8e3)}else g.fil.push({p:p.id,x});g.fil=g.fil.slice(-30);return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.L.length,s:g.s};if(g.ph==="fin")return o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o;if(g.ph==="choix")return pid===g.s&&(o.c=g.c),o;o.k=g.k,o.fil=g.fil,o.ok=Object.keys(g.rep),o.trouve=!!g.rep[pid],(pid===g.s||g.ph==="reveal"||o.trouve)&&(o.mot=g.mot);const L=g.mot.split("");return o.trous=L.map((c,i)=>/[ '’-]/.test(c)||i===0&&Date.now()>g.end-g.dur/2?c:"_").join(""),g.ph==="reveal"&&(o.gain=g.gain),o},tete(g,moi2){return g.ph==="reveal"?`<h1 class="q">C’était « ${esc(g.mot)} »</h1>`:g.s===moi2?`<h1 class="q">Dessine « ${esc(g.mot)} »</h1>`:g.trouve?`<h1 class="q">Trouvé : ${esc(g.mot)} !</h1>`:`<h1 class="q trous" style="--l:${g.trous.length}" aria-label="${g.trous.length} lettres">${[...g.trous].map(c=>c===" "?"<s></s>":`<i class="${/[’'-]/.test(c)?"fixe":""}">${c==="_"?"":esc(c)}</i>`).join("")}</h1>`},fil:g=>g.fil.slice().reverse().map(m=>`<p class="${m.ok?"ok":""}">${pav(jp(m.p),26)}<span><b>${esc(jp(m.p).name)}</b> ${m.ok?"a trouvé !":esc(m.x)}</span></p>`).join("")||'<p class="vide">Les propositions s’affichent ici.</p>',maj(v){const g=v.g;if(g.ph!=="dessin"||!$("#fil")||v.tele&&!v.ecran&&g.trouve)return!1;$("#ctete").innerHTML=this.tete(g,v.moi),$("#fil").innerHTML=this.fil(g);const f=$(".saisie");f&&(f.hidden=!!g.trouve);const p=$("#pup");return p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),!0},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const s=jp(g.s),toi=g.s===v.moi,rv=g.ph==="reveal";return g.ph==="choix"?plateau(`Dessin ${g.i}`,toi?`<h1 class="q">Que veux-tu dessiner ?</h1><div class="mots3">${g.c.map(m=>`<button data-a="mot3" data-v="${esc(m)}">${esc(m)}</button>`).join("")}</div>`:`<div class="sellette">${pav(s,120)}</div><h1 class="q">${esc(s.name)} choisit son mot…</h1>`,{actif:g.s}):plateau(`Dessin ${g.i}`,`<div id="ctete">${this.tete(g,v.moi)}</div><div class="atelierd"><div><div id="toile"></div>${toi&&!rv?CROQ.palette():""}${!toi&&!rv?saisie("croqin","Ta proposition",40,"Proposer").replace('class="saisie"',`class="saisie" ${g.trouve?"hidden":""}`):""}</div><div class="fil" id="fil" aria-live="polite">${this.fil(g)}</div></div>
-      ${rv?verdict(toi?g.gain[v.moi]?"Quel coup de crayon !":"Personne n’a trouvé. L’art moderne est incompris.":g.gain[v.moi]?"Bien vu !":"Pas cette fois.",g.gain[v.moi],hote("next",g.i<g.n?"Dessin suivant":"Voir les résultats")):""}`,{ok:g.ok,gain:g.gain,actif:g.s,cl:"large"})},apres(v){(v.g.ph==="dessin"||v.g.ph==="reveal")&&CROQ.poser(v)}},Object.assign(ACTIONS,{ccol:c=>CROQ.couleur(c),ctai:t=>CROQ.taille(t),cop:v=>envoyer({t:"cop",v}),mot3:v=>envoyer({t:"mot",v})}),JEUX.intrus={n:"L’intrus",qui:"Dès 3 joueurs · 10 min",min:3,robots:!1,tous:"vote",d:"Un mot secret, un joueur qui n’a pas le même.",regles:"Tout le monde reçoit le même mot, sauf l’intrus, qui en a un voisin et ne le sait pas. Donnez chacun des indices d’un mot, puis votez. L’intrus démasqué peut encore se sauver en devinant votre mot.",opts:{manches:3,tours:2},champs:(o,h)=>champ("manches","Manches",o.manches,[[2,"2"],[3,"3"],[5,"5"]],h)+champ("tours","Indices par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"]],h),start(h,o){let P=Q_INTRUS.split(`
-`).filter(x=>!(h.vuI||[]).includes(x));P.length<o.manches&&(P=Q_INTRUS.split(`
-`),h.vuI=[]),h.g={P:shuffle(P).slice(0,o.manches),i:0,tours:o.tours},this.tour(h)},tour(h){const g=h.g;if(g.i>=g.P.length||joueurs(h).length<3)return phase("fin");const x=g.P[g.i++];(h.vuI=h.vuI||[]).push(x);const m=shuffle(x.split("|")),J=shuffle(joueurs(h).map(p=>p.id));Object.assign(g,{mot:m[0],faux:m[1],J,x:rnd(J),ind:[],rep:{},gain:{},elu:null,sauve:null}),g.file=Array.from({length:g.tours},()=>J).flat(),g.z=-1,this.pas(h)},pas(h){const g=h.g;do g.z++;while(g.z<g.file.length&&!online(g.file[g.z]));g.z>=g.file.length?(g.rep={},phase("vote",6e4)):phase("indice",4e4)},next(h){const g=h.g;if(g.ph==="indice")g.ind.push({p:g.file[g.z],x:"…"}),this.pas(h);else if(g.ph==="vote"){const c={};Object.values(g.rep).forEach(v=>c[v]=(c[v]||0)+1);const m=Math.max(0,...Object.values(c)),E=Object.keys(c).filter(k=>c[k]===m);g.elu=m&&E.length===1?E[0]:null,g.elu===g.x&&online(g.x)?phase("sauve",25e3):this.bilan(h)}else g.ph==="sauve"?this.bilan(h):g.ph==="reveal"&&this.tour(h)},bilan(h){const g=h.g,plus=(id,n)=>{points(hj(id),n),g.gain[id]=(g.gain[id]||0)+n};g.elu===g.x?g.J.forEach(id=>{id!==g.x&&g.rep[id]===g.x&&plus(id,100)}):plus(g.x,200),g.sauve&&g.sauve.ok&&plus(g.x,100),phase("reveal",16e3)},pret:(h,id)=>!h.g.J.includes(id)||!!h.g.rep[id],act(h,p,a){const g=h.g,x=String(a.v||"").trim();if(a.t!=="rep")return!1;if(g.ph==="indice"){const m=x.split(/\s+/)[0].slice(0,24);if(p.id!==g.file[g.z]||!m)return!1;g.ind.push({p:p.id,x:BT.pareil(m,p.id===g.x?g.faux:g.mot)?"(mot interdit)":m}),this.pas(h);return}if(g.ph==="vote"){if(!g.J.includes(p.id)||!g.J.includes(x)||x===p.id)return!1;g.rep[p.id]=x;return}if(g.ph==="sauve"&&p.id===g.x&&x){g.sauve={x:x.slice(0,40),ok:BT.pareil(x,g.mot)},this.bilan(h);return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.P.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o):(Object.assign(o,{J:g.J,ind:g.ind,mot:g.J.includes(pid)?pid===g.x?g.faux:g.mot:null,s:g.ph==="indice"?g.file[g.z]:null,ma:g.rep[pid]||null,ok:g.ph==="vote"?Object.keys(g.rep):[]}),(g.ph==="sauve"||g.ph==="reveal")&&(o.x=g.x),g.ph==="reveal"&&Object.assign(o,{vrai:g.mot,faux:g.faux,elu:g.elu,sauve:g.sauve,rep:g.rep,gain:g.gain}),o)},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const vote=g.ph==="vote",rv=g.ph==="reveal",toi=g.s===v.moi,cartes=`<div class="gens indices ${rv?"fini":""}">${g.J.map(id=>{const p=jp(id),I=g.ind.filter(x=>x.p===id),dans=`${pav(p,58)}<b>${esc(p.name)}</b><span class="ind">${I.map(x=>`<q>${esc(x.x)}</q>`).join("")||'<q class="vide">…</q>'}</span>${rv?`<span class="qui">${g.J.filter(q=>g.rep[q]===id).map(q=>pav(jp(q),24)).join("")}</span>`:""}`,cl=`${g.s===id?"parle":""} ${g.ma===id?"on":""} ${g.x===id?"bon":""}`;return vote&&id!==v.moi&&g.J.includes(v.moi)?`<button data-a="rep" data-v="${esc(id)}" class="${cl}" aria-pressed="${g.ma===id}">${dans}</button>`:`<div class="${cl}">${dans}</div>`}).join("")}</div>`,carte2=g.mot&&!rv?`<p class="secret">Ton mot secret <strong>${esc(g.mot)}</strong></p>`:"";let t,bas="";if(g.ph==="indice")t=toi?"À toi : un indice, un seul mot":`${esc(jp(g.s).name)} cherche un indice…`,toi&&(bas=saisie("indin","Ton indice",24,"Dire"));else if(vote)t="Qui est l’intrus ?",bas=`<p class="aide">${g.ma?"C’est noté. Tu peux encore changer.":"Touche la personne qui n’a pas le même mot que toi."}</p>`;else if(g.ph==="sauve"){const m=g.x===v.moi;t=m?"Démasqué ! Quel était leur mot ?":`Démasqué ! ${esc(jp(g.x).name)} tente de deviner votre mot…`,m&&(bas=saisie("sauvin","Le mot des autres",40))}else t=`L’intrus, c’était ${g.x===v.moi?"toi":esc(jp(g.x).name)} !`,bas=`<p class="secret">Le mot : <strong>${esc(g.vrai)}</strong> L’intrus avait : <strong>${esc(g.faux)}</strong></p>`+verdict(g.sauve?g.sauve.ok?"L’intrus a deviné le mot et se rattrape.":`« ${esc(g.sauve.x)} » ? Bien tenté.`:g.elu===g.x?"Le compte est bon.":g.elu?`Vous avez accusé ${esc(jp(g.elu).name)} à tort.`:"Les votes se sont éparpillés.",g.gain[v.moi],hote("next",g.i<g.n?"Manche suivante":"Voir les résultats"));return plateau(`Manche ${g.i}`,`<h1 class="q">${t}</h1>${carte2}${cartes}${bas}`,{ok:g.ok,gain:g.gain,actif:g.s})}},JEUX.menteurs={n:"Le dico des menteurs",qui:"Dès 3 joueurs · 15 min",min:3,d:"Invente la définition la plus crédible.",regles:"Un mot rare mais bien réel s’affiche. Chacun invente une définition, puis tout le monde cherche la vraie. 100 points si tu la trouves, 75 par joueur qui tombe dans ton piège.",opts:{n:5},champs:(o,h)=>champ("n","Mots",o.n,[[3,"3"],[5,"5"],[8,"8"]],h),start(h,o){const T=Q_DICO.split(`
-`).map((_,i)=>i);let L=T.filter(i=>!(h.vuM||[]).includes(i));L.length<o.n&&(L=T,h.vuM=[]),h.g={L:shuffle(L).slice(0,o.n),i:0},this.tour(h)},tour(h){const g=h.g;if(g.i>=g.L.length)return phase("fin");g.q=g.L[g.i++],(h.vuM=h.vuM||[]).push(g.q),g.def={},g.rep={},g.gain={},g.C=null,phase("ecrire",9e4)},D:i=>Q_DICO.split(`
+`).map(l=>{const[t,a]=l.split("|");return{t,a:+a}}),enAnnee=a=>a<0?`${-a} av. J.-C.`:String(a);JEUX.quiz={n:"Le grand quiz",qui:"Dès 1 joueur · 5 à 15 min",min:1,solo:!0,tous:"question",d:"Quatre types de manches, un final qui compte double.",regles:"Culture générale en rafale : quatre réponses, vrai ou faux éclair, estimation au plus près et événements à remettre dans l’ordre. Les rapides marquent plus, et la dernière question compte double.",opts:{n:12,niveau:"mix"},champs:(o,h)=>champ("n","Questions",o.n,[[8,"8, format court"],[12,"12"],[20,"20, grande soirée"]],h)+champ("niveau","Manches",o.niveau,[["mix","Toutes les manches"],["choix","Seulement quatre réponses"],["eclair","Seulement vrai ou faux"]],h),start(h,o){const tirer=(k,B,n)=>VUS.trier(k,B.split(`
+`).map(l=>l.split("|")),l=>l[0]).slice(0,n),themes=n=>{const T2=Object.entries(QZ_THEMES).flatMap(([k,l])=>l.split(`
+`).map(x=>[k,x.split("|")])),L=VUS.trier("choix",T2,x=>x[1][0]),c={},R=[];for(;R.length<n;){const P2=L.slice(0,60),m=Math.min(...P2.map(x2=>c[x2[0]]||0)),x=P2.find(y=>(c[y[0]]||0)===m);c[x[0]]=m+1,L.splice(L.indexOf(x),1),R.push(x[1])}return R},D=VUS.trier("dates",DATER,x=>x.t),trois=()=>{const E=[];for(let i=0;i<D.length&&E.length<3;)E.every(y=>Math.abs(D[i].a-y.a)>=12)?E.push(D.splice(i,1)[0]):i++;return shuffle(E)},T=[];for(let i=0;i<o.n;i++)T.push(o.niveau!=="mix"?o.niveau:i===o.n-1?"choix":["choix","choix","eclair","estime","choix","ordre","eclair"][i%7]);const nb=t=>T.filter(x=>x===t).length,P={choix:themes(nb("choix")),eclair:tirer("eclair",QZ_ECLAIR,nb("eclair")),estime:tirer("estime",QZ_ESTIME,nb("estime"))},Q=T.map(t=>{if(t==="ordre"){const E=trois();return{t,q:"Du plus ancien au plus récent",r:E.map(x=>x.t),a:E.map(x=>x.a)}}const l=P[t].pop();if(t==="choix"){const r=shuffle(l.slice(1));return{t,q:l[0],r,bon:r.indexOf(l[1])}}return t==="eclair"?{t,q:l[0],bon:l[1]==="v"?0:1}:{t,q:l[0],bon:+l[1],min:+l[2],max:+l[3],u:l[4]}});h.g={Q,i:0},this.tour(h)},vu:g=>g.q?[g.t==="ordre"?["dates",...g.r]:[g.t,g.q]]:[],tour(h){const g=h.g;if(g.i>=g.Q.length)return phase("fin");g.q=g.Q[g.i++],g.rep={};const t=g.q.t,der=g.i===g.Q.length&&g.i>1;if(g.vuT=g.vuT||{},der||!g.vuT[t]&&new Set(g.Q.map(q=>q.t)).size>1)return g.vuT[t]=1,phase("annonce",der?5600:3400);this.poser(h)},poser(h){phase("question",{choix:22e3,eclair:11e3,estime:3e4,ordre:3e4}[h.g.q.t])},next(h){const g=h.g;if(g.ph==="reveal")return this.tour(h);if(g.ph==="annonce")return this.poser(h);if(g.ph!=="question")return;const q=g.q,k=g.i===g.Q.length&&g.i>1?2:1,vite=r=>Math.round(r.r*10)*10;g.gain={};const R=Object.entries(g.rep);if(q.t==="estime"){const pr=R.map(([id,r])=>[id,Math.abs(r.v-q.bon)]).sort((a,b)=>a[1]-b[1]);pr.forEach(([id,d])=>{let n=Math.round(Math.max(0,1-d/(q.max-q.min)*4)*15)*10;d===pr[0][1]&&pr.length>1&&(n+=50),d||(n+=50),n&&(g.gain[id]=n*k)})}else q.t==="ordre"?R.forEach(([id,r])=>{const A=r.v.map(i=>q.a[i]);A[0]<=A[1]&&A[1]<=A[2]&&(g.gain[id]=(150+vite(r))*k)}):R.forEach(([id,r])=>{r.v===q.bon&&(g.gain[id]=((q.t==="eclair"?60:100)+vite(r))*k)});for(const id in g.gain)points(hj(id),g.gain[id]);phase("reveal",q.t==="eclair"?8e3:10500)},pret:(h,id)=>h.g.ph!=="question"||!!h.g.rep[id],act(h,p,a){const g=h.g,q=g.q;if(a.t!=="rep"||g.ph!=="question"||g.rep[p.id])return!1;let v=a.v;if(q.t==="ordre"){if(!Array.isArray(v)||v.length!==3||[0,1,2].some(i=>!v.includes(i)))return!1}else{if(v=Number(v),!Number.isFinite(v))return!1;q.t==="estime"&&(v=Math.max(q.min,Math.min(q.max,Math.round(v))))}g.rep[p.id]={v,r:Math.max(0,(g.end-Date.now())/g.dur)}},bot(h){const q=h.g.q,b=Math.random()<.5;return{t:"rep",v:q.t==="choix"?b?q.bon:ri(4):q.t==="eclair"?b?q.bon:ri(2):q.t==="estime"?Math.round(q.bon+(Math.random()-.5)*(q.max-q.min)*.5):shuffle([0,1,2])}},view(h,pid){const g=h.g,o={i:g.i,n:g.Q.length};if(g.ph==="fin")return o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o;if(g.ph==="annonce")return Object.assign(o,{t:g.q.t,dbl:g.i===g.Q.length&&g.i>1});const q=g.q,m=g.rep[pid];return Object.assign(o,{t:q.t,q:q.q,r:q.r,min:q.min,max:q.max,u:q.u,ma:m?m.v:null,ok:Object.keys(g.rep),dbl:g.i===g.Q.length&&g.i>1}),g.ph==="reveal"&&(o.gain=g.gain,o.bon=q.bon,o.a=q.a,o.ok=[],o.rep=Object.fromEntries(Object.entries(g.rep).map(([k,r])=>[k,r.v]))),o},render(v){var _a;const g=v.g,rv=g.ph==="reveal";if(g.ph==="fin"){let rec="";if(v.players.length===1){const s=g.scores[v.moi],k=[v.opts.n,v.opts.niveau].join("-"),b=ld("qz-best")||{};b[k]>=s||(b[k]=s,sv("qz-best",b)),rec=`<section class="pan"><h3>Ton record</h3><p class="gros">${b[k]}</p></section>`}return finPartie(v,rec)}if(g.ph==="annonce")return`<div class="annonce ${g.dbl?"der":""}"><div><p>${g.dbl?"Les points sont doublés":`Question ${g.i} sur ${g.n}`}</p><h1>${g.dbl?"Dernière question":{choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"}[g.t]}</h1>${hote("next","On y va")}</div>${duo("large")}</div>`;const nom=g.dbl?"Dernière question, points doublés":{choix:"Quatre réponses",eclair:"Vrai ou faux, vite !",estime:"Au plus près",ordre:"Dans l’ordre"}[g.t],qui=i=>rv?v.players.filter(p=>g.rep[p.id]===i):null;let c=`<h1 class="q ${g.q.length>70?"long":""}">${esc(insec(g.q))}</h1>`,n=rv&&g.gain[v.moi];if(g.t==="choix")c+=reponses(g.r.map((t,i)=>({t,qui:qui(i)})),{ma:g.ma,bon:rv?g.bon:null,fige:g.ma!=null});else if(g.t==="eclair")c+=`<div class="vf ${rv?"fini":""}">${["Vrai","Faux"].map((t,i)=>`<button data-a="rep" data-v="${i}" ${rv||g.ma!=null?"disabled":""} class="${rv&&g.bon===i?"bon":""} ${g.ma===i?"on":""}">${t}${rv?`<span class="qui">${qui(i).map(p=>pav(p,30)).join("")}</span>`:""}</button>`).join("")}</div>`;else if(g.t==="estime"){const f=x=>g.min>=1e3&&g.max<=2100&&!g.u?String(x):x.toLocaleString("fr-FR"),pc=x=>(x-g.min)/(g.max-g.min)*100;if(rv)c+=`<p class="gros reponse">${f(g.bon)} ${g.u}</p><div class="regle"><i class="juste" style="left:${pc(g.bon)}%"></i>${v.players.filter(p=>g.rep[p.id]!=null).map((p,i)=>`<span style="left:${pc(g.rep[p.id])}%;--h:${i%3}">${pav(p,38)}<small>${f(g.rep[p.id])}</small></span>`).join("")}</div>`;else if(v.ecran)c+=TV.echelle(g,f);else{const x=(_a=g.ma)!=null?_a:Math.round((g.min+g.max)/2);c+=`<p class="gros reponse"><output id="esto">${f(x)}</output> ${g.u}</p><input type="range" class="curseur" id="estim" min="${g.min}" max="${g.max}" step="1" value="${x}" ${g.ma!=null?"disabled":""} aria-label="Ton estimation"><div class="bornes"><button class="rond" data-a="estpm" data-v="-1" aria-label="Moins">−</button><button class="btn" data-a="estok" ${g.ma!=null?"disabled":""}>${g.ma!=null?"C’est noté":"Je valide"}</button><button class="rond" data-a="estpm" data-v="1" aria-label="Plus">+</button></div>`}}else{const O=g.ma||U.ordre||[],tri=[0,1,2].sort((a,b)=>rv?g.a[a]-g.a[b]:a-b);c+=`<div class="ordre ${rv?"fini":""}">${tri.map((i,z)=>{const pos=O.indexOf(i);return`<button data-a="ordre" data-v="${i}" ${rv||g.ma?"disabled":""} class="${pos>=0?"on":""} ${rv&&pos===z?"bon":""}"><i>${rv?z+1:pos>=0?pos+1:"?"}</i><span>${esc(g.r[i])}</span>${rv?`<strong>${enAnnee(g.a[i])}</strong>`:""}</button>`}).join("")}</div>`}return c+=rv?verdict(n?g.t==="estime"?"Joli flair !":"Bonne réponse !":g.ma==null?"Trop tard !":"Eh non…",n,hote("next",g.i<g.n?"Question suivante":"Voir les résultats")):`<p class="aide">${g.t==="ordre"&&g.ma==null?"Touche les événements dans l’ordre.":g.ma!=null&&v.players.length>1?"Réponse verrouillée. On attend les autres.":"&nbsp;"}</p>`,plateau(nom,c,{ok:g.ok,gain:g.gain,cl:g.dbl?"double":""})}},Object.assign(ACTIONS,{ordre:x=>{const O=U.ordre=U.ordre||[],i=+x;O.includes(i)?O.splice(O.indexOf(i),1):O.push(i),SFX.jouer("valide"),O.length===3?envoyer({t:"rep",v:O.slice()}):render()},estok:()=>{const e=$("#estim");e&&envoyer({t:"rep",v:+e.value})},estpm:x=>{const e=$("#estim");!e||e.disabled||(e.value=+e.value+ +x*Math.max(1,Math.round((e.max-e.min)/200)),e.dispatchEvent(new Event("input",{bubbles:!0})))}}),document.addEventListener("input",e=>{e.target.id==="estim"&&estAff()});function estAff(){const e=$("#estim"),o=$("#esto"),g=S.view&&S.view.g;!e||!o||!g||(o.textContent=g.min>=1e3&&g.max<=2100&&!g.u?e.value:(+e.value).toLocaleString("fr-FR"),e.style.setProperty("--p",(e.value-e.min)/(e.max-e.min)*100+"%"))}const CROQ=(()=>{const PAPIER="#fffdf6",COL=["#1c1730","#ff5a3c","#2f7cf6","#18a56b","#ffc21a","#a24bd6","#a4673c",PAPIER],TAI=[5,14,34];let cv=null,cx=null,T=[],id="",col=COL[0],tai=TAI[0],trace=null,file=[],env=0;const toile=()=>(cv||(cv=document.createElement("canvas"),cv.width=800,cv.height=560,cv.className="toile",cx=cv.getContext("2d"),cx.lineCap=cx.lineJoin="round",cv.addEventListener("pointerdown",bas)),cv),seg=t=>{const p=t.p;if(cx.strokeStyle=t.c,cx.fillStyle=t.c,cx.lineWidth=t.w,p.length===2){cx.beginPath(),cx.arc(p[0],p[1],t.w/2,0,7),cx.fill();return}cx.beginPath(),cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke()},tout=()=>{toile(),cx.fillStyle=PAPIER,cx.fillRect(0,0,800,560),T.forEach(seg)},peut=()=>{const v=S.view;return v&&v.jeu==="croquis"&&v.g&&v.g.ph==="dessin"&&v.g.s===v.moi},pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*800),Math.round((e.clientY-r.top)/r.height*560)].map((x,i)=>Math.max(0,Math.min(i?560:800,x)))};function bas(e){if(!peut()||e.button>0)return;e.preventDefault();const p=pos(e);trace={n:rid(4),pid:e.pointerId,d:p},pousser(p)}function pousser(p){file.push(...p);const l=T[T.length-1];seg({c:col,w:tai,p:l&&trace.vu?[...trace.d,...p]:p}),trace.vu=!0,trace.d=p,!l||l.n!==trace.n||l.fini?T.push({n:trace.n,c:col,w:tai,p:[...p]}):l.p.push(...p),env||(env=setTimeout(vider,110))}function vider(){if(env=0,!file.length||!trace&&!T.length)return;const n=(trace||T[T.length-1]).n;envoyer({t:"trait",n,c:col,w:tai,p:file}),file=[]}document.addEventListener("pointermove",e=>{if(!(!trace||e.pointerId!==trace.pid)){if(!peut()){trace=null;return}(e.getCoalescedEvents?e.getCoalescedEvents():[e]).concat(e).forEach(q=>{const p=pos(q);Math.hypot(p[0]-trace.d[0],p[1]-trace.d[1])>3&&pousser(p)})}});const haut=e=>{trace&&e.pointerId===trace.pid&&(clearTimeout(env),vider(),trace=null)};document.addEventListener("pointerup",haut),document.addEventListener("pointercancel",haut);const ajoute=(L,t)=>{const l=L.find(x=>x.n===t.n);l?l.p.push(...t.p):L.push({n:t.n,c:t.c,w:t.w,p:t.p.slice()})};return{W:800,H0:560,COL,TAI,ajoute,recu(m){if(!S.view||S.view.jeu!=="croquis"||peut()&&!m.force)return;if(m.tout){T=m.tout,tout();return}if(m.k!==T.reduce((s,t)=>s+t.p.length,0)){envoyer({t:"tout"});return}const l=T.find(x=>x.n===m.d.n);seg({c:m.d.c,w:m.d.w,p:l?[...l.p.slice(-2),...m.d.p]:m.d.p}),ajoute(T,m.d)},poser(v){const z=$("#toile");if(!z)return;const k=v.code+v.g.i+v.g.s;k!==id?(id=k,T=[],tout(),(v.g.ph!=="dessin"||v.g.k)&&envoyer({t:"tout"})):cv||tout(),z.appendChild(toile()),cv.classList.toggle("actif",peut())},couleur(c){col=c,this.outils()},taille(t){tai=+t,this.outils()},outils(){document.querySelectorAll("[data-a=ccol]").forEach(b=>b.classList.toggle("on",b.dataset.v===col)),document.querySelectorAll("[data-a=ctai]").forEach(b=>b.classList.toggle("on",+b.dataset.v===tai))},palette:()=>`<div class="outils"><div>${COL.map((c,i)=>`<button data-a="ccol" data-v="${c}" style="--c:${c}" class="${c===col?"on":""}" aria-label="${["Noir","Rouge","Bleu","Vert","Jaune","Violet","Marron","Gomme"][i]}">${i===7?'<svg viewBox="0 0 24 24"><path d="M8 20h12M5 15l9-10 6 5-9 10H8z" fill="none" stroke="#1c1730" stroke-width="2" stroke-linejoin="round"/></svg>':""}</button>`).join("")}</div><div>${TAI.map((t,i)=>`<button data-a="ctai" data-v="${t}" class="tai ${t===tai?"on":""}" aria-label="${["Fin","Moyen","Épais"][i]}"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`).join("")}<button class="mot" data-a="cop" data-v="annule">Annuler</button><button class="mot" data-a="cop" data-v="efface">Tout effacer</button></div></div>`}})();JEUX.croquis={n:"Croquis",qui:"Dès 2 joueurs · 10 min",min:2,robots:!1,tous:null,d:"L’un dessine, les autres devinent.",regles:"Chacun dessine à son tour un mot secret, au doigt ou à la souris. Plus tu devines vite, plus tu marques, et le dessinateur gagne 50 points par ami qui trouve.",opts:{tours:1,temps:80},champs:(o,h)=>champ("tours","Dessins par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"]],h)+champ("temps","Temps de dessin",o.temps,[[60,"1 min"],[80,"1 min 20"],[120,"2 min"]],h),start(h,o){const J=joueurs(h).map(p=>p.id),L=[];for(let i=0;i<o.tours;i++)L.push(...J);h.g={L,M:VUS.trier("croquis",Q_CROQUIS).slice(0,L.length*3),i:0,temps:o.temps},this.tour(h)},tour(h){const g=h.g;for(;g.i<g.L.length&&!(hj(g.L[g.i])&&online(g.L[g.i]));)g.i++;if(g.i>=g.L.length)return phase("fin");g.s=g.L[g.i++],g.c=g.M.splice(0,3),g.mot=null,g.T=[],g.k=0,g.fil=[],g.rep={},g.gain={},phase("choix",15e3)},vu:g=>g.ph==="choix"?[["croquis",...g.c||[]]]:g.mot?[["croquis",g.mot]]:[],next(h){const g=h.g;g.ph==="choix"?this.va(h,rnd(g.c)):g.ph==="dessin"?phase("reveal",8e3):g.ph==="reveal"&&this.tour(h)},va(h,m){h.g.mot=m,VUS.noter("croquis",...h.g.c),phase("dessin",h.g.temps*1e3)},pret:()=>!1,relais(h,m,sauf){for(const id in conns)id!==sauf&&conns[id].send(m);sauf!==h.hostId&&CROQ.recu(m)},act(h,p,a){const g=h.g;if(a.t==="tout"){const m={t:"dessin",tout:g.T||[],force:!0};return p.id===h.hostId?CROQ.recu({t:"dessin",tout:JSON.parse(JSON.stringify(m.tout)),force:!0}):conns[p.id]&&conns[p.id].send(m),!1}if(a.t==="mot"&&g.ph==="choix"&&p.id===g.s&&g.c.includes(a.v)){this.va(h,a.v);return}if(a.t==="trait"&&g.ph==="dessin"&&p.id===g.s){if(!Array.isArray(a.p)||a.p.length>600||!CROQ.COL.includes(a.c)||!CROQ.TAI.includes(a.w)||g.k>4e4)return!1;const d={n:String(a.n).slice(0,6),c:a.c,w:a.w,p:a.p.map(x=>Math.max(0,Math.min(800,Math.round(+x)||0)))};return this.relais(h,{t:"dessin",k:g.k,d},p.id),CROQ.ajoute(g.T,d),g.k+=d.p.length,!1}if(a.t==="cop"&&g.ph==="dessin"&&p.id===g.s)return a.v==="efface"?g.T=[]:g.T.pop(),g.k=g.T.reduce((s,t)=>s+t.p.length,0),this.relais(h,{t:"dessin",tout:JSON.parse(JSON.stringify(g.T)),force:!0}),!1;if(a.t==="rep"&&g.ph==="dessin"&&p.id!==g.s&&!g.rep[p.id]){const x=String(a.v||"").trim().slice(0,40);if(!x)return!1;if(BT.norm(x)===BT.norm(g.mot)||BT.pareil(x,g.mot)&&BT.norm(x).length>=BT.norm(g.mot).length-1){const n=50+Math.round(Math.max(0,g.end-Date.now())/g.dur*10)*10;g.rep[p.id]=n,points(p,n),points(hj(g.s),50),g.gain[p.id]=n,g.gain[g.s]=(g.gain[g.s]||0)+50,g.fil.push({p:p.id,ok:1}),joueurs(h).every(q=>q.id===g.s||g.rep[q.id])&&phase("reveal",8e3)}else g.fil.push({p:p.id,x});g.fil=g.fil.slice(-30);return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.L.length,s:g.s};if(g.ph==="fin")return o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o;if(g.ph==="choix")return pid===g.s&&(o.c=g.c),o;o.k=g.k,o.fil=g.fil,o.ok=Object.keys(g.rep),o.trouve=!!g.rep[pid],(pid===g.s||g.ph==="reveal"||o.trouve)&&(o.mot=g.mot);const L=g.mot.split("");return o.trous=L.map((c,i)=>/[ '’-]/.test(c)||i===0&&Date.now()>g.end-g.dur/2?c:"_").join(""),g.ph==="reveal"&&(o.gain=g.gain),o},tete(g,moi2){return g.ph==="reveal"?`<h1 class="q">C’était « ${esc(g.mot)} »</h1>`:g.s===moi2?`<h1 class="q">Dessine « ${esc(g.mot)} »</h1>`:g.trouve?`<h1 class="q">Trouvé : ${esc(g.mot)} !</h1>`:`<h1 class="q trous" style="--l:${g.trous.length}" aria-label="${g.trous.length} lettres">${[...g.trous].map(c=>c===" "?"<s></s>":`<i class="${/[’'-]/.test(c)?"fixe":""}">${c==="_"?"":esc(c)}</i>`).join("")}</h1>`},fil:g=>g.fil.slice().reverse().map(m=>`<p class="${m.ok?"ok":""}">${pav(jp(m.p),26)}<span><b>${esc(jp(m.p).name)}</b> ${m.ok?"a trouvé !":esc(m.x)}</span></p>`).join("")||'<p class="vide">Les propositions s’affichent ici.</p>',maj(v){const g=v.g;if(g.ph!=="dessin"||!$("#fil")||v.tele&&!v.ecran&&g.trouve)return!1;$("#ctete").innerHTML=this.tete(g,v.moi),$("#fil").innerHTML=this.fil(g);const f=$(".saisie");f&&(f.hidden=!!g.trouve);const p=$("#pup");return p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),!0},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const s=jp(g.s),toi=g.s===v.moi,rv=g.ph==="reveal";return g.ph==="choix"?plateau(`Dessin ${g.i}`,toi?`<h1 class="q">Que veux-tu dessiner ?</h1><div class="mots3">${g.c.map(m=>`<button data-a="mot3" data-v="${esc(m)}">${esc(m)}</button>`).join("")}</div>`:`<div class="sellette">${pav(s,120)}</div><h1 class="q">${esc(s.name)} choisit son mot…</h1>`,{actif:g.s}):plateau(`Dessin ${g.i}`,`<div id="ctete">${this.tete(g,v.moi)}</div><div class="atelierd"><div><div id="toile"></div>${toi&&!rv?CROQ.palette():""}${!toi&&!rv?saisie("croqin","Ta proposition",40,"Proposer").replace('class="saisie"',`class="saisie" ${g.trouve?"hidden":""}`):""}</div><div class="fil" id="fil" aria-live="polite">${this.fil(g)}</div></div>
+      ${rv?verdict(toi?g.gain[v.moi]?"Quel coup de crayon !":"Personne n’a trouvé. L’art moderne est incompris.":g.gain[v.moi]?"Bien vu !":"Pas cette fois.",g.gain[v.moi],hote("next",g.i<g.n?"Dessin suivant":"Voir les résultats")):""}`,{ok:g.ok,gain:g.gain,actif:g.s,cl:"large"})},apres(v){(v.g.ph==="dessin"||v.g.ph==="reveal")&&CROQ.poser(v)}},Object.assign(ACTIONS,{ccol:c=>CROQ.couleur(c),ctai:t=>CROQ.taille(t),cop:v=>envoyer({t:"cop",v}),mot3:v=>envoyer({t:"mot",v})}),JEUX.intrus={n:"L’intrus",qui:"Dès 3 joueurs · 10 min",min:3,robots:!1,tous:"vote",d:"Un mot secret, un joueur qui n’a pas le même.",regles:"Tout le monde reçoit le même mot, sauf l’intrus, qui en a un voisin et ne le sait pas. Donnez chacun des indices d’un mot, puis votez. L’intrus démasqué peut encore se sauver en devinant votre mot.",opts:{manches:3,tours:2},champs:(o,h)=>champ("manches","Manches",o.manches,[[2,"2"],[3,"3"],[5,"5"]],h)+champ("tours","Indices par joueur",o.tours,[[1,"1"],[2,"2"],[3,"3"]],h),start(h,o){h.g={P:VUS.trier("intrus",Q_INTRUS.split(`
+`)).slice(0,o.manches),i:0,tours:o.tours},this.tour(h)},vu:g=>g.ph==="reveal"?[["intrus",g.vrai+"|"+g.faux,g.faux+"|"+g.vrai]]:[],tour(h){const g=h.g;if(g.i>=g.P.length||joueurs(h).length<3)return phase("fin");const x=g.P[g.i++];VUS.noter("intrus",x);const m=shuffle(x.split("|")),J=shuffle(joueurs(h).map(p=>p.id));Object.assign(g,{mot:m[0],faux:m[1],J,x:rnd(J),ind:[],rep:{},gain:{},elu:null,sauve:null}),g.file=Array.from({length:g.tours},()=>J).flat(),g.z=-1,this.pas(h)},pas(h){const g=h.g;do g.z++;while(g.z<g.file.length&&!online(g.file[g.z]));g.z>=g.file.length?(g.rep={},phase("vote",6e4)):phase("indice",4e4)},next(h){const g=h.g;if(g.ph==="indice")g.ind.push({p:g.file[g.z],x:"…"}),this.pas(h);else if(g.ph==="vote"){const c={};Object.values(g.rep).forEach(v=>c[v]=(c[v]||0)+1);const m=Math.max(0,...Object.values(c)),E=Object.keys(c).filter(k=>c[k]===m);g.elu=m&&E.length===1?E[0]:null,g.elu===g.x&&online(g.x)?phase("sauve",25e3):this.bilan(h)}else g.ph==="sauve"?this.bilan(h):g.ph==="reveal"&&this.tour(h)},bilan(h){const g=h.g,plus=(id,n)=>{points(hj(id),n),g.gain[id]=(g.gain[id]||0)+n};g.elu===g.x?g.J.forEach(id=>{id!==g.x&&g.rep[id]===g.x&&plus(id,100)}):plus(g.x,200),g.sauve&&g.sauve.ok&&plus(g.x,100),phase("reveal",16e3)},pret:(h,id)=>!h.g.J.includes(id)||!!h.g.rep[id],act(h,p,a){const g=h.g,x=String(a.v||"").trim();if(a.t!=="rep")return!1;if(g.ph==="indice"){const m=x.split(/\s+/)[0].slice(0,24);if(p.id!==g.file[g.z]||!m)return!1;g.ind.push({p:p.id,x:BT.pareil(m,p.id===g.x?g.faux:g.mot)?"(mot interdit)":m}),this.pas(h);return}if(g.ph==="vote"){if(!g.J.includes(p.id)||!g.J.includes(x)||x===p.id)return!1;g.rep[p.id]=x;return}if(g.ph==="sauve"&&p.id===g.x&&x){g.sauve={x:x.slice(0,40),ok:BT.pareil(x,g.mot)},this.bilan(h);return}return!1},view(h,pid){const g=h.g,o={i:g.i,n:g.P.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o):(Object.assign(o,{J:g.J,ind:g.ind,mot:g.J.includes(pid)?pid===g.x?g.faux:g.mot:null,s:g.ph==="indice"?g.file[g.z]:null,ma:g.rep[pid]||null,ok:g.ph==="vote"?Object.keys(g.rep):[]}),(g.ph==="sauve"||g.ph==="reveal")&&(o.x=g.x),g.ph==="reveal"&&Object.assign(o,{vrai:g.mot,faux:g.faux,elu:g.elu,sauve:g.sauve,rep:g.rep,gain:g.gain}),o)},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const vote=g.ph==="vote",rv=g.ph==="reveal",toi=g.s===v.moi,cartes=`<div class="gens indices ${rv?"fini":""}">${g.J.map(id=>{const p=jp(id),I=g.ind.filter(x=>x.p===id),dans=`${pav(p,58)}<b>${esc(p.name)}</b><span class="ind">${I.map(x=>`<q>${esc(x.x)}</q>`).join("")||'<q class="vide">…</q>'}</span>${rv?`<span class="qui">${g.J.filter(q=>g.rep[q]===id).map(q=>pav(jp(q),24)).join("")}</span>`:""}`,cl=`${g.s===id?"parle":""} ${g.ma===id?"on":""} ${g.x===id?"bon":""}`;return vote&&id!==v.moi&&g.J.includes(v.moi)?`<button data-a="rep" data-v="${esc(id)}" class="${cl}" aria-pressed="${g.ma===id}">${dans}</button>`:`<div class="${cl}">${dans}</div>`}).join("")}</div>`,carte2=g.mot&&!rv?`<p class="secret">Ton mot secret <strong>${esc(g.mot)}</strong></p>`:"";let t,bas="";if(g.ph==="indice")t=toi?"À toi : un indice, un seul mot":`${esc(jp(g.s).name)} cherche un indice…`,toi&&(bas=saisie("indin","Ton indice",24,"Dire"));else if(vote)t="Qui est l’intrus ?",bas=`<p class="aide">${g.ma?"C’est noté. Tu peux encore changer.":"Touche la personne qui n’a pas le même mot que toi."}</p>`;else if(g.ph==="sauve"){const m=g.x===v.moi;t=m?"Démasqué ! Quel était leur mot ?":`Démasqué ! ${esc(jp(g.x).name)} tente de deviner votre mot…`,m&&(bas=saisie("sauvin","Le mot des autres",40))}else t=`L’intrus, c’était ${g.x===v.moi?"toi":esc(jp(g.x).name)} !`,bas=`<p class="secret">Le mot : <strong>${esc(g.vrai)}</strong> L’intrus avait : <strong>${esc(g.faux)}</strong></p>`+verdict(g.sauve?g.sauve.ok?"L’intrus a deviné le mot et se rattrape.":`« ${esc(g.sauve.x)} » ? Bien tenté.`:g.elu===g.x?"Le compte est bon.":g.elu?`Vous avez accusé ${esc(jp(g.elu).name)} à tort.`:"Les votes se sont éparpillés.",g.gain[v.moi],hote("next",g.i<g.n?"Manche suivante":"Voir les résultats"));return plateau(`Manche ${g.i}`,`<h1 class="q">${t}</h1>${carte2}${cartes}${bas}`,{ok:g.ok,gain:g.gain,actif:g.s})}},JEUX.menteurs={n:"Le dico des menteurs",qui:"Dès 3 joueurs · 15 min",min:3,d:"Invente la définition la plus crédible.",regles:"Un mot rare mais bien réel s’affiche. Chacun invente une définition, puis tout le monde cherche la vraie. 100 points si tu la trouves, 75 par joueur qui tombe dans ton piège.",opts:{n:5},champs:(o,h)=>champ("n","Mots",o.n,[[3,"3"],[5,"5"],[8,"8"]],h),start(h,o){h.g={L:VUS.trier("dico",Q_DICO.split(`
+`).map((_,i)=>i),i=>this.D(i)[0]).slice(0,o.n),i:0},this.tour(h)},tour(h){const g=h.g;if(g.i>=g.L.length)return phase("fin");g.q=g.L[g.i++],g.def={},g.rep={},g.gain={},g.C=null,phase("ecrire",9e4)},vu:g=>[["dico",g.mot]],D:i=>Q_DICO.split(`
 `)[i].split("|"),next(h){const g=h.g,vrai=this.D(g.q)[1];if(g.ph==="ecrire"){const C=[{d:vrai,v:1}];for(const id in g.def){const n=BT.norm(g.def[id]),m=C.find(c=>BT.norm(c.d)===n);m?m.v||m.p.push(id):C.push({d:g.def[id],p:[id]})}const F=shuffle(Q_DICO.split(`
 `).map((_,i)=>i).filter(i=>i!==g.q));for(;C.length<4;)C.push({d:this.D(F.pop())[1],p:[]});g.C=shuffle(C),phase("vote",5e4)}else if(g.ph==="vote"){const plus=(id,n)=>{points(hj(id),n),g.gain[id]=(g.gain[id]||0)+n};for(const id in g.rep){const c=g.C[g.rep[id]];c.v?plus(id,100):c.p.forEach(a=>a!==id&&plus(a,75))}phase("reveal",16e3)}else g.ph==="reveal"&&this.tour(h)},avance(h){const g=h.g,o=g.ph==="ecrire"?g.def:g.ph==="vote"?g.rep:null;o&&joueurs(h).every(p=>o[p.id]!=null)&&this.next(h)},pret:(h,id)=>{const g=h.g;return g.ph==="ecrire"?g.def[id]!=null:g.ph==="vote"?g.rep[id]!=null:!0},act(h,p,a){const g=h.g;if(a.t!=="rep")return!1;if(g.ph==="ecrire"){let x=String(a.v||"").trim().replace(/\s+/g," ").replace(/\.$/,"").slice(0,110);if(!x)return!1;g.def[p.id]=x[0].toUpperCase()+x.slice(1)}else if(g.ph==="vote"){const c=g.C[+a.v];if(!c||!c.v&&c.p.includes(p.id)||g.rep[p.id]!=null)return!1;g.rep[p.id]=+a.v}else return!1;this.avance(h)},bot(h,b){const g=h.g;if(g.ph==="ecrire"){let i;do i=ri(Q_DICO.split(`
 `).length);while(i===g.q);return{t:"rep",v:this.D(i)[1]}}if(g.ph==="vote"){const L=g.C.map((c,i)=>i).filter(i=>g.C[i].v||!g.C[i].p.includes(b.id));return{t:"rep",v:rnd(L)}}return null},view(h,pid){var _a;const g=h.g,o={i:g.i,n:g.L.length};return g.ph==="fin"?(o.scores=Object.fromEntries(h.players.map(p=>[p.id,p.partie||0])),o):(o.mot=this.D(g.q)[0],g.ph==="ecrire"?(o.ma=g.def[pid]||null,o.ok=Object.keys(g.def),o):(o.C=g.C.map(c=>Object.assign({d:c.d,moi:!c.v&&c.p.includes(pid)},g.ph==="reveal"?{v:!!c.v,p:c.p||[]}:{})),o.ma=(_a=g.rep[pid])!=null?_a:null,o.ok=g.ph==="vote"?Object.keys(g.rep):[],g.ph==="reveal"&&(o.rep=g.rep,o.gain=g.gain),o))},render(v){const g=v.g;if(g.ph==="fin")return finPartie(v);const rv=g.ph==="reveal",mot=`<h1 class="q motrare">${esc(g.mot)}</h1>`;return g.ph==="ecrire"?plateau(`Mot ${g.i}`,`${mot}${g.ma?`<p class="secret">Ta définition <strong>${esc(g.ma)}</strong></p><p class="aide">Les autres écrivent encore…</p>`:v.ecran?'<p class="consigne">Que veut dire ce mot ? Inventez une définition crédible.</p>':'<p class="aide">Que veut dire ce mot ? Invente une définition crédible.</p>'+saisie("defin","Ta fausse définition",110)}`,{ok:g.ok}):plateau(`Mot ${g.i}`,`${mot}<div class="defs ${rv?"fini":""}">${g.C.map((c,i)=>`<button data-a="rep" data-v="${i}" ${rv||g.ma!=null||c.moi?"disabled":""} class="${rv&&c.v?"bon":""} ${g.ma===i?"on":""} ${c.moi?"mien":""}"><span>${esc(c.d)}</span>${c.moi&&!rv?"<small>la tienne</small>":""}${rv?`<small>${c.v?"La vraie définition":c.p.length?"Inventée par "+c.p.map(p=>esc(jp(p).name)).join(" et "):"Un piège du dico"}</small><span class="qui">${v.players.filter(p=>g.rep[p.id]===i).map(p=>pav(p,30)).join("")}</span>`:""}</button>`).join("")}</div>
-      ${rv?verdict(g.gain[v.moi]>=100?"On ne te la fait pas.":g.gain[v.moi]?"Beau mensonge !":"Tu t’es fait avoir.",g.gain[v.moi],hote("next",g.i<g.n?"Mot suivant":"Voir les résultats")):`<p class="aide">${g.ma!=null?"C’est noté. On attend les autres.":"Laquelle est la vraie ?"}</p>`}`,{ok:g.ok,gain:g.gain})}};const FRISE=(()=>{let P=null;const neuf=()=>{const L=shuffle(DATER.slice());P={L,F:[L.pop()],c:null,v:3,s:0,msg:""},P.c=P.L.pop()},best=()=>ld("frise-best")||0;function placer(i){if(!P||!P.c||!P.v)return;const F=P.F,a=P.c.a,ok=(!i||F[i-1].a<=a)&&(i===F.length||a<=F[i].a);let z=i;ok?P.s++:(z=F.findIndex(x=>x.a>a),z<0&&(z=F.length),P.v--),F.splice(z,0,Object.assign({},P.c,{ok,neuf:!0})),F.forEach((x,k)=>{k!==z&&(x.neuf=!1)}),P.msg=ok?"Bien placé !":`Raté : c’était en ${enAnnee(a)}.`,SFX.jouer(ok?"bon":"rate"),P.c=P.v&&P.L.pop()||null,P.c||(P.rec=P.s>best(),P.rec&&sv("frise-best",P.s),setTimeout(()=>SFX.jouer("fin"),600)),render();const n=$(".ev.neuf");n&&n.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}function vue2(){const fin=!P.c;return`<div class="plateau friseg"><div class="avance"><b>La frise</b><span class="vies" aria-label="${P.v} vies">${[0,1,2].map(i=>`<i class="${i<P.v?"":"non"}">♥</i>`).join("")}</span><b>${P.s} placé${P.s>1?"s":""}</b></div>
+      ${rv?verdict(g.gain[v.moi]>=100?"On ne te la fait pas.":g.gain[v.moi]?"Beau mensonge !":"Tu t’es fait avoir.",g.gain[v.moi],hote("next",g.i<g.n?"Mot suivant":"Voir les résultats")):`<p class="aide">${g.ma!=null?"C’est noté. On attend les autres.":"Laquelle est la vraie ?"}</p>`}`,{ok:g.ok,gain:g.gain})}};const FRISE=(()=>{let P=null;const neuf=()=>{const L=VUS.trier("dates",DATER,x=>x.t).reverse();P={L,F:[L.pop()],c:null,v:3,s:0,msg:""},VUS.noter("dates",P.F[0].t),suivant()},suivant=()=>{P.c=P.L.pop()||null,P.c&&VUS.noter("dates",P.c.t)},best=()=>ld("frise-best")||0;function placer(i){if(!P||!P.c||!P.v)return;const F=P.F,a=P.c.a,ok=(!i||F[i-1].a<=a)&&(i===F.length||a<=F[i].a);let z=i;ok?P.s++:(z=F.findIndex(x=>x.a>a),z<0&&(z=F.length),P.v--),F.splice(z,0,Object.assign({},P.c,{ok,neuf:!0})),F.forEach((x,k)=>{k!==z&&(x.neuf=!1)}),P.msg=ok?"Bien placé !":`Raté : c’était en ${enAnnee(a)}.`,SFX.jouer(ok?"bon":"rate"),P.v?suivant():P.c=null,P.c||(P.rec=P.s>best(),P.rec&&sv("frise-best",P.s),setTimeout(()=>SFX.jouer("fin"),600)),render();const n=$(".ev.neuf");n&&n.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}function vue2(){const fin=!P.c;return`<div class="plateau friseg"><div class="avance"><b>La frise</b><span class="vies" aria-label="${P.v} vies">${[0,1,2].map(i=>`<i class="${i<P.v?"":"non"}">♥</i>`).join("")}</span><b>${P.s} placé${P.s>1?"s":""}</b></div>
      <div class="acaser">${fin?`<h1 class="q">${P.v?"Toute l’histoire est placée !":"La partie est finie"}</h1><p>${P.s} événement${P.s>1?"s":""} bien placé${P.s>1?"s":""}. ${P.rec?"Nouveau record !":`Ton record : ${best()}.`}</p><button class="btn" data-a="friseneuf">Rejouer</button>`:`<p role="status">${P.msg||"Où placer cet événement ?"}</p><h1 class="q">${esc(P.c.t)}</h1>`}</div>
-     <div class="ligne"><small>Plus ancien</small>${P.F.map((e,i)=>`${fin?"":`<button class="fente" data-a="friser" data-v="${i}">Placer ici</button>`}<div class="ev ${e.neuf?"neuf":""} ${e.ok===!1?"non":""}"><strong>${enAnnee(e.a)}</strong><span>${esc(e.t)}</span></div>`).join("")}${fin?"":`<button class="fente" data-a="friser" data-v="${P.F.length}">Placer ici</button>`}<small>Plus récent</small></div></div>`}return Object.assign(ACTIONS,{friser:v=>placer(+v),friseneuf:()=>{neuf(),render()}}),{vue:vue2,aller(){(!P||!P.c)&&neuf(),S.page="frise",render()},_p:()=>P}})(),MOT=(()=>{const sans=w=>w.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,""),J0=Date.UTC(2026,11,23),jour=()=>{const d=new Date;return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-J0)/864e5)};let P=null,msg="",secoue=!1,neuf=-1;const existe=w=>{const b=DICO[w.length];if(!b)return!1;let lo=0,hi=b.length/w.length-1;for(;lo<=hi;){const m=lo+hi>>1,x=b.substr(m*w.length,w.length);if(x===w)return!0;x<w?lo=m+1:hi=m-1}return!1};function juger(e,m){const r=Array(e.length).fill(0),reste={};for(let i=0;i<m.length;i++)e[i]===m[i]?r[i]=2:reste[m[i]]=(reste[m[i]]||0)+1;for(let i=0;i<e.length;i++)!r[i]&&reste[e[i]]&&(r[i]=1,reste[e[i]]--);return r}const stats=()=>ld("mot-stats")||{joues:0,gagnes:0,serie:0,max:0,dernier:null,rep:[0,0,0,0,0,0]};function ouvrir(libre){const j=jour(),n=MOTS.length;if(libre)P={libre:!0,mot:rnd(MOTS),e:[],s:""};else{const s=ld("mot-jour");P=s&&s.j===j?s:{j,mot:MOTS[(j%n+n)%n],e:[],s:""}}msg="",neuf=-1,render()}const but=()=>sans(P.mot),fini=()=>P.e.includes(but())?"gagne":P.e.length>=6?"perdu":"";function touche(k){if(!P||fini())return;const N=but().length;if(neuf=-1,secoue=!1,msg="",k==="eff")P.s=P.s.slice(0,-1);else if(k==="ok")if(P.s.length<N)msg=`Il faut ${N} lettres.`,secoue=!0;else if(!existe(P.s))msg="Ce mot n’est pas dans le dictionnaire.",secoue=!0;else if(P.e.includes(P.s))msg="Déjà essayé.",secoue=!0;else{P.e.push(P.s),P.s="",neuf=P.e.length-1;const f=fini();if(f&&!P.libre){const s=stats();s.joues++,f==="gagne"?(s.gagnes++,s.rep[P.e.length-1]++,s.serie=s.dernier===P.j-1?s.serie+1:1,s.max=Math.max(s.max,s.serie),s.dernier=P.j):s.serie=0,sv("mot-stats",s)}f&&setTimeout(()=>SFX.jouer(f==="gagne"?"fin":"rate"),700)}else/^[a-z]$/.test(k)&&P.s.length<N&&(P.s+=k);P.libre||sv("mot-jour",P),render(),secoue=!1,neuf=-1}function partage(){const f=fini(),t=`Le mot du soir n° ${P.j+1} : ${f==="gagne"?P.e.length:"X"}/6
+     <div class="ligne"><small>Plus ancien</small>${P.F.map((e,i)=>`${fin?"":`<button class="fente" data-a="friser" data-v="${i}">Placer ici</button>`}<div class="ev ${e.neuf?"neuf":""} ${e.ok===!1?"non":""}"><strong>${enAnnee(e.a)}</strong><span>${esc(e.t)}</span></div>`).join("")}${fin?"":`<button class="fente" data-a="friser" data-v="${P.F.length}">Placer ici</button>`}<small>Plus récent</small></div></div>`}return Object.assign(ACTIONS,{friser:v=>placer(+v),friseneuf:()=>{neuf(),render()}}),{vue:vue2,aller(){(!P||!P.c)&&neuf(),S.page="frise",render()},_p:()=>P}})(),MOT=(()=>{const sans=w=>w.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,""),J0=Date.UTC(2026,11,23),jour=()=>{const d=new Date;return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-J0)/864e5)};let P=null,msg="",secoue=!1,neuf=-1;const existe=w=>{const b=DICO[w.length];if(!b)return!1;let lo=0,hi=b.length/w.length-1;for(;lo<=hi;){const m=lo+hi>>1,x=b.substr(m*w.length,w.length);if(x===w)return!0;x<w?lo=m+1:hi=m-1}return!1};function juger(e,m){const r=Array(e.length).fill(0),reste={};for(let i=0;i<m.length;i++)e[i]===m[i]?r[i]=2:reste[m[i]]=(reste[m[i]]||0)+1;for(let i=0;i<e.length;i++)!r[i]&&reste[e[i]]&&(r[i]=1,reste[e[i]]--);return r}const stats=()=>ld("mot-stats")||{joues:0,gagnes:0,serie:0,max:0,dernier:null,rep:[0,0,0,0,0,0]};function ouvrir(libre){const j=jour(),n=MOTS.length;if(libre)P={libre:!0,mot:VUS.trier("mot",MOTS)[0],e:[],s:""};else{const s=ld("mot-jour");P=s&&s.j===j?s:{j,mot:MOTS[(j%n+n)%n],e:[],s:""}}VUS.noter("mot",P.mot),msg="",neuf=-1,render()}const but=()=>sans(P.mot),fini=()=>P.e.includes(but())?"gagne":P.e.length>=6?"perdu":"";function touche(k){if(!P||fini())return;const N=but().length;if(neuf=-1,secoue=!1,msg="",k==="eff")P.s=P.s.slice(0,-1);else if(k==="ok")if(P.s.length<N)msg=`Il faut ${N} lettres.`,secoue=!0;else if(!existe(P.s))msg="Ce mot n’est pas dans le dictionnaire.",secoue=!0;else if(P.e.includes(P.s))msg="Déjà essayé.",secoue=!0;else{P.e.push(P.s),P.s="",neuf=P.e.length-1;const f=fini();if(f&&!P.libre){const s=stats();s.joues++,f==="gagne"?(s.gagnes++,s.rep[P.e.length-1]++,s.serie=s.dernier===P.j-1?s.serie+1:1,s.max=Math.max(s.max,s.serie),s.dernier=P.j):s.serie=0,sv("mot-stats",s)}f&&setTimeout(()=>SFX.jouer(f==="gagne"?"fin":"rate"),700)}else/^[a-z]$/.test(k)&&P.s.length<N&&(P.s+=k);P.libre||sv("mot-jour",P),render(),secoue=!1,neuf=-1}function partage(){const f=fini(),t=`Le mot du soir n° ${P.j+1} : ${f==="gagne"?P.e.length:"X"}/6
 `+P.e.map(e=>juger(e,but()).map(x=>["⬛","🟨","🟩"][x]).join("")).join(`
 `);copier(t,"Résultat copié")}function vue2(){if(!P)return'<div class="plateau"><div class="jeuz"><h1 class="q">On ouvre le dictionnaire…</h1></div></div>';const m=but(),N=m.length,f=fini(),et={};P.e.forEach(e=>juger(e,m).forEach((r,i)=>{var _a;return et[e[i]]=Math.max((_a=et[e[i]])!=null?_a:-1,r)}));const L=[];for(let i=0;i<6;i++){const e=P.e[i],r=e&&juger(e,m),w=e||(i===P.e.length?P.s:"");L.push(`<div class="lg ${i===P.e.length&&secoue?"non":""} ${i===neuf?"neuf":""}" style="--n:${N}">${Array.from({length:N},(_,k)=>`<i style="--k:${k}" class="${r?["c0","c1","c2"][r[k]]:w[k]?"c":""}" ${r?`aria-label="${w[k]} : ${["absente","mal placée","bien placée"][r[k]]}"`:""}>${w[k]||""}</i>`).join("")}</div>`)}const s=stats(),fin=f?`<section class="pan finmot"><p>${f==="gagne"?["Du premier coup !","En deux essais, brillant","Trouvé en trois essais","Trouvé en quatre essais","Trouvé en cinq essais","Au tout dernier essai"][P.e.length-1]:"Perdu cette fois"}</p><h2>${esc(P.mot)}</h2>
       ${P.libre?"":`<dl class="stats"><div><dt>Parties</dt><dd>${s.joues}</dd></div><div><dt>Trouvés</dt><dd>${s.joues?Math.round(100*s.gagnes/s.joues):0} %</dd></div><div><dt>Série</dt><dd>${s.serie}</dd></div><div><dt>Record</dt><dd>${s.max}</dd></div></dl><p>Le prochain mot arrive à minuit.</p>`}
       <div class="row" >${P.libre?"":`<button class="btn" data-a="motpart">${S.copie||"Partager mon résultat"}</button>`}<button class="btn ${P.libre?"":"b2"}" data-a="motlibre">${P.libre?"Un autre mot":"Continuer en jeu libre"}</button></div></section>`:"";return`<div class="plateau mot"><div class="avance"><b>Le mot du soir</b><span>${P.libre?"Jeu libre":new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</span></div><p class="aide">${N} lettres, six essais. <span class="lgd c2"></span> bien placée <span class="lgd c1"></span> mal placée</p>
       <div class="grille" style="--n:${N}">${L.join("")}</div><p class="motmsg" role="status">${msg}</p>
-      ${fin||`<div class="clavier">${["azertyuiop","qsdfghjklm","wxcvbn"].map((l,i)=>`<div>${i===2?'<button class="large" data-a="motk" data-v="ok">Valider</button>':""}${[...l].map(c=>`<button data-a="motk" data-v="${c}" class="${c in et?"c"+et[c]:""}">${c}</button>`).join("")}${i===2?'<button class="large" data-a="motk" data-v="eff" aria-label="Effacer">⌫</button>':""}</div>`).join("")}</div>`}</div>`}return document.addEventListener("keydown",e=>{if(!(S.page!=="mot"||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,select")))if(e.key==="Enter"){if(e.target.closest("button")&&!e.target.closest(".clavier"))return;e.preventDefault(),touche("ok")}else if(e.key==="Backspace")touche("eff");else{const k=sans(e.key);/^[a-z]$/.test(k)&&touche(k)}}),{vue:vue2,touche,partage,libre:()=>ouvrir(!0),async aller(){if(S.page="mot",render(),!await loadLib("jeux/mots.js?v=20",()=>typeof MOTS<"u"))return S.page="accueil",S.err="Impossible de charger le dictionnaire. Vérifie ta connexion.",render();!P||!P.libre&&P.j!==jour()?ouvrir():render()},etat(){const s=ld("mot-jour");return s&&s.j===jour()?s.e.length>=6||s.fini?"fini":s.e.length?"encours":"":""},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}}})(),TV=(()=>{const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia("(hover:hover) and (pointer:fine)").matches,manche={choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"},attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||["question","vote","ecrire"].includes(g.ph))},presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==!1||!p.bot));function verdict2(t){const v=S.view,g=v.g;if(["quidenous","intrus"].includes(v.jeu)||v.jeu==="connais"&&g.rep[g.s]==null)return t;const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;return N.length?N.length>1&&N.length===n?"Tout le monde marque !":N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(", ")+" et ":""}${N[N.length-1]} ${N.length>1?"marquent":"marque"} !`:v.jeu==="connais"?"Personne n’a trouvé. Quel mystère !":"Personne n’a trouvé."}const compte=v=>{if(!attend(v))return"";const n=v.g.ok.length,t=presents(v).length;return`<p class="compte" id="compte"><strong>${n}/${t}</strong> ${n===t?"Tout le monde a répondu !":n?(n>1?"réponses":"réponse")+" sur vos téléphones":"Répondez sur vos téléphones"}</p>`};let nOk=0;function maj(v){const c=$("#compte");if(!c||!attend(v)||S.status)return!1;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();if(s!==U.tvs){U.tvs=s;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),c.outerHTML=compte(v),g.ok.length>nOk&&SFX.jouer("valide")}return nOk=g.ok.length,!0}function ajuster(){const z=$(".jeuz");if(nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0,!z)return;z.style.zoom="";const max=720-z.offsetTop;for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;const r=$(".reps,.vf,.defs");if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);h>r.children[0].offsetHeight+4&&(r.style.gridAutoRows=h+"px")}}const lienJoindre=v=>new URL(lien("./",{rejoindre:v.code}),location.href).href;function qr(t){const q=qrcode(0,"M");q.addData(t),q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)q.isDark(y,x)&&(d+=`M${x} ${y}h1v1h-1z`);return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);return`<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL("./",location.href).pathname.replace(/\/$/,""))}</b></p><strong>${esc(v.code)}</strong></section>
+      ${fin||`<div class="clavier">${["azertyuiop","qsdfghjklm","wxcvbn"].map((l,i)=>`<div>${i===2?'<button class="large" data-a="motk" data-v="ok">Valider</button>':""}${[...l].map(c=>`<button data-a="motk" data-v="${c}" class="${c in et?"c"+et[c]:""}">${c}</button>`).join("")}${i===2?'<button class="large" data-a="motk" data-v="eff" aria-label="Effacer">⌫</button>':""}</div>`).join("")}</div>`}</div>`}return document.addEventListener("keydown",e=>{if(!(S.page!=="mot"||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,select")))if(e.key==="Enter"){if(e.target.closest("button")&&!e.target.closest(".clavier"))return;e.preventDefault(),touche("ok")}else if(e.key==="Backspace")touche("eff");else{const k=sans(e.key);/^[a-z]$/.test(k)&&touche(k)}}),{vue:vue2,touche,partage,libre:()=>ouvrir(!0),async aller(){if(S.page="mot",render(),!await loadLib("jeux/mots.js?v=22",()=>typeof MOTS<"u"))return S.page="accueil",S.err="Impossible de charger le dictionnaire. Vérifie ta connexion.",render();!P||!P.libre&&P.j!==jour()?ouvrir():render()},etat(){const s=ld("mot-jour");return s&&s.j===jour()?s.e.length>=6||s.fini?"fini":s.e.length?"encours":"":""},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}}})(),TV=(()=>{const PC=!/TV|Tizen|Web0S|WebOS|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent)&&!!document.fullscreenEnabled&&matchMedia("(hover:hover) and (pointer:fine)").matches,manche={choix:"Quatre réponses",eclair:"Vrai ou faux",estime:"Au plus près",ordre:"Dans l’ordre"},attend=v=>{const g=v.g,j=JEUX[v.jeu];return g&&g.ok&&(g.ph===j.tous||["question","vote","ecrire"].includes(g.ph))},presents=v=>v.players.filter(p=>p.on&&(JEUX[v.jeu].robots!==!1||!p.bot));function verdict2(t){const v=S.view,g=v.g;if(["quidenous","intrus"].includes(v.jeu)||v.jeu==="connais"&&g.rep[g.s]==null)return t;const N=v.players.filter(p=>g.gain&&g.gain[p.id]&&p.id!==g.s).map(p=>esc(p.name)),n=presents(v).filter(p=>p.id!==g.s).length;return N.length?N.length>1&&N.length===n?"Tout le monde marque !":N.length>3?`${N.length} joueurs sur ${n} marquent.`:`${N.length>1?N.slice(0,-1).join(", ")+" et ":""}${N[N.length-1]} ${N.length>1?"marquent":"marque"} !`:v.jeu==="connais"?"Personne n’a trouvé. Quel mystère !":"Personne n’a trouvé."}const compte=v=>{if(!attend(v))return"";const n=v.g.ok.length,t=presents(v).length;return`<p class="compte" id="compte"><strong>${n}/${t}</strong> ${n===t?"Tout le monde a répondu !":n?(n>1?"réponses":"réponse")+" sur vos téléphones":"Répondez sur vos téléphones"}</p>`};let nOk=0;function maj(v){const c=$("#compte");if(!c||!attend(v)||S.status)return!1;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();if(s!==U.tvs){U.tvs=s;const p=$("#pup");p&&(p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s})),c.outerHTML=compte(v),g.ok.length>nOk&&SFX.jouer("valide")}return nOk=g.ok.length,!0}function ajuster(){const z=$(".jeuz");if(nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0,!z)return;z.style.zoom="";const max=720-z.offsetTop;for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;const r=$(".reps,.vf,.defs");if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);h>r.children[0].offsetHeight+4&&(r.style.gridAutoRows=h+"px")}}const lienJoindre=v=>new URL(lien("./",{rejoindre:v.code}),location.href).href;function qr(t){const q=qrcode(0,"M");q.addData(t),q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)q.isDark(y,x)&&(d+=`M${x} ${y}h1v1h-1z`);return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}function salonTele(v){const j=JEUX[v.jeu],c=v.chef&&jp(v.chef),ids=ORDRE.filter(k=>!JEUX[k].lien),n=presents(v).length,manque=Math.max(0,j.min-n);return`<div class="tvs"><section class="tvq"><h1>Prends ton téléphone</h1>${qr(lienJoindre(v))}<p>Vise ce carré avec l’appareil photo, ou tape le code sur <b>${esc(location.host+new URL("./",location.href).pathname.replace(/\/$/,""))}</b></p><strong>${esc(v.code)}</strong></section>
     <section class="tvp"><div class="tvm">${ids.map(k=>`<div class="mini ${k===v.jeu?"on":""}" data-v="${k}">${affiche(k)}</div>`).join("")}</div>
      <div class="tvj"><h2>${j.n}</h2><p>${c?manque?`Il manque ${pl(manque,"joueur")} pour ce jeu.`:`${esc(c.name)} choisit le jeu et lance la partie.`:"Le premier arrivé commande la soirée."}</p></div>
      <div class="tvt">${v.players.length?`<ul style="--w:${Math.min(210,Math.round(800/v.players.length))}px">${v.players.map(p=>`<li class="${(U.vus=U.vus||{})[p.id]?"":(U.vus[p.id]=1,"nouveau")}">${buste(p,`<b>${esc(p.name)}</b><span>${p.score||(p.id===v.chef?"chef":p.on?"prêt":"parti")}</span>`,p.on?"":"off")}</li>`).join("")}</ul>`:duo()}</div></section></div>`}const rond=(a,on,l,i)=>`<button class="pastille ico ${on?"":"coupe"}" data-a="${a}" aria-pressed="${on}" aria-label="${l}">${i}</button>`,barre=v=>`<header class="haut"><span class="vide"></span>${v&&v.g?`<span class="pastille codeh">${esc(v.code)}</span>`:""}${PC&&!(v&&v.g)?rond("plein",!0,"Plein écran",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'):""}${v&&!v.g?rond("voix",SFX.voix,"Voix de Midi et Minuit",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H11l-5 5v-5H3z"/></svg>')+rond("sfx",SFX.on,"Bruitages",ICO.voice)+rond("music",MUSIC.on,"Musique",ICO.music):""}</header>`;function accueilTele(){const s=ld(GARDE);return`<main class="tva"><i class="soleil"></i><i class="lune"></i>${duo()}<div class="tvh"><h1 class="logo">${["La","grande","soirée"].map(m=>`<span>${m}</span>`).join("")}</h1><p>${PC?"Cet écran":"La télé"} montre le jeu, vos téléphones servent de manettes.</p>

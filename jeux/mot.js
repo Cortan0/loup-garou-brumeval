@@ -39,6 +39,6 @@ const MOT=(()=>{
   document.addEventListener('keydown',e=>{if(S.page!=='mot'||S.role||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return;
     if(e.key==='Enter'){if(e.target.closest('button')&&!e.target.closest('.clavier'))return;e.preventDefault();touche('ok')}else if(e.key==='Backspace')touche('eff');else{const k=sans(e.key);if(/^[a-z]$/.test(k))touche(k)}});
   return{vue,touche,partage,libre:()=>ouvrir(true),
-    async aller(){S.page='mot';render();const ok=await loadLib('jeux/mots.js?v=20',()=>typeof MOTS!=='undefined');if(!ok){S.page='accueil';S.err='Impossible de charger le dictionnaire. Vérifie ta connexion.';return render()}if(!P||!P.libre&&P.j!==jour())ouvrir();else render()},
+    async aller(){S.page='mot';render();const ok=await loadLib('jeux/mots.js?v=22',()=>typeof MOTS!=='undefined');if(!ok){S.page='accueil';S.err='Impossible de charger le dictionnaire. Vérifie ta connexion.';return render()}if(!P||!P.libre&&P.j!==jour())ouvrir();else render()},
     etat(){const s=ld('mot-jour');return s&&s.j===jour()?(s.e.length>=6||s.fini?'fini':s.e.length?'encours':''):''},_t:{juger,existe:w=>existe(w),but:()=>P&&but()}};
 })();
