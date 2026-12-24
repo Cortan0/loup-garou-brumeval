@@ -28,7 +28,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 
 - `index.html` + `accueil.js` : l'accueil et le rendu. `salon.js` : le salon, tenu par l'hôte. `commun.js` : profil, portraits, musique et connexion, partagés avec le loup-garou.
 - Style « affiche imprimée » : encres plates, grain (`grain.png`), disques superposés. Les couleurs de chaque jeu sont dans `jeux.css` sous `[data-monde]`, les animations à la fin du même fichier et dans `mouvement()` (`accueil.js`).
-- `tetes.js` : les têtes de profil des joueurs, communes au salon et au loup-garou.
+- `tetes.js` et `tetes.css` : les personnages de profil et l'atelier qui les compose, communs au salon et au loup-garou. Un personnage est une liste de nombres (`av.n`), dans l'ordre de `PIECES` : ajouter une pièce ou un choix **toujours à la fin** de sa liste, sinon les personnages déjà créés changent. Les têtes d'avant l'atelier sont traduites par `ANCIENNES`.
 - Style : `jeux.css` pour l'accueil et les jeux, `commun.css` pour le loup-garou. `affiches.js` dessine les affiches, `sons.js` joue les bruitages et les voix.
 - Midi et Minuit, les deux présentateurs : dessin et réactions dans `presentateurs.js`, textes dans `repliques.js`. Leurs têtes servent de chrono pendant les jeux.
 - `voix/` : une piste par réplique et par question, faite par `outils/voix.py`. **Après avoir changé une réplique ou une question du quiz, relancer ce script**, sinon le texte s'affiche mais reste muet.

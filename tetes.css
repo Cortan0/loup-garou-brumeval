@@ -1,0 +1,50 @@
+/* L'atelier de personnage, commun à l'accueil et au loup-garou. Il apporte ses propres couleurs pour ne dépendre d'aucune des deux feuilles. */
+.ate{--e:#1c1b22;--pa:#f2e6cd;--ja2:#f3b32a;--cs:#e6d8b9;display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);height:100%;min-height:0;background:var(--pa);color:var(--e);text-align:left}
+:where(.ate) button{font:inherit;color:inherit;border:0;border-radius:0;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.ate :focus-visible{outline:4px solid var(--e);outline-offset:3px}
+.at-g{display:flex;flex-direction:column;min-height:0}#at-scene{flex:1;min-height:0;display:grid}
+.at-fond{position:relative;overflow:hidden;background:var(--f);min-height:200px;container-type:size;transition:background .3s}
+.at-fond>i{position:absolute;width:min(92cqw,86cqh);aspect-ratio:1;border-radius:50%;left:50%;top:7%;transform:translateX(-50%);background:var(--s)}
+/* le buste se cale au bas du cadre, quelle que soit sa forme */
+.at-fond .bu{position:absolute;--w:min(78cqw,66cqh);left:50%;margin-left:calc(var(--w)*-.47);bottom:0;width:var(--w);height:calc(var(--w)*1.36)}.at-fond .bu svg{display:block;width:100%;height:calc(var(--w)*1.4865);overflow:visible}.at-fond .nom{display:none}
+.at-fond .tt{transform-origin:118px 240px}
+.at-moi.change .tt{animation:salue .55s cubic-bezier(.3,1.4,.5,1)}@keyframes salue{0%{transform:translateY(9px) rotate(-7deg)}45%{transform:translateY(-7px) rotate(4deg)}100%{transform:none}}
+.at-noms{padding:18px 22px 22px;display:grid;gap:6px;background:var(--e);color:var(--pa)}
+.at-noms label{font-weight:700;font-size:16px;margin:0}.at-noms label small{font-weight:500}.at-noms input{width:100%;min-height:48px;border:0;border-radius:0;background:var(--pa);color:var(--e);padding:0 14px;font:600 18px/1.2 inherit;font-family:inherit;box-shadow:none;margin:0 0 6px}
+.at-noms :focus-visible{outline-color:var(--ja2);outline-offset:2px}
+.at-outils{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.at-outils button{min-height:48px;padding:0 10px 2px;font-weight:800;font-size:17px;background:var(--ja2);color:var(--e)}.at-outils button+button{background:#3a3843;color:var(--pa)}.at-outils button:disabled{color:#a39d90;cursor:default}
+.at-d{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.at-onglets{position:relative;display:flex;flex-wrap:wrap;padding:14px 15px 12px;gap:2px;border-bottom:4px solid var(--e)}
+.at-onglets button{flex:none;min-height:44px;padding:0 8px 2px;font-weight:700;font-size:16px;background:none}.at-onglets .on,.at-onglets .on:hover{background:var(--e);color:var(--pa)}
+.at-choix{overflow:auto;padding:4px 24px 28px;overscroll-behavior:contain}
+.at-choix h4{margin:20px 0 10px;font-weight:800;font-size:21px;line-height:1.1;letter-spacing:-.02em}
+.at-encres{display:flex;flex-wrap:wrap;gap:10px}.at-encres button{width:46px;min-width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;transition:transform .15s}.at-encres button{box-shadow:inset 0 0 0 2px #1c1b2226}.at-encres .on{outline:4px solid var(--e);outline-offset:3px}
+.at-tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.at-tuiles.grand{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.at-tuiles button{display:grid;grid-template-rows:auto 1fr;padding:0;background:var(--cs);font-weight:700;font-size:15px;line-height:1.1;overflow:hidden;position:relative}
+.at-tuiles svg{display:block;width:100%;aspect-ratio:1/.94;background:#b5d6dc}.at-tuiles.grand svg{aspect-ratio:1/1.12}.at-tuiles.grand button:nth-child(4n+2) svg{background:#f6d27e}.at-tuiles.grand button:nth-child(4n+3) svg{background:#bcd9c0}.at-tuiles.grand button:nth-child(4n) svg{background:#f2b49c}
+.at-tuiles span{padding:8px 5px 10px;text-align:center;align-self:center}
+.at-tuiles .on{background:var(--e);color:var(--pa)}.at-tuiles .on::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 5px var(--e)}
+.at-pied{padding:12px 24px 16px;border-top:4px solid var(--e)}.at-pied .btn{width:100%}
+.at-choix .note{margin:0 0 16px;max-width:56ch;font-size:16px;line-height:1.4;color:inherit}.at-choix .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:12px 0}.at-choix .btn{background:var(--e);color:var(--pa)}.at-choix .btn.b2{background:var(--ja2);color:var(--e)}
+.at-choix .cropwrap{max-width:360px;margin:0}.at-choix #cropc{display:block;width:100%;aspect-ratio:1;border-radius:0;touch-action:none;cursor:grab}.at-zoom{display:flex;gap:12px;align-items:center;margin:12px 0;font-weight:700}.at-zoom input{flex:1;accent-color:var(--e)}.at-choix .tg{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.at-choix .tg input{width:22px;height:22px;accent-color:var(--e)}
+.at-ph{display:flex;align-items:center;gap:12px;padding:0 18px 0 0;font-weight:700;background:var(--cs)}.at-ph.on{background:var(--e);color:var(--pa)}.at-ph img{display:block}
+@media(hover:hover){.at-onglets button:hover,.at-tuiles button:not(.on):hover{background:var(--ja2)}.at-encres button:hover{transform:scale(1.1)}.at-outils button:not(:disabled):hover{background:#e4472b;color:var(--pa)}}
+/* dans la fenêtre de l'accueil : tout l'écran au téléphone, une grande affiche sur ordinateur */
+.fen.at{width:min(1120px,100%);height:min(800px,calc(100svh - 36px));max-height:none;padding:0;display:block;overflow:hidden}.fen.deja{animation:none}
+@media(max-width:760px){
+ .voile:has(.fen.at){padding:0}.fen.at{width:100%;height:100svh;padding-top:env(safe-area-inset-top)}
+ .ate{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .at-g{display:grid;grid-template-columns:47% minmax(0,1fr);height:clamp(214px,33svh,290px)}.at-fond{min-height:0}
+ .at-noms{padding:12px 14px;gap:3px;align-content:center}.at-noms label{font-size:14px}.at-noms input{min-height:40px;font-size:16px;margin-bottom:4px;padding:0 10px}.at-outils{gap:6px;margin-top:3px}.at-outils button{min-height:44px;font-size:15px;padding:0 4px}
+ .at-onglets{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.at-onglets::-webkit-scrollbar{display:none}
+ .at-choix{padding:0 14px 20px}.at-encres{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.at-encres button{width:auto;min-width:0;height:auto;min-height:0;aspect-ratio:1}.at-onglets button{padding:0 13px 2px;font-size:17px}.at-choix h4{margin:16px 0 8px;font-size:19px}.at-tuiles,.at-tuiles.grand{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.at-tuiles button{font-size:14px}
+ .at-pied{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}}
+@media(max-height:560px) and (min-width:761px){.at-noms{padding:8px 14px 10px;gap:2px}.at-noms input{min-height:38px;margin-bottom:2px}}
+/* dans la page du loup-garou, l'atelier garde une hauteur fixe */
+.moi:has(.ate){padding:0;overflow:hidden}.moi .ate{height:min(760px,92svh)}.moi .at-noms input{width:100%}
+@media(max-width:760px){.moi .ate{height:88svh}}
+@media(prefers-reduced-motion:reduce){.at-moi.change .tt{animation:none}}
+/* à l'accueil, son propre personnage dans la foule s'ouvre d'un doigt */
+.cesttoi{position:absolute;z-index:2;right:calc(19.6*var(--u));top:calc(32.5*var(--u));width:calc(22.2*var(--u));bottom:0;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.cesttoi span{background:#f2e6cd;color:#1c1b22;font-weight:800;font-size:17px;line-height:1;padding:11px 15px 13px;white-space:nowrap}.cesttoi:hover span{background:#1c1b22;color:#f2e6cd}
+@media(max-width:900px){.cesttoi{top:auto;height:46vw;width:41vw;right:36vw;padding-bottom:0}.cesttoi span{font-size:16px}}
