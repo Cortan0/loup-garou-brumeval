@@ -959,6 +959,7 @@ def arbre_mort(x, y, h, graine):
 
 
 VITRE = None
+NUAGES = [(9, 25, 13, .75), (28, 31, 15, .9), (17, 22, 8, .5), (-40, 38, 17, 1.), (-44, 27, 12, .8), (52, 38, 16, 1.), (-14, 41, 10, .6), (44, 21, 9, .6)]  # abscisse, hauteur, demi-longueur, demi-épaisseur
 
 
 def paver():
@@ -1353,7 +1354,7 @@ def village():
     e = t.node_tree.nodes.new('ShaderNodeEmission')
     e.name = 'nuage'
     t.node_tree.links.new(e.outputs[0], t.node_tree.nodes.new('ShaderNodeOutputMaterial').inputs[0])
-    for x, z, l, h in ((9, 25, 13, .75), (28, 31, 15, .9), (17, 22, 8, .5), (-28, 34, 17, 1.), (-44, 27, 12, .8), (52, 38, 16, 1.), (-14, 41, 10, .6), (44, 21, 9, .6)):
+    for x, z, l, h in NUAGES:
         for dx, dz, k in ((0, 0, 1), (l * .3, h * 1.1, .6), (-l * .35, -h * 1., .55)):
             o = boule(x + dx, 112, z + dz, 1, t, (l * k, .2, h * k))
             o.visible_diffuse = o.visible_shadow = o.visible_glossy = False

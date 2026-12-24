@@ -107,6 +107,7 @@ def lune(pos, taille):
 # ---------- les loups gagnent ----------
 def film_loups():
     """les fenêtres s'éteignent une à une, des yeux s'allument, et la meute hurle devant la lune rouge"""
+    B.NUAGES[3] = (-28, 34, 17, 1.)  # à gauche du clocher, dans le cadre
     B.village()
     foyers = Foyers()
     random.seed(4)

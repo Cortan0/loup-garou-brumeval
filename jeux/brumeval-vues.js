@@ -12,7 +12,7 @@ const BRUME=(()=>{
   let heure='',film=null,prologue=false,cine=null;const FILMS={};
   function precharger(){if(FILMS.fait)return;FILMS.fait=1;for(const n of ['lieu-jour','lieu-soir','lieu-nuit']){new Image().src='brumeval/'+n+'.webp'+V}}
   /* les deux cinématiques de fin : l'écran attend, puis se pose sur leur dernière image */
-  const CINE={loups:'nuit',village:'jour'};
+  const CINE={};
   function prevoir(){if(FILMS.cine||calme())return;FILMS.cine={};for(const n in CINE){new Image().src=`brumeval/fin-${n}.webp${V}`;fetch(`brumeval/fin-${n}.mp4${V}`).then(r=>r.ok?r.blob():null).then(b=>{if(b)FILMS.cine[n]=URL.createObjectURL(b)}).catch(()=>{})}}
   function cinema(z,n){
     const R=document.documentElement,x=film=document.createElement('video'),c=cine={n,suite:[]};R.dataset.cine=n;
