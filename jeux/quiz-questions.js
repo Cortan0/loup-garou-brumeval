@@ -494,7 +494,7 @@ Qui joue Édith Piaf dans « La Môme » ?|Marion Cotillard|Audrey Tautou|Isabel
 Quel duo d’acteurs mène « Intouchables » ?|Omar Sy et François Cluzet|Jean Dujardin et Gilles Lellouche|Kad Merad et Dany Boon|Gad Elmaleh et Alain Chabat
 Quel film de Dany Boon se passe à Bergues ?|Bienvenue chez les Ch’tis|Rien à déclarer|Supercondriaque|Radin !
 Dans « La Grande Vadrouille », avec qui Louis de Funès traverse-t-il la France ?|Bourvil|Fernandel|Jean Gabin|Yves Montand
-Quelle comédie se passe chez SOS Détresse Amitié un soir de réveillon ?|Le père Noël est une ordure|Les Bronzés|Papy fait de la résistance|Viens chez moi, j’habite chez une copine
+Quelle comédie se passe chez SOS Détresse Amitié un soir de réveillon ?|Le père Noël est une ordure|Les Bronzés|Papy fait de la résistance|Tandem
 Dans « Le Dîner de cons », avec quoi François Pignon fait-il ses maquettes ?|Des allumettes|Des bouchons|Des Lego|Des cure-dents
 Quel film muet français a gagné l’Oscar du meilleur film en 2012 ?|The Artist|Hugo Cabret|Les Choristes|Un prophète
 Quel robot fait équipe avec R2-D2 ?|C-3PO|Wall-E|RoboCop|HAL 9000

@@ -133,7 +133,7 @@ La dépense que {n} ne regrette jamais…|Un bon repas|Un concert|Des vêtements
 Un matin sans réseau, {n}…|Ne le remarque pas|Respire enfin|Redémarre tout quinze fois|Sort chercher un signal
 Quand {n} fait une bêtise…|L’avoue tout de suite|Accuse le chat|Répare en secret|En rit avant tout le monde
 Le moyen de transport {de}…|Le vélo|La voiture|Les transports en commun|La marche
-Dans la valise {de}, on trouve toujours…|Un maillot de bain, même en hiver|Une pharmacie complète|Trois livres|Un seul caleçon ou une seule culotte
+Dans la valise {de}, on trouve toujours…|Un maillot de bain, même en hiver|Une pharmacie complète|Trois livres|Une seule chaussette
 La chose que {n} apprendrait en premier…|Un instrument|Une langue|Piloter un avion|Faire de la magie
 En cas de panne d’électricité, {n}…|Allume des bougies|Raconte des histoires qui font peur|Va se coucher|Mange toute la glace qui fond
 Le héros qui ressemble le plus à {n}…|Sherlock Holmes|Indiana Jones|Obélix|Gaston Lagaffe
