@@ -3,6 +3,12 @@
 #brume{position:fixed;inset:0;z-index:0;overflow:hidden;background:#173a66}
 #brume img,#brume video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 #brume img{opacity:0;transition:opacity 1.2s}#brume[data-h=jour] .h-jour,#brume[data-h=soir] .h-soir,#brume[data-h=nuit] .h-nuit{opacity:1}
+#brume.f-loups .h-floups,#brume.f-village .h-fvillage{opacity:1}#brume.f-loups b{opacity:.3}
+/* une cinématique : l'écran se tait, deux bandes noires se ferment, puis tout revient */
+#app,.haut{transition:opacity .6s}[data-cine] #app,[data-cine] .haut{opacity:0;pointer-events:none;transition:none}
+#brume:before,#brume:after{content:"";position:absolute;left:0;right:0;height:9vh;background:#0b0b10;z-index:2;transform:scaleY(0);transition:transform .6s}#brume:before{top:0;transform-origin:0 0}#brume:after{bottom:0;transform-origin:0 100%}[data-cine] #brume:before,[data-cine] #brume:after{transform:none}[data-cine] #brume b{opacity:0}
+.lgpasser{position:fixed;right:var(--g);bottom:calc(9vh + 14px + env(safe-area-inset-bottom));z-index:30;min-height:48px;padding:4px 20px 6px;background:#1c1b22cc;color:var(--cr);font-weight:800;font-size:18px;animation:fondu .4s 1.2s backwards}@keyframes fondu{from{opacity:0}}[data-tele=ecran] .lgpasser{display:none}
+@media(orientation:portrait){[data-cine] #brume video{top:20vh;height:60vh}#brume:before,#brume:after{height:20vh}.lgpasser{bottom:calc(6vh + env(safe-area-inset-bottom))}}
 #brume video{opacity:0;transition:opacity .4s}#brume video.va{opacity:1}#brume video.fini{opacity:0;transition:opacity .6s}
 #brume b{position:absolute;inset:0;background:#1c1b22;opacity:0;transition:opacity .8s}#brume.ph-role b{opacity:.45}#brume.ph-aube b,#brume.ph-tir b{opacity:0}#brume.ph-fin b{opacity:0}
 [data-monde=loupgarou] #app{position:relative;z-index:1}
