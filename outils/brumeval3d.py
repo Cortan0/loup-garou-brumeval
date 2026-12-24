@@ -25,6 +25,29 @@ def lin(h, k=1.):
 
 # ---------- matières ----------
 MAT, BRUME = {}, {}
+USURE = {'k': 0}  # les cartes ont une peinture passée, tachée et craquelée ; le village reste net
+
+
+def user(n, l, s, c, k):
+    """la peinture d'un vieux jouet : des taches sombres dans les creux et de fines craquelures"""
+    pos = n.new('ShaderNodeNewGeometry')
+    tache, bord, fente, ou = n.new('ShaderNodeTexNoise'), n.new('ShaderNodeMapRange'), n.new('ShaderNodeTexVoronoi'), n.new('ShaderNodeMapRange')
+    tache.inputs['Scale'].default_value, tache.inputs['Detail'].default_value = 3.2, 7
+    bord.inputs['From Min'].default_value, bord.inputs['From Max'].default_value, bord.inputs['To Min'].default_value = .36, .6, 1 - .62 * k
+    fente.feature = 'DISTANCE_TO_EDGE'
+    fente.inputs['Scale'].default_value = 5.5
+    ou.inputs['From Max'].default_value, ou.inputs['To Min'].default_value = .012, 1 - .55 * k
+    for x in (tache, fente):
+        l.new(pos.outputs['Position'], x.inputs['Vector'])
+    l.new(tache.outputs[0], bord.inputs['Value'])
+    l.new(fente.outputs['Distance'], ou.inputs['Value'])
+    m1, m2 = n.new('ShaderNodeMath'), n.new('ShaderNodeVectorMath')
+    m1.operation, m2.operation = 'MULTIPLY', 'SCALE'
+    l.new(bord.outputs[0], m1.inputs[0])
+    l.new(ou.outputs[0], m1.inputs[1])
+    m2.inputs[0].default_value = c[:3]
+    l.new(m1.outputs[0], m2.inputs['Scale'])
+    l.new(m2.outputs[0], s.inputs['Base Color'])
 
 
 def matiere(coul, lisse=.5, brille=0., verre=False, lueur=None):
@@ -59,6 +82,8 @@ def matiere(coul, lisse=.5, brille=0., verre=False, lueur=None):
             b.inputs['Strength'].default_value = .1
             l.new(t.outputs[0], b.inputs['Height'])
             l.new(b.outputs[0], s.inputs['Normal'])
+            if USURE['k']:
+                user(n, l, s, lin(coul), USURE['k'])
     if BRUME:
         cam, r, mix, e = n.new('ShaderNodeCameraData'), n.new('ShaderNodeMapRange'), n.new('ShaderNodeMixShader'), n.new('ShaderNodeEmission')
         r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = BRUME['de'], BRUME['a']
@@ -192,16 +217,39 @@ def corps(coul, col=None, bas=None, boutons=None):
         boule(0, -rayon(z) - .005, z, .035, boutons, (1, .5, 1))
 
 
-def tete(peau=PEAU, yeux=NO, joues=RO, bouche=True, nez=True):
+ORBITE, LEVRE = '#24130f', '#3a1512'
+
+
+def regard(s, y=-.345, z=1.5, x=.135, r=.088, lueur='#ffb040'):
+    """un œil au fond d'une orbite creusée : du noir, et un seul point de lumière"""
+    boule(s * x, y + .012, z, r, ORBITE, (1, .34, 1.12), (0, 0, s * .36), lisse=.95)
+    boule(s * x, y - .012, z - .004, r * .52, '#0b0a0d', (1, .55, 1.05), (0, 0, s * .36), lisse=.5)
+    boule(s * (x - .012), y - .038, z + .006, .0125, lueur, brille=1.8)
+
+
+def sourcil(s, coul, y=-.36, z=1.6, r=.024):
+    """froncé vers le nez"""
+    fil([(s * .05, y - .012, z), (s * .14, y, z + .035), (s * .245, y + .07, z + .03)], r, coul)
+
+
+def rictus(y=-.36, z=1.33, l=.115, points=True, coul=LEVRE):
+    """un sourire mince et trop large, cousu"""
+    fil([(-l * 1.25, y + .055, z + .055), (-l * .6, y - .004, z), (0, y - .012, z - .008), (l * .6, y - .004, z), (l * 1.25, y + .055, z + .055)], .0115, coul)
+    for i in (-2, -1, 0, 1, 2) if points else ():
+        X = i * l * .43
+        fil([(X, y - .012 + abs(i) * .006, z + .026 + abs(i) * .003), (X, y - .02 + abs(i) * .006, z), (X, y - .012 + abs(i) * .006, z - .026 + abs(i) * .003)], .0055, NO)
+
+
+def tete(peau=PEAU, yeux=True, joues=True, bouche=True, nez=True):
     boule(0, 0, 1.47, .37, peau)
-    for s in (-1, 1):
-        boule(s * .13, -.345, 1.5, .034, yeux, (1, .5, 1.25), lisse=.2)
-        if joues:
-            boule(s * .215, -.293, 1.41, .05, joues, (1, .28, .8), (0, 0, s * .62))
+    for s in (-1, 1) if yeux else ():
+        regard(s)
+        if joues:  # les joues creuses
+            boule(s * .205, -.292, 1.385, .06, '#8d5a44' if peau == PEAU else NO if peau is None else '#7d8a55', (.75, .24, 1.15), (0, s * .35, s * .62), lisse=.9)
     if nez:
-        boule(0, -.375, 1.44, .04, peau)
+        tube((0, -.355, 1.5), (0, -.405, 1.425), .018, peau, .036)
     if bouche:
-        fil([(-.06, -.356, 1.355), (0, -.36, 1.33), (.06, -.356, 1.355)], .011, NO)
+        rictus()
 
 
 def bras(s, main, coul, peau=PEAU):
@@ -226,13 +274,23 @@ def loup(poil, museau, oeil=JA, tenue=RO, foulard=JA):
     # les joues et le museau
     for s in (-1, 1):
         plaque([(0, .1), (s * .32, .06), (s * .2, -.14), (0, -.3)][::s], .18, poil, s * .2, -.03, 1.42, .05)
-        boule(s * .15, -.335, 1.56, .062, oeil, (1.3, .45, .6), (0, -s * .42, 0), brille=1.1)
-        boule(s * .145, -.367, 1.56, .02, NO, (.7, .5, 1.5))
-    tube((0, -.25, 1.42), (0, -.6, 1.37), .185, museau, .095)
-    boule(0, -.61, 1.41, .068, NO, (1.2, .8, .8), lisse=.15)
-    fil([(-.1, -.5, 1.32), (0, -.56, 1.29), (.1, -.5, 1.32)], .012, NO)
+        boule(s * .15, -.33, 1.555, .085, ORBITE, (1.35, .4, .8), (0, -s * .5, 0), lisse=.95)
+        boule(s * .15, -.352, 1.552, .05, oeil, (1.3, .45, .5), (0, -s * .5, 0), brille=2.6)
+        boule(s * .142, -.375, 1.552, .013, '#08070a', (.6, .5, 1.7))
+        plaque([(s * .02, -.02), (s * .3, .12), (s * .27, .19), (s * .02, .06)][::s], .1, poil, 0, -.35, 1.57, .02)
+    # la gueule ouverte : le fond rouge sombre, et les crocs du haut et du bas
+    tube((0, -.25, 1.45), (0, -.62, 1.42), .18, museau, .092)
+    boule(0, -.63, 1.465, .068, NO, (1.2, .8, .8), lisse=.12)
+    boule(0, -.42, 1.29, .15, '#4a0d0c', (.82, 1.05, .62), lisse=.25)
+    tube((0, -.24, 1.19), (0, -.53, 1.13), .125, museau, .07)
+    boule(0, -.48, 1.215, .06, RO, (.8, 1.5, .35), lisse=.2)
     for s in (-1, 1):
-        tube((s * .05, -.55, 1.31), (s * .05, -.56, 1.23), .022, CR, .001, 10)
+        for x, y, h in ((.078, -.6, .135), (.108, -.52, .075), (.125, -.45, .06)):
+            tube((s * x, y, 1.365), (s * x * .96, y - .012, 1.365 - h), .021, CR, .001, 10, lisse=.2)
+        for x, y, h in ((.052, -.545, .095), (.085, -.47, .06)):
+            tube((s * x, y, 1.17), (s * x, y - .008, 1.17 + h), .017, CR, .001, 10, lisse=.2)
+        for i in range(3):  # le poil hérissé des joues
+            tube((s * (.33 - i * .01), -.04, 1.5 - i * .1), (s * (.5 - i * .02), .0, 1.4 - i * .12), .07, poil, .002, 10)
     oreilles(poil, museau, .46)
     if foulard:
         boule(0, 0, 1.13, .34, foulard, (1, 1, .36))
@@ -240,7 +298,7 @@ def loup(poil, museau, oeil=JA, tenue=RO, foulard=JA):
     for s in (-1, 1):
         fil([(s * .36, 0, .95), (s * .55, -.12, .75), (s * .38, -.42, .68)], .085, poil)
         for i in (-1, 0, 1):
-            tube((s * .38 + i * .05, -.47, .66), (s * .38 + i * .055, -.56, .62), .025, CR, .001, 10)
+            tube((s * .38 + i * .055, -.47, .66), (s * .38 + i * .075, -.63, .57), .024, CR, .001, 10, lisse=.2)
 
 
 def r_loup():
@@ -303,7 +361,9 @@ def fiole(x, y, z, coul, e=1.):
 
 def r_sorciere():
     corps(NO, VE)
-    tete('#cfe0a8', joues=VE)
+    tete('#a9bd7c')
+    tube((0, -.36, 1.47), (0, -.56, 1.36), .055, '#a9bd7c', .012)
+    boule(.05, -.47, 1.44, .018, '#5c6b34')
     for s in (-1, 1):
         fil([(s * .3, .0, 1.68), (s * .43, -.03, 1.35), (s * .38, -.12, .98)], .085, RO)
     boule(0, .06, 1.55, .375, RO, (1, 1, .95))
@@ -312,8 +372,8 @@ def r_sorciere():
     tube((.03, .02, 2.09), (.2, .02, 2.36), .2, NO, .1)
     tube((.19, .02, 2.33), (.42, .02, 2.4), .1, NO, .01)
     tour([(.355, 1.755), (.365, 1.77), (.33, 1.86), (.32, 1.87)], VE)
-    bras(-1, (-.5, -.45, .82), NO, '#cfe0a8')
-    bras(1, (.5, -.45, .82), NO, '#cfe0a8')
+    bras(-1, (-.5, -.45, .82), NO, '#a9bd7c')
+    bras(1, (.5, -.45, .82), NO, '#a9bd7c')
     fiole(-.5, -.55, .8, '#38c48c', 1.15)
     fiole(.5, -.55, .8, RO, 1.15)
 
@@ -324,9 +384,10 @@ def r_garde():
     boule(0, .02, 1.58, .4, '#8f98a8', (1, 1, .86), lisse=.25)
     boule(0, -.12, 1.42, .335, PEAU, (.98, .85, .9))
     for s in (-1, 1):
-        boule(s * .13, -.4, 1.47, .034, NO, (1, .5, 1.25))
-        boule(s * .2, -.37, 1.39, .045, RO, (1, .28, .8), (0, 0, s * .5))
+        regard(s, -.392, 1.475)
     fil([(-.14, -.4, 1.33), (0, -.43, 1.37), (.14, -.4, 1.33)], .035, '#7a4a26')
+    for s in (-1, 1):
+        sourcil(s, '#4a2c1a', -.4, 1.565, .02)
     tour([(.41, 1.6), (.44, 1.61), (.44, 1.66), (.41, 1.67)], JA, 0, .02, lisse=.25)
     fil([(0, -.36, 1.78), (0, -.1, 2.08), (0, .3, 1.98), (0, .4, 1.6)], .065, RO)
     bras(-1, (-.62, -.3, .86), BL)
@@ -345,7 +406,8 @@ def r_chasseur():
     boule(0, .06, 1.53, .372, '#4a2c1a')
     boule(0, -.03, 1.46, .355, PEAU)
     for s in (-1, 1):
-        boule(s * .13, -.375, 1.5, .034, NO, (1, .5, 1.25))
+        regard(s, -.368, 1.5)
+        sourcil(s, '#2c1a10', -.385, 1.585, .028)
         fil([(0, -.38, 1.38), (s * .13, -.38, 1.38), (s * .24, -.33, 1.44)], .045, '#4a2c1a')
     tour([(.0, 1.7), (.52, 1.68), (.54, 1.72), (.36, 1.76), (.31, 2.0), (.18, 2.04), (0, 1.98)], VE)
     tour([(.365, 1.755), (.375, 1.77), (.345, 1.85), (.335, 1.86)], NO)
@@ -386,13 +448,12 @@ def r_petitefille():
     boule(0, .05, 1.56, .378, JA, (1.02, 1, .92))
     boule(0, -.05, 1.44, .35, PEAU, (.98, 1, .9))
     for s in (-1, 1):
-        boule(s * .13, -.385, 1.48, .045, NO, (1, .5, 1.25))
-        boule(s * .125, -.41, 1.5, .013, CR)
-        boule(s * .2, -.34, 1.39, .05, RO, (1, .28, .8), (0, 0, s * .6))
+        regard(s, -.378, 1.485, r=.1, lueur='#ffffff')
         for i in range(5):
             boule(s * (.4 + .02 * i), -.04 - .02 * i, 1.4 - i * .12, .095 - i * .006, JA)
         plaque([(0, 0), (.12, .08), (.12, -.08)] if s > 0 else [(0, 0), (-.12, -.08), (-.12, .08)], .05, RO, s * .46, -.13, .85)
         plaque([(0, 0), (-.12, -.08), (-.12, .08)] if s > 0 else [(0, 0), (.12, .08), (.12, -.08)], .05, RO, s * .46, -.13, .85)
+    rictus(-.385, 1.325, .1)
     tour([(.56, 0), (.6, .02), (.58, .1), (.54, .14)], ROSE)
     bras(1, (.34, -.55, .85), CR)
     bras(-1, (-.4, -.4, .7), CR)
@@ -409,17 +470,17 @@ def r_petitefille():
 
 def r_ancien():
     corps('#6a5844', None)
-    tete('#e2a880')
+    tete('#c79672')
     boule(0, .07, 1.5, .37, CR, (1.03, .98, .9))
-    boule(0, -.02, 1.53, .362, '#e2a880', (.98, 1, .98))
+    boule(0, -.02, 1.53, .362, '#c79672', (.98, 1, .98))
     for s in (-1, 1):
-        fil([(s * .06, -.37, 1.6), (s * .14, -.38, 1.63), (s * .23, -.33, 1.58)], .032, CR)
-        boule(s * .13, -.375, 1.53, .03, NO, (1, .5, 1.1))
+        fil([(s * .06, -.385, 1.585), (s * .15, -.375, 1.615), (s * .25, -.31, 1.625)], .032, CR)
+        regard(s, -.366, 1.52)
     tour([(.0, 0), (.07, .1), (.2, .42), (.31, .68), (.3, .78), (.1, .8), (0, .8)], CR, 0, -.2, .62)
     fil([(-.2, -.36, 1.36), (0, -.43, 1.42), (.2, -.36, 1.36)], .06, CR)
-    boule(0, -.42, 1.47, .06, '#e2a880')
-    bras(-1, (-.58, -.35, .9), '#6a5844', '#e2a880')
-    bras(1, (.4, -.42, .66), '#6a5844', '#e2a880')
+    boule(0, -.42, 1.47, .06, '#c79672')
+    bras(-1, (-.58, -.35, .9), '#6a5844', '#c79672')
+    bras(1, (.4, -.42, .66), '#6a5844', '#c79672')
     fil([(-.58, -.38, .02), (-.6, -.38, .8), (-.56, -.38, 1.35), (-.66, -.38, 1.62), (-.82, -.38, 1.5), (-.72, -.38, 1.38)], .042, BOIS)
     tour([(.545, 0), (.56, .02), (.56, .12), (.54, .16)], RO)
 
@@ -429,8 +490,9 @@ def r_corbeau():
     boule(0, 0, 1.47, .38, NO)
     tube((0, -.28, 1.45), (0, -.82, 1.28), .15, JA, .012, lisse=.3)
     for s in (-1, 1):
-        boule(s * .17, -.31, 1.56, .085, CR, (1, .5, 1))
-        boule(s * .175, -.355, 1.56, .036, NO)
+        boule(s * .17, -.315, 1.56, .088, '#3a0f0d', (1, .4, 1), lisse=.9)
+        boule(s * .175, -.345, 1.56, .046, '#0b0a0d', (1, .6, 1), lisse=.1)
+        boule(s * .165, -.374, 1.57, .015, RO, brille=9)
         fil([(s * .3, 0, 1.0), (s * .6, -.05, .75), (s * .55, -.1, .35)], .12, NO)
         for i in range(3):
             tube((s * (.5 + .05 * i), -.05 - .02 * i, .5 - .02 * i), (s * (.6 + .07 * i), -.1, .16 + .07 * i), .06, '#34323d', .01)
@@ -443,7 +505,7 @@ def r_corbeau():
 
 
 def r_renard():
-    loup('#e8792b', CR, NO, VE, CR)
+    loup('#c4591c', CR, '#d8e04a', VE, CR)
     Q = [(.35, .3, .12), (.62, .25, .2), (.8, .2, .45), (.84, .16, .72), (.72, .12, .95), (.76, .1, 1.12)]
     for i in range(41):  # une queue bien touffue, la pointe blanche
         t = i / 40 * 4.999
@@ -470,7 +532,9 @@ def r_ours():
     for s in (-1, 1):
         boule(s * .24, 0, 1.4, .12, b)
         boule(s * .24, -.07, 1.4, .07, '#b98555')
-        boule(s * .13, -.34, 1.2, .034, NO)
+        boule(s * .13, -.33, 1.2, .062, ORBITE, (1, .4, 1), lisse=.95)
+        boule(s * .13, -.352, 1.2, .024, RO, brille=5)
+        tube((s * .06, -.45, .985), (s * .062, -.47, .89), .02, CR, .001, 10, lisse=.2)
         boule(s * .45, -.22, .6, .15, b, (1, 1, 1.5), (0, s * .5, 0))
         boule(s * .28, -.38, .08, .16, b, (1, 1.2, .7))
     tour([(.31, .86), (.36, .9), (.31, .95)], BL)
@@ -485,8 +549,11 @@ def r_idiot():
     s = [((r + .006) * math.sin(i / n * math.pi), (r + .006) * -math.cos(i / n * math.pi), h) for r, h in P for i in range(n + 1)]
     f = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(len(P) - 1) for i in range(n)]
     forme(s, f, JA, 0, True)
-    tete()
-    boule(0, -.36, 1.36, .07, NO, (1.3, .3, .7))
+    tete(bouche=False)
+    # un sourire beaucoup trop grand
+    plaque([(-.21, .085), (-.12, -.01), (0, -.05), (.12, -.01), (.21, .085), (.1, .045), (0, .03), (-.1, .045)][::-1], .05, '#1a0808', 0, -.352, 1.335, .008)
+    for i in range(-4, 5):
+        plaque([(-.018, .022), (0, -.035), (.018, .022)][::-1], .02, CR, i * .036, -.392 + abs(i) * .004, 1.355 + abs(i) ** 2 * .0032, .003)
     boule(0, .05, 1.6, .385, BL, (1, 1, .8))
     for x, c in ((-1, RO), (0, BL), (1, JA)):
         q = [(x * .16, .02, 1.78), (x * .42, .0, 2.12 if x else 2.25), (x * .68, -.05, 1.92 if x else 2.4)]
@@ -507,8 +574,9 @@ def r_idiot():
 
 
 # fond, disque
-ROLES = {'loup': (NO, JA), 'loupnoir': ('#33233f', RO), 'loupblanc': (BL, CIEL), 'villageois': (BEURRE, RO), 'voyante': (ROSE, JA), 'sorciere': (MENTHE, JA), 'garde': (CIEL, CR), 'chasseur': (JA, CR),
-         'cupidon': (RO, BEURRE), 'petitefille': (BL, '#3f78b0'), 'ancien': (VE, BEURRE), 'corbeau': (RO, CR), 'renard': (VE, BEURRE), 'ours': (CIEL, JA), 'idiot': (MENTHE, CR)}
+ROLES = {'loup': ('#15131c', '#c8892a'), 'loupnoir': ('#1b0f1e', '#a02a1c'), 'loupblanc': ('#0e2138', '#8fb4c2'), 'villageois': ('#3a2a16', '#9c3323'), 'voyante': ('#2a1a38', '#b57f2c'),
+         'sorciere': ('#12261d', '#8f9a3c'), 'garde': ('#16283a', '#a9a48e'), 'chasseur': ('#33200f', '#b9792a'), 'cupidon': ('#3a0f12', '#c99a86'), 'petitefille': ('#101c30', '#47688c'),
+         'ancien': ('#142a22', '#a99a6a'), 'corbeau': ('#200d12', '#a02a1c'), 'renard': ('#14271e', '#a98a48'), 'ours': ('#1a2a30', '#b0802c'), 'idiot': ('#1d2a28', '#a99f86')}
 
 
 # ---------- lumière et rendu ----------
@@ -589,16 +657,22 @@ def roles(noms):
         neuf()
         s = reglages(720, 960, 48)
         fond, disque = ROLES[nom]
+        USURE['k'] = 1
         globals()['r_' + nom]()
         # le papier : sol et mur d'une seule feuille, et le disque de l'affiche
         n = 24
         prof = [(-6, 0)] + [(2.2 + 1.5 * math.sin(i / n * math.pi / 2), 1.5 - 1.5 * math.cos(i / n * math.pi / 2)) for i in range(n + 1)] + [(3.7, 9)]
         forme([(x, y, z) for y, z in prof for x in (-9, 9)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(prof) - 1)], fond, 0, True, lisse=.9)
+        USURE['k'] = .55
         tube((0, 2.1, 1.62), (0, 2.2, 1.62), 1.42, disque, cotes=96, lisse=.9)
-        ciel('#ffffff', .5)
-        panneau((-3.6, -4.2, 5.2), (0, 0, 1), 1.6, 330, '#fff0d8')
-        panneau((4, -3, 2.5), (0, 0, 1), 4, 70, '#bcd6ff')
-        panneau((2.8, 1.6, 4), (0, 0, 1.4), 1, 160, '#ffd9a8')
+        USURE['k'] = 0
+        # la nuit : une lanterne posée à terre, la lune dans le dos, presque rien d'autre
+        ciel('#5a78a8', .16)
+        panneau((-1.5, -3.4, .25), (0, 0, 1.3), .5, 95, '#ffb469')
+        panneau((-3.2, -3.6, 4.6), (0, 0, 1.2), 1, 62, '#ffe3bd')
+        panneau((2.6, 1.3, 3.2), (0, 0, 1.3), .7, 190, '#9cc4ff')
+        panneau((-2.4, 1.5, 2.6), (0, 0, 1.3), .7, 70, '#ff7a50')
+        panneau((0, .9, 4.6), (0, 2.1, 1.7), 1.2, 38, '#ffe9c8')
         camera((0, -9.2, 1.75), (0, 0, 1.16), 111)
         f = os.path.join(tempfile.gettempdir(), nom + '.png')
         rendre(f)
@@ -725,7 +799,7 @@ def village():
     for x, y, h in ((-7.9, -4.6, 4.8), (-6.7, -6.2, 5.4), (7.9, -4.8, 4.9), (6.9, -6.4, 5.6)):
         sapin(x, y, h, '#17594a')
     # le soleil et la lune, deux disques de papier
-    for nom, coul in (('soleil', RO), ('lune', JA)):
+    for nom, coul in (('soleil', RO), ('lune', '#c22a17')):
         o = tube((0, 0, 0), (0, .1, 0), 9., coul, cotes=96, brille=1.)
         o.name = nom
         o.visible_diffuse = o.visible_shadow = o.visible_glossy = False
@@ -763,7 +837,7 @@ def melange(a, b, k):
 # heure : 0 plein jour, 1 fin d'après-midi, 2 nuit
 HEURES = [dict(ep=.62, haut='#4f9fbe', bas='#f3dca6', brume='#cfe0c8', astre='#fff1d2', force=3.3, amb='#cfe6f0', a=.75, vitre=.35, lampe=0, soleil=(-17, 118, 27), lune=(34, 118, -24), dir=(-.55, .1, -1), et=0),
           dict(ep=.85, haut='#c8543c', bas='#f8c04a', brume='#ec9a5c', astre='#ff9a4e', force=3.2, amb='#e8a080', a=.5, vitre=1.6, lampe=18, soleil=(-3, 118, 13), lune=(34, 118, -2), dir=(.75, -.35, -.55), et=0),
-          dict(ep=.93, haut='#10264a', bas='#2f6ca8', brume='#23507f', astre='#8fb8f0', force=1.15, amb='#2b568c', a=.5, vitre=3.4, lampe=75, soleil=(-3, 118, -22), lune=(21, 118, 28.5), dir=(-.7, -.05, -.9), et=1.)]
+          dict(ep=.97, haut='#05070e', bas='#2b2f45', brume='#1b2334', astre='#7f9cd0', force=.75, amb='#1f3152', a=.3, vitre=2., lampe=30, soleil=(-3, 118, -22), lune=(21, 118, 28.5), dir=(-.7, -.05, -.9), et=.4)]
 
 
 def heure(t):

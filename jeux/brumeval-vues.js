@@ -2,18 +2,18 @@
    Le village (#brume) est une image 3D posée derrière la page ; entre le soir et la nuit, un petit film la remplace.
    Pendant une étape, maj() ne retouche que ce qui a changé : rien ne clignote et on peut écrire tranquillement. */
 const BRUME=(()=>{
-  const V='?v=29',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
+  const V='?v=30',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
   const E=id=>S.view.g.J.find(p=>p.id===id),nom=id=>esc(jp(id).name),et=L=>AMB.et(L.map(nom)),toi=id=>id===S.view.moi;
   const carteRole=(r,cl='')=>`<figure class="lgc c-${LG_ROLES[r].camp} ${cl}">${img(r,'',LG_ROLES[r].n)}<figcaption>${LG_ROLES[r].n}</figcaption></figure>`;
   const pastille=r=>`<i class="lgp c-${LG_ROLES[r].camp}">${img(r)}</i>`;
   const bouton=(a,l,o={})=>`<button class="btn ${o.cl||''}" data-a="lg" data-v="${a}" ${o.non?'disabled':''}>${l}</button>`;
 
   /* ---------- le village derrière la page ---------- */
-  let heure='',film=null;const FILMS={};
+  let heure='',film=null,prologue=false;const FILMS={};
   function precharger(){if(FILMS.fait)return;FILMS.fait=1;for(const n of ['lieu-jour','lieu-soir','lieu-nuit']){new Image().src='brumeval/'+n+'.webp'+V}}
   function decor(v){
     const g=v&&v.g,ici=g&&v.jeu==='loupgarou'&&g.ph!=='intro';let z=$('#brume');
-    if(!ici){if(z){z.remove();heure='';film=null;MUSIC.setMode('accueil')}if(v&&v.jeu==='loupgarou'&&g)precharger();return}
+    if(!ici){const avant=v&&v.jeu==='loupgarou'&&g;if(z){z.remove();heure='';film=null}/* l’inquiétude commence dès la présentation du jeu */if(avant){precharger();MUSIC.setMode('prologue')}else if(z||prologue)MUSIC.setMode('accueil');prologue=!!avant;return}prologue=true;
     if(!z){z=document.createElement('div');z.id='brume';z.setAttribute('aria-hidden','true');z.innerHTML=['jour','soir','nuit'].map(h=>img('lieu-'+h,'h-'+h)).join('')+'<b></b>';document.body.insertBefore(z,document.body.firstChild)}
     const h=['conte','role','nuit','sorciere'].includes(g.ph)?'nuit':g.ph==='fin'?(['village','amoureux'].includes(g.w)?'jour':'nuit'):['vote','verdict','chasseur','tir','succession'].includes(g.ph)?'soir':'jour';
     z.className='ph-'+g.ph;if(h===heure)return;const avant=heure;heure=h;z.dataset.h=h;
@@ -29,7 +29,7 @@ const BRUME=(()=>{
 
   /* ---------- les voix, les sons, la musique ---------- */
   function ecran(v,g){
-    MUSIC.hold(false);MUSIC.setMode(g.ph==='fin'?(['loups','loupblanc','personne'].includes(g.w)?'loups':'victoire'):['conte','role'].includes(g.ph)?'village':['nuit','sorciere'].includes(g.ph)?'nuit':['vote','capitaine','chasseur','succession'].includes(g.ph)?'vote':'jour');
+    MUSIC.hold(false);MUSIC.setMode(g.ph==='fin'?(['loups','loupblanc','personne'].includes(g.w)?'loups':'victoire'):['conte','role'].includes(g.ph)?'prologue':['nuit','sorciere'].includes(g.ph)?'nuit':['vote','capitaine','chasseur','succession'].includes(g.ph)?'vote':'jour');
     const [L,son,t]=raconter(v)||[[]];if(son)SFX.village(son,son==='tir'?.95:.7);if(g.ph==='aube'&&g.ours)SFX.village('ours',.8,3.2);
     DUO.plusTard(()=>DUO.dire(L),t||200)}
   function vibrer(v,g){const moi=g.moi;if(!moi||!navigator.vibrate)return;

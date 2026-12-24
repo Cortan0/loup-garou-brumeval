@@ -81,10 +81,10 @@ const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=avBase();if(ME.av.m==
 /* ====== Musique d'ambiance originale, générée en direct (Web Audio) ====== */
 const MUSIC=(()=>{
   /* Vraies pistes orchestrales (Tanner Helland, CC BY 4.0), en fondu enchaîné, plus quelques effets courts synthétisés. */
-  const TR={accueil:'musique/accueil.mp3',village:'musique/village.mp3',nuit:'musique/nuit.mp3',jour:'musique/jour.mp3',vote:'musique/vote.mp3',victoire:'musique/victoire.mp3',loups:'musique/loups.mp3'};
+  const TR={accueil:'musique/accueil.mp3',prologue:'musique/prologue.mp3',nuit:'musique/nuit.mp3',jour:'musique/jour.mp3',vote:'musique/vote.mp3',victoire:'musique/victoire.mp3',loups:'musique/loups.mp3'};
   /* le méga quiz a une musique par salle */
   for(const k of ['tour','portes','quiz','theme','rapide','mise','finale'])TR['mega-'+k]='musique/mega/'+k+'.mp3';
-  const VOL={accueil:.6,village:.85,nuit:.8,jour:.6,vote:.62,victoire:.55,loups:.7},vol=k=>(VOL[k]||.5)*duck*niv;
+  const VOL={accueil:.6,prologue:.9,nuit:.8,jour:.6,vote:.62,victoire:.55,loups:.7},vol=k=>(VOL[k]||.5)*duck*niv;
   let ctx=null,master,fx,on=false,mode='village',cur=null,duck=1,niv=1,pref=false,held=false;
   try{pref=localStorage.getItem('bv-music')==='1'}catch(e){}
   function init(){
@@ -322,7 +322,7 @@ document.addEventListener('input',e=>{if(e.target.id==='cropz'&&APP.S.crop){APP.
 document.addEventListener('pointerdown',e=>{if(e.target.id!=='cropc'||!APP.S.crop)return;const c=e.target,k=c.width/c.getBoundingClientRect().width;let lx=e.clientX,ly=e.clientY;c.setPointerCapture(e.pointerId);
   const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k;APP.S.crop.oy+=(ev.clientY-ly)*k;lx=ev.clientX;ly=ev.clientY;drawCrop()};const up=()=>{c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};
   c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up)});
-const CREDIT=`<p class="credit">Musique du loup-garou : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« Surreptitious », « The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »).</p>`;
+const CREDIT=`<p class="credit">Musique du loup-garou : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »). Prologue : « Unseen Horrors », Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), même licence, raccourcie.</p>`;
 function saveName(){const el=$('#nm');if(el){ME.name=el.value.trim().slice(0,18);sv('bv-me',ME)}return ME.name}
 /* ====== Actions du personnage, communes aux pages ====== */
 const ATUI={};

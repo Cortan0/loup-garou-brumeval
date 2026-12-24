@@ -1,7 +1,6 @@
 Musique : Tanner Helland — https://tannerhelland.com/music.html
 Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
 
-village.mp3 = « Surreptitious »
 nuit.mp3 = « The Haunting »
 jour.mp3 = « Hidden Tears »
 vote.mp3 = « Halls of Despair »
@@ -13,6 +12,10 @@ Fichiers réencodés (MP3 112 kbit/s, volume harmonisé, silence de début retir
 Musique de l'accueil de « La grande soirée » : Kevin MacLeod — https://incompetech.com
 Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
 accueil.mp3 = « Hep Cats » (raccourcie, réencodée, volume harmonisé)
+
+Prologue du loup-garou : Kevin MacLeod — https://incompetech.com
+Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
+prologue.mp3 = « Unseen Horrors » (raccourcie, réencodée, volume harmonisé)
 
 Musiques du méga quiz (dossier mega/), licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/),
 réencodées (MP3 96 kbit/s, volume harmonisé, silence de début retiré) :
