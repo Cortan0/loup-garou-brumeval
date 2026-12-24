@@ -60,6 +60,10 @@ const REPLIQUES={
   quidenous:[
     [['M','Qui de nous ? On vote, et on assume !'],['N','Je prépare les réconciliations.']],
     [['N','Le jeu où l’on apprend ce que pensent les autres.'],['M','Rien que des compliments, j’en suis sûr !']]],
+  loupgarou:[
+    [['N','Celui-ci, c’est mon jeu. Midi, va te coucher.'],['M','Je laisse la lumière du couloir allumée !']],
+    [['M','Brumeval ? Quel joli petit village !'],['N','Tu ne diras pas ça cette nuit.']],
+    [['N','Regardez bien vos amis. Vous ne les verrez plus jamais pareil.'],['M','Moi, j’ai confiance en tout le monde !'],['N','Tu ne passeras pas la première nuit.']]],
   bac:[
     [['M','Petit bac ! Une lettre, cinq mots, et on court !'],['N','Les mots inventés seront jugés.']],
     [['N','Petit bac. Le jeu où l’on oublie tous les prénoms.'],['M','Moi, j’en connais plein !']]],

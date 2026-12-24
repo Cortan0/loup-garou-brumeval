@@ -1,8 +1,4 @@
 /* ====== Accueil : tous les jeux, le personnage, rejoindre ou ouvrir un salon ====== */
-JEUX.loupgarou={n:'Loup-garou',qui:'Dès 4 joueurs · 30 min',min:4,lien:true,opts:{},
-  d:'Des rôles secrets, et des loups parmi vous.',
-  regles:'Tout le salon part pour le village de Brumeval avec le même code. L’appli mène le jeu, on peut ajouter des robots, et l’hôte ramène tout le monde au salon ensuite.'};
-
 function copier(t,ok){const f=()=>{S.copie=ok;render();setTimeout(()=>{S.copie=false;render()},2200)};
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t}).catch(()=>{});
   else if(navigator.clipboard)navigator.clipboard.writeText(t).then(f,()=>{S.err='La copie a échoué.';render()});}
@@ -39,6 +35,7 @@ function render(){
   let et=$('#etat');if(!et){et=document.createElement('div');et.id='etat';et.setAttribute('role','status');document.body.appendChild(et)}
   et.innerHTML=(v&&S.status?`<p class="alerte">${esc(S.status)}</p>`:'')+S.toasts.map(n=>`<p class="${n.out?'out':''} ${n.cle?'cle':''} ${Date.now()-n.ts<400?'new':''}">${esc(n.t)}</p>`).join('');
   JEUX.blindtest.son(v);
+  BRUME.decor(v);
   /* en mode télé, tout le son sort de la télé */
   SFX.muet=!!v&&v.tele&&!v.ecran;TOUR.maj(v);
   const k=[S.role,!!v,S.page,v&&v.phase,v&&v.mega&&v.mega.k+v.jeu,g&&g.ph,g&&g.i,g&&g.s].join('|'),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;
@@ -77,7 +74,7 @@ function render(){
   drawCrop();veille();
 }
 /* le bon son pour chaque moment */
-const sonDe=(v,g)=>({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
+const sonDe=(v,g)=>JEUX[v.jeu].muetSon&&g.ph!=='intro'?'':({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
 /* le suspense : roulement de caisse, les mauvaises réponses tombent une à une, puis la bonne s'imprime. Durée en ms, par jeu. */
 const SUSPENSE={quiz:1600,mega:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600};let suT=[];
 function finSuspense(){suT.forEach(clearTimeout);suT=[];document.body.classList.remove('suspense','bis')}
@@ -93,8 +90,8 @@ function suspense(v,g,ms){
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function eclat(cl,html,ms){const z=document.createElement('div');z.className=cl;z.setAttribute('aria-hidden','true');z.innerHTML=html;document.body.appendChild(z);setTimeout(()=>z.remove(),ms)}
 function mouvement(v,g,change){
-  if(calme())return;
-  if(change&&!document.documentElement.dataset.salle){eclat('rideau','',900);SFX.jouer('rideau')}
+  if(!v||calme())return;
+  if(change&&!JEUX[v.jeu].muetSon&&!document.documentElement.dataset.salle){eclat('rideau','',900);SFX.jouer('rideau')}
   const L=[...document.querySelectorAll('[data-de]')].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==='fin'?900:250);
   if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e));if(k<1&&L[0].z.isConnected)requestAnimationFrame(f)};f(performance.now())}
   const n=!g?0:v.ecran?g.ph==='fin'?36:g.ph==='reveal'&&Object.keys(g.gain||{}).length?14:0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]>0?26:0;
@@ -125,7 +122,7 @@ const UI={...ATUI,...ACTIONS,
   music:()=>{MUSIC.toggle();render()},son:()=>SON.debloquer(),
   install:()=>{const e=S.inst;S.inst=null;if(e)e.prompt();render()},
 };
-['start','again','lobby','next','bot','zero','loup'].forEach(a=>UI[a]=()=>envoyer({t:a}));
+['start','again','lobby','next','bot','zero'].forEach(a=>UI[a]=()=>envoyer({t:a}));
 ['jeu','kick','rep'].forEach(a=>UI[a]=v=>{if(a!=='rep')return envoyer({t:a,v});SFX.jouer('valide');
   /* le temps mis à répondre, mesuré sur cet écran */
   envoyer({t:a,v,ms:S.fin?Math.round(S.duree-(S.fin-Date.now())):null})});

@@ -17,6 +17,8 @@ const SFX=(()=>{
   return{muet:false,get on(){return on},get voix(){return voix},
     jouer(k,dans=0){if(!on||this.muet||!pret()||!FORCE[k])return;const n=VAR[k]?k+(1+(tour[k]=((tour[k]??-1)+1)%VAR[k])):k,t0=c.currentTime;
       piste(n).then(b=>{const t=t0+dans;if(!b||c.currentTime-t>.6)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;if(k==='valide'||k==='elimine')s.playbackRate.value=.94+Math.random()*.12;g.gain.value=FORCE[k];s.connect(g);g.connect(bus);s.start(Math.max(t,c.currentTime))})},
+    /* un son du village de Brumeval (sons/brumeval/), « dans » secondes plus tard */
+    village(n,f=.7,dans=0){if(!on||this.muet||!pret())return;const t0=c.currentTime;charger('sons/brumeval/'+n+'.mp3?v=29').then(b=>{if(!b||c.currentTime-t0>1.5+dans)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=f;s.connect(g);g.connect(bus);s.start(Math.max(c.currentTime,t0+dans))})},
     /* la musique de réflexion, le temps d'une question */
     fond(x){if(x&&(!on||this.muet||!pret()))x=false;if(!!x===!!fondG)return;
       if(!x){const s=fondS,g=fondG;fondS=fondG=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.12);if(s)s.stop(c.currentTime+.8);return}
