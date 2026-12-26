@@ -323,7 +323,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.id!=='cropc'||!APP.S.cro
   const mv=ev=>{APP.S.crop.ox+=(ev.clientX-lx)*k;APP.S.crop.oy+=(ev.clientY-ly)*k;lx=ev.clientX;ly=ev.clientY;drawCrop()};const up=()=>{c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};
   c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up)});
 const CREDIT=`<p class="credit">Musique du loup-garou : <a href="https://tannerhelland.com/music.html" target="_blank" rel="noopener">Tanner Helland</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> (« The Haunting », « Hidden Tears », « Halls of Despair », « Daybreak », « Nevermore »). Prologue : « Unseen Horrors », Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), même licence, raccourcie.</p>`;
-function saveName(){const el=$('#nm');if(el){ME.name=el.value.trim().slice(0,18);sv('bv-me',ME)}return ME.name}
+function saveName(){const el=$('#nm'),n=el&&el.value.trim().slice(0,18);/* un champ vidé garde l'ancien prénom */if(n){ME.name=n;sv('bv-me',ME)}return ME.name}
 /* ====== Actions du personnage, communes aux pages ====== */
 const ATUI={};
 document.addEventListener('input',e=>{

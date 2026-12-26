@@ -66,7 +66,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='bacf'){clearTimeout(bac
 
 /* ====== Le mot interdit et Mimes ====== une personne fait deviner à voix haute, ou sans un mot, autant de cartes que possible.
    L'appli tient les cartes, le chrono et le compte : les réponses se crient dans la pièce, ou au téléphone. */
-const aDeviner=o=>Object.assign({robots:false,tous:null,brut:true,
+const aDeviner=o=>Object.assign({robots:false,seuil:true,tous:null,brut:true,
   champs:(p,h)=>champ('tours','Passages par joueur',p.tours,[[1,'1'],[2,'2'],[3,'3']],h)+champ('temps','Temps par passage',p.temps,[[45,'45 secondes'],[60,'1 min'],[90,'1 min 30']],h),
   start(h,p){h.g={L:AMB.passages(h,p.tours),M:VUS.trier(o.cle,o.cartes(),x=>x.split('|')[0]),k:-1,i:0,temps:p.temps};this.tour(h)},
   vu:g=>{const M=(g.log||[]).map(x=>x.x);if(g.mot)M.push(g.mot);return M.length?[[o.cle,...M]]:[]},
@@ -176,7 +176,7 @@ JEUX.telepathie={n:'Télépathie',qui:'Dès 2 joueurs · 5 min',min:2,robots:fal
 };
 
 /* ====== Entre les deux ====== un repère caché sur une échelle, un seul indice pour y conduire les autres */
-JEUX.entre={n:'Entre les deux',qui:'Dès 2 joueurs · 10 min',min:2,robots:false,tous:'question',
+JEUX.entre={n:'Entre les deux',qui:'Dès 2 joueurs · 10 min',min:2,seuil:true,robots:false,tous:'question',
   d:'Un indice, une échelle, et un repère caché.',
   regles:'L’un de vous voit un repère caché, par exemple entre « froid » et « brûlant », et donne un seul indice. Les autres placent leur curseur au plus près : jusqu’à 150 points. Celui qui donne l’indice marque la moyenne des autres.',
   opts:{tours:1},champs:(o,h)=>champ('tours','Indices par joueur',o.tours,[[1,'1'],[2,'2'],[3,'3']],h),
@@ -209,7 +209,7 @@ JEUX.entre={n:'Entre les deux',qui:'Dès 2 joueurs · 10 min',min:2,robots:false
 };
 
 /* ====== Cap ou pas cap ====== des défis dans la vraie vie : seul, à deux ou tous ensemble. Les autres jugent. */
-JEUX.defis={n:'Cap ou pas cap',qui:'Dès 3 joueurs · 15 min',min:3,robots:false,tous:'vote',brut:true,
+JEUX.defis={n:'Cap ou pas cap',qui:'Dès 3 joueurs · 15 min',min:3,seuil:true,robots:false,tous:'vote',brut:true,
   d:'De vrais défis à relever dans la pièce.',
   regles:'Posez vos téléphones, ça se passe dans la pièce. Un défi tombe, pour une personne, pour deux ou pour tout le monde. Le chrono tourne, puis les autres votent. 100 points par défi réussi, et on peut toujours passer.',
   opts:{n:9,qui:'mix'},
