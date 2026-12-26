@@ -24,6 +24,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Pince-sans-rire (qui rit, tombe) | 2 et plus | `jeux/rire.js`, contenu dans `jeux/mots-rire.js` |
+| Tout, un mot, rien (deux équipes) | 4 et plus | `jeux/trois.js`, cartes dans `jeux/mots-trois.js` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 | La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
@@ -58,6 +59,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Plateaux en 3D** : `plateau3d.js` (`P3D`) est la base commune des jeux de plateau : caméra, lumière du jour et de la nuit, pions, dés, clic sur une case. Son mode d'emploi est en haut du fichier. `lib/three.js` est three.js (licence MIT), réduit à ce qui sert et traduit pour les vieilles télés par `outils/lib3d.mjs` ; il ne se charge qu'à l'ouverture d'un jeu de plateau. Si l'appareil ne sait pas faire de 3D, le jeu montre un plan à plat : l'essayer avec `?plat`.
 - **Haut en couleur** : `FAMILLES` range tous les thèmes de questions en six encres (un nouveau thème doit y être ajouté), `PLAN` est le plateau. Après un changement de règle, `node outils/couleur.mjs` joue des centaines de parties entre robots et donne leur durée.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
+- **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=36" --include=*.js --include=*.html .` montre où il est écrit).
 
