@@ -20,7 +20,7 @@ const TV=(()=>{
   /* une réponse arrive : on ne touche qu'aux joueurs et au compteur, l'écran continue de vivre */
   let nOk=0;
   function maj(v){const c=$('#compte');if(!c||!attend(v)||S.status||v.g.ph==='controle')return false;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();
-    if(s!==U.tvs){U.tvs=s;const p=$('#pup');if(p)p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s});c.outerHTML=compte(v);if(g.ok.length>nOk)SFX.jouer('valide')}
+    if(s!==U.tvs){U.tvs=s;const p=$('#pup');if(p)p.outerHTML=JEUX[v.jeu].gens?JEUX[v.jeu].gens(v,{ok:g.ok}):pupitres(v,{ok:g.ok,actif:g.s});c.outerHTML=compte(v);if(g.ok.length>nOk)SFX.jouer('valide')}
     nOk=g.ok.length;return true}
   /* le contenu doit toujours tenir dans l'écran : personne ne peut faire défiler une télé */
   function ajuster(){const z=$('.jeuz');nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0;if(!z)return;z.style.zoom='';const max=HT-z.offsetTop;
