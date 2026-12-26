@@ -98,6 +98,14 @@ const REPLIQUES={
   entre:[
     [['M','Entre les deux ! Un indice, et on vise juste !'],['N','Entre le jour et la nuit, par exemple. Je connais bien.']],
     [['N','Rien n’est tout noir ni tout blanc.'],['M','Tout est une question de curseur !']]],
+  trous:[
+    [['M','Une case en moins ! Une phrase, un trou, et vos pires idées !'],['N','Je sens que je vais avoir honte pour vous.']],
+    [['N','Il manque un mot à la phrase. Et une case aux joueurs.'],['M','Le plus drôle rafle les votes !']]],
+  trouschoix:[[['M','Choisis ta carte la plus drôle !']],[['N','Aucune bonne réponse. Seulement de mauvaises idées.']],[['M','Allez, on bouche ce trou !']]],
+  trousvote:[[['M','Alors, laquelle vous a fait rire ? Votez !']],[['N','Votez. Et assumez votre humour.']],[['N','L’heure de juger est arrivée. Enfin.']]],
+  trousbravo:[[['M','Oh, celle-là, je la raconterai demain !']],[['N','J’ai failli sourire. Failli.']],[['M','Quelle imagination ! C’est du grand art !']],[['N','Il y a vraiment une case en moins, ici.']]],
+  trousplein:[[['M','Carton plein ! Toute la table a voté pour toi !']],[['N','L’unanimité. Je m’incline.']]],
+  trousminuit:[[['N','J’ai joué une carte au hasard. Et je gagne.']],[['M','Battus par une carte tirée au hasard ! Oh là là !']]],
   baclettre:[[['M','Voilà la lettre ! C’est parti !']],[['N','Cinq mots. Prenez une belle écriture.']],[['M','Vite, vite, un mot par ligne !']]],
   baccontrole:[[['N','Passons au contrôle. Je ne laisserai rien passer.']],[['M','Alors, on accepte tout ça ?']]],
   interditavant:[[['M','Qui se lance ? Attention à ta langue !']],[['N','Quatre mots interdits. Un seul suffit à tout perdre.']]],
