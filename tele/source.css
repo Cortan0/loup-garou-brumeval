@@ -61,8 +61,12 @@ body::after{display:none}
 .ecritg .lunev{width:140px;height:140px}.gens.ecritg{grid-auto-rows:minmax(200px,auto)}
 .q.cite{font-size:56px}.q.cite.long{font-size:42px}.bouts{font-size:32px}.sellette .te+.te{margin-left:-20px}
 .a-lettre:nth-of-type(n+3){display:none}
+/* ====== Pince-sans-rire ====== */
+.statues{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.statues button{padding:14px 6px 16px;margin:0}.statues .te{width:100px;height:100px}.statues b{font-size:25px}.statues small{font-size:19px}
+.statues .bas .te{animation-duration:.5s}.statues .bas::before,.statues .bas::after{animation:none}
+.duo2.rduo{height:215px;width:310px}.rblague{min-height:190px}.rblague p{font-size:38px}.rblague strong{font-size:36px}
 /* ====== le méga quiz ====== */
-.tvm .mini{flex:0 0 86px;height:82px}
+.tvm .mini{flex:0 0 68px;height:82px}
 .annonce.mega h1{font-size:104px}.annonce .regle1{font-size:29px}.duel{margin-bottom:18px}.duel .bu{--w:200px}.enjeu{font-size:27px}
 .arrivee li{font-size:25px;margin:0 8px 0 0}.rangs.etape li{font-size:42px}.rangs.serre li{font-size:27px}
 .jeuz .duo2.mg{height:330px}
