@@ -48,6 +48,7 @@ JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:tru
     const T=themes.flatMap(k=>BT.liste(k).map(x=>Object.assign(x,{k}))),rang=x=>vus.indexOf(BT.cle(x)),vieux=T.filter(x=>rang(x)>=0).sort((a,b)=>rang(a)-rang(b)),
       L=[...shuffle(T.filter(x=>rang(x)<0)),...shuffle(vieux.slice(0,o.n+5)),...vieux.slice(o.n+5)];
     h.g={L,n:Math.min(o.n,L.length),i:0,mode:o.mode,son:o.son,panne:0,id:rid(6)};phase('prepa');this.charger(h);},
+  reprise(h){const g=h.g;if(!g.L)return;g.cherche=false;if(!g.suite&&g.i<g.n)this.charger(h)},
   /* cherche le prochain morceau pendant que le précédent se joue */
   async charger(h){const g=h.g;if(g.cherche||g.suite)return;g.cherche=true;
     while(H===h&&h.g===g&&g.L.length){const x=g.L.shift(),r=await DZ.chercher(x.qt,x.qa);
