@@ -77,6 +77,14 @@ const REPLIQUES={
     [['N','Celui-ci, c’est mon jeu. Midi, va te coucher.'],['M','Je laisse la lumière du couloir allumée !']],
     [['M','Brumeval ? Quel joli petit village !'],['N','Tu ne diras pas ça cette nuit.']],
     [['N','Regardez bien vos amis. Vous ne les verrez plus jamais pareil.'],['M','Moi, j’ai confiance en tout le monde !'],['N','Tu ne passeras pas la première nuit.']]],
+  tete:[
+    [['M','Tête d’affiche ! Tout le monde veut être la vedette !'],['N','Ce soir, la vedette a tout intérêt à se cacher.']],
+    [['N','Vingt-quatre têtes au mur. Et vous, derrière.'],['M','Moi, on me reconnaît toujours tout de suite !']]],
+  tetecache:[[['M','Choisis ta tête, et pas un mot !']],[['N','Cachez-vous. Évitez de sourire bêtement.']],[['N','Prenez une tête. La vôtre est trop connue.']]],
+  tetedemande:[[['M','Une question, une seule !']],[['N','Posez la bonne question. Pour une fois.']],[['M','Les têtes vont tomber !']]],
+  tetetrouve:[[['M','Démasqué ! Quel coup d’œil !']],[['N','Le masque tombe. Joli travail.']],[['M','Je t’ai vu ! Enfin, on t’a vu !']]],
+  teterate:[[['N','Fausse piste. C’est gênant pour tout le monde.']],[['M','Oh non, ce n’était pas cette tête-là !']],[['N','Accuser au hasard. Tout un art.']]],
+  tetegrime:[[['M','Changement de tête ! On recommence tout !']],[['N','Une nouvelle tête. Certains en rêvent.']]],
   bac:[
     [['M','Petit bac ! Une lettre, cinq mots, et on court !'],['N','Les mots inventés seront jugés.']],
     [['N','Petit bac. Le jeu où l’on oublie tous les prénoms.'],['M','Moi, j’en connais plein !']]],

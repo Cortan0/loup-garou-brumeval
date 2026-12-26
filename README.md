@@ -21,6 +21,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Qui a écrit ça ? | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Télépathie | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Entre les deux | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Tête d'affiche | 2 et plus, robots compris | `jeux/tete-affiche.js` |
 | Cap ou pas cap (défis dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
@@ -63,10 +64,11 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Plateaux en 3D** : `plateau3d.js` (`P3D`) est la base commune des jeux de plateau : caméra, lumière du jour et de la nuit, pions, dés, clic sur une case. Son mode d'emploi est en haut du fichier. `lib/three.js` est three.js (licence MIT), réduit à ce qui sert et traduit pour les vieilles télés par `outils/lib3d.mjs` ; il ne se charge qu'à l'ouverture d'un jeu de plateau. Si l'appareil ne sait pas faire de 3D, le jeu montre un plan à plat : l'essayer avec `?plat`.
 - **Haut en couleur** : `FAMILLES` range tous les thèmes de questions en six encres (un nouveau thème doit y être ajouté), `PLAN` est le plateau. Après un changement de règle, `node outils/couleur.mjs` joue des centaines de parties entre robots et donne leur durée.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
+- **Tête d'affiche** : `TETE.mur()` tire 24 têtes avec les pièces de `tetes.js`, équilibrées pour que chaque question coupe le mur et que deux têtes diffèrent toujours. Pour ajouter une question : une ligne dans `TETE.Q`, avec un trait visible en tout petit. Ni la couleur de peau ni le genre ne sont des questions. La tête d'un joueur ne part que vers son écran.
 - **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
-- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=38" --include=*.js --include=*.html .` montre où il est écrit).
+- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=40" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test
 

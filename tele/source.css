@@ -104,6 +104,11 @@ html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=conte] #dit,html
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transform:none}
 
+/* ---------- Tête d'affiche ---------- */
+.tetep .jeuz>*{margin-top:0;margin-bottom:12px}.tetep .q{font-size:46px}.tetem{max-width:none;min-width:0;width:640px;grid-template-columns:repeat(8,1fr);grid-gap:6px}.tetet{width:auto}.tetet svg{height:78px}.tetet b{font-size:14px}.tetet.ecarte svg{filter:none}
+.teter>div{font-size:21px;margin:0 8px 8px 0;padding-right:12px}.teter>div>*{margin-left:8px}.teter .te{margin-left:0}.teteev li{font-size:26px}.teteev li>*+*{margin-left:16px}.teteev .tetet{width:120px}.teteev .tetet svg{height:112px}
+.tetef{display:none}
+
 /* ====== Haut en couleur ====== */
 .hc{margin-top:0;height:720px}.hc>.hcg{top:14px;left:14px;width:262px}.hct{top:18px;right:128px}.hct b{font-size:24px;margin-left:10px}
 .hcg li{grid-template-columns:54px 1fr;padding:6px 10px 7px 6px;margin-bottom:6px}.hcg .te{width:54px;height:54px}.hcg b{font-size:22px}.encres i{width:20px;height:20px;margin-right:4px}.pot i{height:7px;margin-right:3px}.hcg em{font-size:16px}
