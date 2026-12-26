@@ -1,4 +1,4 @@
-/* ====== La foire d'empoigne ====== chacun monte sa fête foraine et fait payer les visiteurs. Ici, les règles et les robots ;
+/* ====== Faites vos stands ====== chacun monte sa fête foraine et fait payer les visiteurs. Ici, les règles et les robots ;
    les écrans sont dans foire-vues.js, le plateau en 3D dans foire-3d.js.
    Le plateau est un huit : la grande place au milieu (case 0), la boucle du soleil (1 à 13), la boucle de la lune (14 à 26).
    La foire vit au rythme de Midi et Minuit : le jour, les stands du soleil rapportent double, la nuit ceux de la lune. */
@@ -214,7 +214,7 @@ Un hibou s’installe sur ton enseigne. Les gens font la queue pour le voir.|or|
   const remplace=(h,a,b)=>{h.g=JSON.parse(JSON.stringify(h.g).split(JSON.stringify(a)).join(JSON.stringify(b)))};
   return{DEPART,RECETTE,FAM,CASES,STANDS,CARTES,cote,le,du,niveau,famille,double,loyer,loyerNu,prixLampe,investi,revente,mesStands,fortune,debut,suivant,agir,pret,voir,remplace,ROBOT}
 })();
-JEUX.foire={n:'La foire d’empoigne',qui:'De 2 à 8 joueurs · 20 min',min:2,max:8,solo:true,tous:['enchere','quiz'],muetSon:true,brut:true,
+JEUX.foire={n:'Faites vos stands',qui:'De 2 à 8 joueurs · 20 min',min:2,max:8,solo:true,tous:['enchere','quiz'],muetSon:true,brut:true,
   d:'Monte ta fête foraine et fais payer les visiteurs.',
   regles:'Lance les dés, achète des stands, accroche des ampoules : chaque visiteur te paie l’entrée. Le jour, les stands du soleil rapportent double. La nuit, c’est au tour de ceux de la lune. À la fin, le plus riche emporte la foire.',
   opts:{tours:12,temps:1,quiz:'oui'},

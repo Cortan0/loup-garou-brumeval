@@ -65,7 +65,7 @@ const REPLIQUES={
     [['M','Brumeval ? Quel joli petit village !'],['N','Tu ne diras pas ça cette nuit.']],
     [['N','Regardez bien vos amis. Vous ne les verrez plus jamais pareil.'],['M','Moi, j’ai confiance en tout le monde !'],['N','Tu ne passeras pas la première nuit.']]],
   foire:[
-    [['M','La foire d’empoigne ! Des manèges, des gaufres, et beaucoup de monnaie !'],['N','Surtout la vôtre. Dans ma poche.']],
+    [['M','Faites vos stands ! Des manèges, des gaufres, et beaucoup de monnaie !'],['N','Surtout la vôtre. Dans ma poche.']],
     [['N','Ce soir, vos amis deviennent des concurrents.'],['M','Des concurrents qui s’adorent !']],
     [['M','Approchez, approchez ! La foire est ouverte !'],['N','Gardez une main sur votre portefeuille.']]],
   foiredebut:[[['M','On allume les manèges, c’est parti !']],[['N','Que le plus rusé gagne.']]],

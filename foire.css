@@ -1,4 +1,4 @@
-/* ====== La foire d'empoigne ====== la foire en 3D, et une colonne de papier pour les joueurs et la décision du moment.
+/* ====== Faites vos stands ====== la foire en 3D, et une colonne de papier pour les joueurs et la décision du moment.
    --fa : l'encre d'une famille de stands, --ft : ce qui s'imprime dessus. */
 [data-monde=foire]{--p:var(--beurre);--f:var(--bl);--ft:var(--cr)}.jeux.une .jeu[data-v=foire] .cad b{max-width:none}
 .foire{position:relative;margin-top:calc(-1*var(--h));height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,27vw,460px);background:#b5d6dc;overflow:hidden}

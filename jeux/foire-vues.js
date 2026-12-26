@@ -1,4 +1,4 @@
-/* ====== La foire d'empoigne : les écrans ====== la foire en 3D à gauche, les joueurs et la décision du moment à droite ;
+/* ====== Faites vos stands : les écrans ====== la foire en 3D à gauche, les joueurs et la décision du moment à droite ;
    au téléphone, la foire en plein écran et la décision en bas. Les règles sont dans foire.js, le plateau dans foire-3d.js. */
 (()=>{
   const F=FOIRE,G=JEUX.foire,CA=F.CASES,nf=n=>Math.abs(n).toLocaleString('fr-FR');

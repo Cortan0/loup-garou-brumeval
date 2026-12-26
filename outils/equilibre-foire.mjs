@@ -1,4 +1,4 @@
-/* Joue des centaines de parties de « La foire d'empoigne » entre robots, pour régler les prix (jeux/foire.js).
+/* Joue des centaines de parties de « Faites vos stands » entre robots, pour régler les prix (jeux/foire.js).
    Usage : node outils/equilibre-foire.mjs [parties] */
 import {readFileSync as lire} from 'node:fs';import vm from 'node:vm';
 const ICI=new URL('..',import.meta.url),N=+process.argv[2]||400;
