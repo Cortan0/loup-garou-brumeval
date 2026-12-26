@@ -86,6 +86,8 @@ JEUX.couleur={n:'Haut en couleur',qui:'Dès 1 joueur, idéal de 2 à 6 · 10 à 
     else if(g.ph==='question')this.corrige(h);
     else if(g.ph==='reveal'){if(g.mode==='finale'){const x=g.fin;if(x.ok>=2){g.w=g.s;return phase('affiche',9000)}if(x.k-x.ok<2){g.f=x.F[x.k];return this.poser(h)}}this.tour(h)}
     else if(g.ph==='affiche')finJeu(h)},
+  /* celui qui joue s'est déconnecté : on n'attend pas la fin de son temps */
+  tick(h){const g=h.g;if(['lancer','chemin','theme','cadran','tram'].includes(g.ph)&&!online(g.s)&&g.end-Date.now()>5000){g.end=Date.now()+5000;push()}},
   manque:(g,f)=>shuffle([0,1,2,3,4,5].filter(i=>!f.e[i])),
   tramway(h,i){const g=h.g,f=g.P[g.s];g.de=f.c;f.c=PLAN.atelier(i);g.ch=null;phase('trajet',2600)},
 
