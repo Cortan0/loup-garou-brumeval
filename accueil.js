@@ -63,7 +63,7 @@ function render(){
   if(id&&$('#'+id)){const x=$('#'+id);x.focus({preventScroll:true});try{if(sel)x.setSelectionRange(...sel)}catch(e){}}
   else if(bt&&!neuf&&$(bt))$(bt).focus({preventScroll:true});
   if($('.fen')&&f0){$('.fen').scrollTop=ft;$('.fen').classList.add('deja')}if($('#at-choix')&&ch0){$('#at-choix').scrollTop=ct;$('.at-onglets').scrollLeft=ot}
-  estAff();if(window.TELE)TV.ajuster();if(g&&g.ph!=='intro'&&JEUX[v.jeu].apres)JEUX[v.jeu].apres(v);
+  P3D.poser();estAff();if(window.TELE)TV.ajuster();if(g&&g.ph!=='intro'&&JEUX[v.jeu].apres)JEUX[v.jeu].apres(v);
   if(neuf){finSuspense();scrollTo(0,0);const f=$('.saisie:not([hidden]) input');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
     document.body.classList.remove('neuf');void document.body.offsetWidth;document.body.classList.add('neuf');clearTimeout(S.fT);S.fT=setTimeout(()=>document.body.classList.remove('neuf'),1400);
     const change=avant&&avant!==rac.dataset.scene,att=g&&g.ph==='reveal'&&SUSPENSE[v.jeu]&&!calme()?SUSPENSE[v.jeu]:0;
