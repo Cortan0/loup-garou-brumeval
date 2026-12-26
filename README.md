@@ -9,6 +9,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Loup-garou, « La nuit de Brumeval » | 4 et plus | `jeux/brumeval.js` (règles, robots) et `jeux/brumeval-vues.js` (écrans) ; `un-ecran.html` est l'ancienne version autour d'un seul écran |
 | Le méga quiz, plusieurs manches et une finale | 2 et plus | `jeux/mega.js`, qui réutilise le grand quiz et le blind test |
 | Faites vos stands, jeu de plateau en 3D | 2 à 8, ou seul contre des robots | `jeux/foire.js` (règles, robots), `jeux/foire-3d.js` (plateau) et `jeux/foire-vues.js` (écrans), style dans `foire.css` |
+| Haut en couleur, jeu de plateau à questions en 3D | 1 et plus | `jeux/couleur.js` (règles, robots, écrans) et `jeux/couleur-3d.js` (le quartier) ; questions du grand quiz et du méga quiz |
 | Le grand quiz | 1 et plus | `jeux/quiz.js`, questions et explications dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
 | Croquis | 2 et plus | `jeux/croquis.js`, mots dans `jeux/mots-jeux.js` |
@@ -24,6 +25,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Pince-sans-rire (qui rit, tombe) | 2 et plus | `jeux/rire.js`, contenu dans `jeux/mots-rire.js` |
+| Tout, un mot, rien (deux équipes) | 4 et plus | `jeux/trois.js`, cartes dans `jeux/mots-trois.js` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 | La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
@@ -57,9 +59,12 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Le méga quiz** enchaîne des manches. Pour le grand quiz et le blind test, il laisse la main au vrai jeu : `vue()` envoie alors le nom de ce jeu aux écrans, avec `v.mega` pour le numéro de la manche, et `finJeu()` revient au méga quiz. Pour ajouter une manche : la décrire dans `MANCHES`, la placer dans `start()`, et écrire ses points dans `corrige()`.
 - **La tour**, le décor du méga quiz : les salles et les portes de `mega/` sont des images et de courts films fabriqués avec Blender par `outils/mega3d.py`. `TOUR`, à la fin de `jeux/mega.js`, les pose sous l'écran de jeu et choisit la musique de chaque salle (`musique/mega/`). Une nouvelle manche demande donc aussi une salle.
 - **Le niveau** (Nul, Lambda, Génie) est voté au début. `jeux/mega-questions.js` contient trente thèmes de plus, rangés par niveau, et `QZ_RANG`, qui classe les questions du grand quiz par numéro de ligne : une nouvelle question s'ajoute à la fin de son thème.
+- **Plateaux en 3D** : `plateau3d.js` (`P3D`) est la base commune des jeux de plateau : caméra, lumière du jour et de la nuit, pions, dés, clic sur une case. Son mode d'emploi est en haut du fichier. `lib/three.js` est three.js (licence MIT), réduit à ce qui sert et traduit pour les vieilles télés par `outils/lib3d.mjs` ; il ne se charge qu'à l'ouverture d'un jeu de plateau. Si l'appareil ne sait pas faire de 3D, le jeu montre un plan à plat : l'essayer avec `?plat`.
+- **Haut en couleur** : `FAMILLES` range tous les thèmes de questions en six encres (un nouveau thème doit y être ajouté), `PLAN` est le plateau. Après un changement de règle, `node outils/couleur.mjs` joue des centaines de parties entre robots et donne leur durée.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
+- **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
-- À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
+- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=41" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test
 

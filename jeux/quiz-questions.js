@@ -69,7 +69,9 @@ Quelle ville est la préfecture du Rhône ?|Lyon|Grenoble|Valence|Saint-Étienne
 Quelle mer borde la ville de Venise ?|L’Adriatique|La mer Égée|La mer Noire|La mer Tyrrhénienne|La ville est bâtie sur plus de cent petites îles, dans une lagune.
 Quel pays a la forme d’une longue bande de plus de 4 000 kilomètres ?|Le Chili|L’Argentine|Le Pérou|La Norvège|Il ne mesure en moyenne que 180 kilomètres de large environ.
 Quel pays possède la ville de Dubrovnik ?|La Croatie|La Grèce|L’Albanie|La Slovénie|Ses remparts ont servi de décor à « Game of Thrones ».
-Dans quelle mer se trouve l’île de la Jamaïque ?|La mer des Caraïbes|La mer Rouge|La mer du Nord|La mer de Chine|Son nom viendrait d’une langue amérindienne et signifierait « terre des sources ».`,
+Dans quelle mer se trouve l’île de la Jamaïque ?|La mer des Caraïbes|La mer Rouge|La mer du Nord|La mer de Chine|Son nom viendrait d’une langue amérindienne et signifierait « terre des sources ».
+Quel désert s’étend sur une partie de la Mongolie et de la Chine ?|Le Gobi|Le Kalahari|L’Atacama|Le Namib|C’est un désert froid : il peut y neiger l’hiver.
+Quel est le plus grand pays d’Amérique du Sud ?|Le Brésil|L’Argentine|Le Pérou|La Colombie|Il occupe près de la moitié du continent.`,
 /* Pays et traditions */
 monde:`Quelle est la monnaie du Japon ?|Le yen|Le yuan|Le won|Le baht|Son symbole est ¥, et son nom signifie « rond » en japonais.
 Quelle ville est surnommée la Grosse Pomme ?|New York|Los Angeles|Chicago|Boston|Un journaliste sportif, John J. Fitz Gerald, a popularisé ce surnom dans les années 1920.
@@ -123,7 +125,10 @@ Quel chapeau à larges bords est typique du Mexique ?|Le sombrero|Le panama|Le b
 De quel pays vient en réalité le chapeau panama ?|L’Équateur|Le Panama|Le Mexique|Cuba|Il a pris ce nom en transitant par le Panama.
 Quelle danse à deux vient de Vienne et se danse à trois temps ?|La valse|La salsa|Le rock|La polka|Elle a choqué au début, car les danseurs se tenaient enlacés.
 Quelle ville organise un carnaval géant avec des écoles de samba ?|Rio de Janeiro|Nice|Dunkerque|Venise|Les écoles défilent dans un stade spécial, le Sambodrome.
-Avec quoi mange-t-on traditionnellement au Japon ?|Des baguettes|Une fourchette|Les pieds|Une louche|On évite de les planter dans le riz : ce geste rappelle les funérailles.`,
+Avec quoi mange-t-on traditionnellement au Japon ?|Des baguettes|Une fourchette|Les pieds|Une louche|On évite de les planter dans le riz : ce geste rappelle les funérailles.
+Dans quel pays danse-t-on le tango depuis ses origines ?|L’Argentine|L’Espagne|Le Mexique|Cuba|Il est né à la fin du XIXe siècle sur les rives du Río de la Plata, aussi en Uruguay.
+Dans quelle ville se dresse le Christ rédempteur ?|Rio de Janeiro|Lisbonne|Bogota|Buenos Aires|Il veille sur la baie depuis le mont du Corcovado, à environ 700 mètres d’altitude.
+Quelle ville italienne se visite en gondole ?|Venise|Florence|Naples|Milan|Elle est bâtie sur plus d’une centaine de petites îles.`,
 /* Histoire */
 histoire:`Quel roi était surnommé le Roi-Soleil ?|Louis XIV|Louis XVI|François Ier|Henri IV|Il avait choisi le Soleil comme emblème et a dansé le rôle d’Apollon.
 Où Napoléon est-il mort ?|À Sainte-Hélène|À l’île d’Elbe|À Waterloo|À Paris|Il est mort en 1821 sur cette île perdue dans l’Atlantique Sud.
@@ -177,7 +182,8 @@ Quel homme est devenu président d’Afrique du Sud après 27 ans de prison ?|Ne
 Quel leader indien a mené une marche du sel en 1930 ?|Gandhi|Nehru|Tagore|Bouddha|Il protestait sans violence contre l’impôt britannique sur le sel.
 Quelle femme politique a défendu la loi sur l’avortement en France en 1974 ?|Simone Veil|Simone de Beauvoir|Édith Cresson|Louise Michel|Rescapée d’Auschwitz, elle a ensuite présidé le Parlement européen.
 Quelle reine a régné 70 ans sur le Royaume-Uni ?|Élisabeth II|Victoria|Élisabeth Ire|Anne|Elle est montée sur le trône en 1952 et est morte en 2022.
-Quel navigateur portugais a rejoint l’Inde par la mer en 1498 ?|Vasco de Gama|Magellan|Jacques Cartier|Christophe Colomb|Il a contourné l’Afrique par le cap de Bonne-Espérance.`,
+Quel navigateur portugais a rejoint l’Inde par la mer en 1498 ?|Vasco de Gama|Magellan|Jacques Cartier|Christophe Colomb|Il a contourné l’Afrique par le cap de Bonne-Espérance.
+Quel empereur a été vaincu à Waterloo ?|Napoléon Ier|Napoléon III|Charlemagne|Guillaume II|C’était le 18 juin 1815, dans l’actuelle Belgique.`,
 /* Espace */
 espace:`Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre|Elle en fait le tour en 88 jours seulement.
 Quelle est la plus grande planète du système solaire ?|Jupiter|Saturne|Neptune|Uranus|On pourrait y loger plus de mille planètes comme la Terre.
@@ -335,7 +341,9 @@ Quel instrument à percussion a des lames de bois ?|Le xylophone|Le triangle|Les
 Que veut dire « a cappella » ?|Sans instruments|Très vite|À deux voix|Très fort|En italien, cela veut dire « à la manière de la chapelle ».
 Qui a chanté « Tous les garçons et les filles » ?|Françoise Hardy|Sylvie Vartan|France Gall|Sheila|Elle l’a écrite et sortie à 18 ans, en 1962.
 Quelle chanteuse a gagné l’Eurovision pour le Luxembourg en 1965 ?|France Gall|Françoise Hardy|Dalida|Nana Mouskouri|C’était avec « Poupée de cire, poupée de son », de Serge Gainsbourg.
-De quel instrument joue un « batteur » ?|La batterie|La basse|Le clavier|La guitare|Il utilise les deux mains et les deux pieds, souvent sur des rythmes différents.`,
+De quel instrument joue un « batteur » ?|La batterie|La basse|Le clavier|La guitare|Il utilise les deux mains et les deux pieds, souvent sur des rythmes différents.
+Quel instrument possède des touches noires et blanches et des tuyaux ?|L’orgue|Le piano|Le clavecin|Le xylophone|C’est l’air soufflé dans ses tuyaux qui le fait sonner.
+Quel groupe de Liverpool a chanté « Yesterday » ?|Les Beatles|Les Rolling Stones|Queen|Pink Floyd|Paul McCartney dit que la mélodie lui est venue en rêve.`,
 /* Livres */
 livres:`Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Alexandre Dumas|Gustave Flaubert|Il l’a publié en 1862, pendant son exil à Guernesey.
 Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Jacques Prévert|Il l’a écrit aux États-Unis, où il est paru en 1943.
@@ -512,7 +520,8 @@ Combien font 15 % de 200 ?|30|15|20|45|10 % font 20, et 5 % font 10.
 Quel nombre s’écrit XC en chiffres romains ?|90|110|60|40|Le X placé avant le C se retire : cent moins dix.
 Quel gaz donne ses bulles aux sodas ?|Le dioxyde de carbone|L’oxygène|L’azote|L’hélium|Il est dissous sous pression et s’échappe à l’ouverture.
 De quoi est fait un crayon à papier au milieu ?|De graphite|De plomb|De charbon de bois|De fer|On parle encore de mine de plomb, mais il n’y en a pas.
-Quel scientifique a donné son nom à un chat à la fois mort et vivant ?|Schrödinger|Einstein|Heisenberg|Bohr|C’était une expérience de pensée, aucun chat n’a été mis en danger.`,
+Quel scientifique a donné son nom à un chat à la fois mort et vivant ?|Schrödinger|Einstein|Heisenberg|Bohr|C’était une expérience de pensée, aucun chat n’a été mis en danger.
+Quel instrument mesure la pression de l’air ?|Le baromètre|Le thermomètre|L’anémomètre|L’hygromètre|Quand elle chute, le mauvais temps arrive souvent.`,
 /* Corps humain */
 corps:`Quel os est le plus long du corps humain ?|Le fémur|Le tibia|L’humérus|La colonne|Il représente environ un quart de notre taille.
 Combien de dents de lait a un enfant ?|20|16|24|32|Elles tombent à partir de six ans environ.
@@ -563,7 +572,8 @@ Que soigne un dentiste ?|Les dents|Les oreilles|Les os|Le ventre|L’émail des 
 Que soigne un ORL ?|Le nez, la gorge et les oreilles|Le cœur|Les os|Les reins|Le sigle est court pour oto-rhino-laryngologiste.
 Avec quel organe sent-on les odeurs ?|Le nez|La langue|La peau|L’oreille|Une grande partie du goût des aliments vient en fait de lui.
 Quelle substance donne leur couleur à la peau et aux cheveux ?|La mélanine|La kératine|L’hémoglobine|Le collagène|Elle protège aussi la peau des rayons du soleil.
-De quoi sont faits surtout les ongles et les cheveux ?|De kératine|De calcium|De cartilage|De graisse|C’est aussi la matière des sabots, des plumes et des cornes de rhinocéros.`,
+De quoi sont faits surtout les ongles et les cheveux ?|De kératine|De calcium|De cartilage|De graisse|C’est aussi la matière des sabots, des plumes et des cornes de rhinocéros.
+Combien de dents compte une dentition adulte complète ?|32|28|30|36|Ce nombre comprend les quatre dents de sagesse, que tout le monde n’a pas.`,
 /* Cuisine */
 cuisine:`De quel pays vient la feta ?|La Grèce|L’Italie|La Bulgarie|Chypre|Elle est faite de lait de brebis, parfois mêlé de lait de chèvre, et se conserve en saumure.
 Quel est l’ingrédient principal du guacamole ?|L’avocat|Le concombre|Le petit pois|Le poivron vert|Son nom vient d’un mot aztèque qui signifie « sauce d’avocat ».
@@ -625,7 +635,8 @@ Quel fromage à croûte blanche porte le nom d’un village normand ?|Le camembe
 Quelle épice jaune domine dans le curry ?|Le curcuma|Le poivre|La cannelle|Le paprika|Le curry est un mélange d’épices, pas une seule plante.
 De quoi est faite la semoule du couscous ?|De blé dur|De riz|De maïs|D’avoine|C’est aussi avec lui qu’on fait les pâtes sèches.
 Avec quel fruit fait-on la tapenade ?|L’olive|La figue|La prune|La datte|Elle doit son nom à « tapeno », la câpre en provençal.
-Quel dessert glacé est entouré de meringue et passe au four ?|L’omelette norvégienne|La forêt-noire|Le mille-feuille|L’île flottante|La meringue isole la glace de la chaleur.`,
+Quel dessert glacé est entouré de meringue et passe au four ?|L’omelette norvégienne|La forêt-noire|Le mille-feuille|L’île flottante|La meringue isole la glace de la chaleur.
+Avec quel légume prépare-t-on la choucroute ?|Le chou|Le navet|Le poireau|L’endive|On le coupe en lanières, puis on le laisse fermenter dans le sel.`,
 /* Cinéma et séries */
 cinema:`Qui a réalisé « Titanic » et « Avatar » ?|James Cameron|Steven Spielberg|Ridley Scott|Peter Jackson|« Avatar » et « Titanic » ont chacun rapporté plus de deux milliards de dollars.
 Comment s’appelle le lion héros du « Roi Lion » ?|Simba|Mufasa|Scar|Nala|Son nom signifie « lion » en swahili.
@@ -679,7 +690,9 @@ Quel acteur joue Indiana Jones ?|Harrison Ford|Mel Gibson|Tom Cruise|Sean Conner
 Quel film suit des chasseurs de fantômes à New York ?|SOS Fantômes|Gremlins|Beetlejuice|Casper|Leur caserne existe vraiment, dans le quartier de Tribeca.
 Quelle série suit des médecins au Seattle Grace Hospital ?|Grey’s Anatomy|Urgences|Dr House|Scrubs|Le titre joue sur « Gray’s Anatomy », un célèbre livre de médecine.
 Quelle série suit trois sœurs sorcières, les Halliwell ?|Charmed|Buffy|Sabrina|The Witcher|Le « pouvoir des trois » les unit à San Francisco.
-Quel métier fait Sherlock dans la série de la BBC ?|Détective|Médecin|Avocat|Journaliste|Benedict Cumberbatch l’incarne dans le Londres d’aujourd’hui.`,
+Quel métier fait Sherlock dans la série de la BBC ?|Détective|Médecin|Avocat|Journaliste|Benedict Cumberbatch l’incarne dans le Londres d’aujourd’hui.
+Dans quel film un requin terrorise-t-il la station d’Amity ?|Les Dents de la mer|Le Grand Bleu|Abyss|Le Monde de Nemo|Steven Spielberg l’a tourné avec un requin mécanique qui tombait souvent en panne.
+Dans « Les Temps modernes », quel métier exerce d’abord Charlot ?|Ouvrier à la chaîne|Pompier|Boulanger|Facteur|À force de serrer des boulons, il finit happé par les rouages.`,
 /* BD et dessins animés */
 dessins:`Dans « Astérix », comment s’appelle le chien d’Obélix ?|Idéfix|Milou|Rantanplan|Pif|Il pleure dès qu’on déracine un arbre.
 Quel est le métier de Tintin ?|Reporter|Détective|Marin|Professeur|On ne le voit pourtant presque jamais écrire un article.
@@ -735,7 +748,9 @@ Quelle petite sirène Disney rêve de devenir humaine ?|Ariel|Ondine|Mulan|Jasmi
 Quel dragon noir est l’ami d’Harold ?|Krokmou|Mushu|Smaug|Falkor|Il s’appelle « Toothless », sans dents, en version originale.
 Quels petits personnages jaunes adorent les bananes ?|Les Minions|Les Lapins crétins|Les Schtroumpfs|Les Barbapapa|Ils sont nés dans « Moi, moche et méchant », fait en partie en France.
 Quel ninja blond rêve de devenir Hokage ?|Naruto|Sasuke|Goku|Luffy|Il porte en lui un renard à neuf queues.
-Quel chat bleu venu du futur est célèbre au Japon ?|Doraemon|Hello Kitty|Totoro|Meowth|Il sort des gadgets d’une poche sur son ventre.`,
+Quel chat bleu venu du futur est célèbre au Japon ?|Doraemon|Hello Kitty|Totoro|Meowth|Il sort des gadgets d’une poche sur son ventre.
+De quelle couleur est la salopette de Mario ?|Bleue|Jaune|Verte|Violette|Son pull et sa casquette, eux, sont rouges.
+Quel animal accompagne Tintin dans ses aventures ?|Un fox-terrier|Un caniche|Un teckel|Un husky|Milou est un fox-terrier blanc, présent dès le premier album.`,
 /* Sport */
 sport:`Combien de joueurs une équipe de football aligne-t-elle ?|Onze|Dix|Douze|Treize|Dont un gardien de but.
 Combien de joueurs une équipe de rugby à XV aligne-t-elle ?|Quinze|Treize|Onze|Dix-sept|Le rugby à sept, lui, est devenu olympique en 2016.
@@ -793,7 +808,8 @@ Dans quel sport utilise-t-on un cheval d’arçons ?|La gymnastique|L’équitat
 Dans quel sport fait-on un « ace » ?|Le tennis|Le rugby|Le golf|Le handball|C’est un service gagnant que l’adversaire ne touche pas.
 Quel sport se pratique avec un arc et des flèches ?|Le tir à l’arc|L’escrime|Le javelot|Le biathlon|Aux Jeux, la cible est placée à 70 mètres.
 Dans quel pays est né le basket-ball ?|Les États-Unis|Le Canada|L’Angleterre|La Lituanie|Son inventeur était canadien, mais il enseignait dans le Massachusetts.
-Quel cycliste belge était surnommé le Cannibale ?|Eddy Merckx|Bernard Hinault|Jacques Anquetil|Miguel Indurain|Il a remporté cinq Tours de France et ne laissait rien aux autres.`,
+Quel cycliste belge était surnommé le Cannibale ?|Eddy Merckx|Bernard Hinault|Jacques Anquetil|Miguel Indurain|Il a remporté cinq Tours de France et ne laissait rien aux autres.
+Quelle distance parcourt-on dans un marathon ?|42,195 km|40 km|45,500 km|38,250 km|La distance a été fixée ainsi aux Jeux de Londres, en 1908.`,
 /* Jeux */
 jeux:`Combien y a-t-il de cases sur un échiquier ?|64|81|100|49|Huit rangées de huit, moitié claires, moitié foncées.
 Au Scrabble, quelle lettre vaut dix points en français ?|Le Z|Le J|Le Q|Le H|K, W, X et Y valent aussi dix points.
@@ -907,7 +923,8 @@ Que veut dire « noyer le poisson » ?|Embrouiller pour éviter une réponse|Pê
 Complète : « Mieux vaut tard… »|que jamais|que trop tôt|demain|et sans hâte|L’historien romain Tite-Live l’écrivait déjà en latin.
 Complète : « À bon chat… »|bon rat|bon chien|bon lait|bon toit|Chaque adversaire trouve quelqu’un à sa hauteur.
 De quelle langue vient le mot « kiosque » ?|Du turc|De l’anglais|Du russe|Du chinois|« Köşk » y désignait un pavillon de jardin.
-De quelle langue vient le mot « ski » ?|Du norvégien|De l’allemand|Du russe|De l’italien|Le mot désignait à l’origine un morceau de bois fendu.`,
+De quelle langue vient le mot « ski » ?|Du norvégien|De l’allemand|Du russe|De l’italien|Le mot désignait à l’origine un morceau de bois fendu.
+De quelle langue vient le mot « spaghetti » ?|L’italien|L’espagnol|Le grec|Le portugais|C’est un diminutif de « spago », la ficelle.`,
 /* Mythes et légendes */
 mythes:`Qui était la déesse grecque de la sagesse ?|Athéna|Aphrodite|Héra|Artémis|La chouette est son animal, et Athènes porte son nom.
 Quel dieu grec règne sur les mers ?|Poséidon|Hadès|Apollon|Arès|Il est armé d’un trident.
@@ -961,7 +978,9 @@ Qui a coupé la tête de Méduse ?|Persée|Thésée|Hercule|Jason|Il la regardai
 Quel est le père des dieux nordiques, borgne ?|Odin|Thor|Loki|Freyr|Il a donné un œil pour boire à la source de la sagesse.
 Quelle déesse égyptienne est l’épouse d’Osiris ?|Isis|Bastet|Hathor|Nout|Elle a rassemblé les morceaux de son mari pour le ramener à la vie.
 Quel enchanteur conseille le roi Arthur ?|Merlin|Lancelot|Perceval|Gauvain|La légende dit que la fée Viviane l’a enfermé en forêt de Brocéliande.
-Quelle créature mi-femme mi-poisson attire les marins ?|La sirène|La sphinge|La nymphe|La harpie|Chez les Grecs, elle était plutôt mi-femme mi-oiseau.`,
+Quelle créature mi-femme mi-poisson attire les marins ?|La sirène|La sphinge|La nymphe|La harpie|Chez les Grecs, elle était plutôt mi-femme mi-oiseau.
+Dans la mythologie nordique, quelle arme manie Thor ?|Un marteau|Une lance|Un arc|Un trident|Il s’appelle Mjöllnir et revient dans la main de son maître.
+Quelle créature a une tête d’aigle et un corps de lion ?|Le griffon|La chimère|Le centaure|Le basilic|Les légendes en faisaient un gardien de trésors.`,
 /* Vie quotidienne */
 quotidien:`Combien de jours compte le mois de février une année ordinaire ?|28|29|30|27|Il en compte 29 les années bissextiles.
 Combien de semaines compte une année, environ ?|52|48|60|45|Plus un jour, ou deux les années bissextiles.
@@ -1010,7 +1029,9 @@ Quel outil sert à visser ?|Le tournevis|La scie|Le rabot|La lime|On visse vers 
 Que signifie un logo avec trois flèches en triangle ?|Recyclable|Dangereux|Fragile|Inflammable|Cela ne veut pas dire que l’objet est fait en matière recyclée.
 Quel jour tombe le poisson d’avril ?|Le 1er avril|Le 30 avril|Le 15 avril|Le lundi de Pâques|En Écosse, la farce durait autrefois deux jours.
 Quelle devise figure sur les mairies de France ?|Liberté, Égalité, Fraternité|Travail, Famille, Patrie|Honneur et Patrie|Un pour tous|Elle est née pendant la Révolution de 1789.
-Que voit-on sur le côté français des pièces de deux euros, à l’origine ?|Un arbre|La tour Eiffel|Le Louvre|Notre-Dame|Il est entouré de la devise de la République.`,
+Que voit-on sur le côté français des pièces de deux euros, à l’origine ?|Un arbre|La tour Eiffel|Le Louvre|Notre-Dame|Il est entouré de la devise de la République.
+Quel métal est attiré par un aimant ?|Le fer|L’or|L’aluminium|Le cuivre|Le nickel et le cobalt le sont aussi.
+Combien de minutes y a-t-il dans une journée ?|1 440|1 200|2 400|3 600|Il suffit de multiplier 24 heures par 60 minutes.`,
 /* Inventions */
 inventions:`Qui a mis au point l’imprimerie à caractères mobiles en Europe ?|Gutenberg|Léonard de Vinci|Érasme|Galilée|Sa Bible fut imprimée vers 1455, à Mayence.
 Qui a popularisé l’ampoule électrique à la fin du XIXe siècle ?|Thomas Edison|Alexander Graham Bell|Benjamin Franklin|Samuel Morse|D’autres y avaient travaillé avant lui, comme l’Anglais Joseph Swan.
@@ -1062,7 +1083,8 @@ Quel véhicule Karl Benz a-t-il fait breveter en 1886 ?|L’automobile à essenc
 Quel moteur de recherche porte un nom proche d’un nombre immense ?|Google|Yahoo|Bing|Qwant|Un « gogol » est un 1 suivi de cent zéros.
 Qui a lancé Facebook depuis Harvard ?|Mark Zuckerberg|Elon Musk|Jeff Bezos|Bill Gates|C’était en 2004, et le site était réservé aux étudiants.
 Quelle entreprise Jeff Bezos a-t-il créée ?|Amazon|eBay|Google|Netflix|Au début, en 1994-1995, elle ne vendait que des livres.
-Que signifie « USB », la prise des ordinateurs ?|Une connexion universelle|Une batterie|Une image|Un mot de passe|En anglais, « Universal Serial Bus ».`,
+Que signifie « USB », la prise des ordinateurs ?|Une connexion universelle|Une batterie|Une image|Un mot de passe|En anglais, « Universal Serial Bus ».
+Quel véhicule les frères Wright ont-ils fait voler en 1903 ?|Un avion à moteur|Un hélicoptère|Un dirigeable|Une fusée|Le premier vol a duré douze secondes, en Caroline du Nord.`,
 /* Nature */
 nature:`Quel arbre produit des glands ?|Le chêne|Le hêtre|L’orme|Le bouleau|Les écureuils et les geais en oublient, et de nouveaux arbres poussent.
 Quel arbre produit des marrons d’Inde ?|Le marronnier|Le châtaignier|Le noyer|Le platane|Ces marrons-là sont toxiques. Ceux qu’on mange sont des châtaignes.
@@ -1114,7 +1136,8 @@ Quel phénomène suit l’éclair ?|Le tonnerre|L’arc-en-ciel|La grêle|Le giv
 Comment appelle-t-on une énorme vague causée par un séisme ?|Un tsunami|Un cyclone|Une marée|Un mascaret|En pleine mer, elle passe presque inaperçue mais file très vite.
 Comment appelle-t-on un bloc de glace qui flotte en mer ?|Un iceberg|Un glacier|Une banquise|Un névé|Environ 90 % de sa masse se cache sous l’eau.
 Comment appelle-t-on l’endroit où un fleuve prend naissance ?|La source|L’embouchure|Le confluent|Le delta|L’embouchure, elle, est l’endroit où il se jette dans la mer.
-Quel animal des montagnes hiberne dans un terrier ?|La marmotte|Le renard|Le chamois|Le bouquetin|Son cœur ralentit alors à quelques battements par minute.`};
+Quel animal des montagnes hiberne dans un terrier ?|La marmotte|Le renard|Le chamois|Le bouquetin|Son cœur ralentit alors à quelques battements par minute.
+Que devient le têtard en grandissant ?|Une grenouille|Un poisson|Un lézard|Une anguille|Il perd sa queue et gagne quatre pattes.`};
 const QZ_CHOIX=Object.values(QZ_THEMES).join('\n');
 const QZ_ECLAIR=`Une araignée est un insecte.|f|Elle a huit pattes, alors qu’un insecte en a six. C’est un arachnide.
 La tomate est un fruit au sens botanique.|v|Elle naît de la fleur et contient les graines. En cuisine, on la traite en légume.

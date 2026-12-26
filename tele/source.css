@@ -65,6 +65,8 @@ body::after{display:none}
 .statues{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.statues button{padding:14px 6px 16px;margin:0}.statues .te{width:100px;height:100px}.statues b{font-size:25px}.statues small{font-size:19px}
 .statues .bas .te{animation-duration:.5s}.statues .bas::before,.statues .bas::after{animation:none}
 .duo2.rduo{height:215px;width:310px}.rblague{min-height:190px}.rblague p{font-size:38px}.rblague strong{font-size:36px}
+/* ====== Les équipes ====== */
+.camps h3 i{width:52px;height:52px}.camps section>div>*{width:88px;font-size:18px;margin:0 8px 0 0}
 /* ====== le méga quiz ====== */
 .tvm .mini{flex:0 0 68px;height:82px}
 .annonce.mega h1{font-size:104px}.annonce .regle1{font-size:29px}.duel{margin-bottom:18px}.duel .bu{--w:200px}.enjeu{font-size:27px}
@@ -108,3 +110,13 @@ html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transfo
 .fpan{font-size:23px;padding:20px 24px;background:var(--beurre)}.fpan h2{font-size:38px}.fatt{font-size:25px}.finfo strong{font-size:96px}.finfo p{font-size:27px}.fgros h2{font-size:56px}.fgros p{font-size:26px}.fcarte p{font-size:29px}.ffiche ol{display:grid;grid-template-columns:1fr 1fr;padding-bottom:10px}.ffiche li{font-size:21px;padding:5px 12px}.ffiche header{padding:9px 16px 11px}.ffiche h2{font-size:29px!important}.fj.serre button{min-height:56px}.fj.serre .te{height:56px;width:48px}.fj.serre b{font-size:18px}.fj.serre .or{left:56px;font-size:21px}.fj.serre em{top:auto;right:4px;font-size:18px}.fj.serre+.fpan .fgros h2{font-size:42px}.fj.serre+.fpan .fcarte{padding:14px 18px 18px;min-height:0}.fj.serre+.fpan .fcarte i{width:56px;height:56px;margin-bottom:6px}.fj.serre+.fpan .fcarte p{font-size:25px}.fj.serre+.fpan .fexp{font-size:18px}.fj.serre+.fpan .fmises{display:grid;grid-template-columns:1fr 1fr;font-size:18px}.fj.serre+.fpan .finfo strong{font-size:70px}.ffiche .petit{display:none}.fexp{font-size:21px}.fq{font-size:32px!important}.fq.long{font-size:26px!important}.fvf button{min-height:84px}
 [data-monde=foire] .codeh{position:absolute;left:18px;top:12px}
 [data-monde=foire][data-scene=jeu] #dit{left:22px;top:66px;max-width:520px}
+
+/* ====== Haut en couleur ====== */
+.hc{margin-top:0;height:720px}.hc>.hcg{top:14px;left:14px;width:262px}.hct{top:18px;right:128px}.hct b{font-size:24px;margin-left:10px}
+.hcg li{grid-template-columns:54px 1fr;padding:6px 10px 7px 6px;margin-bottom:6px}.hcg .te{width:54px;height:54px}.hcg b{font-size:22px}.encres i{width:20px;height:20px;margin-right:4px}.pot i{height:7px;margin-right:3px}.hcg em{font-size:16px}
+.hcc{bottom:16px}.hcc h1{font-size:44px}.hcc p{font-size:25px;max-width:none}.hcc>*+*{margin-top:0}
+.hcq .q{padding-bottom:20px}.hcf{font-size:24px}.hcf>*+*{margin-left:14px}.hcb li{font-size:22px;margin:0 8px 6px 0}.hcb li>*+*{margin-left:8px}
+.hcq .hcg{left:12px;right:12px;bottom:12px;display:block}.hcq .hcg li{margin-bottom:5px}.hcq .hcg.serre{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px}
+.hcx>div{display:flex}.hcx .affichette{width:120px;height:160px;margin-right:12px}
+html[data-monde=couleur][data-scene=jeu] #dit{left:300px;top:14px}[data-ph=question] #dit,html[data-monde=couleur][data-ph=reveal] #dit{left:12px;top:190px}
+html[data-monde=couleur][data-ph=affiche] #dit{left:14px;top:430px}

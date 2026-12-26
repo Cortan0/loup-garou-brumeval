@@ -83,7 +83,7 @@
     else{const L=F.mesStands(g,x),p=jp(x);h=`<div class="fqui">${pav(p,72)}<div><h2>${esc(p.name)}</h2><p>${or(g.or[x])} en caisse, fortune ${or(F.fortune(g,x))}</p></div></div>${L.length?`<div class="fliste">${L.map(c=>local('case',c,ligne(v,c,or(F.loyer(g,c))),'fsel')).join('')}</div>`:'<p>Pas encore de stand.</p>'}`}
     return `<div class="voile fvoile" data-a="fl" data-v="ferme|"><div class="fen" role="dialog" aria-modal="true">${h}<button class="btn" data-a="fl" data-v="ferme|">Fermer</button></div></div>`}
   function render(v){const g=v.g;if(g.ph==='fin')return bilan(v);
-    const cl=`foire ph-${g.ph} ${g.nuit?'nuit':''} ${joue(v)||g.ph==='marche'&&joue(v,g.offre.x)?'amoi':''}`;
+    const cl=`foire fph-${g.ph} ${g.nuit?'nuit':''} ${joue(v)||g.ph==='marche'&&joue(v,g.offre.x)?'amoi':''}`;
     if(manette(v)){const n=F.mesStands(g,v.moi),dedans=g.J.includes(v.moi);return `<div class="${cl} fman">${horloge(v)}<div class="fpan">${decision(v)}</div>${dedans?`<div class="fmoi"><p>${pav(jp(v.moi),44)}<b>Ta caisse</b>${or(g.or[v.moi])}</p>${n.length?`<div class="fliste">${n.map(c=>local('case',c,ligne(v,c,or(F.loyer(g,c))),'fsel')).join('')}</div>`:''}</div>`:''}${dessus(v)}</div>`}
     return `<div class="${cl}"><div class="fvue">${P3D.dispo?'<div class="p3d"></div>':plan(v)}</div><div class="fcol">${horloge(v)}${joueursF(v)}<div class="fpan" id="fpan">${decision(v)}</div></div>${dessus(v)}</div>`}
   function bilan(v){const B=v.g.bilan||{},L=Object.keys(B).filter(id=>v.players.some(p=>p.id===id)).sort((x,y)=>B[y].or+B[y].st-B[x].or-B[x].st);
