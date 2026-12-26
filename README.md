@@ -49,6 +49,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Pas de répétitions** : `VUS` (`salon.js`) retient sur chaque appareil, joueur ou hôte, ce qu'il a déjà vu passer. `VUS.trier` sert d'abord ce qui n'a jamais été vu, puis le plus ancien. Un jeu qui tire un contenu déclare `vu(g)`, la liste `[clé, texte…]` de ce qui est à l'écran.
 - **Ajouter des questions ou des mots** : une ligne de plus dans le bon fichier, au format indiqué en tête. Les questions à quatre réponses sont rangées par thème (`QZ_THEMES`), et une partie pioche dans le plus de thèmes possible. Dans `jeux/mots.js`, ajouter les nouveaux mots à la fin, sinon le mot du jour change pour tout le monde.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
+- Un jeu qui s'arrête faute de joueurs déclare `seuil:true` : entre deux tours, il attend alors une minute ceux qui ont décroché. Un jeu qui attend une réponse du réseau déclare `reprise(h)`, appelée quand la partie est relue (page rechargée, joueur revenu avec un autre appareil).
 - **Chrono** : `plateau()` affiche le temps restant en chiffres dès que la phase a une durée (`phase(nom, ms)`), sauf pendant l'annonce et le résultat. Rien à ajouter dans un nouveau jeu.
 - Un jeu peut décrire lui-même son écran de manette, son commentaire et ce que lisent les présentateurs : voir le haut de `jeux/ambiance.js`.
 - **Le méga quiz** enchaîne des manches. Pour le grand quiz et le blind test, il laisse la main au vrai jeu : `vue()` envoie alors le nom de ce jeu aux écrans, avec `v.mega` pour le numéro de la manche, et `finJeu()` revient au méga quiz. Pour ajouter une manche : la décrire dans `MANCHES`, la placer dans `start()`, et écrire ses points dans `corrige()`.
@@ -58,7 +59,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Haut en couleur** : `FAMILLES` range tous les thèmes de questions en six encres (un nouveau thème doit y être ajouté), `PLAN` est le plateau. Après un changement de règle, `node outils/couleur.mjs` joue des centaines de parties entre robots et donne leur durée.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
-- À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
+- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=36" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test
 

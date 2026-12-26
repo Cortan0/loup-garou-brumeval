@@ -5,7 +5,7 @@ function copier(t,ok){const f=()=>{S.copie=ok;render();setTimeout(()=>{S.copie=f
 const inviteLien=()=>new URL(lien('./',{rejoindre:S.view.code}),location.href).href;
 
 function barreHaut(){const v=S.view,dedans=S.role||S.page!=='accueil';
-  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'lobby':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ton personnage')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}${v&&v.tele?'</header>':`<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?'':'coupe'}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}`}
+  return `<header class="haut">${dedans?`<button class="pastille" data-a="${v&&v.host&&v.phase==='jeu'&&!v.seul?'arret':S.role?'quitter':'accueil'}">‹ ${v&&v.host&&v.phase==='jeu'&&!v.seul?'Arrêter ce jeu':S.role?'Quitter':'Tous les jeux'}</button>`:`<button class="pastille profil" data-a="perso">${maTete(34)}<span>${esc(ME.name||'Ton personnage')}</span></button>`}<span class="vide"></span>${v&&v.code?`<span class="pastille codeh">${esc(v.code)}</span>`:''}${S.inst&&!S.role?'<button class="pastille" data-a="install">Installer</button>':''}${v&&v.tele?'</header>':`<button class="pastille ico ${SFX.on?'':'coupe'}" data-a="sfx" aria-pressed="${SFX.on}" aria-label="Bruitages" title="Bruitages">${ICO.voice}</button><button class="pastille ico ${SFX.voix?'':'coupe'}" data-a="voix" aria-pressed="${SFX.voix}" aria-label="Voix de Midi et Minuit" title="Voix de Midi et Minuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H11l-5 5v-5H3z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg></button><button class="pastille ico ${MUSIC.on?'':'coupe'}" data-a="music" aria-pressed="${MUSIC.on}" aria-label="Musique d’ambiance" title="Musique d’ambiance">${ICO.music}</button></header>`}`}
 const insec=t=>t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
 function carte(k,o={}){const j=JEUX[k]||{},n=insec(o.n||j.n),dans=`<span class="cad">${affiche(o.af||k,o.large)}<b>${n}</b></span><span class="sous"><strong>${o.qui||j.qui}</strong> ${o.d||j.d}</span>`;
   return o.href?`<a class="jeu ${o.cl||''}" href="${o.href}">${dans}</a>`:`<button class="jeu ${o.cl||''}" data-a="${o.a||'ouvrir'}" data-v="${k}">${dans}</button>`}
@@ -31,16 +31,32 @@ function vAccueil(){
 }
 const fenetre=(t,c)=>`<div class="voile"><div class="fen" role="dialog" aria-modal="true" aria-label="${t}">${c}</div></div>`;
 
+/* avant de partir : [titre, conséquence, action, bouton] */
+const SORTIES={salon:['Fermer le salon','Il se ferme pour tout le monde, et les scores de la soirée sont perdus.','quitter','Fermer le salon'],
+  moi:['Quitter le salon','Tes points sont gardés. Pour revenir, il faudra retaper le code.','quitter','Quitter'],
+  seul:['Quitter la partie','Elle sera perdue.','quitter','Quitter'],
+  jeu:['Arrêter ce jeu','Il s’arrête pour tout le monde, et vous revenez au choix des jeux.','lobby','Arrêter le jeu']};
+const APPUI=(()=>{
+  let bas=false,attend=false,t=0;
+  const lacher=()=>{clearTimeout(t);if(!bas)return;bas=false;if(attend){attend=false;setTimeout(()=>{if(!bas)render();else attend=true},0)}};
+  addEventListener('pointerdown',e=>{const z=e.target.closest&&e.target.closest('#app button,#app input[type=range]');if(!z)return;clearTimeout(t);bas=true;if(z.tagName==='BUTTON')t=setTimeout(lacher,3000)},true);
+  /* le clic arrive juste après le relâchement : on lui laisse le temps de trouver son bouton */
+  addEventListener('pointerup',()=>{if(bas){clearTimeout(t);t=setTimeout(lacher,60)}},true);
+  addEventListener('click',lacher,true);addEventListener('pointercancel',lacher,true);addEventListener('blur',lacher);
+  return{tient(){if(bas)attend=true;return bas}};
+})();
 function render(){
-  const v=S.view,g=v&&v.g;
+  const v=S.view,g=v&&v.g;if((S.sur==='jeu'||S.sur==='seul')&&!enJeu(v))S.sur=false;
   /* messages posés par-dessus la page, sans la redessiner */
   let et=$('#etat');if(!et){et=document.createElement('div');et.id='etat';et.setAttribute('role','status');document.body.appendChild(et)}
-  et.innerHTML=(v&&S.status?`<p class="alerte">${esc(S.status)}</p>`:'')+S.toasts.map(n=>`<p class="${n.out?'out':''} ${n.cle?'cle':''} ${Date.now()-n.ts<400?'new':''}">${esc(n.t)}</p>`).join('');
+  et.innerHTML=(v&&S.status?`<p class="alerte">${esc(S.status)}</p>`:v&&v.attend&&v.attend.length?`<p class="alerte">On attend le retour ${esc(de(AMB.et(v.attend)))}…</p>`:'')+S.toasts.map(n=>`<p class="${n.out?'out':''} ${n.cle?'cle':''} ${Date.now()-n.ts<400?'new':''}">${esc(n.t)}</p>`).join('');
   JEUX.blindtest.son(v);
   BRUME.decor(v);
   /* en mode télé, tout le son sort de la télé */
   SFX.muet=!!v&&v.tele&&!v.ecran;TOUR.maj(v);
   const k=[S.role,!!v,S.page,v&&v.phase,v&&v.mega&&v.mega.k+v.jeu,g&&g.ph,g&&g.i,g&&g.s].join('|'),neuf=k!==uKey,dessus=S.sur||S.atelier||S.nom;
+  /* un bouton ou un curseur est sous le doigt : on redessine quand il est relâché */
+  if(!neuf&&APPUI.tient())return;
   if(!neuf&&v&&v.ecran&&TV.maj(v))return;
   if(!neuf&&!dessus&&!S.dessus&&g&&JEUX[v.jeu].maj&&JEUX[v.jeu].maj(v))return;
   S.dessus=dessus;uKey=k;if(neuf)U={};
@@ -51,7 +67,7 @@ function render(){
   else if(S.page==='frise'){monde='frise';h=FRISE.vue()}
   else h=window.TELE?TV.accueil():vAccueil();
   h=(window.TELE?TV.barre(v):barreHaut())+h;
-  if(S.sur&&v)h+=fenetre('Fermer le salon','<h2>Fermer le salon ?</h2><p>Il se ferme pour tout le monde, et les scores de la soirée sont perdus.</p><div class="row"><button class="btn" data-a="quitter">Fermer le salon</button><button class="btn b2" data-a="rester">Rester</button></div>');
+  if(S.sur&&v){const[t,d,a,b]=SORTIES[S.sur];h+=fenetre(t,`<h2>${t} ?</h2><p>${d}</p><div class="row"><button class="btn" data-a="${a}">${b}</button><button class="btn b2" data-a="rester">Rester</button></div>`)}
   else if(S.nom)h+=fenetre('Ton prénom',`<h2>Comment tu t’appelles ?</h2><form id="nomf"><input id="nm" maxlength="18" value="${esc(ME.name)}" placeholder="Ton prénom" autocomplete="given-name" aria-label="Ton prénom"><button class="btn">En piste</button></form><button class="lienb" data-a="nomnon">Annuler</button>`);
   else if(S.atelier)h+=`<div class="voile"><div class="fen at" role="dialog" aria-modal="true" aria-label="Ton personnage">${vTete('<button class="btn" data-a="perso">C’est moi !</button>')}</div></div>`;
   const rac=document.documentElement,avant=rac.dataset.scene;rac.dataset.tele=!v||!v.tele?'':v.ecran?'ecran':'manette';rac.dataset.ph=g?g.ph+(g.s===v.moi?' moi':''):'';rac.dataset.monde=monde;rac.dataset.manche=v&&v.mega&&v.jeu==='mega'&&g.ph!=='fin'?v.mega.t:'';rac.dataset.scene=v?(g?(g.ph==='intro'?'intro':g.ph==='fin'?'fin':g.ph==='annonce'?'annonce':'jeu'):'salon'):S.page==='accueil'&&!S.role?'accueil':S.page==='accueil'?'attente':'solo';
@@ -105,11 +121,12 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* sans prénom, on le demande puis on reprend l'action */
 const avecNom=f=>{if(ME.name)return f();S.nom=f;render();$('#nm')?.focus()};
+const enJeu=v=>!!v&&v.phase==='jeu'&&!!v.g&&v.g.ph!=='fin';
 const UI={...ATUI,...ACTIONS,
   perso:()=>{if(S.atelier)saveName();S.atelier=!S.atelier;S.crop=null;S.atavant=[];render();
     /* déjà dans un salon : l'hôte reçoit la nouvelle tête */
     if(!S.atelier&&S.role==='client'&&S.send)S.send(bonjour());
-    if(!S.atelier&&S.role==='host'&&H){const p=H.players.find(q=>q.id===ME.id);if(p){p.av=cleanAv(ME.av);p.name=ME.name||p.name;p.title=ME.title||'';delete H.photos[ME.id];Object.assign(H.photos,mesPhotos());S.photos=H.photos;for(const k in conns)conns[k].send({t:'photos',p:H.photos});push()}}},
+    if(!S.atelier&&S.role==='host'&&H){const p=H.players.find(q=>q.id===ME.id);if(p){p.av=cleanAv(ME.av);if(pris(ME.name,p.id))prenomPris(p.name);else p.name=ME.name||p.name;p.title=ME.title||'';delete H.photos[ME.id];Object.assign(H.photos,mesPhotos());S.photos=H.photos;for(const k in conns)conns[k].send({t:'photos',p:H.photos});push()}}},
   ouvrir:v=>avecNom(()=>ouvrirSalon(v)),
   solo:v=>avecNom(()=>ouvrirSalon(v,true)),
   nomnon:()=>{S.nom=null;render()},frise:()=>{history.replaceState(null,'','#frise');FRISE.aller()},sfx:()=>{SFX.basculer();render()},voix:()=>{SFX.basculerVoix();if(!SFX.voix)DUO.silence();render()},ecouter:()=>DUO.dire(REPLIQUES.bienvenue[S.duoN=((S.duoN??-1)+1)%3]),
@@ -118,14 +135,18 @@ const UI={...ATUI,...ACTIONS,
   accueil:()=>{history.replaceState(null,'',lien('./'));S.page='accueil';render()},
   motk:v=>MOT.touche(v),motlibre:()=>MOT.libre(),motpart:()=>MOT.partage(),
   inviter:()=>copier(inviteLien(),'Lien copié'),
-  quitter:()=>{if(S.role==='host'&&H&&!H.seul){if(!S.sur&&H.players.some(p=>p.id!==ME.id&&!isBot(p.id))){S.sur=true;return render()}
+  quitter:()=>{const v=S.view,q=S.sur?'':S.role==='client'?v&&'moi':H&&H.seul?enJeu(v)&&'seul':H&&H.players.some(p=>p.id!==ME.id&&!isBot(p.id))&&'salon';
+    if(q){S.sur=q;return render()}
+    if(S.role==='host'&&H&&!H.seul){
       for(const id in conns)conns[id].send({t:'ferme'});sv(GARDE,null)}
     if(S.role==='client')sv('sl-join',null);S.role=null;setTimeout(()=>location.replace(lien('./')),300)},
+  arret:()=>{if(enJeu(S.view)){S.sur='jeu';render()}else envoyer({t:'lobby'})},
   rester:()=>{S.sur=false;render()},
   music:()=>{MUSIC.toggle();render()},son:()=>SON.debloquer(),
   install:()=>{const e=S.inst;S.inst=null;if(e)e.prompt();render()},
 };
 ['start','again','lobby','next','bot','zero'].forEach(a=>UI[a]=()=>envoyer({t:a}));
+UI.lobby=()=>{S.sur=false;envoyer({t:'lobby'})};
 ['jeu','kick','rep'].forEach(a=>UI[a]=v=>{if(a!=='rep')return envoyer({t:a,v});SFX.jouer('valide');
   /* le temps mis à répondre, mesuré sur cet écran */
   envoyer({t:a,v,ms:S.fin?Math.round(S.duree-(S.fin-Date.now())):null})});

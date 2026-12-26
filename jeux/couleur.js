@@ -54,7 +54,6 @@ JEUX.couleur={n:'Haut en couleur',qui:'Dès 1 joueur, idéal de 2 à 6 · 10 à 
   start(h,o){h.g={P:{},L:shuffle(joueurs(h).map(p=>p.id)),n:0,i:0,k:-1,s:null,but:o.encres,niv:o.niveau};joueurs(h).forEach(p=>this.fiche(h,p.id));this.tour(h)},
   /* la fiche d'un joueur ; celui qui arrive en cours de partie en reçoit une aussi */
   fiche(h,id){const g=h.g;if(!g.L.includes(id))g.L.push(id);return g.P[id]=g.P[id]||{c:PLAN.presse,e:[0,0,0,0,0,0],g:0}},
-  remplace(h,a,b){const g=h.g;if(!g||!g.P)return;if(g.P[a]){g.P[b]=g.P[a];delete g.P[a]}g.L=g.L.map(x=>x===a?b:x);for(const k of ['s','w'])if(g[k]===a)g[k]=b;for(const k of ['rep','gain'])if(g[k]&&a in g[k]){g[k][b]=g[k][a];delete g[k][a]}},
   nb:f=>f.e.filter(x=>x).length,complet(g,f){return this.nb(f)>=g.but},
   vu:g=>g.q?[['choix',g.q]]:[],
 
