@@ -36,7 +36,7 @@ function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:true,hostId:'ecran',phot
 const pris=(name,id)=>H.players.some(q=>q.id!==id&&q.name.toLowerCase()===name.toLowerCase());
 /* un joueur revient avec un autre appareil : son nouvel identifiant remplace l'ancien partout dans la partie */
 function remplacer(p,id){const de=p.id,x=o=>o&&JSON.parse(JSON.stringify(o).split(de).join(id));
-  if(/^[a-z0-9]{8,20}$/.test(de)&&/^[a-z0-9]{8,20}$/.test(id)){H.g=x(H.g);H.M=x(H.M)}
+  if(/^[a-z0-9]{8,20}$/.test(de)&&/^[a-z0-9]{8,20}$/.test(id)){H.g=x(H.g);H.M=x(H.M);H.eq=x(H.eq)}
   delete H.photos[de];p.id=id;relancer()}
 /* la partie vient d'être relue : un jeu qui attendait une réponse du réseau doit la redemander */
 const relancer=()=>{const j=JEUX[H.jeu];if(H.phase==='jeu'&&H.g&&H.g.ph!=='intro'&&j.reprise)j.reprise(H)};
@@ -179,7 +179,7 @@ function finPartie(v,extra=''){
   return `<div class="plateau final ${un?'seul':''}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:''}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,'pup')).join('')}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?'':`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join('')}</ol>`}
    <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':`<p>${v.tele&&v.chef?esc(jp(v.chef).name):'L’hôte'} choisit la suite${v.ecran?' sur son téléphone':''}.</p>`}</div>
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join('')}</ol></section>`:''}</div>`:''}</div></div>`}
-const ORDRE=['mega','couleur','quiz','blindtest','croquis','intrus','menteurs','bac','interdit','mimes','defis','trous','rire','trois','ecrit','telepathie','entre','connais','quidenous','loupgarou'];
+const ORDRE=['mega','couleur','quiz','blindtest','croquis','intrus','menteurs','couverts','bac','interdit','mimes','defis','trous','rire','trois','ecrit','telepathie','entre','connais','quidenous','loupgarou'];
 function vSalon(){
   const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==false||!p.bot)),manque=Math.max(0,(v.seul&&j.solo?1:j.min)-P.length);
   const ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo));

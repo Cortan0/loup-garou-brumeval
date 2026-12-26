@@ -16,6 +16,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Le dico des menteurs | 3 et plus | `jeux/bluff.js`, définitions dans `jeux/mots-jeux.js` |
 | Tu me connais ? | 2 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
 | Qui de nous ? | 3 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
+| À mots couverts (deux équipes, un indice pour plusieurs mots) | 4 et plus | `jeux/couverts.js`, mots dans `jeux/mots-couverts.js` |
 | Petit bac | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Qui a écrit ça ? | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Télépathie | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
@@ -52,6 +53,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Ajouter des questions ou des mots** : une ligne de plus dans le bon fichier, au format indiqué en tête. Les questions à quatre réponses sont rangées par thème (`QZ_THEMES`), et une partie pioche dans le plus de thèmes possible. Dans `jeux/mots.js`, ajouter les nouveaux mots à la fin, sinon le mot du jour change pour tout le monde.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - Un jeu qui s'arrête faute de joueurs déclare `seuil:true` : entre deux tours, il attend alors une minute ceux qui ont décroché. Un jeu qui attend une réponse du réseau déclare `reprise(h)`, appelée quand la partie est relue (page rechargée, joueur revenu avec un autre appareil).
+- **Jeux en équipes** : `equipes.js` tient les Soleils et les Lunes, voir le haut du fichier. `EQ.fin` donne `gagne` et `titre`, que l'écran de fin, la manette et les présentateurs utilisent.
+- **À mots couverts** : la clé (`g.K`) ne part que vers les écrans des souffleurs, jamais vers la télé ni les équipiers. Le nom, les règles et les mots sont à nous : ne rien recopier d'un jeu du commerce.
 - **Chrono** : `plateau()` affiche le temps restant en chiffres dès que la phase a une durée (`phase(nom, ms)`), sauf pendant l'annonce et le résultat. Rien à ajouter dans un nouveau jeu.
 - Un jeu peut décrire lui-même son écran de manette, son commentaire et ce que lisent les présentateurs : voir le haut de `jeux/ambiance.js`.
 - **Le méga quiz** enchaîne des manches. Pour le grand quiz et le blind test, il laisse la main au vrai jeu : `vue()` envoie alors le nom de ce jeu aux écrans, avec `v.mega` pour le numéro de la manche, et `finJeu()` revient au méga quiz. Pour ajouter une manche : la décrire dans `MANCHES`, la placer dans `start()`, et écrire ses points dans `corrige()`.

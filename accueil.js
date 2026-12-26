@@ -23,6 +23,8 @@ function vAccueil(){
   <div class="jeux une plateaux">${carte('couleur',{cl:'large',large:'bande'})}</div>
   <h2>À plusieurs, chacun son écran</h2>
   <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['connais','quidenous'].map(k=>carte(k)).join('')}${['trous','bac','ecrit','telepathie','entre'].map(k=>carte(k)).join('')}</div>
+  <h2>En équipes, les Soleils contre les Lunes</h2>
+  <div class="jeux une camp2">${carte('couverts',{cl:'large',large:'bande'})}</div>
   <h2>Dans la vraie vie, l’appli arbitre</h2>
   <div class="jeux reel">${carte('trois',{cl:'large',large:true})}${['rire','defis','mimes','interdit'].map(k=>carte(k)).join('')}</div>
   <h2>Seul ce soir</h2>
@@ -93,7 +95,7 @@ function render(){
   drawCrop();veille();
 }
 /* le bon son pour chaque moment */
-const sonDe=(v,g)=>JEUX[v.jeu].muetSon&&g.ph!=='intro'?'':({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
+const sonDe=(v,g)=>JEUX[v.jeu].bruit&&JEUX[v.jeu].bruit(v,g)!=null?JEUX[v.jeu].bruit(v,g):JEUX[v.jeu].muetSon&&g.ph!=='intro'?'':({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
 /* le suspense : roulement de caisse, les mauvaises réponses tombent une à une, puis la bonne s'imprime. Durée en ms, par jeu. */
 const SUSPENSE={quiz:1600,mega:1600,couleur:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600,trous:1600};let suT=[];
 function finSuspense(){suT.forEach(clearTimeout);suT=[];document.body.classList.remove('suspense','bis')}
