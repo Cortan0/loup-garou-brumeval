@@ -1,5 +1,5 @@
 /* ====== L'intrus ====== tout le monde a le même mot, sauf un */
-JEUX.intrus={n:'L’intrus',qui:'Dès 3 joueurs · 10 min',min:3,robots:false,tous:'vote',
+JEUX.intrus={n:'L’intrus',qui:'Dès 3 joueurs · 10 min',min:3,seuil:true,robots:false,tous:'vote',
   d:'Un mot secret, un joueur qui n’a pas le même.',
   regles:'Tout le monde reçoit le même mot, sauf l’intrus, qui en a un voisin et ne le sait pas. Donnez chacun des indices d’un mot, puis votez. L’intrus démasqué peut encore se sauver en devinant votre mot.',
   opts:{manches:3,tours:2},

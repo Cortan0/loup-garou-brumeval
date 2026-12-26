@@ -2,7 +2,7 @@
    deviner en disant tout, puis un seul mot, puis plus rien. Le principe vient d'un vieux jeu de salon ; les cartes sont dans jeux/mots-trois.js.
    Les équipes sont dans equipes.js. g.T : toutes les cartes ; g.R : celles qui restent dans la manche ; g.m : la manche, de 1 à 3. */
 const MANCHES3=[['Tout','Dis tout ce que tu veux, sauf le nom écrit sur la carte.','Parle, sans dire le nom'],['Un mot','Les mêmes cartes, mais un seul mot par carte. Choisis-le bien.','Un seul mot'],['Rien','Toujours les mêmes cartes, et plus un mot : mime.','Mime, sans un mot']];
-JEUX.trois={n:'Tout, un mot, rien',qui:'Dès 4 joueurs · 20 min',min:4,robots:false,tous:'ecrire',brut:true,
+JEUX.trois={n:'Tout, un mot, rien',qui:'Dès 4 joueurs · 20 min',min:4,seuil:true,robots:false,tous:'ecrire',brut:true,
   d:'Deux équipes, trois manches, les mêmes cartes.',
   regles:'Dans la même pièce, les Soleils contre les Lunes. Fais deviner un maximum de cartes à ton équipe avant la fin du chrono. D’abord en disant tout, puis en un seul mot, puis en mimant. Ce sont toujours les mêmes cartes : retenez-les ! 100 points par carte trouvée.',
   opts:{n:24,temps:40,quoi:'mix'},

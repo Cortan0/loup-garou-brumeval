@@ -2,7 +2,7 @@
    Le village (#brume) est une image 3D posée derrière la page ; entre le soir et la nuit, un petit film la remplace.
    Pendant une étape, maj() ne retouche que ce qui a changé : rien ne clignote et on peut écrire tranquillement. */
 const BRUME=(()=>{
-  const V='?v=34',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
+  const V='?v=37',img=(n,cl='',alt='')=>`<img class="${cl}" src="brumeval/${n}.webp${V}" alt="${alt}">`;
   const E=id=>S.view.g.J.find(p=>p.id===id),nom=id=>esc(jp(id).name),et=L=>AMB.et(L.map(nom)),toi=id=>id===S.view.moi;
   const carteRole=(r,cl='')=>`<figure class="lgc c-${LG_ROLES[r].camp} ${cl}">${img(r,'',LG_ROLES[r].n)}<figcaption>${LG_ROLES[r].n}</figcaption></figure>`;
   const pastille=r=>`<i class="lgp c-${LG_ROLES[r].camp}">${img(r)}</i>`;
@@ -263,8 +263,6 @@ const BRUME=(()=>{
     dessus:v=>U.fiche?fiche(U.fiche,compo(v.opts).nb,v.host):'',
     opts:{c:'',temps:'auto',montre:'oui',calme:'auto',cap:'non',secret:'non',intro:'oui'},champs,
     start:(h,o)=>LG.debut(h,o),next:h=>LG.suivant(h),act:(h,p,a)=>LG.agir(h,p,a),view:(h,id)=>LG.voir(h,id),tick:h=>LG.ROBOT.tic(h),pret:()=>true,
-    render,maj,apresFilm,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true,
-    /* un joueur revient avec un autre appareil : il reprend sa place */
-    remplace(h,de,a){h.g=JSON.parse(JSON.stringify(h.g).split(JSON.stringify(de)).join(JSON.stringify(a)))}}});
+    render,maj,apresFilm,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true}});
   return{decor,carteRole,pastille}
 })();
