@@ -17,15 +17,18 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Le dico des menteurs | 3 et plus | `jeux/bluff.js`, définitions dans `jeux/mots-jeux.js` |
 | Tu me connais ? | 2 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
 | Qui de nous ? | 3 et plus | `jeux/complicite.js`, questions dans `jeux/questions.js` |
+| À mots couverts (deux équipes, un indice pour plusieurs mots) | 4 et plus | `jeux/couverts.js`, mots dans `jeux/mots-couverts.js` |
 | Petit bac | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Qui a écrit ça ? | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Télépathie | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Entre les deux | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Tête d'affiche | 2 et plus, robots compris | `jeux/tete-affiche.js` |
 | Cap ou pas cap (défis dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Pince-sans-rire (qui rit, tombe) | 2 et plus | `jeux/rire.js`, contenu dans `jeux/mots-rire.js` |
 | Tout, un mot, rien (deux équipes) | 4 et plus | `jeux/trois.js`, cartes dans `jeux/mots-trois.js` |
+| Une case en moins (phrases à trous) | 3 et plus, robots admis | `jeux/trous.js`, phrases et cartes dans `jeux/mots-trous.js` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 | La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
@@ -54,6 +57,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Ajouter des questions ou des mots** : une ligne de plus dans le bon fichier, au format indiqué en tête. Les questions à quatre réponses sont rangées par thème (`QZ_THEMES`), et une partie pioche dans le plus de thèmes possible. Dans `jeux/mots.js`, ajouter les nouveaux mots à la fin, sinon le mot du jour change pour tout le monde.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
 - Un jeu qui s'arrête faute de joueurs déclare `seuil:true` : entre deux tours, il attend alors une minute ceux qui ont décroché. Un jeu qui attend une réponse du réseau déclare `reprise(h)`, appelée quand la partie est relue (page rechargée, joueur revenu avec un autre appareil).
+- **Jeux en équipes** : `equipes.js` tient les Soleils et les Lunes, voir le haut du fichier. `EQ.fin` donne `gagne` et `titre`, que l'écran de fin, la manette et les présentateurs utilisent.
+- **À mots couverts** : la clé (`g.K`) ne part que vers les écrans des souffleurs, jamais vers la télé ni les équipiers. Le nom, les règles et les mots sont à nous : ne rien recopier d'un jeu du commerce.
 - **Chrono** : `plateau()` affiche le temps restant en chiffres dès que la phase a une durée (`phase(nom, ms)`), sauf pendant l'annonce et le résultat. Rien à ajouter dans un nouveau jeu.
 - Un jeu peut décrire lui-même son écran de manette, son commentaire et ce que lisent les présentateurs : voir le haut de `jeux/ambiance.js`.
 - **Le méga quiz** enchaîne des manches. Pour le grand quiz et le blind test, il laisse la main au vrai jeu : `vue()` envoie alors le nom de ce jeu aux écrans, avec `v.mega` pour le numéro de la manche, et `finJeu()` revient au méga quiz. Pour ajouter une manche : la décrire dans `MANCHES`, la placer dans `start()`, et écrire ses points dans `corrige()`.
@@ -62,8 +67,10 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Plateaux en 3D** : `plateau3d.js` (`P3D`) est la base commune des jeux de plateau : caméra, lumière du jour et de la nuit, pions, dés, clic sur une case. Son mode d'emploi est en haut du fichier. `lib/three.js` est three.js (licence MIT), réduit à ce qui sert et traduit pour les vieilles télés par `outils/lib3d.mjs` ; il ne se charge qu'à l'ouverture d'un jeu de plateau. Si l'appareil ne sait pas faire de 3D, le jeu montre un plan à plat : l'essayer avec `?plat`.
 - **Haut en couleur** : `FAMILLES` range tous les thèmes de questions en six encres (un nouveau thème doit y être ajouté), `PLAN` est le plateau. Après un changement de règle, `node outils/couleur.mjs` joue des centaines de parties entre robots et donne leur durée.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
+- **Tête d'affiche** : `TETE.mur()` tire 24 têtes avec les pièces de `tetes.js`, équilibrées pour que chaque question coupe le mur et que deux têtes diffèrent toujours. Pour ajouter une question : une ligne dans `TETE.Q`, avec un trait visible en tout petit. Ni la couleur de peau ni le genre ne sont des questions. La tête d'un joueur ne part que vers son écran.
 - **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
+- **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
 - À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=41" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test

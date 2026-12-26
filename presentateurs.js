@@ -48,7 +48,7 @@ const DUO=(()=>{
   return{silence,dire,plusTard,empreinte,quiLit,
     /* un nouvel écran de jeu ; avance : le temps du suspense, en ms */
     ecran(v,g,avance=0){silence();const i=g.i||0,n=v.players.filter(p=>p.on||p.partie).length;
-      SFX.fond(!(TOUR.piste(v)&&MUSIC.on)&&['question','ecrire','vote','indice','dessin'].includes(g.ph)&&v.jeu!=='blindtest');
+      SFX.fond(!(TOUR.piste(v)&&MUSIC.on)&&['question','ecrire','vote','indice','dessin','souffle','devine'].includes(g.ph)&&v.jeu!=='blindtest');
       if(!TOUR.piste(v))MUSIC.hold(true);
       if(g.ph==='intro')return repondre(v.jeu,v,0,1500);
       /* un jeu peut avoir son propre récit (loup-garou) */

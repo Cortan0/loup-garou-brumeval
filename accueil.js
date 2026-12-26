@@ -22,7 +22,9 @@ function vAccueil(){
   <h2>Autour du plateau, en 3D</h2>
   <div class="jeux une plateaux">${carte('foire',{cl:'large',large:'bande'})}${carte('couleur',{cl:'large',large:'bande'})}</div>
   <h2>À plusieurs, chacun son écran</h2>
-  <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['connais','quidenous'].map(k=>carte(k)).join('')}${['bac','ecrit','telepathie','entre'].map(k=>carte(k)).join('')}</div>
+  <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['tete','connais','quidenous'].map(k=>carte(k)).join('')}${['trous','bac','ecrit','telepathie','entre'].map(k=>carte(k)).join('')}</div>
+  <h2>En équipes, les Soleils contre les Lunes</h2>
+  <div class="jeux une camp2">${carte('couverts',{cl:'large',large:'bande'})}</div>
   <h2>Dans la vraie vie, l’appli arbitre</h2>
   <div class="jeux reel">${carte('trois',{cl:'large',large:true})}${['rire','defis','mimes','interdit'].map(k=>carte(k)).join('')}</div>
   <h2>Seul ce soir</h2>
@@ -93,9 +95,9 @@ function render(){
   drawCrop();veille();
 }
 /* le bon son pour chaque moment */
-const sonDe=(v,g)=>JEUX[v.jeu].muetSon&&g.ph!=='intro'?'':({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
+const sonDe=(v,g)=>JEUX[v.jeu].bruit&&JEUX[v.jeu].bruit(v,g)!=null?JEUX[v.jeu].bruit(v,g):JEUX[v.jeu].muetSon&&g.ph!=='intro'?'':({intro:'intro',annonce:'annonce',fin:g.erreur?'neutre':'fin',pret:'question',ecoute:'',prepa:''})[g.ph]??(g.ph==='reveal'?v.ecran?(Object.values(g.gain||{}).some(n=>n>0)?'bon':'rate'):(g.gain&&g.gain[v.moi]>0?'bon':g.ma!=null||v.jeu==='blindtest'?'rate':'neutre'):'question');
 /* le suspense : roulement de caisse, les mauvaises réponses tombent une à une, puis la bonne s'imprime. Durée en ms, par jeu. */
-const SUSPENSE={quiz:1600,mega:1600,couleur:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600};let suT=[];
+const SUSPENSE={quiz:1600,mega:1600,couleur:1600,connais:1600,quidenous:1600,menteurs:1600,intrus:1600,ecrit:1600,entre:1600,trous:1600};let suT=[];
 function finSuspense(){suT.forEach(clearTimeout);suT=[];document.body.classList.remove('suspense','bis')}
 function suspense(v,g,ms){
   const c=document.body.classList;c.add('suspense');SFX.jouer('roulement');
@@ -113,7 +115,7 @@ function mouvement(v,g,change){
   if(change&&!JEUX[v.jeu].muetSon&&!document.documentElement.dataset.salle){eclat('rideau','',900);SFX.jouer('rideau')}
   const L=[...document.querySelectorAll('[data-de]')].map(z=>({z,a:+z.dataset.de,b:+z.textContent})),t0=performance.now()+(g&&g.ph==='fin'?900:250);
   if(L.length){const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-k)**3;L.forEach(o=>o.z.textContent=Math.round(o.a+(o.b-o.a)*e));if(k<1&&L[0].z.isConnected)requestAnimationFrame(f)};f(performance.now())}
-  const n=!g?0:v.ecran?g.ph==='fin'?36:g.ph==='reveal'&&Object.keys(g.gain||{}).length?14:0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]>0?26:0;
+  const n=!g?0:v.ecran?g.ph==='fin'?36:g.ph==='reveal'&&Object.values(g.gain||{}).some(n=>n>0)?14:0:g.ph==='fin'?70:g.ph==='reveal'&&g.gain&&g.gain[v.moi]>0?26:0;
   if(n){const f=()=>eclat('confettis',Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--c:${['#e4472b','#f3b32a','#1d4e89','#1f7a5c','#f2b49c','#1c1b22'][i%6]};--x:${Math.round(Math.random()*160-80)}px;--s:${(.7+Math.random()).toFixed(2)};animation-delay:${(Math.random()*(n>30?1.6:.4)).toFixed(2)}s" class="f${i%4}"></i>`).join(''),n>30?5200:3600);JEUX[v.jeu].apresFilm?JEUX[v.jeu].apresFilm(f):f()}
 }
 function veille(){if(S.wl||!navigator.wakeLock||!S.view)return;S.wl=1;navigator.wakeLock.request('screen').then(l=>{S.wl=l;l.addEventListener('release',()=>{S.wl=null})}).catch(()=>{S.wl=null})}
