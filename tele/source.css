@@ -101,3 +101,13 @@ html[data-monde=loupgarou][data-scene=jeu][data-tele=ecran][data-ph] #dit{left:5
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=conte] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=aube] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=tir] #dit{left:200px;right:200px;width:auto;top:auto;bottom:20px;transform:translateY(200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transform:none}
+
+/* ====== Haut en couleur ====== */
+.hc{margin-top:0;height:720px}.hc>.hcg{top:14px;left:14px;width:262px}.hct{top:18px;right:128px}.hct b{font-size:24px;margin-left:10px}
+.hcg li{grid-template-columns:54px 1fr;padding:6px 10px 7px 6px;margin-bottom:6px}.hcg .te{width:54px;height:54px}.hcg b{font-size:22px}.encres i{width:20px;height:20px;margin-right:4px}.pot i{height:7px;margin-right:3px}.hcg em{font-size:16px}
+.hcc{bottom:16px}.hcc h1{font-size:44px}.hcc p{font-size:25px;max-width:none}.hcc>*+*{margin-top:0}
+.hcq .q{padding-bottom:20px}.hcf{font-size:24px}.hcf>*+*{margin-left:14px}.hcb li{font-size:22px;margin:0 8px 6px 0}.hcb li>*+*{margin-left:8px}
+.hcq .hcg{left:12px;right:12px;bottom:12px;display:block}.hcq .hcg li{margin-bottom:5px}.hcq .hcg.serre{display:grid;grid-template-columns:1fr 1fr;grid-gap:4px}
+.hcx>div{display:flex}.hcx .affichette{width:120px;height:160px;margin-right:12px}
+html[data-monde=couleur][data-scene=jeu] #dit{left:300px;top:14px}[data-ph=question] #dit,html[data-monde=couleur][data-ph=reveal] #dit{left:12px;top:190px}
+html[data-monde=couleur][data-ph=affiche] #dit{left:14px;top:430px}
