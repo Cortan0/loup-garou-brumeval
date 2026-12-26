@@ -8,6 +8,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | --- | --- | --- |
 | Loup-garou, « La nuit de Brumeval » | 4 et plus | `jeux/brumeval.js` (règles, robots) et `jeux/brumeval-vues.js` (écrans) ; `un-ecran.html` est l'ancienne version autour d'un seul écran |
 | Le méga quiz, plusieurs manches et une finale | 2 et plus | `jeux/mega.js`, qui réutilise le grand quiz et le blind test |
+| Faites vos stands, jeu de plateau en 3D | 2 à 8, ou seul contre des robots | `jeux/foire.js` (règles, robots), `jeux/foire-3d.js` (plateau) et `jeux/foire-vues.js` (écrans), style dans `foire.css` |
 | Haut en couleur, jeu de plateau à questions en 3D | 1 et plus | `jeux/couleur.js` (règles, robots, écrans) et `jeux/couleur-3d.js` (le quartier) ; questions du grand quiz et du méga quiz |
 | Le grand quiz | 1 et plus | `jeux/quiz.js`, questions et explications dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
@@ -42,6 +43,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - Loup-garou : `LG` (`jeux/brumeval.js`) tient la partie. `LG.voir` décide de ce que chaque joueur reçoit : **un secret ne doit jamais partir vers un écran qui ne doit pas le voir**. Les cartes conseillées par nombre de joueurs sont dans `PAR_NOMBRE`. Après un changement de règle ou de carte, `node outils/equilibre.mjs` joue des centaines de parties entre robots et donne les victoires de chaque camp.
 - `brumeval/` : le village, les cartes et les petits films, calculés en 3D par `outils/brumeval3d.py` (Blender). Les joueurs restent des personnages en papier découpé, posés sur la place.
 - `outils/fins3d.py` tourne les deux cinématiques de fin (`brumeval/fin-loups`, `brumeval/fin-village`) dans ce village. `CINE`, dans `jeux/brumeval-vues.js`, les joue avant l’écran de fin ; `BANDE` cale leurs sons.
+- **Faites vos stands** : le plateau est un huit, décrit une fois pour toutes par `FOIRE.CASES`. Les prix et les loyers se règlent en tête de `jeux/foire.js`, puis `node outils/equilibre-foire.mjs` joue des centaines de parties entre robots et montre les écarts. Le jeu doit garder un nom, un plateau, des cases, des textes et des dessins à lui : ne rien reprendre d’un jeu du commerce.
+- Les stands sont modelés dans `STAND` (`jeux/foire-3d.js`) avec des formes simples, fondues en un seul maillage coloré. La base 3D commune aux jeux de plateau est `plateau3d.js` (mode d’emploi en tête du fichier) ; sans WebGL, ou avec `?plat` dans l’adresse, la foire se joue sur un plateau à plat.
 - `loup-garou.html` ne fait que renvoyer vers le salon, pour les anciens liens.
 - Loup-garou : le Conteur, la Veilleuse et les loups racontent la partie. Leurs phrases sont dans `conteur.js` (même règle : relancer `outils/voix.py` après un changement), les sons du village dans `sons/brumeval/`, montés par `outils/bruits-brumeval.py`.
 - Croquis : la feuille fait toujours 800 unités de large. Sa hauteur suit l'écran du téléphone qui dessine, tant qu'elle est blanche, et les autres écrans prennent le même format.
@@ -68,7 +71,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
-- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=40" --include=*.js --include=*.html .` montre où il est écrit).
+- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=41" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test
 

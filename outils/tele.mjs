@@ -38,7 +38,7 @@ function fixer(v){
     v=v.slice(0,m.index)+(+(m[1]==='clamp'?Math.max(N[0],Math.min(N[1],N[2])):Math[m[1]](...N)).toFixed(2))+'px'+v.slice(i)}
   return null}
 const deplier=s=>{const m=s.match(/:is\(/);if(!m)return[s];let i=m.index+4,n=1;while(n)n+={'(':1,')':-1}[s[i++]]||0;return args(s.slice(m.index+4,i-1)).flatMap(x=>deplier(s.slice(0,m.index)+x.trim()+s.slice(i)))};
-const css=postcss.parse(lire(f('jeux.css'),'utf8')+lire(f('brumeval.css'),'utf8')+lire(f('tele/source.css'),'utf8'));
+const css=postcss.parse(lire(f('jeux.css'),'utf8')+lire(f('brumeval.css'),'utf8')+lire(f('foire.css'),'utf8')+lire(f('tele/source.css'),'utf8'));
 css.walkAtRules('media',r=>{const q=r.params,ok=[...q.matchAll(/\((min|max)-(width|height):(\d+)px\)/g)];
   if(ok.length&&!/hover|orientation|motion/.test(q)&&ok.every(([,s,d,n])=>s==='min'?(d==='width'?W:H)>=n:(d==='width'?W:H)<=n))r.replaceWith(r.nodes);else r.remove()});
 css.walkRules(r=>{if(r.parent.type==='atrule'&&/keyframes/.test(r.parent.name))return;
