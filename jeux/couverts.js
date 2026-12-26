@@ -15,7 +15,7 @@ JEUX.couverts=(()=>{
 
   return{n:'À mots couverts',qui:'Dès 4 joueurs, en équipes · 20 min',min:4,robots:false,brut:true,
   d:'Un seul indice pour faire trouver plusieurs mots.',
-  regles:'Les Soleils contre les Lunes. Dans chaque équipe, le souffleur voit à qui appartient chaque mot. Il donne un indice et un nombre, par exemple « Plage, 3 », et ses équipiers cherchent les trois mots. La première équipe qui trouve tous les siens gagne la manche. Mais si vous touchez l’éclipse, c’est perdu !',
+  regles:'Les Soleils contre les Lunes. Dans chaque équipe, le souffleur voit à qui appartient chaque mot. Il donne un indice et un nombre, par exemple « Plage, 3 », et ses équipiers cherchent les trois mots. La première équipe qui trouve tous les siens gagne la manche, et un indice entièrement trouvé compte double. Mais si vous touchez l’éclipse, c’est perdu !',
   opts:{manches:2,temps:90},
   champs:(o,h)=>champ('manches','Manches',o.manches,[[1,'1'],[2,'2'],[3,'3'],[4,'4']],h)+champ('temps','Temps par tour',o.temps,[[60,'1 min'],[90,'1 min 30'],[150,'2 min 30'],[300,'5 min']],h),
   start(h,o){h.g={M:VUS.trier('couverts',Q_COUVERTS.replace(/\n/g,'').split(',')),n:o.manches,i:0,temps:o.temps*1000,tot:[0,0],fois:{},d:ri(2)};EQ.former(h);phase('equipes',90000)},

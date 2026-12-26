@@ -22,7 +22,7 @@ function vAccueil(){
   <h2>À plusieurs, chacun son écran</h2>
   <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['connais','quidenous'].map(k=>carte(k)).join('')}${['bac','ecrit','telepathie','entre'].map(k=>carte(k)).join('')}</div>
   <h2>En équipes, les Soleils contre les Lunes</h2>
-  <div class="jeux camp2">${carte('couverts',{cl:'large',large:true})}</div>
+  <div class="jeux une camp2">${carte('couverts',{cl:'large',large:'bande'})}</div>
   <h2>Dans la vraie vie, l’appli arbitre</h2>
   <div class="jeux reel">${['rire','defis','mimes','interdit'].map(k=>carte(k)).join('')}</div>
   <h2>Seul ce soir</h2>
