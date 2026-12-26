@@ -97,3 +97,6 @@ html[data-monde=loupgarou][data-scene=jeu][data-tele=ecran][data-ph] #dit{left:5
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=conte] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=aube] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=tir] #dit{left:200px;right:200px;width:auto;top:auto;bottom:20px;transform:translateY(200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transform:none}
+/* ====== une case en moins ====== */
+.tph.geante p{font-size:60px}.tph.geante.long p{font-size:46px}.trou{max-width:none}.tvote button{font-size:25px!important;padding:14px 20px}.tvote.n2 button,.tvote.n3 button,.tvote.n4 button{font-size:30px!important}.defs.tvote{grid-auto-rows:minmax(84px,1fr)}.tvote .tsig{font-size:20px}
+.tvote mark{box-shadow:none;border-bottom:6px solid var(--ja)}.tvote .bon mark{border:0}.tnum{font-size:90px}.tmeil .tph p{font-size:28px}.a-case{animation:none!important}

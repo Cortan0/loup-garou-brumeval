@@ -22,6 +22,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Cap ou pas cap (défis dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Une case en moins (phrases à trous) | 3 et plus, robots admis | `jeux/trous.js`, phrases et cartes dans `jeux/mots-trous.js` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 | La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
@@ -53,6 +54,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **La tour**, le décor du méga quiz : les salles et les portes de `mega/` sont des images et de courts films fabriqués avec Blender par `outils/mega3d.py`. `TOUR`, à la fin de `jeux/mega.js`, les pose sous l'écran de jeu et choisit la musique de chaque salle (`musique/mega/`). Une nouvelle manche demande donc aussi une salle.
 - **Le niveau** (Nul, Lambda, Génie) est voté au début. `jeux/mega-questions.js` contient trente thèmes de plus, rangés par niveau, et `QZ_RANG`, qui classe les questions du grand quiz par numéro de ligne : une nouvelle question s'ajoute à la fin de son thème.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
+- **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
 ## Blind test

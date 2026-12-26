@@ -3,7 +3,7 @@
 :root{--cr:#f2e6cd;--ro:#e4472b;--bl:#1d4e89;--ja:#f3b32a;--no:#1c1b22;--ve:#1f7a5c;--rose:#f2b49c;--ciel:#b5d6dc;--beurre:#f6d27e;--menthe:#bcd9c0;--gris:#ddcfb1;
   --p:var(--ciel);--f:var(--ro);--ft:var(--cr);--ti:"Bricolage Grotesque",system-ui,sans-serif;--lo:Anybody,"Arial Black",sans-serif;--g:max(22px,3.6vw);--h:64px;color-scheme:light}
 [data-monde=quiz]{--f:var(--bl)}[data-monde=blindtest]{--p:var(--beurre);--f:var(--ja);--ft:var(--no)}[data-monde=croquis]{--p:var(--menthe);--f:var(--ve)}[data-monde=intrus]{--f:var(--no)}
-[data-monde=menteurs]{--p:var(--rose)}[data-monde=connais]{--p:var(--beurre);--f:var(--rose);--ft:var(--no)}[data-monde=quidenous]{--p:var(--menthe);--f:var(--ve)}[data-monde=bac]{--p:var(--beurre);--f:var(--ja);--ft:var(--no)}[data-monde=interdit]{--f:var(--bl)}[data-monde=mimes]{--p:var(--rose);--f:var(--rose);--ft:var(--no)}[data-monde=defis]{--p:var(--menthe);--f:var(--ve)}[data-monde=ecrit]{--p:var(--rose)}[data-monde=telepathie]{--f:var(--bl)}[data-monde=entre]{--p:var(--beurre);--f:var(--no)}[data-monde=loupgarou]{--f:var(--no)}[data-monde=mot]{--p:var(--beurre)}
+[data-monde=menteurs]{--p:var(--rose)}[data-monde=connais]{--p:var(--beurre);--f:var(--rose);--ft:var(--no)}[data-monde=quidenous]{--p:var(--menthe);--f:var(--ve)}[data-monde=bac]{--p:var(--beurre);--f:var(--ja);--ft:var(--no)}[data-monde=interdit]{--f:var(--bl)}[data-monde=mimes]{--p:var(--rose);--f:var(--rose);--ft:var(--no)}[data-monde=defis]{--p:var(--menthe);--f:var(--ve)}[data-monde=trous]{--p:var(--beurre);--f:var(--beurre);--ft:var(--no)}[data-monde=ecrit]{--p:var(--rose)}[data-monde=telepathie]{--f:var(--bl)}[data-monde=entre]{--p:var(--beurre);--f:var(--no)}[data-monde=loupgarou]{--f:var(--no)}[data-monde=mot]{--p:var(--beurre)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--cr);-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100svh;color:var(--no);font:500 18px/1.42 var(--ti);overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
@@ -511,3 +511,25 @@ body:not(.suspense) .fini .bon{--e:#17614a!important;background:var(--ve)!import
  .palier{padding-top:var(--h)!important}.palier:not(.premier) .cadran{display:none}.premier .cadran{width:240px}.annonce.mega h1{font-size:8vw}.annonce.mega{padding-bottom:20px}.annonce.mega .duel .bu{--w:26svh}
  html[data-salle] #dit{left:auto!important;right:12px!important;top:var(--h)!important;bottom:auto!important;width:auto;max-width:44vw}html[data-salle]:is([data-ph=niveau],[data-ph=elu]) #dit{top:calc(var(--h) + 72px)!important;max-width:26vw}html[data-salle] #dit:not(.la){transform:translateX(130%)!important}}
 [data-mega] .rangs i{box-shadow:0 0 0 1.5px #f2e6cd80}
+
+/* ====== Une case en moins ====== la phrase sur une grande carte noire, les réponses sur des cartes crème */
+.affiche .a-case{transform-origin:240px 62px;animation:envol 3.200s ease-in-out infinite}@keyframes envol{50%{transform:translate(8px,-14px) rotate(16deg)}}
+.tph{background:var(--no);color:var(--cr);padding:26px 30px 32px}.tph p{font-weight:800;font-size:clamp(28px,3.100vw,54px);line-height:1.16;letter-spacing:-.03em;text-wrap:pretty}.tph.long p{font-size:clamp(24px,2.500vw,42px)}
+.tph.geante{padding:40px 44px 48px}.tph.geante p{font-size:clamp(34px,4.400vw,78px)}.tph.geante.long p{font-size:clamp(28px,3.500vw,60px)}
+.tph mark{background:var(--ja);color:var(--no);padding:0 .16em .04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}.trou{display:inline-block;width:3.200em;max-width:60vw;height:.86em;border:4px dashed var(--ja);vertical-align:-.1em}
+.neuf .tph.lue mark{animation:tcase .4s .45s cubic-bezier(.2,1.3,.4,1) backwards}@keyframes tcase{from{opacity:0;background:var(--ro)}}
+.tmain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tmain button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:138px;padding:14px 16px 40px;background:#fffaf0;font-weight:800;font-size:clamp(18px,1.450vw,25px);line-height:1.1;letter-spacing:-.02em;box-shadow:inset 0 -5px 0 var(--gris);transition:transform .15s}
+.tmain button>span{overflow-wrap:break-word;max-width:100%}@media(hover:hover){.tmain button:hover{background:var(--beurre)}}.tmain .on{background:var(--ja)!important;box-shadow:inset 0 0 0 5px var(--no);transform:translateY(-5px)}
+.tmain i{position:absolute;right:12px;bottom:10px;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:17px;display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--gris)}.tmain .on i{background:var(--no);color:var(--cr);box-shadow:none}
+.tmain .blanche{background:none;box-shadow:none;outline:4px dashed var(--no);outline-offset:-4px}.tmain small{display:block;font-weight:600;font-size:16px;letter-spacing:0;margin-top:6px}
+.neuf .tmain button{animation:monte .35s cubic-bezier(.2,.9,.2,1) backwards}.neuf .tmain button:nth-child(3n+2){animation-delay:.06s}.neuf .tmain button:nth-child(3n){animation-delay:.12s}
+.tpose{padding-bottom:26px}.tnum{font:900 clamp(60px,7vw,120px)/.8 var(--lo);letter-spacing:-.04em}.tnum small{font-size:.42em;letter-spacing:0}.tvoix{flex-wrap:wrap;padding-bottom:26px}
+.tq{font-size:clamp(32px,3.600vw,62px)}.tvote button{font-size:clamp(19px,1.700vw,28px)!important;line-height:1.26!important}.tvote mark{background:none;color:inherit;font-weight:800;box-shadow:inset 0 -.42em 0 color-mix(in srgb,var(--ja) 75%,transparent)}
+.tvote .bon mark{box-shadow:none;color:var(--ja)}.tsig{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}.tsig .te{background:var(--cr)}.tsig .lunev{width:30px;height:30px;flex:none;border-radius:50%;background:#8fbcd3;color:var(--no)}.lunev .vis{width:100%;height:100%;display:block}.tsuite{padding-bottom:26px}#tblanche{max-width:none}
+.tmeil{flex:1 1 100%!important;max-width:760px!important}.tmeil .tph p{font-size:clamp(22px,2vw,32px)}.tmeil>.tsig{margin-top:12px}.tmeil span b{display:block;line-height:1.1}
+@media(max-width:1200px){.tmain{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.tmain{grid-template-columns:1fr 1fr;gap:8px}.tmain button{min-height:104px;font-size:17px;padding:11px 12px 34px}.tmain i{width:24px;height:24px;font-size:14px;right:9px;bottom:8px}.tsuite .btn{width:100%}.tcolle{position:sticky;top:0;z-index:5;margin:0!important}.tph{padding:16px 20px 20px}.tph p{font-size:24px}.tph.long p{font-size:20px}.tph.geante{padding:26px 22px 32px}.tph.geante p{font-size:31px}.tph.geante.long p{font-size:26px}
+ .tpose{position:sticky;bottom:0;z-index:5;background:var(--cr);padding:10px 0 calc(12px + env(safe-area-inset-bottom));gap:2px 18px}.tpose .btn{width:100%}.tvote button{font-size:18px!important;padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.neuf .tmain button,.neuf .tph.lue mark{animation:none}}
+.suspense .tq{visibility:hidden}body:not(.suspense) .tvote.fini .on:not(.bon)>span:first-of-type{text-decoration:none}
