@@ -33,7 +33,14 @@ function ouvrirSalon(jeu,seul){
   if(seul){S.status='';push()}else{S.status='Ouverture du salon…';render();ecouter()}
 }
 function ouvrirTele(){H={code:rid(4).toUpperCase(),tele:true,hostId:'ecran',photos:{},phase:'lobby',jeu:'quiz',opts:{},players:[],g:null};S.role='host';S.err='';S.photos=H.photos;S.status='Ouverture du salon…';render();ecouter()}
-function reprendreSalon(){H=ld(GARDE);H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos());S.role='host';S.photos=H.photos;S.status='Réouverture du salon…';render();ecouter()}
+const pris=(name,id)=>H.players.some(q=>q.id!==id&&q.name.toLowerCase()===name.toLowerCase());
+/* un joueur revient avec un autre appareil : son nouvel identifiant remplace l'ancien partout dans la partie */
+function remplacer(p,id){const de=p.id,x=o=>o&&JSON.parse(JSON.stringify(o).split(de).join(id));
+  if(/^[a-z0-9]{8,20}$/.test(de)&&/^[a-z0-9]{8,20}$/.test(id)){H.g=x(H.g);H.M=x(H.M);H.eq=x(H.eq)}
+  delete H.photos[de];p.id=id;relancer()}
+/* la partie vient d'être relue : un jeu qui attendait une réponse du réseau doit la redemander */
+const relancer=()=>{const j=JEUX[H.jeu];if(H.phase==='jeu'&&H.g&&H.g.ph!=='intro'&&j.reprise)j.reprise(H)};
+function reprendreSalon(){H=ld(GARDE);H.photos=Object.assign(H.photos||{},H.tele?{}:mesPhotos());S.role='host';S.photos=H.photos;S.status='Réouverture du salon…';relancer();render();ecouter()}
 function ecouter(){
   NET.host(H.code,c=>{
     let pid=null;
@@ -46,12 +53,13 @@ function ecouter(){
         let p=hj(id);
         if(!p){const same=H.players.find(q=>q.name.toLowerCase()===name.toLowerCase());
           if(same&&online(same.id))return c.send({t:'err',msg:'Ce prénom est déjà pris dans le salon.'});
-          /* le même prénom, sur un autre appareil : il reprend sa place dans la partie */
-          if(same&&H.phase==='jeu'&&JEUX[H.jeu].remplace){JEUX[H.jeu].remplace(H,same.id,id);same.id=id;p=same;notify(`${name} est de retour`)}
+          /* le même prénom, sur un autre appareil : il reprend sa place et ses points */
+          if(same){remplacer(same,id);p=same;notify(`${name} est de retour`)}
           else if(H.players.length>=18)return c.send({t:'err',msg:'Le salon est complet.'});
           else{p={id,name,score:0};H.players.push(p);notify(`${name} a rejoint le salon`)}}
         else if(!online(id))notify(`${name} est de retour`);
-        p.name=name;p.av=cleanAv(m.av);
+        /* un prénom changé en cours de route doit rester libre */
+        if(pris(name,id))c.send({t:'prenom',n:p.name});else p.name=name;p.av=cleanAv(m.av);
         /* deux joueurs n'ont jamais la même tête dans les mêmes couleurs */
         const sosie=()=>H.players.some(q=>q!==p&&q.av&&(p.av.n?q.av.n&&q.av.n.join()===p.av.n.join():!q.av.n&&q.av.m===p.av.m&&q.av.q===p.av.q)),kI=PIECES.findIndex(x=>x[0]==='K');
         for(let i=0;i<8&&sosie();i++)if(p.av.n)p.av.n[kI]=(p.av.n[kI]+1)%TISSU.length;else p.av.q=(p.av.q+1)%8;
@@ -72,7 +80,7 @@ function vue(pid){
   const j=JEUX[H.jeu],g=H.phase==='jeu'?H.g:null,sans=g&&j.robots===false,
     /* un jeu fait de plusieurs jeux (le méga quiz) montre l'écran de celui qui a la main */
     m=g&&g.ph!=='intro'&&j.vue?j.vue(H):null;
-  return{code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:m?m.jeu:H.jeu,mega:m?m.mega:null,opts:optsDe(H.jeu),
+  return{attend:g&&g.att?H.players.filter(q=>!online(q.id)).map(q=>q.name):null,code:H.code,seul:H.seul,host:pid===chef(),tele:!!H.tele,ecran:!!H.tele&&pid===H.hostId,chef:chef(),moi:pid,phase:H.phase,jeu:m?m.jeu:H.jeu,mega:m?m.mega:null,opts:optsDe(H.jeu),
     players:H.players.filter(q=>!sans||!isBot(q.id)).map(q=>({id:q.id,name:q.name,av:q.av,title:q.title||'',ph:!!H.photos[q.id],score:q.score,partie:q.partie||0,on:online(q.id),bot:isBot(q.id)})),
     g:g?Object.assign({ph:g.ph,dur:g.dur,left:g.end?Math.max(0,g.end-Date.now()):null},m?{encore:m.encore}:null,g.ph==='intro'?{}:j.view(H,pid)):null};
 }
@@ -86,8 +94,11 @@ function push(){
 }
 function recevoir(v){S.view=v;{const j=JEUX[v.jeu],g=v.g;if(g&&j.vu&&g.ph!=='intro'&&g.ph!=='fin')for(const x of j.vu(g))VUS.noter(...x)}S.status='';S.fin=v.g&&v.g.left!=null?Date.now()+v.g.left:null;S.duree=v.g&&v.g.dur||0;render()}
 function lancer(){const j=JEUX[H.jeu];if(joueurs().length<j.min&&!(H.seul&&j.solo))return;H.players.forEach(p=>p.partie=0);H.phase='jeu';H.g={};phase('intro',7600)}
+/* un jeu qui s'arrête quand il manque du monde (seuil) attend une minute, entre deux tours, le retour de ceux qui ont décroché */
+function patienter(j){const g=H.g;if(!j.seuil||g.ph!=='reveal'||joueurs().length>=j.min||H.players.every(p=>online(p.id))){delete g.att;return false}
+  g.att=g.att||Date.now();if(Date.now()-g.att>60000){delete g.att;return false}g.end=Date.now()+1000;return true}
 /* passe à l'étape suivante, en sortant d'abord du générique */
-function suite(){const j=JEUX[H.jeu];if(H.g.ph==='intro'){H.g={};j.start(H,optsDe(H.jeu))}else j.next(H)}
+function suite(){const j=JEUX[H.jeu];if(patienter(j))return;if(H.g.ph==='intro'){H.g={};j.start(H,optsDe(H.jeu))}else j.next(H)}
 /* la fin d'un jeu : le résultat, ou la manche suivante quand il est joué à l'intérieur d'un autre */
 const finJeu=h=>JEUX[h.jeu].manche?JEUX[h.jeu].manche(h):phase('fin');
 /* points : comptés pour la partie en cours et pour la soirée */
@@ -115,6 +126,8 @@ setInterval(()=>{if(!H||H.phase!=='jeu')return;const j=JEUX[H.jeu],g=H.g;if(j.ti
   if(g.end&&Date.now()>=g.end){g.end=0;suite();push()}
   else if(j.tous&&[].concat(j.tous).includes(g.ph)&&joueurs().length&&joueurs().every(p=>j.pret(H,p.id))){g.end=0;suite();push()}},250);
 
+/* le prénom choisi est déjà porté dans le salon : on garde le précédent */
+function prenomPris(n){if(!n||n===ME.name)return;notify(`${ME.name} est déjà pris, tu restes ${n}`,true);ME.name=n;sv('bv-me',ME);render()}
 function envoyer(a){if(S.role==='host')act(H.hostId,a);else if(S.send)S.send({t:'act',a})}
 const bonjour=()=>({t:'hello',id:ME.id,name:ME.name,av:ME.av,title:ME.title,photo:mesPhotos()[ME.id]||null});
 function rejoindre(code){
@@ -125,6 +138,7 @@ function rejoindre(code){
     m=>{if(m.t==='photos'){const o={};for(const k in(m.p||{}))if(okPhoto(m.p[k]))o[k]=m.p[k];S.photos=o;render()}
       else if(m.t==='view'&&m.v&&JEUX[m.v.jeu])recevoir(m.v);
       else if(m.t==='dessin')CROQ.recu(m);
+      else if(m.t==='prenom')prenomPris(String(m.n||'').slice(0,18));
       else if(m.t==='err')arret(m.msg);else if(m.t==='ferme')arret('L’hôte a fermé le salon.')},
     ()=>{if(S.role==='client'){S.send=null;encore('Connexion perdue. Nouvelle tentative…')}},
     e=>{if(S.role!=='client')return;

@@ -13,7 +13,7 @@ JEUX.couverts=(()=>{
   const voix=(h,x)=>chercheurs(h).filter(id=>h.g.pt[id]===x).length,assez=(h,x)=>voix(h,x)*2>chercheurs(h).length;
   const astre=t=>`<i class="cva k${t}" aria-hidden="true">${t===2?'':t===3?'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="4"/></svg>':t?'<svg viewBox="0 0 40 40"><path fill="currentColor" d="M25 4A16 16 0 1 0 36 27 14 14 0 0 1 25 4Z"/></svg>':'<svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 1l4 7 8-3-1 8 8 3-6 5 5 7-8 1 0 8-7-4-6 6-3-8-8 0 3-7-7-5 7-4-2-8 8 1z"/></svg>'}</i>`;
 
-  return{n:'À mots couverts',qui:'Dès 4 joueurs, en équipes · 20 min',min:4,robots:false,brut:true,
+  return{n:'À mots couverts',qui:'Dès 4 joueurs, en équipes · 20 min',min:4,robots:false,brut:true,seuil:true,
   d:'Un seul indice pour faire trouver plusieurs mots.',
   regles:'Les Soleils contre les Lunes. Dans chaque équipe, le souffleur voit à qui appartient chaque mot. Il donne un indice et un nombre, par exemple « Plage, 3 », et ses équipiers cherchent les trois mots. La première équipe qui trouve tous les siens gagne la manche, et un indice entièrement trouvé compte double. Mais si vous touchez l’éclipse, c’est perdu !',
   opts:{manches:2,temps:90},
@@ -52,7 +52,6 @@ JEUX.couverts=(()=>{
   /* un souffleur parti plus de dix secondes est remplacé, s'il reste ensuite quelqu'un pour chercher */
   tick(h){const g=h.g;if(!g.sf||!['souffle','devine'].includes(g.ph))return;[0,1].forEach(t=>{if(online(g.sf[t]))return delete (g.abs=g.abs||{})[t];g.abs=g.abs||{};g.abs[t]=g.abs[t]||Date.now();
     if(Date.now()-g.abs[t]<10000)return;const L=EQ.la(h,t).filter(id=>!g.su.includes(id));if(L.length<2)return;delete g.abs[t];g.sf[t]=rnd(L);g.su.push(g.sf[t]);delete g.pt[g.sf[t]];push()})},
-  remplace:(h,de,a)=>EQ.remplace(h,de,a),
   view(h,pid){const g=h.g,o=Object.assign({i:g.i,n:g.n},EQ.vue(h,pid,g.tot));if(g.ph==='fin')return Object.assign(AMB.fin(h,o),EQ.fin(g.tot));if(g.ph==='equipes')return o;
     const rv=g.ph==='reveal',cle=rv||g.su.includes(pid);
     Object.assign(o,{t:g.t,W:g.W,K:g.K.map((k,i)=>cle||g.vu[i]!=null?k:null),vu:g.vu.map(x=>x!=null),R:reste(g),sf:g.sf,su:g.su,ind:g.ind,f:g.f,log:g.log,tour:g.tour,suite:g.suite});
