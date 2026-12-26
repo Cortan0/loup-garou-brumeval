@@ -20,7 +20,7 @@ const TV=(()=>{
   /* une réponse arrive : on ne touche qu'aux joueurs et au compteur, l'écran continue de vivre */
   let nOk=0;
   function maj(v){const c=$('#compte');if(!c||!attend(v)||S.status||v.g.ph==='controle')return false;const g=v.g,s=v.players.map(p=>p.id+p.on+(g.ok.includes(p.id)?1:0)).join();
-    if(s!==U.tvs){U.tvs=s;const p=$('#pup');if(p)p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s});c.outerHTML=compte(v);if(g.ok.length>nOk)SFX.jouer('valide')}
+    if(s!==U.tvs){U.tvs=s;const p=$('#pup');if(p)p.outerHTML=JEUX[v.jeu].gens?JEUX[v.jeu].gens(v,{ok:g.ok}):pupitres(v,{ok:g.ok,actif:g.s});c.outerHTML=compte(v);if(g.ok.length>nOk)SFX.jouer('valide')}
     nOk=g.ok.length;return true}
   /* le contenu doit toujours tenir dans l'écran : personne ne peut faire défiler une télé */
   function ajuster(){const z=$('.jeuz');nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0;if(!z)return;z.style.zoom='';const max=HT-z.offsetTop;
@@ -50,7 +50,7 @@ const TV=(()=>{
   const GAGNE={quiz:'Bonne réponse !',blindtest:'Bien entendu !',connais:'Rien ne t’échappe !',quidenous:'Tu as voté comme les autres !',menteurs:'Bien joué !',croquis:'Bien vu !',intrus:'Bien joué !'};
   function resultat(v){const g=v.g,n=g.gain&&g.gain[v.moi]||0,p=jp(v.moi),r=rang(v,q=>q.partie),j=JEUX[v.jeu],rien=g.ma==null&&['quiz','blindtest','quidenous'].includes(v.jeu);
     const mot=j.bravo?j.bravo(v,n):v.jeu==='connais'&&g.s===v.moi?(n?'On te connaît bien !':'Tu restes un mystère.'):v.jeu==='croquis'&&g.s===v.moi?(n?'Quel coup de crayon !':'Personne n’a trouvé.'):v.jeu==='intrus'&&g.x===v.moi?(n?'L’intrus, c’était toi !':'Démasqué !'):n?GAGNE[v.jeu]:rien?'Trop tard !':'Pas cette fois.';
-    return ecranM(`res ${n>0?'oui':'non'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n>0?'gagne':'perdu')}<div>${n?`<strong>${signe(n)}</strong>`:''}<h1>${mot}</h1><p>${v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote('next',g.i<g.n||g.encore?'Continuer':'Voir les résultats'))}
+    return ecranM(`res ${n>0?'oui':'non'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${p.partie}</span>`,n>0?'gagne':'perdu')}<div>${n?`<strong>${signe(n)}</strong>`:''}<h1>${mot}</h1><p>${g.eq&&g.moi>=0?`Ton équipe a ${pl(g.tot[g.moi],'point')}`:v.players.length>1?`Tu es ${ieme(r)} avec ${p.partie} points`:`${p.partie} points`}</p></div>`,hote('next',g.i<g.n||g.encore?'Continuer':'Voir les résultats'))}
   function attente(v,titre,texte,suite){return ecranM('att',`<svg class="ecr" viewBox="0 0 300 200" aria-hidden="true"><path fill="#1c1b22" d="M10 8H290V168H170V184H214V196H86V184H130V168H10Z"/></svg><h1>${titre}</h1><p>${texte}</p>`,suite)}
   function manette(v){const g=v.g,j=JEUX[v.jeu],p=jp(v.moi),c=v.chef?esc(jp(v.chef).name):'';
     if(!g)return v.host?vSalon():ecranM('pretm',`${buste(p,`<b>${esc(p.name)}</b><span>${p.score||'prêt'}</span>`)}<div><h1>Tu es dans la partie</h1><p>Regarde la télé. ${c?c+' choisit le jeu.':''}</p></div>`,'<button class="btn b2" data-a="perso">Changer ma tête</button>');
@@ -60,7 +60,7 @@ const TV=(()=>{
     if(g.ph==='prepa'||g.ph==='pret')return attente(v,'Tends l’oreille','La musique sort de la télé.');
     if(v.jeu==='loupgarou')return j.render(v);
     if(g.ph==='fin'){if(g.erreur)return attente(v,'La musique ne répond pas','La télé n’arrive pas à charger les extraits.',hote('again','Réessayer')+hote('lobby','Autre jeu','btn b2'));
-      const t=g.scores,r=rang(v,q=>t[q.id]);return ecranM(`res ${r===1&&t[v.moi]?'oui':'fin'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${t[v.moi]}</span>`,r===1&&t[v.moi]?'gagne':'')}<div>${v.players.length>1?`<strong>${ieme(r)}</strong>`:''}<h1>${v.players.length>1&&r===1&&t[v.moi]?'Tu gagnes la partie !':'C’est fini !'}</h1><p>${t[v.moi]} points${v.host?'':`. ${c||'Le chef'} choisit la suite.`}</p></div>`,hote('again','Rejouer')+hote('lobby','Autre jeu','btn b2'))}
+      const t=g.scores,eq=g.gagne!=null,r=!eq?rang(v,q=>t[q.id]):g.gagne<0||g.gagne===g.moi?1:2;return ecranM(`res ${r===1&&t[v.moi]?'oui':'fin'}`,`${buste(p,`<b>${esc(p.name)}</b><span>${t[v.moi]}</span>`,r===1&&t[v.moi]?'gagne':'')}<div>${v.players.length>1?`<strong>${ieme(r)}</strong>`:''}<h1>${eq?g.titre:v.players.length>1&&r===1&&t[v.moi]?'Tu gagnes la partie !':'C’est fini !'}</h1><p>${t[v.moi]} points${v.host?'':`. ${c||'Le chef'} choisit la suite.`}</p></div>`,hote('again','Rejouer')+hote('lobby','Autre jeu','btn b2'))}
     if(g.ph==='reveal')return resultat(v);
     /* la réponse est partie : on relève la tête vers la télé */
     if(v.jeu==='quiz'&&g.ma!=null){const x=g.t==='choix'?g.r[g.ma]:g.t==='eclair'?['Vrai','Faux'][g.ma]:g.t==='estime'?`${g.ma.toLocaleString('fr-FR')} ${g.u}`:g.ma.map(i=>g.r[i]).join(', puis ');return envoye(v,x,g.t==='choix'?g.ma:-1)}
