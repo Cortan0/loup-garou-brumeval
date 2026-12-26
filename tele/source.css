@@ -101,3 +101,8 @@ html[data-monde=loupgarou][data-scene=jeu][data-tele=ecran][data-ph] #dit{left:5
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=conte] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=aube] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=tir] #dit{left:200px;right:200px;width:auto;top:auto;bottom:20px;transform:translateY(200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transform:none}
+
+/* ---------- Tête d'affiche ---------- */
+.tetep .jeuz>*{margin-top:0;margin-bottom:12px}.tetep .q{font-size:46px}.tetem{max-width:none;min-width:0;width:640px;grid-template-columns:repeat(8,1fr);grid-gap:6px}.tetet{width:auto}.tetet svg{height:78px}.tetet b{font-size:14px}.tetet.ecarte svg{filter:none}
+.teter>div{font-size:21px;margin:0 8px 8px 0;padding-right:12px}.teter>div>*{margin-left:8px}.teter .te{margin-left:0}.teteev li{font-size:26px}.teteev li>*+*{margin-left:16px}.teteev .tetet{width:120px}.teteev .tetet svg{height:112px}
+.tetef{display:none}

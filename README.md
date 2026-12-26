@@ -19,6 +19,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Qui a écrit ça ? | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Télépathie | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Entre les deux | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
+| Tête d'affiche | 2 et plus, robots compris | `jeux/tete-affiche.js` |
 | Cap ou pas cap (défis dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
@@ -54,6 +55,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **La tour**, le décor du méga quiz : les salles et les portes de `mega/` sont des images et de courts films fabriqués avec Blender par `outils/mega3d.py`. `TOUR`, à la fin de `jeux/mega.js`, les pose sous l'écran de jeu et choisit la musique de chaque salle (`musique/mega/`). Une nouvelle manche demande donc aussi une salle.
 - **Le niveau** (Nul, Lambda, Génie) est voté au début. `jeux/mega-questions.js` contient trente thèmes de plus, rangés par niveau, et `QZ_RANG`, qui classe les questions du grand quiz par numéro de ligne : une nouvelle question s'ajoute à la fin de son thème.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
+- **Tête d'affiche** : `TETE.mur()` tire 24 têtes avec les pièces de `tetes.js`, équilibrées pour que chaque question coupe le mur et que deux têtes diffèrent toujours. Pour ajouter une question : une ligne dans `TETE.Q`, avec un trait visible en tout petit. Ni la couleur de peau ni le genre ne sont des questions. La tête d'un joueur ne part que vers son écran.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - À chaque mise en ligne, augmenter le numéro `?v=` dans les pages et dans `sw.js`.
 
