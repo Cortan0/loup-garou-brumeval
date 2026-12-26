@@ -263,8 +263,6 @@ const BRUME=(()=>{
     dessus:v=>U.fiche?fiche(U.fiche,compo(v.opts).nb,v.host):'',
     opts:{c:'',temps:'auto',montre:'oui',calme:'auto',cap:'non',secret:'non',intro:'oui'},champs,
     start:(h,o)=>LG.debut(h,o),next:h=>LG.suivant(h),act:(h,p,a)=>LG.agir(h,p,a),view:(h,id)=>LG.voir(h,id),tick:h=>LG.ROBOT.tic(h),pret:()=>true,
-    render,maj,apresFilm,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true,
-    /* un joueur revient avec un autre appareil : il reprend sa place */
-    remplace(h,de,a){h.g=JSON.parse(JSON.stringify(h.g).split(JSON.stringify(de)).join(JSON.stringify(a)))}}});
+    render,maj,apresFilm,apres(v){memo(v);if(S.phLG!==v.g.ph+v.g.nuit){S.phLG=v.g.ph+v.g.nuit;if(!v.ecran)vibrer(v,v.g)}},ecran,muetSon:true}});
   return{decor,carteRole,pastille}
 })();

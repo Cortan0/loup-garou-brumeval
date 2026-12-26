@@ -74,8 +74,6 @@ JEUX.trous={n:'Une case en moins',qui:'Dès 3 joueurs · 15 min',min:3,tous:['ec
     return false},
   bot(h,b){const g=h.g;if(g.ph==='ecrire')return{t:'poser',v:shuffle(this.donner(g,b.id).map((_,i)=>i)).slice(0,TROU.nb(g.q))};
     if(g.ph==='vote')return{t:'rep',v:rnd(g.lots[g.z].map((_,i)=>i).filter(i=>g.lots[g.z][i].p!==b.id))};return null},
-  /* le même joueur, revenu sur un autre appareil */
-  remplace(h,a,b){const g=h.g;for(const k of['mains','reste','donnes','joue','rep'])if(g[k]&&g[k][a]!=null){g[k][b]=g[k][a];delete g[k][a]}(g.lots||[]).flat().forEach(c=>{if(c.p===a)c.p=b;if(c.v)c.v=c.v.map(x=>x===a?b:x)});if(g.voix===a)g.voix=b;if(g.top&&g.top.p===a)g.top.p=b},
   view(h,pid){const g=h.g,o={i:g.i,n:g.n};if(g.ph==='fin'){o.top=g.top;return AMB.fin(h,o)}
     Object.assign(o,{q:g.q,j:g.j,dbl:g.dbl});
     if(g.ph==='ecrire'){o.ok=Object.keys(g.joue);if(hj(pid)){const M=this.donner(g,pid);Object.assign(o,{main:M.slice(),ma:g.joue[pid]||null,reste:g.reste[pid],donnes:g.donnes[pid]})}return o}
