@@ -97,3 +97,6 @@ html[data-monde=loupgarou][data-scene=jeu][data-tele=ecran][data-ph] #dit{left:5
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=conte] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=aube] #dit,html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=tir] #dit{left:200px;right:200px;width:auto;top:auto;bottom:20px;transform:translateY(200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph=fin] #dit{left:50px;right:auto;top:6px;max-width:900px;transform:translateY(-200%)}
 html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transform:none}
+/* ====== À mots couverts ====== */
+.cvg{max-height:none;grid-auto-rows:94px}.cv{font-size:25px}.cv .qui .te{width:32px;height:32px}.cvc{height:720px}.cvc section{filter:none;opacity:.55}.cvc .joue{opacity:1}.cvc li{font-size:20px;margin:0 12px 8px 0}.cvc li>*+*{margin-left:7px}
+.cvp .q{font-size:44px}.cvb .aide{display:block;font-size:24px}.cvl{font-size:19px}.cvl li{margin:0 10px 6px 0}.jeuz .cvgo,.jeuz .cvf{display:none}
