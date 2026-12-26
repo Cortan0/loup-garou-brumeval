@@ -64,6 +64,75 @@ const FOIRE3D=(()=>{
     huit(){const a=atelier(),L=[[-1.6,.6,.9],[-1.7,1.6,-.2],[-1.1,3.7,-.9],[-.3,2.6,-.7],[.2,1,-.1],[.8,2.4,.5],[1.5,2.9,-.1],[1.6,1.4,-.9],[.6,.7,-1.1],[-.3,1.5,.2],[.4,1.6,1.1],[1.2,.6,1.2],[0,.45,1.3]],c=new T.CatmullRomCurve3(L.map(p=>new T.Vector3(...p)),true);a.tube(R,L,.09,90,true);for(let i=0;i<16;i++){const p=c.getPointAt(i/16);a.barre(P,[p.x,0,p.z],[p.x,p.y,p.z],.045)}a.boite(B,3.6,.15,3,0,.07,0);const W=[0,1,2].map(i=>{const b=atelier();b.boite(i?B:J,.36,.3,.52,0,.2,0);b.boule(O,.12,0,.45,0);return b.fini()}),v=new T.Vector3();
       return groupe(a.fini(),...W,{t:t=>W.forEach((o,i)=>{const s=((t*.13-i*.035)%1+1)%1;c.getPointAt(s,o.position);c.getPointAt((s+.01)%1,v);o.parent&&o.lookAt(o.parent.localToWorld(v))})})},
     feu(){const a=atelier();a.boite(B,3,.5,2,0,.25,0);a.boite(J,3.05,.12,2.05,0,.5,0);[[-1,R],[-.35,J],[.35,Bl],[1,O]].forEach(([x,c],i)=>{const h=1.3+(i%2)*.4;a.cyl(c,.2,.2,h,x,.5+h/2,.1);a.cone(N,.28,.5,x,.75+h,.1)});const E=[[R,-.8,4.1],[J,.75,4.7],[C,0,3.6]].map(([c,x,y])=>{const b=atelier();for(let i=0;i<26;i++){const k=i/25,f=Math.acos(1-2*k),u=i*2.4;const d=[Math.sin(f)*Math.cos(u),Math.cos(f),Math.sin(f)*Math.sin(u)];b.barre(c,d.map(n=>n*.45),d.map(n=>n),.035);b.boule(c,.07,d[0],d[1],d[2])}return place(b.fini(LUEUR),x,y,0)});return groupe(a.fini(),...E,{t:t=>E.forEach((o,i)=>{const u=(t*.45+i*.37)%1;o.scale.setScalar(Math.max(.01,u<.35?Math.sin(u/.35*1.57):Math.max(0,1-(u-.35)*2.2)))})})}};
-  return{CX,RI,RE,RP,RS,BORD,PAS,angle,pas,socle,polaire,atelier,stand:m=>STAND[m](),MODELES:Object.keys(STAND),ENCRES:{R,B,J,N,V,P,O,C,Bo,Bl,Vc,Gr},
-    init(three){T=three;MAT=new T.MeshLambertMaterial({vertexColors:true});LUEUR=new T.MeshBasicMaterial({vertexColors:true});return{MAT,LUEUR}}}
+  /* ---------- le plateau ---------- */
+  const TAU=Math.PI*2,ECH=.9;let D=null;
+  /* un dessin SVG posé sur une matière */
+  function decalque(svg,l,h,ok){const c=document.createElement('canvas');c.width=l;c.height=h;const t=new T.CanvasTexture(c),i=new Image();t.colorSpace=T.SRGBColorSpace;t.anisotropy=window.TELE?2:8;
+    i.onload=()=>{c.getContext('2d').drawImage(i,0,0,l,h);t.needsUpdate=true;P3D.reveiller(300);if(ok)ok()};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return t}
+  const aplat=(tx,l,h,o)=>{const m=new T.Mesh(new T.PlaneGeometry(l,h).rotateX(-Math.PI/2),new T.MeshLambertMaterial(Object.assign({map:tx,transparent:true},o)));m.receiveShadow=true;return m};
+  /* une case : un quartier d'anneau épais */
+  function quartier(c,h){const a=angle(c),d=PAS/2-.018,s=new T.Shape(),x=c>13?CX:-CX;s.absarc(x,0,RE,-(a-d),-(a+d),true);s.absarc(x,0,RI,-(a+d),-(a-d),false);s.closePath();return new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:2,curveSegments:10}).rotateX(-Math.PI/2)}
+  const FONDS={midi:[J,N],minuit:[N,P],quiz:[P,R],controle:[Gr,Bl],panne:[N,J]};
+  const EMBLEME={quiz:x=>{x.font='900 210px Anybody,sans-serif';x.fillText('?',128,150)},controle:x=>{x.font='900 100px Anybody,sans-serif';x.fillText('10 %',128,138)},
+    panne:x=>{x.beginPath();[[150,20],[70,150],[122,150],[100,240],[190,100],[134,100]].forEach(p=>x.lineTo(...p));x.fill()}};
+  function etiquette(M,c,K,f){return M.image(320,128,(x,l,h)=>{x.fillStyle=f[2];x.textAlign='center';x.textBaseline='middle';x.font='800 37px "Bricolage Grotesque",sans-serif';const L=K.n.length>11&&K.n.includes(' ')?(i=>[K.n.slice(0,i),K.n.slice(i+1)])(K.n.lastIndexOf(' ')):[K.n];
+      L.forEach((t,i)=>{const w=x.measureText(t).width;x.save();x.translate(l/2,h/2-(L.length-1)*19-19+i*36);x.scale(Math.min(1,300/w),1);x.fillText(t,0,0);x.restore()});x.font='900 38px Anybody,sans-serif';x.fillText(K.p,l/2,h/2+(L.length>1?46:26))})}
+  function construire(three,racine,mat,M){T=three;MAT=new T.MeshLambertMaterial({vertexColors:true});LUEUR=new T.MeshBasicMaterial({vertexColors:true});
+    M.scene.fog.near=95;M.scene.fog.far=260;
+    const d=D={M,S:{},plats:[],anime:[],portrait:null,badges:{},cibles:[]};
+    const sol=new T.Mesh(new T.CircleGeometry(90,48).rotateX(-Math.PI/2),d.sol=new T.MeshLambertMaterial({color:P}));sol.position.y=-.35;sol.receiveShadow=true;racine.add(sol);
+    /* l'herbe sous chaque boucle, le disque du soleil et celui de la lune, avec leur visage */
+    const visages=[['M',J,-CX],['N','#8fbcd3',CX]].map(([q,c,x],i)=>{
+      const rond=new T.Mesh(new T.CylinderGeometry(RE+.7,RE+.9,.3,72),mat(i?'#2f6296':'#f6d27e'));rond.position.set(x,-.2,0);rond.receiveShadow=true;racine.add(rond);
+      const a=atelier();a.cyl(c,5,5.1,.5,0,.2,0,0,0,0,56);if(!i)for(let k=0;k<16;k++){const u=k*TAU/16;a.pose(new T.ConeGeometry(.95,1.7,3),R,6.1*Math.cos(u),.02,6.1*Math.sin(u),0,-u,-Math.PI/2,.22,1,1)}else for(let k=0;k<11;k++){const u=k*TAU/11+.3;a.pose(new T.OctahedronGeometry(.42),P,6.2*Math.cos(u),.25,6.2*Math.sin(u),0,u,0,1,.5,1)}
+      const g=new T.Group();g.position.x=x;const corps=a.fini(d['mat'+i]=new T.MeshLambertMaterial({vertexColors:true}));g.add(corps);
+      const v=aplat(decalque(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200" color="#1c1b22" fill="#1c1b22"><style>.ouvre{display:none}</style>${VISAGE[q]}</svg>`,512,512),7.6,7.6);v.position.y=.47;g.add(v);d.plats.push([v,null]);racine.add(g);return g});
+    /* les cases */
+    FOIRE.CASES.forEach((K,c)=>{if(!c)return;const f=K.t==='stand'?FOIRE.FAM[K.f]:[K.n,...FONDS[K.t]],o=new T.Mesh(quartier(c,.34),mat(f[1]));o.castShadow=o.receiveShadow=true;o.userData.nom=c;racine.add(o);
+      if(K.t==='stand'){const e=aplat(etiquette(M,c,K,f),3.2,1.28),p=polaire(c,8.5);e.position.set(p.x,.42,p.z);racine.add(e);d.plats.push([e,c])}
+      else{const p=polaire(c,10.2),svg=K.t==='midi'||K.t==='minuit',tx=svg?decalque(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 200 200" color="#1c1b22" fill="#1c1b22"><style>.ouvre{display:none}</style><circle cx="100" cy="100" r="98" fill="${K.t==='midi'?R:'#b5d6dc'}"/>${K.t==='midi'?'<circle cx="100" cy="100" r="84" fill="#f6d27e"/>':''}${VISAGE[K.t==='midi'?'M':'N']}</svg>`,256,256):M.image(256,256,x=>{x.fillStyle=f[2];x.textAlign='center';x.textBaseline='middle';EMBLEME[K.t](x)});
+        const e=aplat(tx,2.9,2.9);e.position.set(p.x,.42,p.z);racine.add(e);d.plats.push([e,null])}});
+    /* la grande place : un damier rond, et la caisse avec son horloge moitié soleil, moitié lune */
+    {const a=atelier();a.cyl(P,4.7,4.8,.4,0,.14,0,0,0,0,48);a.cyl(R,4.3,4.3,.06,0,.35,0,0,0,0,48);a.cyl(P,3.7,3.7,.06,0,.37,0,0,0,0,48);for(let k=0;k<12;k++){const u=k*TAU/12;a.cyl(k%2?J:B,.34,.34,.06,4*Math.cos(u),.38,4*Math.sin(u),0,0,0,16)}
+      const o=a.fini();o.userData.nom=0;racine.add(o);
+      const e=aplat(M.image(512,300,(x,l,h)=>{x.fillStyle=N;x.textAlign='center';x.textBaseline='middle';x.font='900 92px Anybody,sans-serif';x.fillText('La foire',l/2,h/2-42);x.fillText('d’empoigne',l/2,h/2+44,l-20)}),5.4,3.16);e.position.y=.42;racine.add(e);d.plats.push([e,null]);const g=new T.Group(),k=atelier();k.boite(B,2.2,1.9,1.5,0,1.3,0);k.boite(P,1.5,.85,.1,0,1.6,.75);k.boite(N,1.2,.6,.12,0,1.65,.76);k.boite(J,2.4,.16,1.8,0,1.12,.12);k.auvent(R,Bl,2.6,1.1,0,2.55,.45);k.boite(P,1.9,.25,1.3,0,2.4,-.1);k.cyl(N,.95,.95,.3,0,3.5,0,Math.PI/2,0,0,28);g.add(k.fini());
+      const h=atelier();h.pose(new T.CylinderGeometry(.8,.8,.34,28,1,false,0,Math.PI),J,0,0,0,Math.PI/2);h.pose(new T.CylinderGeometry(.8,.8,.34,28,1,false,Math.PI,Math.PI),C,0,0,0,Math.PI/2);h.barre(N,[0,0,.2],[0,.6,.2],.05);h.barre(N,[0,0,.2],[.4,0,.2],.05);d.horloge=h.fini();d.horloge.position.set(0,3.5,.02);g.add(d.horloge);g.position.set(0,.3,-2.9);d.caisse=g;racine.add(g)}
+    /* autour : des arbres en carton et des guirlandes de fanions */
+    {const a=atelier();let g=7;const al=()=>(g=g*16807%2147483647)/2147483647;for(let i=0;i<74;i++){const u=al()*TAU,m=i%2?1:-1,r=RE+2.4+al()*9,x=m*CX+r*Math.cos(u),z=r*Math.sin(u);if(Math.hypot(x+m*CX,z)<RE+1.8||Math.abs(z)>19||Math.abs(x)<2&&z>0)continue;const h=1.1+al()*1.3;a.cyl(Bo,.13,.16,.8,x,0,z,0,0,0,6);if(al()<.6){a.cone(V,.85*h*.7,h*1.5,x,.3+h*.8,z,9);a.cone('#2b8f6d',.62*h*.7,h*1.1,x,.5+h*1.4,z,9)}else a.boule(al()<.5?Vc:V,h*.62,x,.4+h*.62,z)}racine.add(a.fini())}
+    for(const c of FOIRE.STANDS){const g=new T.Group(),p=socle(c);g.position.set(p.x,.36,p.z);g.userData.nom=c;racine.add(g);d.S[c]={g,k:''};terrain(c)}
+    for(let i=0;i<2;i++){const o=new T.Mesh(new T.TorusGeometry(1.9,.16,8,40).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:i?C:J}));o.visible=false;racine.add(o);d.cibles.push(o)}
+    orienter(0)}
+  /* un terrain à vendre : une pancarte à la couleur de la famille */
+  function terrain(c){const s=D.S[c],K=FOIRE.CASES[c],f=FOIRE.FAM[K.f];vider(s);const a=atelier();a.cyl('#d9c49a',1.55,1.6,.08,0,.04,0,0,0,0,24);a.cyl(Bo,.08,.08,1.5,0,.75,0,0,0,0,6);a.boite(Bl,1.8,.95,.1,0,1.55,.02);const o=a.fini();s.g.add(o);
+    const t=new T.Mesh(new T.PlaneGeometry(1.7,.85),new T.MeshLambertMaterial({map:D.M.image(170,85,(x,l,h)=>{x.fillStyle=f[1];x.fillRect(0,0,l,h);x.fillStyle=f[2];x.textAlign='center';x.textBaseline='middle';x.font='900 46px Anybody,sans-serif';x.fillText(K.p,l/2,h/2+3)})}));t.position.set(0,1.55,.08);s.g.add(t)}
+  function vider(s){while(s.g.children.length){const o=s.g.children[0];s.g.remove(o);o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material&&x.material!==MAT&&x.material!==LUEUR&&x.material.map&&!x.userData.garde){x.material.map.dispose();x.material.dispose()}})}s.anime=null}
+  /* le propriétaire et ses ampoules, sur une bulle au-dessus du stand */
+  function bulle(p,l,max){const o=encre(p),pts=[0,1,2].map(i=>`<circle cx="${72+i*56}" cy="222" r="21" fill="${i<l?'#ffd95a':'#1c1b22'}" stroke="#1c1b22" stroke-width="8"/>${i<l?`<circle cx="${66+i*56}" cy="215" r="6" fill="#fffaf0"/>`:''}`).join('');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256"><circle cx="128" cy="100" r="98" fill="${o.p}"/><circle cx="128" cy="100" r="98" fill="none" stroke="#fffaf0" stroke-width="8"/><clipPath id="r"><circle cx="128" cy="100" r="86"/></clipPath><circle cx="128" cy="100" r="86" fill="#f2e6cd"/><g clip-path="url(#r)"><svg x="34" y="14" width="188" height="188" viewBox="-22 -58 290 290">${dessin(p,1)}</svg></g>${pts}</svg>`;
+    const m=new T.Sprite(new T.SpriteMaterial({map:decalque(svg,256,256)}));m.scale.set(2.1,2.1,1);m.userData.fantome=true;return m}
+  /* la hauteur de chaque modèle, pour poser la bulle juste au-dessus */
+  const HAUT={};const hauteur=(m,o)=>HAUT[m]=HAUT[m]||new T.Box3().setFromObject(o).max.y;
+  function eclairer(g,off){g.traverse(o=>{if(o.isMesh&&(o.material===MAT||o.material===LUEUR||o.userData.eteint)){if(off){o.userData.vrai=o.userData.vrai||o.material;o.material=D.nuitMat=D.nuitMat||new T.MeshLambertMaterial({vertexColors:true,color:'#4a4d5c'});o.userData.eteint=true}}})}
+  function batir(c,s,p,l,neuf){const e=D.S[c];vider(e);const o=encre(p),b=new T.Mesh(new T.CylinderGeometry(1.95,2.05,.16,36),D.M.mat(o.p));b.receiveShadow=true;b.position.y=.06;e.g.add(b);
+    const m=STAND[FOIRE.CASES[c].m]();hauteur(FOIRE.CASES[c].m,m);m.scale.setScalar(ECH);m.position.y=.14;e.g.add(m);e.anime=s.off?null:m.userData.anime;if(e.anime)e.anime(c);
+    /* les ampoules : une guirlande allumée par niveau */
+    if(l&&!s.off){const a=atelier();for(let k=0;k<l*9;k++){const u=k*TAU/(l*9);a.boule('#ffd95a',.13,1.98*Math.cos(u),.2,1.98*Math.sin(u))}e.g.add(a.fini(LUEUR))}
+    if(s.off)eclairer(m,true);const h=bulle(p,l);h.position.y=.14+hauteur(FOIRE.CASES[c].m,m)*ECH+1.1;e.g.add(h);
+    if(neuf)D.M.anime(700,k=>{const z=k<1?1+Math.sin(k*Math.PI*2.5)*.22*(1-k):1;m.scale.set(ECH*z*Math.min(1,k*1.6+.05),ECH*(2-z)*Math.min(1,k*1.6+.05),ECH*z*Math.min(1,k*1.6+.05))},{facile:x=>x});
+    face(e.g)}
+  const face=g=>{g.rotation.y=D.portrait?Math.PI/2:0};
+  /* tout ce qui se lit se tourne vers la caméra, à l'horizontale ou à la verticale */
+  function orienter(por){if(D.portrait===por)return;D.portrait=por;const az=por?Math.PI/2:0;D.plats.forEach(([o,c])=>{let r=az;if(c){/* le nom suit le bord de sa case, toujours à l'endroit */const a=angle(c);r=Math.PI/2-a;let e=(r-az)%TAU;if(e>Math.PI)e-=TAU;if(e<-Math.PI)e+=TAU;if(Math.abs(e)>Math.PI/2+.01)r+=Math.PI}o.rotation.y=r});for(const c in D.S)face(D.S[c].g);D.caisse.rotation.y=az;const q=por?{x:-2.9,z:0}:{x:0,z:-2.9};D.caisse.position.set(q.x,.3,q.z)}
+  /* met les stands à jour d'après l'état de la partie */
+  function montrer(v,joueur){const g=v.g;for(const c of FOIRE.STANDS){const s=g.S[c],e=D.S[c],p=s&&joueur(s.p),l=s?FOIRE.niveau(g,c):0,k=s&&p?[s.p,l,!!s.off,JSON.stringify(p.av)].join():'';if(k===e.k)continue;const neuf=!!D.vu&&(!e.k||e.p!==s?.p||l>e.l);e.k=k;e.p=s&&s.p;e.l=l;if(k)batir(+c,s,p,l,neuf);else terrain(+c);D.M.reveiller(400)}D.vu=true}
+  const cibler=L=>{D.cibles.forEach((o,i)=>{const c=L[i];o.visible=c!=null;if(c!=null){const p=pas(c);o.position.set(p.x,.6,p.z)}});P3D.reveiller(300)};
+  function image(t,dt,M){const L=M.lumiere;D.sol.color.set(L.sol);
+    /* la vue en hauteur montre le huit debout */
+    orienter(Math.abs(M.v.az)>45?1:0);
+    for(const c in D.S){const e=D.S[c];if(e.anime)e.anime(t+c*1.7)}
+    D.horloge.rotation.z=(D.horloge.rotation.z*.94)+(D.nuit?Math.PI:0)*.06;
+    D.cibles.forEach((o,i)=>{if(o.visible)o.scale.setScalar(1+Math.sin(t*5+i)*.08)});return true}
+  /* le côté qui rapporte double brille, l'autre pâlit */
+  function heure(nuit,final){D.nuit=nuit;[0,1].forEach(i=>D['mat'+i].color.set(final||i===(nuit?1:0)?'#ffffff':'#b4b8c2'))}
+  return{CX,RI,RE,RP,PAS,angle,pas,socle,polaire,construire,image,montrer,cibler,heure,BOITE:{x:[-23.7,23.7],z:[-12.8,12.8],h:2.5}}
 })();

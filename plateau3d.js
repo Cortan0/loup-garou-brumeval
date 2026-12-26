@@ -28,7 +28,7 @@ const P3D=(()=>{
     nuit:{ciel:'#16233f',sol:'#24406b',soleil:'#a9c8ff',force:1.25,haut:'#6f92c9',bas:'#2a2f55',ambiante:1.25,az:42,el:48}};
   const possible=()=>{if(echec||dehors())return false;try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}};
   let peut=null;const dispo=()=>peut===null?peut=possible():peut&&!echec;
-  const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=33';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
+  const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=34';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
   const doux=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,sortie=k=>1-Math.pow(1-k,3);
 
   /* ---------- le dessin ---------- */
@@ -70,7 +70,7 @@ const P3D=(()=>{
     const b=M.def.boite,m=M.bords,c=new T.PerspectiveCamera(M.cam.fov,M.l/M.h,.1,500),lx=Math.max(.2,1-(m.g+m.d)/M.l),ly=Math.max(.2,1-(m.h+m.b)/M.h),
       X=(b.x[0]+b.x[1])/2,Z=(b.z[0]+b.z[1])/2,P=[];for(const x of b.x)for(const z of b.z)for(const y of [0,b.h||0])P.push(new T.Vector3(x,y,z));
     /* la perspective fait paraître le bord proche plus grand : on règle aussi le point visé, en profondeur */
-    let bon={dist:60,z:Z};for(let d=0;d<=8;d++){const z=Z+(b.z[1]-b.z[0])*(d-2)*.035;let bas=2,haut=200;for(let i=0;i<22;i++){const k=(bas+haut)/2;
+    let bon={dist:1e9,z:Z};for(let d=0;d<=8;d++){const z=Z+(b.z[1]-b.z[0])*(d-2)*.035;let bas=2,haut=200;for(let i=0;i<22;i++){const k=(bas+haut)/2;
         c.position.set(X+Math.sin(az)*Math.cos(el)*k,Math.sin(el)*k,z+Math.cos(az)*Math.cos(el)*k);c.lookAt(X,0,z);c.updateMatrixWorld();
         if(P.every(p=>{const q=p.clone().project(c);return Math.abs(q.x)<=lx&&Math.abs(q.y)<=ly&&q.z<1}))haut=k;else bas=k}
       if(haut<bon.dist)bon={dist:haut,z}}
