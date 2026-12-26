@@ -14,10 +14,12 @@
    M.pions([{p:joueur,k:case,pos:[x,y,z]}],{taille})  pose ou retire les pions ; ceux d'une même case k s'écartent
    M.deplacer(id,[{k,pos}…],{pas:380,avance:0,saut:.5,surCase(i){}})   promesse ; avance : ms déjà écoulées
    M.des([3,5],{pos:[x,y,z],ms:1900,avance:0,ecart:1.1,taille:.62,surRebond(){}})   promesse ; M.sansDes() les range
-   M.camera({cible:[x,y,z],dist,az,el},ms)            cadrage libre ; M.ensemble(ms) : tout le plateau
+   M.camera({cible:[x,y,z],dist,az,el},ms)            cadrage libre ; M.ensemble(ms,boite) : tout le plateau, ou la partie
+                                                      contenue dans boite (même forme que la première), gardée jusqu'au prochain M.ensemble(ms,null)
    M.marges({g,d,h,b})                                en px, les bords cachés par des panneaux : la vue se centre dans ce qui reste
    M.anime(ms,f,{avance,facile})                      f(0→1) ; promesse
    M.ecran([x,y,z])                                   où tombe un point sur l'écran, en px dans le canvas
+   M.fondre(groupe)                                   à la fin de construire : réunit ce qui ne bouge pas, pour les petites machines
    M.reveiller(ms)                                    redessine pendant ms, après avoir changé la scène à la main */
 const P3D=(()=>{
   let lib=null,R=null,toile=null,M=null,echec=false,boucle=0,avant=0,eveil=0,lent=0,images=0,niveau=0,taille='';
@@ -25,7 +27,7 @@ const P3D=(()=>{
   const AMBIANCES={
     jour:{ciel:'#b5d6dc',sol:'#f2e6cd',soleil:'#fff1d6',force:2.15,haut:'#ffffff',bas:'#e9cfa4',ambiante:1.6,az:-38,el:52},
     soir:{ciel:'#f2b49c',sol:'#f0c9a0',soleil:'#ffb066',force:2.6,haut:'#ffdcc4',bas:'#b56a5a',ambiante:1.45,az:-68,el:28},
-    nuit:{ciel:'#16233f',sol:'#24406b',soleil:'#a9c8ff',force:1.25,haut:'#6f92c9',bas:'#2a2f55',ambiante:1.25,az:42,el:48}};
+    nuit:{ciel:'#16233f',sol:'#24406b',soleil:'#a9c8ff',force:1.5,haut:'#86a6d8',bas:'#3a4070',ambiante:1.6,az:42,el:48}};
   const possible=()=>{if(echec||dehors())return false;try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}};
   let peut=null;const dispo=()=>peut===null?peut=possible():peut&&!echec;
   const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=33';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
@@ -48,7 +50,7 @@ const P3D=(()=>{
     const dt=Math.min(.1,(t-avant)/1000);
     /* au repos, un téléphone ou une télé n'a pas besoin de soixante images par seconde */
     if(t>eveil&&!M.films.length&&t-avant<(TV?66:30))return relancer();
-    avant=t;if(!mesurer())return relancer();
+    avant=t;if(!mesurer())return;/* caché : poser() ou un changement de taille relancera */
     M.films=M.films.filter(f=>f(t));
     const vit=M.def.image?M.def.image(t/1000,dt,M):false;tourner(dt);
     R.render(M.scene,M.cam);
@@ -67,10 +69,10 @@ const P3D=(()=>{
     const dx=(m.g-m.d)/2,dy=(m.h-m.b)/2;if(dx||dy)c.setViewOffset(M.l,M.h,-dx,-dy,M.l,M.h);else c.clearViewOffset();c.updateProjectionMatrix();c.updateMatrixWorld()}
   /* la distance à laquelle toute la boîte tient dans la partie visible */
   function recul(T,az,el){
-    const b=M.def.boite,m=M.bords,c=new T.PerspectiveCamera(M.cam.fov,M.l/M.h,.1,500),lx=Math.max(.2,1-(m.g+m.d)/M.l),ly=Math.max(.2,1-(m.h+m.b)/M.h),
+    const b=M.cadre||M.def.boite,m=M.bords,c=new T.PerspectiveCamera(M.cam.fov,M.l/M.h,.1,500),lx=Math.max(.2,1-(m.g+m.d)/M.l),ly=Math.max(.2,1-(m.h+m.b)/M.h),
       X=(b.x[0]+b.x[1])/2,Z=(b.z[0]+b.z[1])/2,P=[];for(const x of b.x)for(const z of b.z)for(const y of [0,b.h||0])P.push(new T.Vector3(x,y,z));
     /* la perspective fait paraître le bord proche plus grand : on règle aussi le point visé, en profondeur */
-    let bon={dist:60,z:Z};for(let d=0;d<=8;d++){const z=Z+(b.z[1]-b.z[0])*(d-2)*.035;let bas=2,haut=200;for(let i=0;i<22;i++){const k=(bas+haut)/2;
+    let bon={dist:1e9,z:Z};for(let d=0;d<=8;d++){const z=Z+(b.z[1]-b.z[0])*(d-2)*.035;let bas=2,haut=200;for(let i=0;i<22;i++){const k=(bas+haut)/2;
         c.position.set(X+Math.sin(az)*Math.cos(el)*k,Math.sin(el)*k,z+Math.cos(az)*Math.cos(el)*k);c.lookAt(X,0,z);c.updateMatrixWorld();
         if(P.every(p=>{const q=p.clone().project(c);return Math.abs(q.x)<=lx&&Math.abs(q.y)<=ly&&q.z<1}))haut=k;else bas=k}
       if(haut<bon.dist)bon={dist:haut,z}}
@@ -140,10 +142,18 @@ const P3D=(()=>{
     let jC=0;const aller=(n,ms)=>{const d=Object.assign({},m.v),j=++jC;if(!ms){Object.assign(m.v,n);cadrer();return reveiller(),Promise.resolve()}return m.anime(ms,k=>{if(j!==jC)return;for(const i in n)m.v[i]=d[i]+(n[i]-d[i])*k;cadrer()})};
     m.camera=(o,ms=900)=>{m.libre=true;const n={};if(o.cible)[n.x,n.y,n.z]=o.cible;for(const k of ['dist','az','el'])if(o[k]!=null)n[k]=o[k];
       /* dist : la distance pour un écran large ; plus loin quand la vue est étroite */if(n.dist)n.dist*=Math.max(1,1.35/((m.l-m.bords.g-m.bords.d)/(m.h-m.bords.h-m.bords.b)));return aller(n,ms)};
-    m.ensemble=(ms=900)=>{m.libre=false;const haut=(m.l-m.bords.g-m.bords.d)<(m.h-m.bords.h-m.bords.b),v=Object.assign({az:0,el:52},def.vue,haut&&def.vue&&def.vue.portrait),az=v.az,el=v.el;return aller(Object.assign(recul(T,az*RAD,el*RAD),{az,el}),ms)};
+    m.ensemble=(ms=900,cadre)=>{m.libre=false;if(cadre!==undefined)m.cadre=cadre;const haut=(m.l-m.bords.g-m.bords.d)<(m.h-m.bords.h-m.bords.b),v=Object.assign({az:0,el:52},def.vue,haut&&def.vue&&def.vue.portrait),az=v.az,el=v.el;return aller(Object.assign(recul(T,az*RAD,el*RAD),{az,el}),ms)};
     m.marges=b=>{const n=Object.assign({g:0,d:0,h:0,b:0},b);if(['g','d','h','b'].every(k=>n[k]===m.bords[k]))return;m.bords=n;if(m.libre)cadrer();else m.ensemble(0)};
     m.ecran=p=>{const q=new T.Vector3(...p).project(m.cam);return{x:(q.x+1)/2*m.l,y:(1-q.y)/2*m.h,devant:q.z<1}};
     m.reveiller=reveiller;m.image=(l,h,f)=>image(T,l,h,f);m.cube=(n,r,s)=>cube(T,n,r,s);
+    /* réunit en un seul objet tout ce qui est immobile et de la même matière : dix fois moins de travail pour une télé.
+       Ne touche pas à ce qui a un nom (userData.nom), une image, ou userData.vif */
+    m.fondre=(G=m.racine)=>{G.updateMatrixWorld(true);const L={},inv=new T.Matrix4().copy(G.matrixWorld).invert(),voir=o=>{if(o.userData.nom!=null||o.userData.vif||o.userData.pion)return;
+        if(o.isMesh&&!Array.isArray(o.material)&&!o.material.map&&o.visible)(L[o.material.uuid+o.castShadow+o.receiveShadow]=L[o.material.uuid+o.castShadow+o.receiveShadow]||[]).push(o);o.children.slice().forEach(voir)};G.children.slice().forEach(voir);
+      for(const k in L){const O=L[k];if(O.length<2)continue;const P=[],N=[];for(const o of O){const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));P.push(g.attributes.position.array);N.push(g.attributes.normal.array)}
+        const n=P.reduce((s,a)=>s+a.length,0),p=new Float32Array(n),q=new Float32Array(n);let i=0;P.forEach((a,j)=>{p.set(a,i);q.set(N[j],i);i+=a.length});
+        const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));const f=new T.Mesh(g,O[0].material);f.castShadow=O[0].castShadow;f.receiveShadow=O[0].receiveShadow;
+        O.forEach(o=>{if(o.children.length){o.geometry=new T.BufferGeometry()}else o.parent.remove(o)});G.add(f)}};
     /* ---------- pions ---------- */
     const place=(id,pos,e,ms)=>{const g=m.P[id],a=g.position.clone(),z=new T.Vector3(pos[0]+e[0],pos[1],pos[2]+e[1]);if(a.distanceTo(z)<.001)return;if(!ms)g.position.copy(z),reveiller();else m.anime(ms,k=>{if(!g.userData.marche)g.position.lerpVectors(a,z,k)})};
     m.pions=(L,{taille=1,ms=300}={})=>{const s=L.map(x=>x.p.id);m.taillePion=taille;for(const id in m.P)if(!s.includes(id)){m.racine.remove(m.P[id]);delete m.P[id]}
@@ -170,7 +180,7 @@ const P3D=(()=>{
       return m.anime(ms,f,{avance,facile:x=>x})};
     poserA(AMBIANCES.jour);def.construire(T,m.racine,m.mat,m);
     m.anime(1,()=>{});return m}
-  return{AMBIANCES,get dispo(){return dispo()},get monde(){return M},doux,sortie,
+  return{AMBIANCES,charger,get dispo(){return dispo()},get monde(){return M},doux,sortie,
     monter(cle,def){if(M&&M.cle===cle){return Promise.resolve(M)}if(!dispo())return Promise.resolve(null);
       return charger().then(T=>{if(M&&M.cle===cle)return M;preparer(T);if(M)liberer();taille='';const m=monde(T,cle,Object.assign({},def,{image:(t,dt,w)=>{for(const id in w.P){const g=w.P[id];g.userData.plan.rotation.y=Math.atan2(w.cam.position.x-g.position.x,w.cam.position.z-g.position.z)*.8}return def.image?def.image(t,dt,w):false}}));poser();return m}).catch(e=>{console.error(e);echec=true;APP.render();return null})},
     poser,quitter(){if(M){liberer();M=null}},reveiller};
