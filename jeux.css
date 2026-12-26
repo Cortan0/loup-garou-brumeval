@@ -549,6 +549,7 @@ body:not(.suspense) .fini .bon{--e:#17614a!important;background:var(--ve)!import
 .hcq.rv .reps{grid-auto-rows:minmax(92px,1fr)}
 .affichette{display:block;width:100%;height:auto}.hcx>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px}.bas .hcx{flex:1 1 100%;max-width:none}.hcx .affichette:first-child{outline:6px solid var(--ja)}
 /* la bulle de Midi et Minuit se pose à côté des joueurs, jamais dessus */
+.plateaux .a-plat{transform:translate(290px,12px)}.jeux.une.plateaux .cad b{max-width:8ch}@media(max-width:900px){.plateaux .a-plat{transform:translate(95px,-14px) scale(.62)}}
 html[data-monde=couleur]:is([data-ph^=lancer],[data-ph^=des],[data-ph^=chemin],[data-ph^=theme],[data-ph^=tram],[data-ph^=cadran],[data-ph^=presse],[data-ph^=affiche],[data-ph^=marche],[data-ph^=trajet]) #dit::before{display:none}
 @media(min-width:901px){html[data-monde=couleur]:is([data-ph^=lancer],[data-ph^=des],[data-ph^=chemin],[data-ph^=theme],[data-ph^=tram],[data-ph^=cadran],[data-ph^=presse],[data-ph^=affiche],[data-ph^=marche],[data-ph^=trajet]) #dit{left:calc(max(12px,1vw) + clamp(206px,15.500vw,280px) + 18px);top:calc(var(--h) + 13px)}}
 @media(max-width:900px){html[data-monde=couleur]:is([data-ph^=lancer],[data-ph^=des],[data-ph^=chemin],[data-ph^=theme],[data-ph^=tram],[data-ph^=cadran],[data-ph^=presse],[data-ph^=affiche],[data-ph^=marche],[data-ph^=trajet]) #dit{top:calc(var(--h) + env(safe-area-inset-top) + 88px)}}

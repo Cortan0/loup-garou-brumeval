@@ -183,8 +183,7 @@ Quel leader indien a mené une marche du sel en 1930 ?|Gandhi|Nehru|Tagore|Boudd
 Quelle femme politique a défendu la loi sur l’avortement en France en 1974 ?|Simone Veil|Simone de Beauvoir|Édith Cresson|Louise Michel|Rescapée d’Auschwitz, elle a ensuite présidé le Parlement européen.
 Quelle reine a régné 70 ans sur le Royaume-Uni ?|Élisabeth II|Victoria|Élisabeth Ire|Anne|Elle est montée sur le trône en 1952 et est morte en 2022.
 Quel navigateur portugais a rejoint l’Inde par la mer en 1498 ?|Vasco de Gama|Magellan|Jacques Cartier|Christophe Colomb|Il a contourné l’Afrique par le cap de Bonne-Espérance.
-Quel empereur a été vaincu à Waterloo ?|Napoléon Ier|Napoléon III|Charlemagne|Guillaume II|C’était le 18 juin 1815, dans l’actuelle Belgique.
-Quel mur est tombé en novembre 1989 ?|Le mur de Berlin|Le mur d’Hadrien|Le mur des Lamentations|Le mur de l’Atlantique|Il coupait la ville en deux depuis 1961.`,
+Quel empereur a été vaincu à Waterloo ?|Napoléon Ier|Napoléon III|Charlemagne|Guillaume II|C’était le 18 juin 1815, dans l’actuelle Belgique.`,
 /* Espace */
 espace:`Quelle planète est la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre|Elle en fait le tour en 88 jours seulement.
 Quelle est la plus grande planète du système solaire ?|Jupiter|Saturne|Neptune|Uranus|On pourrait y loger plus de mille planètes comme la Terre.
@@ -400,8 +399,7 @@ Qui a écrit « La Métamorphose », où un homme se réveille en insecte ?|Fran
 Quelle autrice a créé la série « Harry Potter » ?|J. K. Rowling|Suzanne Collins|Enid Blyton|Stephenie Meyer|Plusieurs éditeurs avaient d’abord refusé son manuscrit.
 Quelle héroïne se bat dans « Hunger Games » ?|Katniss Everdeen|Hermione Granger|Bella Swan|Arya Stark|Elle prend la place de sa petite sœur aux jeux.
 Comment appelle-t-on le résumé au dos d’un livre ?|La quatrième de couverture|La préface|L’épilogue|La jaquette|On compte les faces de la couverture : devant, ses deux intérieurs et le dos.
-Quel conte raconte l’histoire de trois maisons de paille, de bois et de briques ?|Les Trois Petits Cochons|Boucle d’or|Hansel et Gretel|Le Chat botté|Seule la maison de briques résiste au souffle du loup.
-Qui a imaginé le capitaine Nemo et son « Nautilus » ?|Jules Verne|H. G. Wells|Hergé|Robert Louis Stevenson|On le rencontre dans « Vingt mille lieues sous les mers ».`,
+Quel conte raconte l’histoire de trois maisons de paille, de bois et de briques ?|Les Trois Petits Cochons|Boucle d’or|Hansel et Gretel|Le Chat botté|Seule la maison de briques résiste au souffle du loup.`,
 /* Animaux */
 animaux:`Quel animal est le plus rapide sur terre ?|Le guépard|Le lion|L’antilope|L’autruche|Il ne tient sa vitesse maximale que quelques centaines de mètres.
 Combien de cœurs possède une pieuvre ?|Trois|Un|Deux|Huit|Deux envoient le sang aux branchies, et le troisième au reste du corps.
@@ -751,7 +749,6 @@ Quel dragon noir est l’ami d’Harold ?|Krokmou|Mushu|Smaug|Falkor|Il s’appe
 Quels petits personnages jaunes adorent les bananes ?|Les Minions|Les Lapins crétins|Les Schtroumpfs|Les Barbapapa|Ils sont nés dans « Moi, moche et méchant », fait en partie en France.
 Quel ninja blond rêve de devenir Hokage ?|Naruto|Sasuke|Goku|Luffy|Il porte en lui un renard à neuf queues.
 Quel chat bleu venu du futur est célèbre au Japon ?|Doraemon|Hello Kitty|Totoro|Meowth|Il sort des gadgets d’une poche sur son ventre.
-Quel ogre vert vit dans un marais ?|Shrek|Hulk|Yoda|Le Grinch|Le dessin animé a reçu le tout premier Oscar du film d’animation.
 De quelle couleur est la salopette de Mario ?|Bleue|Jaune|Verte|Violette|Son pull et sa casquette, eux, sont rouges.
 Quel animal accompagne Tintin dans ses aventures ?|Un fox-terrier|Un caniche|Un teckel|Un husky|Milou est un fox-terrier blanc, présent dès le premier album.`,
 /* Sport */
@@ -927,8 +924,6 @@ Complète : « Mieux vaut tard… »|que jamais|que trop tôt|demain|et sans hâ
 Complète : « À bon chat… »|bon rat|bon chien|bon lait|bon toit|Chaque adversaire trouve quelqu’un à sa hauteur.
 De quelle langue vient le mot « kiosque » ?|Du turc|De l’anglais|Du russe|Du chinois|« Köşk » y désignait un pavillon de jardin.
 De quelle langue vient le mot « ski » ?|Du norvégien|De l’allemand|Du russe|De l’italien|Le mot désignait à l’origine un morceau de bois fendu.
-Comment appelle-t-on un mot qui se lit dans les deux sens ?|Un palindrome|Une anagramme|Un oxymore|Un acronyme|« Radar », « kayak » et « ressasser » en sont trois exemples.
-Que fait-on quand on pose un lapin ?|On ne vient pas au rendez-vous|On raconte une blague|On triche aux cartes|On s’endort|La victime attend, et le lapin ne vient jamais.
 De quelle langue vient le mot « spaghetti » ?|L’italien|L’espagnol|Le grec|Le portugais|C’est un diminutif de « spago », la ficelle.`,
 /* Mythes et légendes */
 mythes:`Qui était la déesse grecque de la sagesse ?|Athéna|Aphrodite|Héra|Artémis|La chouette est son animal, et Athènes porte son nom.
