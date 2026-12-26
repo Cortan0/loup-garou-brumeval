@@ -59,6 +59,7 @@ JEUX.mega={n:'Le méga quiz',qui:'Dès 2 joueurs · 15 à 30 min',min:2,tous:['q
   /* le jeu qui a la main en ce moment, s'il y en a un, et ce que chaque écran doit savoir de la manche */
   sous:h=>h.M&&h.M.sous&&JEUX[h.M.sous],
   vue(h){const M=h.M;return{jeu:M.sous||'mega',encore:M.k<M.L.length-1,mega:{k:M.k+1,n:M.L.length,t:M.k<0?'niveau':M.L[M.k],niv:M.niv,th:M.sous==='blindtest'?TITRES[M.theme].n:M.sous?'':h.g.th||''}}},
+  reprise(h){const d=this.sous(h);if(d&&d.reprise)d.reprise(h)},
   /* ferme une manche et annonce la suivante */
   manche(h){const M=h.M,g=h.g,etat=()=>Object.fromEntries(h.players.map(p=>[p.id,p.partie||0]));
     if(M.k>=0){const m={t:M.L[M.k],avant:M.avant,muet:M.sous==='blindtest'&&!!g.erreur};if(!m.muet)M.bilan.push({t:m.t,G:Object.fromEntries(h.players.map(p=>[p.id,(p.partie||0)-(M.avant[p.id]||0)]))});M.prec=m}
@@ -76,7 +77,7 @@ JEUX.mega={n:'Le méga quiz',qui:'Dès 2 joueurs · 15 à 30 min',min:2,tous:['q
     if(g.t==='rapide')g.E=ECLAIRS(g.n,M.niv);
     this.tour(h)},
   /* une question à quatre réponses, dans un thème ou n'importe où, d'abord parmi les jamais vues */
-  tirer(th,max=999){const T=th||rnd(Object.keys(THEMES_QZ)),l=VUS.trier('choix',banque(H.M.niv).choix.filter(x=>x[0]===T&&x[1][0].length<max).map(x=>x[1]),x=>x[0])[0],r=shuffle(l.slice(1,5));return{q:l[0],r,bon:r.indexOf(l[1]),e:l[5],th:T}},
+  tirer(th,max=999){const B=banque(H.M.niv).choix.filter(x=>x[1][0].length<max),T=th||rnd([...new Set(B.map(x=>x[0]))]),l=VUS.trier('choix',B.filter(x=>x[0]===T).map(x=>x[1]),x=>x[0])[0],r=shuffle(l.slice(1,5));return{q:l[0],r,bon:r.indexOf(l[1]),e:l[5],th:T}},
   tour(h){const g=h.g,M=h.M;if(g.i>=g.n)return this.manche(h);g.i++;g.rep={};g.gain={};g.th='';
     if(g.t==='genre'){
       /* chacun son tour, en commençant par le dernier au classement */
