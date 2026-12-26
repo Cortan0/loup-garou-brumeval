@@ -93,6 +93,16 @@ const REPLIQUES={
   rire:[
     [['M','Pince-sans-rire ! Le premier qui sourit est perdu !'],['N','Enfin un jeu où j’ai toutes mes chances.']],
     [['N','Ce soir, le rire est une faute.'],['M','Oh non. Oh non, non, non. Je ne tiendrai jamais !']]],
+  trois:[
+    [['M','Tout, un mot, rien ! Trois manches, et toujours les mêmes cartes !'],['N','À la fin, vous vous comprendrez d’un regard. Ou pas.']],
+    [['N','Le jour contre la nuit. Je connais déjà le résultat.'],['M','Allez, les Soleils ! On va briller !']]],
+  troisequipes:[[['M','Les Soleils, avec moi !'],['N','Les Lunes, faites comme si vous étiez contentes.']]],
+  trois1:[[['M','Première manche ! Dites tout ce qui vous passe par la tête !'],['N','Sauf le nom. J’écoute.']]],
+  trois2:[[['N','Deuxième manche. Un seul mot. Le rêve.'],['M','Un seul ? Mais je n’y arriverai jamais !']]],
+  trois3:[[['N','Dernière manche. Plus un mot. Enfin.'],['M','On mime ! Que le plus ridicule gagne !']]],
+  troisavant0:[[['M','Allez, les Soleils, on brille !']],[['N','Aux Soleils. Soyez brefs.']],[['M','C’est à nous ! Tout le monde est prêt ?']]],
+  troisavant1:[[['N','Les Lunes. Avec élégance.']],[['M','Au tour des Lunes ! On reste fair-play !']],[['N','À nous. Montrons-leur.']]],
+  troisfort:[[['M','Quelle avalanche de cartes !']],[['N','Impressionnant. Vous partagez un cerveau ?']]],
   riresolo:[[['M','La scène est à toi ! Fais-les craquer !']],[['N','Un artiste seul face au silence. J’adore ce moment.']],[['M','Tous en place ! Plus un sourire !']]],
   rireduel:[[['N','Les yeux dans les yeux. Que le plus triste gagne.']],[['M','Un duel ! Attention aux petits coins de la bouche !']]],
   rirejournal:[[['M','Le journal de la nuit ! Avec vos propres mots !']],[['N','Un texte sérieux, lu par quelqu’un de sérieux. En principe.']]],

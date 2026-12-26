@@ -160,12 +160,12 @@ const verdict=(t,n,suivant='')=>S.view.ecran?`<div class="bilan"><p class="verdi
 function generique(v){const j=JEUX[v.jeu];return `<div class="generique"><div class="gaff">${affiche(v.jeu,true)}</div><div><h1>${j.n}</h1><p>${j.regles}</p>${hote('next','C’est parti')}</div>${duo()}</div>`}
 function finPartie(v,extra=''){
   const t=v.g.scores,L=v.players.slice().sort((a,b)=>t[b.id]-t[a.id]),best=t[L[0].id],win=L.filter(p=>t[p.id]===best&&best>0),un=L.length===1;
-  const titre=un?`${t[L[0].id]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
+  const titre=v.g.titre?v.g.titre:un?`${t[L[0].id]} points`:win.length===1?(win[0].id===v.moi?'Tu gagnes la partie !':`${esc(win[0].name)} gagne la partie !`):win.length?'Égalité au sommet !':'Personne n’a marqué';
   const rg=p=>1+L.filter(q=>t[q.id]>t[p.id]).length,soir=v.players.some(p=>p.score!==t[p.id]),tete1=(win.length?win:L).slice(0,3);
   return `<div class="plateau final ${un?'seul':''}"><div class="cote"><div class="fixe"><i class="soleil"></i><div class="pupitres" style="--co:${tete1.length};--ra:1;--nb:${tete1.length}${window.TELE?`;--w:${Math.round(Math.min(452/tete1.length,460))}px`:''}">${tete1.map(p=>buste(p,`<b>${esc(p.name)}</b>`,'pup')).join('')}</div></div></div><div class="jeuz"><h1>${titre}</h1>${un?'':`<ol class="rangs">${L.map(p=>`<li style="--c:${encre(p).p};--l:${best>0?Math.max(0,t[p.id])/best:0};--i:${rg(p)}"><strong>${rg(p)}</strong>${pav(p,58)}<div><b>${esc(p.name)}</b><i></i></div><span data-de="0">${t[p.id]}</span></li>`).join('')}</ol>`}
    <div class="row fin">${hote('again','Rejouer')}${hote('lobby','Choisir un autre jeu','btn b2')}${v.host?'':`<p>${v.tele&&v.chef?esc(jp(v.chef).name):'L’hôte'} choisit la suite${v.ecran?' sur son téléphone':''}.</p>`}</div>
    ${extra||!un&&soir?`<div class="bas">${extra}${!un&&soir?`<section class="pan"><h3>Toute la soirée</h3><ol class="suite">${v.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<li>${pav(p,32)}<span>${esc(p.name)}</span><strong>${p.score}</strong></li>`).join('')}</ol></section>`:''}</div>`:''}</div></div>`}
-const ORDRE=['mega','quiz','blindtest','croquis','intrus','menteurs','bac','interdit','mimes','defis','rire','ecrit','telepathie','entre','connais','quidenous','loupgarou'];
+const ORDRE=['mega','quiz','blindtest','croquis','intrus','menteurs','bac','interdit','mimes','defis','rire','trois','ecrit','telepathie','entre','connais','quidenous','loupgarou'];
 function vSalon(){
   const v=S.view,j=JEUX[v.jeu],P=v.players.filter(p=>p.on&&(j.robots!==false||!p.bot)),manque=Math.max(0,(v.seul&&j.solo?1:j.min)-P.length);
   const ids=ORDRE.filter(k=>!(v.seul&&!JEUX[k].solo));
