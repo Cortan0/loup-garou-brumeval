@@ -92,8 +92,6 @@ JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,tous:['cac
     const n=g.sus[b.id].length;if(!g.vu[b.id]&&!g.grime[b.id]&&Math.random()<(n<3?.6:n<5?.2:0))return{t:'tgrime'};
     const c=shuffle(this.caches(h).filter(id=>id!==b.id)).sort((x,y)=>g.sus[x].length-g.sus[y].length)[0];
     if(c&&Math.random()<([0,1,.45,.25,.08][g.sus[c].length]||0))return{t:'tdenonce',v:[c,rnd(g.sus[c])]};return{t:'tattend'}},
-  /* un joueur revient sur un autre appareil : sa place change d'identifiant */
-  remplace(h,avant,apres){h.g=JSON.parse(JSON.stringify(h.g).split(JSON.stringify(avant)).join(JSON.stringify(apres)))},
   /* sa propre tête ne part que vers soi. Les têtes possibles se déduisent des réponses : tout le monde les reçoit. */
   view(h,pid){const g=h.g,fin=g.ph==='fin',o={i:g.i,n:g.n,W:g.W,s:g.s,mienne:g.qui[pid]??null,sus:g.sus,vu:Object.fromEntries(Object.keys(g.vu).map(id=>[id,{x:g.qui[id],par:g.vu[id]}])),grime:Object.keys(g.grime)};
     if(fin)return AMB.fin(h,Object.assign(o,{qui:g.qui,tenu:g.tenu}));

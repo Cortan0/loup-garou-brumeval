@@ -13,7 +13,7 @@ const TROUS={
   x:['Un cri ou un bruit','youpla boum',['pouet','cocorico','sapristi']],
   n:['Un nombre','87',['12','87','4000']],
   q:['Un adjectif, au masculin','gluant',['gluant','majestueux','mollasson']]};
-JEUX.rire={n:'Pince-sans-rire',qui:'Dès 2 joueurs · 15 min',min:2,robots:false,tous:'mots',brut:true,
+JEUX.rire={n:'Pince-sans-rire',qui:'Dès 2 joueurs · 15 min',min:2,seuil:true,robots:false,tous:'mots',brut:true,
   d:'Tu ris, tu tombes. Reste de marbre.',
   regles:'Dans la même pièce, face à face. À chaque numéro, quelqu’un essaie de faire rire les autres. Tu ris, ou même tu souris ? Tu tombes, et les points avec. 100 points si tu restes de marbre, 50 par personne que tu fais craquer. Si tu ris, dénonce-toi. Sinon, les autres s’en chargeront.',
   opts:{tours:1,quoi:'mix',temps:60},
