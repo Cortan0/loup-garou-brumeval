@@ -101,6 +101,14 @@ const REPLIQUES={
   tetetrouve:[[['M','Démasqué ! Quel coup d’œil !']],[['N','Le masque tombe. Joli travail.']],[['M','Je t’ai vu ! Enfin, on t’a vu !']]],
   teterate:[[['N','Fausse piste. C’est gênant pour tout le monde.']],[['M','Oh non, ce n’était pas cette tête-là !']],[['N','Accuser au hasard. Tout un art.']]],
   tetegrime:[[['M','Changement de tête ! On recommence tout !']],[['N','Une nouvelle tête. Certains en rêvent.']]],
+  enquete:[
+    [['M','Un vol, des suspects, et vous ! J’adore les enquêtes !'],['N','Je n’ai rien vu. Je dormais. Notez-le.']],
+    [['N','Quelqu’un ment, ce soir.'],['M','Ce n’est pas moi ! Pourquoi tout le monde me regarde ?']]],
+  enqdossier:[[['M','Regardez-les bien ! L’un d’eux a fait le coup !']],[['N','Une belle brochette d’innocents. Sauf un.']],[['M','Retenez les visages, les chapeaux, les habits !']]],
+  enqsuite:[[['M','Le courrier du soir ! De nouveaux indices !']],[['N','Du nouveau. Enfin, du moins vieux.']]],
+  enqaccuse:[[['N','C’est l’heure. Accusez quelqu’un, et assumez.']],[['M','Alors, qui est-ce ? Et chacun pour soi !']]],
+  enqtrouve:[[['M','Affaire classée ! Quelle équipe !']],[['N','Bravo. J’aurais trouvé, évidemment, mais bravo.']],[['M','Le coupable est sous les verrous !']]],
+  enqrate:[[['N','Et le coupable finit son dessert, tranquillement.']],[['M','Oh non ! Il était juste là, sous notre nez !']],[['N','Une enquête bâclée. Je reprends l’affaire.']]],
   bac:[
     [['M','Petit bac ! Une lettre, cinq mots, et on court !'],['N','Les mots inventés seront jugés.']],
     [['N','Petit bac. Le jeu où l’on oublie tous les prénoms.'],['M','Moi, j’en connais plein !']]],

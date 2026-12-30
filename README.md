@@ -23,6 +23,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Télépathie | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Entre les deux | 2 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Tête d'affiche | 2 et plus, robots compris | `jeux/tete-affiche.js` |
+| Le fin mot de l’affaire (une enquête à résoudre ensemble) | 1 et plus | `jeux/enquete.js` (règles, écrans) et `jeux/affaires.js` (lieux, suspects, fabrique d’affaires) |
 | Cap ou pas cap (défis dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Mimes (dans la pièce) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
 | Le mot interdit (à voix haute) | 3 et plus | `jeux/ambiance.js`, contenu dans `jeux/mots-ambiance.js` |
@@ -66,12 +67,13 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Le niveau** (Nul, Lambda, Génie) est voté au début. `jeux/mega-questions.js` contient trente thèmes de plus, rangés par niveau, et `QZ_RANG`, qui classe les questions du grand quiz par numéro de ligne : une nouvelle question s'ajoute à la fin de son thème.
 - **Plateaux en 3D** : `plateau3d.js` (`P3D`) est la base commune des jeux de plateau : caméra, lumière du jour et de la nuit, pions, dés, clic sur une case. Son mode d'emploi est en haut du fichier. `lib/three.js` est three.js (licence MIT), réduit à ce qui sert et traduit pour les vieilles télés par `outils/lib3d.mjs` ; il ne se charge qu'à l'ouverture d'un jeu de plateau. Si l'appareil ne sait pas faire de 3D, le jeu montre un plan à plat : l'essayer avec `?plat`.
 - **Haut en couleur** : `FAMILLES` range tous les thèmes de questions en six encres (un nouveau thème doit y être ajouté), `PLAN` est le plateau. Après un changement de règle, `node outils/couleur.mjs` joue des centaines de parties entre robots et donne leur durée.
+- **Le fin mot de l’affaire** : aucune enquête n’est écrite d’avance. `AFFAIRE.creer()` tire une soirée, puis garde des indices qui ne laissent qu’une solution (qui, quand, où). Après un changement de phrase ou de règle, `node outils/affaires.mjs` relit les indices tels qu’ils s’affichent et recherche les solutions avec un second calcul : une phrase nouvelle doit y être ajoutée dans `comprendre()`. Un indice ne part que vers la personne qui le tient, tant qu’il n’est pas épinglé ; la solution ne part vers personne avant la révélation. Les noms, les lieux et les textes sont à nous : ne rien reprendre d’un jeu du commerce.
 - Les défis de « Cap ou pas cap » doivent rester faisables dans un salon : sans danger, sans alcool, sans contact imposé.
 - **Tête d'affiche** : `TETE.mur()` tire 24 têtes avec les pièces de `tetes.js`, équilibrées pour que chaque question coupe le mur et que deux têtes diffèrent toujours. Pour ajouter une question : une ligne dans `TETE.Q`, avec un trait visible en tout petit. Ni la couleur de peau ni le genre ne sont des questions. La tête d'un joueur ne part que vers son écran.
 - **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
-- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=41" --include=*.js --include=*.html .` montre où il est écrit).
+- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=43" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test
 
