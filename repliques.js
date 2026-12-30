@@ -48,6 +48,24 @@ const REPLIQUES={
   couleur:[
     [['M','Haut en couleur ! Six encres, une affiche, et tout le quartier à parcourir !'],['N','Ne marchez pas dans la peinture.']],
     [['N','Le premier qui imprime son affiche a gagné. Les autres resteront en noir et blanc.'],['M','Allez, on lance les dés !']]],
+  murs:[
+    [['M','Bienvenue au musée ! Ouvrez grand les yeux !'],['N','Et fermez la bouche. On ne touche pas aux tableaux.']],
+    [['N','Les murs ont des yeux. Tenez-vous droit.'],['M','Et les plus rapides marquent plus de points !']]],
+  baisers:[
+    [['M','Une carte postale ! Oh, ça vient d’où ?'],['N','De quelqu’un qui est en vacances, lui.']],
+    [['N','J’ai fait le tour du monde. De nuit.'],['M','Moi de jour ! On s’est croisés deux fois !']]],
+  mu_auteur:[[['M','Qui a fait ça ? Un nom, vite !']],[['N','La signature est cachée. Ce serait trop simple.']]],
+  mu_titre:[[['M','Donnez-moi son titre !']],[['N','« Sans titre » n’est pas une réponse.']]],
+  mu_detail:[[['M','Collez votre nez au tableau ! Juste un détail !']],[['N','Regardez de plus près. Encore un peu.']]],
+  mu_galerie:[[['M','Quatre tableaux, un seul est le bon !']],[['N','Trois intrus se sont glissés dans l’exposition.']]],
+  mu_faux:[[['N','Un faussaire est passé cette nuit.'],['M','Et il a tout peint à l’envers !']]],
+  mu_epoque:[[['M','On remonte le temps ! De quelle année est-il ?']],[['N','Donnez-lui un âge. Soyez galants.']]],
+  mu_visage:[[['M','Oh, cette tête me dit quelque chose !']],[['N','Un visage célèbre. Plus que le vôtre.']]],
+  mu_nom:[[['M','Quel est donc ce monument ?']],[['N','Vous l’avez vu cent fois. En photo.']]],
+  mu_pays:[[['M','Dans quel pays sommes-nous ?']],[['N','Un timbre aurait aidé.']]],
+  mu_carte:[[['M','À vos épingles ! Plantez-la au bon endroit !']],[['N','Évitez l’océan. C’est un conseil.']]],
+  mu_vrai:[[['M','Le faussaire est démasqué !']],[['N','Bon œil. La police vous remercie.']]],
+  mu_dupe:[[['N','Vous venez d’acheter un faux. Très cher.']],[['M','Oh, le filou ! Il nous a tous eus !']]],
   hc_lancer:[[['M','Les dés sont prêts ! À toi l’honneur !']],[['N','Lance. Le hasard fera le reste, ou pas.']]],
   hc_chemin:[[['M','Deux dés, deux chemins ! Lequel tu prends ?']],[['N','Réfléchis. Le quartier est petit, mais traître.']],[['M','Par ici, par là ? Choisis ta rue !']]],
   hc_cadran:[[['M','Choisis-moi ! C’est facile, en plein jour !'],['N','Choisis-moi. C’est mieux payé.']],[['N','Midi, ou moi ?'],['M','La question est vite répondue !']]],
@@ -272,3 +290,7 @@ const REPLIQUES={
   bredouille:[[['N','Aucun point. C’est une performance.'],['M','On va dire que c’était un échauffement !']]],
   seul:[[['M','Partie terminée ! Beau score !'],['N','Vous étiez seul en lice, mais tout de même.']],[['N','C’est fini. Vous pouvez faire mieux.'],['M','Moi, je suis déjà fier de vous !']]]
 };
+
+/* Les questions des jeux en images (jeux/musee.js), lues à voix haute. */
+const MU_LIRE={peintre:'Qui a peint ce tableau ?',sculpteur:'Qui a sculpté cette œuvre ?',titrep:'Comment s’appelle ce tableau ?',titres:'Comment s’appelle cette sculpture ?',detail:'À quelle œuvre appartient ce détail ?',detailm:'Quel monument se cache dans ce détail ?',
+  faux:'Lequel est le vrai tableau ?',epoque:'En quelle année a-t-il été peint ?',visage:'Qui est-ce ?',nom:'Quel est ce monument ?',pays:'Dans quel pays est-ce ?',carte:'Où est-ce, sur la carte du monde ?'};
