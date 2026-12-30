@@ -1,0 +1,491 @@
+# Artistes : clé|nom|naissance|mort
+A|leonard|Léonard de Vinci|1452|1519
+A|vermeer|Johannes Vermeer|1632|1675
+A|vangogh|Vincent van Gogh|1853|1890
+A|munch|Edvard Munch|1863|1944
+A|botticelli|Sandro Botticelli|1445|1510
+A|klimt|Gustav Klimt|1862|1918
+A|monet|Claude Monet|1840|1926
+A|manet|Édouard Manet|1832|1883
+A|renoir|Pierre-Auguste Renoir|1841|1919
+A|degas|Edgar Degas|1834|1917
+A|cezanne|Paul Cézanne|1839|1906
+A|gauguin|Paul Gauguin|1848|1903
+A|seurat|Georges Seurat|1859|1891
+A|lautrec|Henri de Toulouse-Lautrec|1864|1901
+A|morisot|Berthe Morisot|1841|1895
+A|caillebotte|Gustave Caillebotte|1848|1894
+A|pissarro|Camille Pissarro|1830|1903
+A|sisley|Alfred Sisley|1839|1899
+A|rousseau|Henri Rousseau, dit le Douanier|1844|1910
+A|delacroix|Eugène Delacroix|1798|1863
+A|gericault|Théodore Géricault|1791|1824
+A|david|Jacques-Louis David|1748|1825
+A|ingres|Jean-Auguste-Dominique Ingres|1780|1867
+A|courbet|Gustave Courbet|1819|1877
+A|millet|Jean-François Millet|1814|1875
+A|corot|Camille Corot|1796|1875
+A|fragonard|Jean-Honoré Fragonard|1732|1806
+A|watteau|Antoine Watteau|1684|1721
+A|boucher|François Boucher|1703|1770
+A|chardin|Jean Siméon Chardin|1699|1779
+A|vigee|Élisabeth Vigée Le Brun|1755|1842
+A|latour|Georges de La Tour|1593|1652
+A|poussin|Nicolas Poussin|1594|1665
+A|rigaud|Hyacinthe Rigaud|1659|1743
+A|bonheur|Rosa Bonheur|1822|1899
+A|rembrandt|Rembrandt|1606|1669
+A|hals|Frans Hals|1582|1666
+A|leyster|Judith Leyster|1609|1660
+A|fabritius|Carel Fabritius|1622|1654
+A|bosch|Jérôme Bosch|1450|1516
+A|bruegel|Pieter Bruegel l’Ancien|1525|1569
+A|vaneyck|Jan van Eyck|1390|1441
+A|rubens|Pierre Paul Rubens|1577|1640
+A|durer|Albrecht Dürer|1471|1528
+A|holbein|Hans Holbein le Jeune|1497|1543
+A|raphael|Raphaël|1483|1520
+A|michelange|Michel-Ange|1475|1564
+A|titien|Titien|1488|1576
+A|veronese|Véronèse|1528|1588
+A|caravage|Le Caravage|1571|1610
+A|gentileschi|Artemisia Gentileschi|1593|1656
+A|arcimboldo|Giuseppe Arcimboldo|1526|1593
+A|velazquez|Diego Vélasquez|1599|1660
+A|goya|Francisco de Goya|1746|1828
+A|greco|Le Greco|1541|1614
+A|turner|William Turner|1775|1851
+A|constable|John Constable|1776|1837
+A|gainsborough|Thomas Gainsborough|1727|1788
+A|millais|John Everett Millais|1829|1896
+A|waterhouse|John William Waterhouse|1849|1917
+A|friedrich|Caspar David Friedrich|1774|1840
+A|hokusai|Katsushika Hokusai|1760|1849
+A|hiroshige|Utagawa Hiroshige|1797|1858
+A|whistler|James McNeill Whistler|1834|1903
+A|sargent|John Singer Sargent|1856|1925
+A|homer|Winslow Homer|1836|1910
+A|cassatt|Mary Cassatt|1844|1926
+A|leutze|Emanuel Leutze|1816|1868
+A|wood|Grant Wood|1891|1942
+A|repine|Ilia Répine|1844|1930
+A|kandinsky|Vassily Kandinsky|1866|1944
+A|malevitch|Kasimir Malevitch|1879|1935
+A|mondrian|Piet Mondrian|1872|1944
+A|klee|Paul Klee|1879|1940
+A|marc|Franz Marc|1880|1916
+A|macke|August Macke|1887|1914
+A|schiele|Egon Schiele|1890|1918
+A|modigliani|Amedeo Modigliani|1884|1920
+A|redon|Odilon Redon|1840|1916
+A|bocklin|Arnold Böcklin|1827|1901
+A|hammershoi|Vilhelm Hammershøi|1864|1916
+A|aivazovski|Ivan Aïvazovski|1817|1900
+A|mucha|Alphonse Mucha|1860|1939
+A|rodin|Auguste Rodin|1840|1917
+A|bernin|Le Bernin|1598|1680
+A|canova|Antonio Canova|1757|1822
+A|donatello|Donatello|1386|1466
+A|cellini|Benvenuto Cellini|1500|1571
+A|claudel|Camille Claudel|1864|1943
+A|carpeaux|Jean-Baptiste Carpeaux|1827|1875
+A|bartholdi|Frédéric Auguste Bartholdi|1834|1904
+A|houdon|Jean-Antoine Houdon|1741|1828
+A|rude|François Rude|1784|1855
+A|bourdelle|Antoine Bourdelle|1861|1929
+A|barye|Antoine-Louis Barye|1795|1875
+A|jeanbologne|Jean de Bologne|1529|1608
+A|pigalle|Jean-Baptiste Pigalle|1714|1785
+A|thorvaldsen|Bertel Thorvaldsen|1770|1844
+A|french|Daniel Chester French|1850|1931
+A|falconet|Étienne Maurice Falconet|1716|1791
+A|cole|Thomas Cole|1801|1848
+A|bastien|Jules Bastien-Lepage|1848|1884
+A|labille|Adélaïde Labille-Guiard|1749|1803
+A|cot|Pierre-Auguste Cot|1837|1883
+A|cranach|Lucas Cranach l’Ancien|1472|1553
+A|duccio|Duccio di Buoninsegna|1255|1319
+A|bouguereau|William Bouguereau|1825|1905
+A|peale|Raphaelle Peale|1774|1825
+# Tableaux : p|titre|artiste|date affichée|année|lieu|niveau|options (x : pas de faussaire, t : titre trop facile)|fiche|recherche
+p|La Joconde|leonard|vers 1503-1519|1503|Musée du Louvre, Paris|1||Volée en 1911 par un ouvrier italien, elle a disparu pendant plus de deux ans. Ce vol l’a rendue célèbre dans le monde entier.|Mona Lisa by Leonardo da Vinci from C2RMF retouched
+p|La Cène|leonard|1495-1498|1495|Couvent Santa Maria delle Grazie, Milan|1||Léonard a peint sur un mur sec, et non sur un enduit frais. La peinture a commencé à s’abîmer de son vivant.|Leonardo da Vinci The Last Supper high res
+p|La Dame à l’hermine|leonard|vers 1489-1491|1489|Musée Czartoryski, Cracovie|2|t|Le modèle serait Cecilia Gallerani, une jeune femme de la cour du duc de Milan.|Lady with an Ermine Leonardo da Vinci Google Art Project
+p|La Jeune Fille à la perle|vermeer|vers 1665|1665|Mauritshuis, La Haye|1|t|Ce n’est pas un portrait mais une « tronie », une tête imaginée. Personne ne sait qui a posé.|1665 Girl with a Pearl Earring
+p|La Laitière|vermeer|vers 1660|1660|Rijksmuseum, Amsterdam|1||Vermeer a peu produit : on ne connaît de lui qu’environ trente-cinq tableaux.|Johannes Vermeer Het melkmeisje Google Art Project
+p|La Dentellière|vermeer|vers 1669-1670|1669|Musée du Louvre, Paris|2|t|C’est l’un des plus petits tableaux de Vermeer : environ 24 centimètres sur 21.|Vermeer The Lacemaker Louvre
+p|L’Art de la peinture|vermeer|vers 1666-1668|1666|Kunsthistorisches Museum, Vienne|3||Le peintre nous tourne le dos. Vermeer semble avoir gardé ce tableau chez lui toute sa vie.|Vermeer The Art of Painting Google Art Project
+p|La Nuit étoilée|vangogh|1889|1889|Museum of Modern Art, New York|1|t|Van Gogh a peint cette vue depuis l’asile de Saint-Rémy-de-Provence, en y ajoutant un village imaginaire.|Van Gogh Starry Night Google Art Project
+p|Les Tournesols|vangogh|1888|1888|National Gallery, Londres|1|t|Il en a peint plusieurs versions à Arles, pour décorer la chambre de son ami Gauguin.|Vincent Willem van Gogh Sunflowers National Gallery 127
+p|La Chambre à Arles|vangogh|1889|1889|Art Institute of Chicago|1||Il existe trois versions de cette chambre. Celle-ci est la deuxième, peinte un an après la première.|Vincent van Gogh The Bedroom Art Institute of Chicago
+p|Terrasse du café le soir|vangogh|1888|1888|Musée Kröller-Müller, Otterlo|1||C’est à Arles, place du Forum. Van Gogh a peint ce ciel de nuit sans utiliser de noir.|Vincent van Gogh Terrace of a cafe at night Place du Forum Google Art Project
+p|L’Église d’Auvers-sur-Oise|vangogh|1890|1890|Musée d’Orsay, Paris|2|t|Peinte en juin 1890, quelques semaines avant sa mort. L’église existe toujours.|Vincent van Gogh The Church in Auvers-sur-Oise View from the Chevet Google Art Project
+p|Champ de blé aux corbeaux|vangogh|1890|1890|Musée Van Gogh, Amsterdam|2|t|On dit souvent que c’est son dernier tableau. C’est une légende : il en a peint d’autres après.|Vincent van Gogh Wheatfield with crows Google Art Project
+p|Les Mangeurs de pommes de terre|vangogh|1885|1885|Musée Van Gogh, Amsterdam|2|t|Avant les couleurs vives du Midi, Van Gogh peignait la vie des paysans dans des tons de terre.|Van-willem-vincent-gogh-die-kartoffelesser
+p|Amandier en fleurs|vangogh|1890|1890|Musée Van Gogh, Amsterdam|2|t|Un cadeau pour la naissance de son neveu, qui portait le même prénom que lui : Vincent.|Vincent van Gogh Almond blossom Google Art Project
+p|Le Cri|munch|1893|1893|Musée national, Oslo|1|t|Munch raconte avoir senti un grand cri traverser la nature. Le personnage se bouche les oreilles pour ne pas l’entendre.|Edvard Munch 1893 The Scream oil tempera and pastel on cardboard
+p|La Naissance de Vénus|botticelli|vers 1485|1485|Galerie des Offices, Florence|1|i|La déesse n’est pas en train de naître : elle arrive au rivage, poussée par le souffle des vents.|Sandro Botticelli La nascita di Venere Google Art Project edited
+p|Le Printemps|botticelli|vers 1480|1480|Galerie des Offices, Florence|1|i|Les botanistes ont reconnu dans cette prairie des dizaines d’espèces de fleurs réelles.|Botticelli Primavera
+p|Le Baiser|klimt|1907-1908|1908|Palais du Belvédère, Vienne|1|t|Klimt, fils d’un graveur sur or, a posé de vraies feuilles d’or sur la toile.|The Kiss Gustav Klimt Google Cultural Institute
+p|Portrait d’Adele Bloch-Bauer I|klimt|1907|1907|Neue Galerie, New York|2||Volé par les nazis, il a été rendu à la nièce du modèle en 2006, après une longue bataille judiciaire.|Gustav Klimt 046
+p|Judith I|klimt|1901|1901|Palais du Belvédère, Vienne|3||En bas à droite, à moitié hors du cadre, on devine la tête coupée d’Holopherne.|Gustav Klimt 039
+p|Impression, soleil levant|monet|1872|1872|Musée Marmottan Monet, Paris|1|t|Un critique s’est moqué du titre en parlant d’« impressionnistes ». Le mot est resté.|Monet Impression Sunrise
+p|Les Coquelicots|monet|1873|1873|Musée d’Orsay, Paris|1|t|La femme et l’enfant du premier plan sont sans doute Camille, l’épouse de Monet, et leur fils Jean.|Claude Monet Poppy Field Argenteuil Musée d'Orsay 1873
+p|Femme à l’ombrelle|monet|1875|1875|National Gallery of Art, Washington|1|t|C’est Camille Monet et leur fils Jean, vus d’en bas, un jour de vent.|Claude Monet Woman with a Parasol Madame Monet and Her Son Google Art Project
+p|Le Bassin aux nymphéas|monet|1899|1899|National Gallery, Londres|1|t|Monet a fait creuser ce bassin et construire ce pont japonais dans son jardin de Giverny.|Claude Monet The Water-Lily Pond National Gallery Japanese bridge 1899
+p|La Gare Saint-Lazare|monet|1877|1877|Musée d’Orsay, Paris|2||Monet a peint cette gare parisienne une douzaine de fois, fasciné par la vapeur des locomotives.|Claude Monet La Gare Saint-Lazare Orsay 1877
+p|La Pie|monet|1868-1869|1869|Musée d’Orsay, Paris|2||Le Salon de 1869 a refusé ce tableau. Ses ombres bleues sur la neige ont dû surprendre.|Claude Monet The Magpie Google Art Project
+p|Le Déjeuner sur l’herbe|manet|1863|1863|Musée d’Orsay, Paris|1||Le scandale de 1863 : une femme nue, assise avec deux hommes habillés à la mode du jour.|Edouard Manet Luncheon on the Grass Google Art Project
+p|Olympia|manet|1863|1863|Musée d’Orsay, Paris|1||Exposée en 1865, elle a fait un tel scandale qu’il a fallu l’accrocher hors de portée du public.|Edouard Manet Olympia Google Art Project
+p|Un bar aux Folies Bergère|manet|1882|1882|Courtauld Gallery, Londres|1||Regarde le miroir : le reflet de la serveuse n’est pas à sa place. On en discute encore.|Edouard Manet A Bar at the Folies-Bergère Google Art Project
+p|Le Fifre|manet|1866|1866|Musée d’Orsay, Paris|1||Le jeune musicien pose sur un fond presque vide. Le Salon de 1866 l’a refusé.|Manet Le fifre Orsay
+p|Le Balcon|manet|1868-1869|1869|Musée d’Orsay, Paris|2|t|La femme assise au premier plan est Berthe Morisot, elle-même grande peintre.|Edouard Manet The Balcony Google Art Project
+p|Bal du moulin de la Galette|renoir|1876|1876|Musée d’Orsay, Paris|1||C’était un bal populaire de Montmartre, le dimanche après-midi. Les amis de Renoir ont servi de modèles.|Auguste Renoir Dance at Le Moulin de la Galette Google Art Project
+p|Le Déjeuner des canotiers|renoir|1880-1881|1881|Phillips Collection, Washington|1||La jeune femme au petit chien est Aline Charigot, que Renoir épousera plus tard.|Pierre-Auguste Renoir Luncheon of the Boating Party Google Art Project
+p|Jeunes filles au piano|renoir|1892|1892|Musée d’Orsay, Paris|2|t|Renoir a peint plusieurs versions de cette scène. L’État français a acheté celle-ci en 1892.|Auguste Renoir Young Girls at the Piano Google Art Project
+p|La Classe de danse|degas|1874|1874|Musée d’Orsay, Paris|1|t|Le vieux maître au bâton est Jules Perrot, ancien danseur vedette de l’Opéra.|Edgar Degas The Ballet Class Orsay
+p|L’Absinthe|degas|1875-1876|1876|Musée d’Orsay, Paris|1||Les deux buveurs sont des amis du peintre : l’actrice Ellen Andrée et l’artiste Marcellin Desboutin.|Edgar Degas In a Café Google Art Project
+p|Les Raboteurs de parquet|caillebotte|1875|1875|Musée d’Orsay, Paris|1|t|Refusé au Salon de 1875, sans doute parce que le sujet a paru vulgaire : des ouvriers au travail.|Gustave Caillebotte The Floor Planers Google Art Project
+p|Rue de Paris, temps de pluie|caillebotte|1877|1877|Art Institute of Chicago|1|t|Le carrefour existe toujours : c’est la place de Dublin, près de la gare Saint-Lazare.|Gustave Caillebotte Paris Street Rainy Day Google Art Project
+p|Les Joueurs de cartes|cezanne|vers 1894-1895|1894|Musée d’Orsay, Paris|1|t|Cézanne en a peint cinq versions. L’une d’elles est parmi les tableaux les plus chers jamais vendus.|Paul Cézanne Les Joueurs de cartes Orsay
+p|La Montagne Sainte-Victoire|cezanne|vers 1887|1887|Courtauld Gallery, Londres|1||Cézanne a peint des dizaines de fois cette montagne, voisine de sa ville d’Aix-en-Provence.|Paul Cézanne Mont Sainte-Victoire with Large Pine Courtauld Google Art Project
+p|Pommes et oranges|cezanne|vers 1899|1899|Musée d’Orsay, Paris|2|t|Cézanne disait vouloir étonner Paris avec une pomme.|Paul Cézanne Apples and Oranges Google Art Project
+p|D’où venons-nous ? Que sommes-nous ? Où allons-nous ?|gauguin|1897-1898|1897|Musée des Beaux-Arts, Boston|1||Ce tableau de plus de trois mètres se lit de droite à gauche, de la naissance à la vieillesse.|Paul Gauguin D'ou venons-nous
+p|Femmes de Tahiti|gauguin|1891|1891|Musée d’Orsay, Paris|1||Gauguin l’a peint l’année même de son arrivée à Tahiti.|Paul Gauguin 056
+p|La Vision après le sermon|gauguin|1888|1888|National Gallery of Scotland, Édimbourg|2||Le sol rouge dit que la scène est rêvée : ces Bretonnes imaginent Jacob luttant avec l’ange.|Paul Gauguin Vision after the Sermon
+p|Un dimanche après-midi à l’île de la Grande Jatte|seurat|1884-1886|1884|Art Institute of Chicago|1||Tout est fait de petites touches de couleur pure. Seurat y a travaillé deux ans.|A Sunday on La Grande Jatte Georges Seurat 1884
+p|Le Cirque|seurat|1890-1891|1891|Musée d’Orsay, Paris|2|t|Seurat est mort à 31 ans, en 1891, sans l’avoir tout à fait terminé.|Georges Seurat Le Cirque Orsay
+p|Au Moulin Rouge|lautrec|1892-1895|1892|Art Institute of Chicago|1||Toulouse-Lautrec s’est représenté lui-même, au fond, petit homme barbu en chapeau melon.|Henri de Toulouse-Lautrec At the Moulin Rouge Google Art Project
+p|Le Berceau|morisot|1872|1872|Musée d’Orsay, Paris|2|t|Berthe Morisot a peint sa sœur Edma veillant sur sa fille Blanche.|Berthe Morisot The Cradle Google Art Project
+p|Boulevard Montmartre, effet de nuit|pissarro|1897|1897|National Gallery, Londres|3|t|Pissarro l’a peint depuis une chambre d’hôtel. Il a représenté ce boulevard à toutes les heures.|Camille Pissarro The Boulevard Montmartre at Night
+p|L’Inondation à Port-Marly|sisley|1876|1876|Musée d’Orsay, Paris|3|t|Sisley a peint plusieurs fois la crue de 1876, avec des barques à la porte du marchand de vin.|Alfred Sisley Flood at Port-Marly 1876 Orsay
+p|La Bohémienne endormie|rousseau|1897|1897|Museum of Modern Art, New York|1|t|Employé de l’octroi, Rousseau peignait sur son temps libre et n’a jamais pris de cours.|Henri Rousseau The Sleeping Gypsy
+p|Le Rêve|rousseau|1910|1910|Museum of Modern Art, New York|2||Rousseau n’a jamais vu la jungle : il s’inspirait des serres du Jardin des Plantes, à Paris.|Henri Rousseau Le Rêve Google Art Project
+p|La Liberté guidant le peuple|delacroix|1830|1830|Musée du Louvre, Paris|1||Elle évoque les Trois Glorieuses de juillet 1830, et non la Révolution de 1789.|Eugène Delacroix La liberté guidant le peuple
+p|Femmes d’Alger dans leur appartement|delacroix|1834|1834|Musée du Louvre, Paris|2||Picasso en a tiré une quinzaine de variations en 1954 et 1955.|Women of Algiers in their Apartment Delacroix Louvre
+p|Le Radeau de la Méduse|gericault|1818-1819|1819|Musée du Louvre, Paris|1||Un vrai naufrage, en 1816. Sur environ 150 personnes laissées sur le radeau, une quinzaine ont été sauvées.|Jean Louis Théodore Géricault La Balsa de la Medusa
+p|Le Sacre de Napoléon|david|1805-1807|1807|Musée du Louvre, Paris|1|t|La mère de Napoléon trône au centre. En réalité, elle n’était pas venue.|Jacques-Louis David The Coronation of Napoleon 1805-1807
+p|Bonaparte franchissant le Grand-Saint-Bernard|david|1801|1801|Château de Malmaison|1||Bonaparte a passé le col sur une mule, par beau temps. Il a demandé à être peint « calme sur un cheval fougueux ».|David Napoleon crossing the Alps Malmaison
+p|La Mort de Marat|david|1793|1793|Musées royaux des Beaux-Arts, Bruxelles|1||David était l’ami de Marat. Il l’a peint dans les mois qui ont suivi son assassinat par Charlotte Corday.|Death of Marat by David
+p|Le Serment des Horaces|david|1784|1784|Musée du Louvre, Paris|1||Trois frères jurent de vaincre ou de mourir pour Rome, tandis que les femmes pleurent.|Jacques-Louis David Le Serment des Horaces Google Art Project
+p|La Grande Odalisque|ingres|1814|1814|Musée du Louvre, Paris|1||Les critiques ont compté trois vertèbres de trop. Ingres préférait une belle ligne à une anatomie juste.|Jean Auguste Dominique Ingres La Grande Odalisque Google Art Project
+p|Le Bain turc|ingres|1862|1862|Musée du Louvre, Paris|2|xt|Ingres avait environ 80 ans quand il a peint ce tableau, d’abord carré, puis découpé en rond.|Le Bain Turc by Jean Auguste Dominique Ingres from C2RMF retouched
+p|Un enterrement à Ornans|courbet|1849-1850|1850|Musée d’Orsay, Paris|1|t|Courbet a peint les vrais habitants de son village en grand format, comme des héros. Cela a choqué.|Gustave Courbet A Burial at Ornans Google Art Project
+p|Le Désespéré|courbet|1843-1845|1844|Collection particulière|1||C’est un autoportrait. Courbet avait environ 25 ans.|Gustave Courbet Le Désespéré
+p|Des glaneuses|millet|1857|1857|Musée d’Orsay, Paris|1||Glaner, c’était ramasser les épis oubliés après la moisson, un droit réservé aux plus pauvres.|Jean-François Millet Gleaners Google Art Project
+p|L’Angélus|millet|1857-1859|1859|Musée d’Orsay, Paris|1||Au son de la cloche du soir, les deux paysans s’arrêtent pour prier. Dalí en a été obsédé.|Jean-François Millet L'Angélus
+p|Souvenir de Mortefontaine|corot|1864|1864|Musée du Louvre, Paris|3||Corot l’a peint de mémoire, en atelier. Napoléon III l’a fait acheter la même année.|Corot Souvenir de Mortefontaine Louvre
+p|Les Hasards heureux de l’escarpolette|fragonard|vers 1767|1767|Wallace Collection, Londres|1||La pantoufle vole, l’amoureux est caché dans les buissons, et l’homme âgé qui pousse n’a rien vu.|Fragonard The Swing
+p|Le Verrou|fragonard|vers 1777|1777|Musée du Louvre, Paris|2|t|Le lit défait occupe la moitié du tableau. On discute encore du sens de la scène.|Jean-Honoré Fragonard Le Verrou Louvre
+p|Pierrot|watteau|vers 1718-1719|1718|Musée du Louvre, Paris|2|t|On l’a longtemps appelé « Gilles ». Personne ne sait pour qui il a été peint.|Watteau Pierrot Gilles Louvre
+p|Madame de Pompadour|boucher|1756|1756|Alte Pinakothek, Munich|2|t|La favorite de Louis XV se fait peindre un livre à la main, en femme de lettres.|François Boucher Madame de Pompadour 1756 Alte Pinakothek
+p|La Raie|chardin|vers 1728|1728|Musée du Louvre, Paris|3|t|Ce tableau a ouvert à Chardin les portes de l’Académie royale, en 1728.|Chardin La raie Louvre
+p|Marie-Antoinette à la rose|vigee|1783|1783|Château de Versailles|2|t|Une première version, en robe de mousseline, avait choqué. Celle-ci, en soie, l’a remplacée.|Vigée Le Brun Marie Antoinette à la Rose Google Art Project
+p|Le Tricheur à l’as de carreau|latour|vers 1636-1638|1636|Musée du Louvre, Paris|2|t|Tous les regards parlent : trois complices s’apprêtent à plumer le jeune homme de droite.|Georges de La Tour Le Tricheur à l'as de carreau Louvre
+p|Le Nouveau-né|latour|vers 1645-1648|1645|Musée des Beaux-Arts de Rennes|3|t|Oublié pendant deux siècles, La Tour n’a été redécouvert qu’au début du XXe siècle.|Georges de La Tour Newborn infant Musée des Beaux-Arts de Rennes
+p|Les Bergers d’Arcadie|poussin|vers 1638|1638|Musée du Louvre, Paris|2||Sur la tombe, une phrase latine : « Et in Arcadia ego ». Même au paradis, la mort est là.|Nicolas Poussin Et in Arcadia ego deuxième version Louvre
+p|Louis XIV en costume de sacre|rigaud|1701|1701|Musée du Louvre, Paris|1|t|Le roi avait 63 ans. Il aimait tant ce portrait qu’il l’a gardé à Versailles.|Louis XIV of France Rigaud 1701
+p|Labourage nivernais|bonheur|1849|1849|Musée d’Orsay, Paris|3||Rosa Bonheur a été la première femme artiste à recevoir la Légion d’honneur.|Rosa Bonheur Ploughing in Nevers Google Art Project
+p|La Ronde de nuit|rembrandt|1642|1642|Rijksmuseum, Amsterdam|1||La scène se passe en plein jour ! C’est le vernis, noirci avec le temps, qui lui a donné son nom.|The Night Watch Rembrandt Rijksmuseum HD
+p|La Leçon d’anatomie du docteur Tulp|rembrandt|1632|1632|Mauritshuis, La Haye|1|t|Rembrandt avait 25 ou 26 ans. Le corps est celui d’un voleur exécuté.|Rembrandt The Anatomy Lesson of Dr Nicolaes Tulp
+p|La Fiancée juive|rembrandt|vers 1665-1669|1665|Rijksmuseum, Amsterdam|3||Van Gogh disait qu’il donnerait dix ans de sa vie pour rester quinze jours devant ce tableau.|Rembrandt Harmensz van Rijn Portret van een paar als oudtestamentische figuren genaamd Het Joodse bruidje
+p|Le Cavalier riant|hals|1624|1624|Wallace Collection, Londres|2||Il ne rit pas vraiment et n’est pas forcément cavalier : le titre a été inventé au XIXe siècle.|Frans Hals The Laughing Cavalier
+p|Autoportrait|leyster|vers 1630|1630|National Gallery of Art, Washington|3|t|Ses tableaux ont longtemps été attribués à Frans Hals, jusqu’à ce qu’on retrouve sa signature en 1893.|Judith Leyster Self-Portrait Google Art Project
+p|Le Chardonneret|fabritius|1654|1654|Mauritshuis, La Haye|2||Fabritius est mort la même année, dans l’explosion d’une poudrière qui a ravagé Delft.|Carel Fabritius The Goldfinch 1654
+p|Le Jardin des délices|bosch|vers 1490-1510|1500|Musée du Prado, Madrid|1||À gauche le paradis, à droite l’enfer, où les instruments de musique servent à torturer.|The Garden of Earthly Delights by Bosch High Resolution
+p|La Nef des fous|bosch|vers 1500|1500|Musée du Louvre, Paris|2||C’est un fragment d’un panneau plus grand, découpé autrefois.|Hieronymus Bosch Ship of Fools Louvre
+p|La Tour de Babel|bruegel|1563|1563|Kunsthistorisches Museum, Vienne|1||L’édifice rappelle le Colisée, que Bruegel avait vu à Rome.|Pieter Bruegel the Elder The Tower of Babel Vienna Google Art Project
+p|Chasseurs dans la neige|bruegel|1565|1565|Kunsthistorisches Museum, Vienne|1|t|Il faisait partie d’une série sur les saisons, dont cinq tableaux existent encore.|Pieter Bruegel the Elder Hunters in the Snow Winter Google Art Project
+p|Le Repas de noce|bruegel|vers 1567|1567|Kunsthistorisches Museum, Vienne|2|t|La mariée est assise devant la tenture. Mais où est le marié ? On le cherche encore.|Pieter Bruegel the Elder Peasant Wedding Google Art Project
+p|Les Époux Arnolfini|vaneyck|1434|1434|National Gallery, Londres|1||Dans le miroir du fond, on voit deux visiteurs de plus. L’un d’eux est peut-être le peintre.|Van Eyck Arnolfini Portrait
+p|L’Homme au turban rouge|vaneyck|1433|1433|National Gallery, Londres|3|t|C’est peut-être un autoportrait, ce qui en ferait l’un des plus anciens de la peinture européenne.|Portrait of a Man by Jan van Eyck
+p|Les Trois Grâces|rubens|vers 1630-1635|1635|Musée du Prado, Madrid|2||La Grâce de gauche ressemble à Hélène Fourment, la seconde épouse de Rubens.|The Three Graces by Peter Paul Rubens from Prado in Google Earth
+p|Le Lièvre|durer|1502|1502|Albertina, Vienne|1|t|Une aquarelle si précise que l’on voit le reflet d’une fenêtre dans l’œil de l’animal.|Albrecht Dürer Hare 1502 Google Art Project
+p|Autoportrait à la fourrure|durer|1500|1500|Alte Pinakothek, Munich|2|xt|Se peindre de face, comme on peignait alors le Christ, était très audacieux.|Albrecht Dürer 1500 self-portrait High resolution and detail
+p|Les Ambassadeurs|holbein|1533|1533|National Gallery, Londres|1||La tache étrange du premier plan est un crâne déformé. Il ne se lit que de côté.|Hans Holbein the Younger The Ambassadors Google Art Project
+p|Portrait d’Henri VIII|holbein|vers 1537|1537|Musée Thyssen-Bornemisza, Madrid|2|xt|Holbein était le peintre attitré du roi aux six épouses.|Hans Holbein the Younger Portrait of Henry VIII of England Google Art Project
+p|L’École d’Athènes|raphael|1509-1511|1510|Palais du Vatican|1||Au centre, Platon montre le ciel et Aristote la terre. Platon aurait les traits de Léonard de Vinci.|The School of Athens by Raffaello Sanzio da Urbino
+p|La Madone Sixtine|raphael|1512-1513|1513|Gemäldegalerie, Dresde|1||Les deux angelots accoudés en bas sont devenus plus célèbres que la Vierge elle-même.|RAFAEL Madonna Sixtina
+p|La Création d’Adam|michelange|vers 1511|1511|Chapelle Sixtine, Vatican|1||Michel-Ange se disait sculpteur, pas peintre. Il a peint ce plafond debout, la tête renversée.|Michelangelo Creation of Adam cropped
+p|Tondo Doni|michelange|vers 1505-1506|1506|Galerie des Offices, Florence|3|xit|C’est le seul tableau sur panneau terminé que l’on attribue avec certitude à Michel-Ange.|Michelangelo Buonarroti Tondo Doni
+p|La Vénus d’Urbin|titien|1538|1538|Galerie des Offices, Florence|1|i|Plus de trois siècles après, Manet s’en est inspiré pour son Olympia.|Tiziano Venere di Urbino Google Art Project
+p|Les Noces de Cana|veronese|1563|1563|Musée du Louvre, Paris|1||Plus de six mètres de haut et près de dix de large : c’est le plus grand tableau du Louvre.|Paolo Veronese The Wedding at Cana
+p|Méduse|caravage|vers 1597|1597|Galerie des Offices, Florence|1|xi|Elle est peinte sur un vrai bouclier de bois, offert au grand-duc de Toscane.|Caravaggio Medusa Uffizi
+p|La Vocation de saint Matthieu|caravage|1599-1600|1600|Église Saint-Louis-des-Français, Rome|2||La lumière entre avec le Christ, à droite. On discute encore pour savoir qui est Matthieu à table.|The Calling of Saint Matthew Caravaggo
+p|Judith décapitant Holopherne|gentileschi|vers 1620|1620|Galerie des Offices, Florence|2|i|Artemisia Gentileschi fut la première femme admise à l’Académie de dessin de Florence.|Artemisia Gentileschi Giuditta decapita Oloferne Google Art Project
+p|Vertumne|arcimboldo|vers 1591|1591|Château de Skokloster, Suède|1|x|C’est un portrait de l’empereur Rodolphe II, en dieu romain des saisons. Il a beaucoup aimé.|Vertumnus årstidernas gud målad av Giuseppe Arcimboldo 1591 Skoklosters slott
+p|Les Ménines|velazquez|1656|1656|Musée du Prado, Madrid|1||Le peintre s’est représenté au travail, à gauche. Le roi et la reine se reflètent dans le miroir du fond.|Las Meninas by Diego Velázquez from Prado in Google Earth
+p|Tres de Mayo|goya|1814|1814|Musée du Prado, Madrid|1||L’armée de Napoléon fusille des Madrilènes au lendemain de leur révolte, en mai 1808.|El Tres de Mayo by Francisco de Goya from Prado thin black margin
+p|Saturne dévorant un de ses fils|goya|vers 1819-1823|1820|Musée du Prado, Madrid|1|t|Goya l’a peint directement sur un mur de sa maison, sans jamais le montrer au public.|Francisco de Goya Saturno devorando a su hijo 1819-1823
+p|La Maja nue|goya|vers 1795-1800|1797|Musée du Prado, Madrid|1|t|Elle a une jumelle, la Maja vêtue, dans la même pose. L’Inquisition s’en est mêlée.|Goya Maja naga2
+p|L’Enterrement du comte d’Orgaz|greco|1586-1588|1587|Église Santo Tomé, Tolède|2|t|Le petit garçon à gauche est le fils du peintre. Sa date de naissance est écrite sur son mouchoir.|El Greco The Burial of the Count of Orgaz
+p|Vue de Tolède|greco|vers 1599-1600|1599|Metropolitan Museum of Art, New York|2|t|Le Greco a déplacé des monuments pour mieux composer son paysage. Le ciel d’orage est célèbre.|met:436575
+p|Le Dernier Voyage du Téméraire|turner|1839|1839|National Gallery, Londres|1||Un petit remorqueur à vapeur emmène à la casse un voilier héros de Trafalgar.|The Fighting Temeraire JMW Turner National Gallery
+p|Pluie, vapeur et vitesse|turner|1844|1844|National Gallery, Londres|1|t|Regarde bien devant la locomotive : un lièvre court sur la voie.|Turner Rain Steam and Speed National Gallery
+p|La Charrette de foin|constable|1821|1821|National Gallery, Londres|2|t|Au Salon de Paris de 1824, elle a reçu une médaille d’or.|John Constable The Hay Wain 1821
+p|L’Enfant bleu|gainsborough|vers 1770|1770|Huntington Library, Californie|2|t|Ce portrait a été acheté en 1921 par un magnat américain des chemins de fer, à prix record.|The Blue Boy Gainsborough Huntington
+p|Ophélie|millais|1851-1852|1852|Tate Britain, Londres|1||Le modèle, Elizabeth Siddal, a posé dans une baignoire et y a pris froid.|John Everett Millais Ophelia Google Art Project
+p|La Dame de Shalott|waterhouse|1888|1888|Tate Britain, Londres|2|t|Inspirée d’un poème de Tennyson : frappée d’une malédiction, elle descend la rivière vers sa mort.|John William Waterhouse The Lady of Shalott Google Art Project
+p|Le Voyageur contemplant une mer de nuages|friedrich|vers 1818|1818|Hamburger Kunsthalle, Hambourg|1|t|Il nous tourne le dos, et nous regardons avec lui. C’est l’image même du romantisme.|Caspar David Friedrich Wanderer above the sea of fog
+p|La Mer de glace|friedrich|1823-1824|1824|Hamburger Kunsthalle, Hambourg|2|t|À droite, on distingue l’épave d’un navire écrasé par la banquise.|Caspar David Friedrich Das Eismeer Hamburger Kunsthalle
+p|La Grande Vague de Kanagawa|hokusai|vers 1830-1831|1831|Metropolitan Museum of Art, New York|1|t|Le petit sommet blanc, au creux de la vague, est le mont Fuji. C’est une estampe, tirée en milliers d’exemplaires.|met:45434
+p|Averse soudaine sur le pont Shin-Ohashi|hiroshige|1857|1857|Brooklyn Museum, New York|2|t|Van Gogh aimait tant cette estampe qu’il en a peint une copie à l’huile.|Hiroshige Atake sous une averse soudaine
+p|La Mère de Whistler|whistler|1871|1871|Musée d’Orsay, Paris|1||Son vrai titre est « Arrangement en gris et noir n° 1 ». C’est bien la mère du peintre.|Whistlers Mother high res
+p|Madame X|sargent|1883-1884|1884|Metropolitan Museum of Art, New York|1||Une bretelle tombée de l’épaule a fait scandale au Salon de 1884. Sargent l’a ensuite repeinte.|met:12127
+p|Œillet, lys, lys, rose|sargent|1885-1886|1886|Tate Britain, Londres|3||Sargent n’y travaillait que quelques minutes chaque soir, à la lumière du crépuscule.|John Singer Sargent Carnation Lily Lily Rose Google Art Project
+p|Le Gulf Stream|homer|1899|1899|Metropolitan Museum of Art, New York|3||Requins, tempête au loin : le marin semble perdu. Mais un voilier passe à l’horizon.|met:11122
+p|Le Bain de l’enfant|cassatt|1893|1893|Art Institute of Chicago|2|t|Américaine installée à Paris, Mary Cassatt exposait avec les impressionnistes, invitée par Degas.|Mary Cassatt The Child's Bath Google Art Project
+p|Washington traversant le Delaware|leutze|1851|1851|Metropolitan Museum of Art, New York|2|t|Le drapeau est un anachronisme : il n’existait pas encore lors de la traversée, en décembre 1776.|met:11417
+p|American Gothic|wood|1930|1930|Art Institute of Chicago|1||Ce n’est pas un couple : le peintre a pensé à un fermier et sa fille. Sa sœur et son dentiste ont posé.|Grant Wood American Gothic Google Art Project
+p|Les Bateliers de la Volga|repine|1870-1873|1873|Musée russe, Saint-Pétersbourg|2|t|Onze hommes tirent un bateau à la force du corps. Répine les avait observés sur place.|Ilia Efimovich Repin Volga Boatmen
+p|Les Cosaques zaporogues écrivant une lettre au sultan|repine|1880-1891|1891|Musée russe, Saint-Pétersbourg|2|t|Selon la légende, leur réponse au sultan n’était qu’une suite d’insultes, d’où les fous rires.|Ilja Jefimowitsch Repin Reply of the Zaporozhian Cossacks
+p|Composition VII|kandinsky|1913|1913|Galerie Tretiakov, Moscou|2|xt|Des mois d’esquisses, puis quatre jours pour peindre cette toile de trois mètres.|Vassily Kandinsky 1913 Composition 7
+p|Jaune-rouge-bleu|kandinsky|1925|1925|Centre Pompidou, Paris|2|t|Kandinsky enseignait alors au Bauhaus, la grande école d’art et de design allemande.|Kandinsky Jaune Rouge Bleu
+p|Carré noir sur fond blanc|malevitch|1915|1915|Galerie Tretiakov, Moscou|1|xt|À sa première exposition, il était accroché en haut d’un angle, à la place réservée aux icônes.|Kazimir Malevich 1915 Black Suprematic Square Tretyakov
+p|Composition en rouge, bleu et jaune|mondrian|1930|1930|Kunsthaus, Zurich|1|t|Trois couleurs, des lignes droites, rien d’autre. Yves Saint Laurent en a fait des robes en 1965.|Piet Mondriaan 1930 Mondrian Composition II in Red Blue and Yellow
+p|Senecio|klee|1922|1922|Kunstmuseum, Bâle|2|x|Le nom latin du séneçon, une fleur, et un jeu de mots avec « senex », le vieillard.|Paul Klee Senecio 1922
+p|Le Cheval bleu I|marc|1911|1911|Lenbachhaus, Munich|2|t|Avec Kandinsky, Franz Marc a fondé un groupe d’artistes au nom proche : Le Cavalier bleu.|Franz Marc Blue Horse I Lenbachhaus
+p|Dame à la veste verte|macke|1913|1913|Musée Ludwig, Cologne|3|t|August Macke est mort à 27 ans, dans les premières semaines de la Grande Guerre.|August Macke Dame in grüner Jacke
+p|Autoportrait à l’alkékenge|schiele|1912|1912|Musée Leopold, Vienne|2|t|Schiele a laissé une centaine d’autoportraits et plus. La grippe espagnole l’a emporté à 28 ans.|Egon Schiele Self-Portrait with Physalis Google Art Project
+p|Nu couché|modigliani|1917|1917|Collection particulière|2|t|En 1917, la police a fait décrocher ses nus dès le premier jour de l’exposition. Celui-ci vaut aujourd’hui une fortune.|Amedeo Modigliani Nu couché 1917
+p|Le Cyclope|redon|vers 1914|1914|Musée Kröller-Müller, Otterlo|2|t|Ce géant timide est Polyphème, amoureux de la nymphe Galatée, endormie dans les fleurs.|Odilon Redon The Cyclops
+p|L’Île des morts|bocklin|1880|1880|Kunstmuseum, Bâle|2|t|Böcklin en a peint cinq versions. Rachmaninov en a tiré un poème symphonique.|Arnold Böcklin Die Toteninsel I Basel Kunstmuseum
+p|La Neuvième Vague|aivazovski|1850|1850|Musée russe, Saint-Pétersbourg|2||Selon les marins, la neuvième vague est la plus terrible. L’aube laisse pourtant un espoir.|Hovhannes Aivazovsky The Ninth Wave Google Art Project
+p|Repos|hammershoi|1905|1905|Musée d’Orsay, Paris|3||Hammershøi peignait souvent sa femme Ida de dos, dans leur appartement de Copenhague.|Vilhelm Hammershøi Hvile Rest Orsay 1905
+p|Job|mucha|1896|1896|Affiche, diverses collections|2|t|Une publicité pour du papier à cigarettes. Mucha avait fait de l’affiche un art à part entière.|Mucha Job cigarettes 1896
+# Œuvres du Metropolitan Museum : la recherche est le numéro de l’œuvre au musée, la date et l’auteur viennent de sa fiche
+p|La Mort de Socrate|david|1787|1787|Metropolitan Museum of Art, New York|1|t|Condamné à boire la ciguë, le philosophe continue sa leçon jusqu’au bout, un doigt levé.|met:436105
+p|Champ de blé avec cyprès|vangogh|1889|1889|Metropolitan Museum of Art, New York|2|t|Van Gogh comparait la forme des cyprès à celle des obélisques égyptiens.|met:436535
+p|La Jeune Femme à l’aiguière|vermeer|vers 1662|1662|Metropolitan Museum of Art, New York|2|t|C’est le premier Vermeer entré dans un musée américain, en 1889.|met:437881
+p|Les Moissonneurs|bruegel|1565|1565|Metropolitan Museum of Art, New York|2|t|Pause déjeuner sous le poirier : ce tableau fait partie de la même série que Chasseurs dans la neige.|met:435809
+p|Aristote contemplant le buste d’Homère|rembrandt|1653|1653|Metropolitan Museum of Art, New York|2|t|Un philosophe, un poète et, sur la chaîne d’or, le portrait d’Alexandre le Grand.|met:437394
+p|Le Marché aux chevaux|bonheur|1852-1855|1853|Metropolitan Museum of Art, New York|2|t|Pour étudier le marché sans être dérangée, Rosa Bonheur s’habillait en homme, avec une autorisation de la police.|met:435702
+p|Portrait de Juan de Pareja|velazquez|1650|1650|Metropolitan Museum of Art, New York|2|t|Juan de Pareja était l’esclave de Vélasquez. Affranchi la même année, il est devenu peintre à son tour.|met:437869
+p|Ia Orana Maria|gauguin|1891|1891|Metropolitan Museum of Art, New York|3||Le titre veut dire « Je vous salue Marie » en tahitien. Les auréoles sont bien là, cherche-les.|met:438821
+p|Parade de cirque|seurat|1887-1888|1888|Metropolitan Museum of Art, New York|2|t|C’est la première scène de nuit de Seurat, à la lumière du gaz.|met:437654
+p|Madame Georges Charpentier et ses enfants|renoir|1878|1878|Metropolitan Museum of Art, New York|2|t|Assis au milieu, l’enfant aux longs cheveux est un garçon : Paul, trois ans.|met:438815
+p|Les Musiciens|caravage|1597|1597|Metropolitan Museum of Art, New York|2|t|Le deuxième musicien en partant de la droite pourrait être le Caravage lui-même.|met:435844
+p|La Diseuse de bonne aventure|latour|années 1630|1635|Metropolitan Museum of Art, New York|1|t|Le jeune élégant écoute son avenir. Pendant ce temps, trois voleuses vident ses poches.|met:436838
+p|En bateau|manet|1874|1874|Metropolitan Museum of Art, New York|2|t|Un été à Gennevilliers, près de Paris, où Manet retrouvait Monet et Renoir.|met:436947
+p|Portrait de Manuel Osorio|goya|1787-1788|1788|Metropolitan Museum of Art, New York|2|t|Trois chats fixent la pie que l’enfant tient au bout d’une ficelle. L’oiseau porte la carte de visite de Goya dans son bec.|met:436545
+p|La Princesse de Broglie|ingres|1851-1853|1852|Metropolitan Museum of Art, New York|2|t|Regarde le satin bleu : c’est l’un des derniers portraits de femme peints par Ingres.|met:459106
+p|Autoportrait au chapeau de paille|vangogh|1887|1887|Metropolitan Museum of Art, New York|1|t|Trop pauvre pour acheter des toiles, il a peint au dos d’un autre tableau, une éplucheuse de pommes de terre.|met:436532
+p|Iris|vangogh|1890|1890|Metropolitan Museum of Art, New York|2|t|Le fond blanc était rose à l’origine : le pigment rouge a disparu avec le temps.|met:436528
+p|La Berceuse|vangogh|1889|1889|Metropolitan Museum of Art, New York|3||C’est Augustine Roulin, la femme du facteur d’Arles. Elle tient la corde d’un berceau que l’on ne voit pas.|met:437984
+p|Les Cyprès|vangogh|1889|1889|Metropolitan Museum of Art, New York|2|t|La peinture est posée si épaisse qu’elle fait des reliefs sur la toile.|met:437980
+p|Vue du mont Holyoke, ou le Méandre|cole|1836|1836|Metropolitan Museum of Art, New York|3||Le peintre s’est glissé dans le paysage : cherche un petit homme et son chevalet, en bas.|met:10497
+p|Les Bulles de savon|chardin|vers 1733-1734|1733|Metropolitan Museum of Art, New York|2|t|À l’époque, une bulle évoquait la vie, belle, légère et vite finie.|met:435888
+p|La Lettre d’amour|fragonard|début des années 1770|1771|Metropolitan Museum of Art, New York|3|t|Un bouquet, un billet et un petit chien blanc : tout Fragonard est là.|met:436322
+p|Jeanne d’Arc|bastien|1879|1879|Metropolitan Museum of Art, New York|2|t|Jeanne entend ses voix dans le jardin de ses parents. Trois saints flottent derrière elle.|met:435621
+p|Autoportrait avec deux élèves|labille|1785|1785|Metropolitan Museum of Art, New York|3|t|Un manifeste : l’Académie royale n’admettait alors que quatre femmes à la fois.|met:436840
+p|Le Printemps|cot|1873|1873|Metropolitan Museum of Art, New York|3|t|Un immense succès du Salon de 1873, copié sur des éventails et de la porcelaine.|met:438158
+p|Le Jugement de Pâris|cranach|vers 1528|1528|Metropolitan Museum of Art, New York|3||Cranach a habillé ce mythe grec à la mode allemande : Pâris porte une armure.|met:436037
+p|Vierge à l’Enfant|duccio|vers 1290-1300|1295|Metropolitan Museum of Art, New York|3|xt|À peine plus grand qu’une feuille de papier. Les brûlures du cadre viennent sans doute de cierges.|met:438754
+p|Portrait des époux Lavoisier|david|1788|1788|Metropolitan Museum of Art, New York|2|t|Lui, père de la chimie moderne, a été guillotiné six ans plus tard. Elle dessinait ses expériences.|met:436106
+p|La Demande en mariage|bouguereau|1872|1872|Metropolitan Museum of Art, New York|3|t|Bouguereau était l’un des peintres les plus célèbres de son temps. Les impressionnistes, eux, le détestaient.|met:435753
+p|Vénus et Adonis|titien|années 1550|1555|Metropolitan Museum of Art, New York|3|t|La déesse tente de retenir Adonis, qui part à la chasse. Il n’en reviendra pas.|met:437826
+p|La Toilette de Vénus|boucher|1751|1751|Metropolitan Museum of Art, New York|3|t|Peinte pour la salle de bains de Madame de Pompadour, au château de Bellevue.|met:435739
+p|Le Vétéran dans un nouveau champ|homer|1865|1865|Metropolitan Museum of Art, New York|3|t|La guerre de Sécession vient de finir : un soldat a posé sa veste et reprend sa faux.|met:11145
+p|L’Enlèvement des Sabines|poussin|vers 1633-1634|1634|Metropolitan Museum of Art, New York|3|t|À gauche, Romulus lève son manteau : c’est le signal de l’enlèvement.|met:437329
+p|Nature morte au gâteau|peale|1818|1818|Metropolitan Museum of Art, New York|3|t|Raphaelle Peale a été l’un des premiers Américains à se consacrer à la nature morte.|met:11737
+# Sculptures : s|…, mêmes champs
+s|La Vénus de Milo||vers 150-125 av. J.-C.|-130|Musée du Louvre, Paris|1||Un paysan l’a trouvée en 1820 sur l’île grecque de Milo. On n’a jamais retrouvé ses bras.|Venus de Milo
+s|La Victoire de Samothrace||vers 190 av. J.-C.|-190|Musée du Louvre, Paris|1||Elle était posée sur la proue d’un navire de pierre, pour célébrer une victoire en mer.|Victoire de Samothrace
+s|Le Discobole||copie romaine d’un bronze grec, vers 450 av. J.-C.|-450|Palais Massimo, Rome|1|i|L’original en bronze, du Grec Myron, est perdu. Nous ne le connaissons que par des copies romaines.|Discobolus Massimo
+s|Le Groupe du Laocoon||Ier siècle av. J.-C. ou ap. J.-C.|-30|Musées du Vatican|1||Retrouvé à Rome en 1506. Michel-Ange est venu l’admirer à peine sorti de terre.|Laocoön group Vatican
+s|Le Buste de Néfertiti||vers 1345 av. J.-C.|-1345|Neues Museum, Berlin|1||Il a été découvert en 1912 dans l’atelier du sculpteur Thoutmôsis, à Amarna. Il lui manque un œil.|Nefertiti bust
+s|Le Masque de Toutânkhamon||vers 1323 av. J.-C.|-1323|Égypte|1|t|Plus de dix kilos d’or. Howard Carter a découvert la tombe en 1922.|Tutankhamun mask
+s|Le Scribe accroupi||vers 2600-2350 av. J.-C.|-2500|Musée du Louvre, Paris|1|t|Ses yeux de cristal de roche semblent suivre le visiteur. Il a plus de quatre mille ans.|seated scribe Louvre
+s|La Louve du Capitole||date discutée, antique ou médiévale|1000|Musées du Capitole, Rome|1|i|Les jumeaux Romulus et Rémus ont été ajoutés à la Renaissance.|Capitoline wolf
+s|David|michelange|1501-1504|1504|Galerie de l’Académie, Florence|1|it|Plus de cinq mètres de haut, taillés dans un bloc que d’autres sculpteurs avaient abandonné.|Michelangelo David Accademia
+s|La Pietà|michelange|1498-1499|1499|Basilique Saint-Pierre, Vatican|1||C’est la seule œuvre que Michel-Ange ait signée, sur l’écharpe de la Vierge. Il avait 24 ans.|Michelangelo Pietà St Peter
+s|Moïse|michelange|vers 1513-1515|1515|Église Saint-Pierre-aux-Liens, Rome|2||Ses cornes viennent d’une traduction de la Bible qui a confondu « rayons » et « cornes ».|Michelangelo Moses
+s|L’Esclave mourant|michelange|1513-1516|1514|Musée du Louvre, Paris|2||Il était destiné au tombeau du pape Jules II, jamais achevé comme prévu.|Michelangelo slave Louvre
+s|Le Penseur|rodin|1904|1904|Musée Rodin, Paris|1||Il devait d’abord trôner, en plus petit, au-dessus de La Porte de l’Enfer. Il représentait le poète Dante.|Rodin Thinker
+s|Le Baiser|rodin|vers 1882|1882|Musée Rodin, Paris|1|t|Les amants sont Paolo et Francesca, deux personnages de « L’Enfer » de Dante.|Rodin Kiss
+s|Les Bourgeois de Calais|rodin|1889|1889|Calais, et plusieurs fontes dans le monde|1||En 1347, six hommes se livrent au roi d’Angleterre, la corde au cou, pour sauver leur ville.|Burghers of Calais
+s|Balzac|rodin|1898|1898|Fontes à Paris et dans le monde|2||Refusé et moqué en 1898. Rodin l’a repris chez lui, et le bronze n’a été installé à Paris qu’en 1939.|Rodin Balzac
+s|L’Extase de sainte Thérèse|bernin|1647-1652|1652|Église Santa Maria della Vittoria, Rome|1||Une fenêtre cachée fait tomber la lumière du jour sur les rayons dorés.|Ecstasy Saint Teresa
+s|Apollon et Daphné|bernin|1622-1625|1625|Galerie Borghèse, Rome|1|i|Au moment où le dieu la rattrape, la nymphe se change en laurier : ses doigts deviennent des feuilles.|Apollo and Daphne Bernini
+s|L’Enlèvement de Proserpine|bernin|1621-1622|1622|Galerie Borghèse, Rome|2|i|Le Bernin avait 23 ans. Les doigts de Pluton semblent s’enfoncer dans une vraie cuisse.|Rape of Proserpina Bernini
+s|Psyché ranimée par le baiser de l’Amour|canova|1787-1793|1793|Musée du Louvre, Paris|1||Le socle portait autrefois une poignée pour faire tourner la sculpture devant les visiteurs.|Canova Psyche Louvre
+s|Les Trois Grâces|canova|1814-1817|1817|Musée de l’Ermitage, Saint-Pétersbourg|2||Commandée par Joséphine de Beauharnais, l’ex-épouse de Napoléon.|Canova Three Graces
+s|David|donatello|vers 1440|1440|Musée du Bargello, Florence|2|it|C’est l’un des premiers grands nus en bronze depuis l’Antiquité.|Donatello David
+s|Persée tenant la tête de Méduse|cellini|1545-1554|1554|Loggia dei Lanzi, Florence|2|t|Cellini raconte avoir jeté sa vaisselle d’étain dans le métal en fusion pour sauver la coulée.|Cellini Perseus
+s|L’Enlèvement des Sabines|jeanbologne|1579-1583|1583|Loggia dei Lanzi, Florence|2||Trois corps en spirale dans un seul bloc : il faut en faire le tour pour tout voir.|Giambologna Sabine
+s|La Valse|claudel|1889-1905|1893|Plusieurs fontes, dont le musée Rodin, Paris|2|t|Claude Debussy en gardait une épreuve sur sa cheminée.|Claudel Valse
+s|L’Âge mûr|claudel|vers 1893-1900|1899|Musée d’Orsay, Paris|2||On y a souvent vu sa rupture avec Rodin, entraîné loin d’une jeune femme qui supplie.|Claudel Âge mûr
+s|La Danse|carpeaux|1865-1869|1869|Musée d’Orsay, Paris|2|t|Faite pour la façade de l’Opéra de Paris. Quelqu’un a jeté de l’encre dessus, tant elle a choqué.|Carpeaux Danse
+s|Ugolin et ses enfants|carpeaux|1865-1867|1867|Metropolitan Museum of Art, New York|3||Enfermé dans une tour et condamné à mourir de faim avec ses enfants : une scène de Dante.|met:204812
+s|La Statue de la Liberté|bartholdi|1886|1886|New York|1|t|Un cadeau de la France. Gustave Eiffel a conçu son squelette de métal.|Statue of Liberty
+s|Le Lion de Belfort|bartholdi|1880|1880|Belfort|1|t|Il rend hommage à la ville, qui a résisté plus de cent jours au siège de 1870-1871.|Lion de Belfort Bartholdi
+s|Voltaire assis|houdon|1781|1781|Comédie-Française, Paris|2|t|Houdon avait pris le visage du philosophe sur le vif, quelques semaines avant sa mort.|Houdon Voltaire
+s|La Marseillaise|rude|1833-1836|1836|Arc de triomphe, Paris|1||Son vrai nom est « Le Départ des volontaires de 1792 ».|Rude Marseillaise Arc de Triomphe
+s|Héraklès archer|bourdelle|1909|1909|Fontes dans plusieurs musées|2|t|Le modèle était un officier sportif, le commandant Doyen-Parigot, ami du sculpteur.|Bourdelle Héraklès
+s|Lion au serpent|barye|1832-1835|1835|Musée du Louvre, Paris|3|t|Barye étudiait les fauves au Jardin des Plantes, parfois en compagnie de Delacroix.|Barye lion serpent
+s|Lincoln|french|1920|1920|Lincoln Memorial, Washington|1|t|Près de six mètres de haut, assis. S’il se levait, il en ferait plus de huit.|Lincoln Memorial statue
+s|Le Cavalier de bronze|falconet|1782|1782|Saint-Pétersbourg|2||Il représente Pierre le Grand. Le rocher qui le porte est l’un des plus lourds jamais déplacés.|Bronze Horseman
+s|Mercure attachant ses talonnières|pigalle|1744|1744|Musée du Louvre, Paris|3|t|Ce marbre a fait entrer Pigalle à l’Académie royale. Le quartier parisien porte son nom.|Pigalle Mercure
+s|Le Lion de Lucerne|thorvaldsen|1821|1821|Lucerne, Suisse|2||Il rend hommage aux gardes suisses morts en défendant les Tuileries le 10 août 1792.|Lion Monument Lucerne
+s|Les Chevaux de Saint-Marc||Antiquité|200|Basilique Saint-Marc, Venise|2|t|Pris à Constantinople en 1204, puis emportés à Paris par Bonaparte, avant de revenir à Venise.|Horses of Saint Mark
+s|L’Armée de terre cuite||vers 210 av. J.-C.|-210|Xi’an, Chine|1|t|Des paysans qui creusaient un puits l’ont découverte en 1974. Les visages sont tous différents.|Terracotta Army
+s|Tête olmèque||vers 1200-900 av. J.-C.|-1000|Mexique|2|t|Dix-sept têtes géantes sont connues. On pense qu’il s’agit de portraits de souverains.|Olmec head
+s|Le Taureau ailé de Khorsabad||vers 713 av. J.-C.|-713|Musée du Louvre, Paris|2|t|Il a cinq pattes ! De face il semble immobile, de côté il semble marcher.|Khorsabad Louvre lamassu
+# Visages : v|nom|dates|qui|f ou h|niveau|fiche|recherche
+v|Wolfgang Amadeus Mozart|1756-1791|Compositeur|h|1|Il a composé dès l’âge de cinq ans et laissé plus de six cents œuvres en trente-cinq ans de vie.|Mozart Barbara Krafft 1819
+v|Ludwig van Beethoven|1770-1827|Compositeur|h|1|Il était presque totalement sourd quand il a composé sa Neuvième Symphonie.|Beethoven Joseph Karl Stieler 1820
+v|Johann Sebastian Bach|1685-1750|Compositeur|h|1|Il a eu vingt enfants, dont plusieurs sont devenus compositeurs.|Johann Sebastian Bach Haussmann 1746
+v|Frédéric Chopin|1810-1849|Compositeur et pianiste|h|1|Mort à Paris, il y est enterré, mais son cœur repose à Varsovie.|Frederic Chopin photo 1849 Bisson
+v|Clara Schumann|1819-1896|Pianiste et compositrice|f|3|Elle a donné des concerts pendant plus de soixante ans et élevé une grande famille.|Clara Schumann 1853 Franz Hanfstaengl
+v|Richard Wagner|1813-1883|Compositeur|h|2|Il a fait construire à Bayreuth un théâtre rien que pour ses opéras.|RichardWagner Franz Hanfstaengl 1871
+v|Giuseppe Verdi|1813-1901|Compositeur|h|2|« La Traviata », « Aïda », « Rigoletto » : c’est lui.|Giuseppe Verdi by Giovanni Boldini
+v|Claude Debussy|1862-1918|Compositeur|h|3|Son « Clair de lune » est l’un des morceaux de piano les plus joués au monde.|Claude Debussy Nadar 1908
+v|Piotr Ilitch Tchaïkovski|1840-1893|Compositeur|h|2|Il a écrit « Le Lac des cygnes » et « Casse-Noisette ».|Tchaikovsky by Reutlinger
+v|William Shakespeare|1564-1616|Dramaturge|h|1|Ce portrait, dit « Chandos », serait le seul peint de son vivant. Rien n’est certain.|Shakespeare Chandos portrait
+v|Molière|1622-1673|Dramaturge et comédien|h|1|Il s’est effondré en jouant « Le Malade imaginaire » et est mort quelques heures plus tard.|Molière Mignard
+v|Victor Hugo|1802-1885|Écrivain|h|1|À sa mort, près de deux millions de personnes ont suivi son cercueil à Paris.|Victor Hugo Nadar 1884
+v|Charles Baudelaire|1821-1867|Poète|h|1|« Les Fleurs du mal » lui ont valu un procès en 1857.|Charles Baudelaire Carjat
+v|Arthur Rimbaud|1854-1891|Poète|h|1|Il a cessé d’écrire des poèmes vers vingt ans, puis il est parti faire du commerce en Afrique.|Rimbaud Carjat 1871
+v|George Sand|1804-1876|Écrivaine|f|1|De son vrai nom Aurore Dupin. Elle portait le pantalon et partageait la vie de Chopin.|George Sand by Nadar 1864
+v|Colette|1873-1954|Écrivaine|f|2|Son mari a signé ses premiers romans, la série des Claudine, à sa place.|Colette writer portrait 1910
+v|Jane Austen|1775-1817|Romancière|f|2|Ses romans ont paru sans son nom, signés seulement « par une dame ».|Jane Austen coloured version
+v|Virginia Woolf|1882-1941|Écrivaine|f|2|Elle a fondé avec son mari une maison d’édition, la Hogarth Press.|Virginia Woolf Beresford 1902
+v|Oscar Wilde|1854-1900|Écrivain|h|1|Condamné pour homosexualité, il est mort ruiné à Paris. Sa tombe est au Père-Lachaise.|Oscar Wilde Sarony
+v|Edgar Allan Poe|1809-1849|Écrivain|h|2|Il a inventé le récit policier avec « Double Assassinat dans la rue Morgue ».|Edgar Allan Poe daguerreotype Annie
+v|Léon Tolstoï|1828-1910|Écrivain|h|2|« Guerre et Paix » met en scène plus de cinq cents personnages.|Tolstoy portrait color 1908 Prokudin-Gorsky
+v|Mark Twain|1835-1910|Écrivain|h|2|Né l’année du passage de la comète de Halley, il est mort à son retour, comme il l’avait prédit.|Mark Twain by AF Bradley
+v|Jules Verne|1828-1905|Écrivain|h|1|Il est l’un des auteurs les plus traduits au monde.|Jules Verne Nadar
+v|Voltaire|1694-1778|Philosophe et écrivain|h|1|Son vrai nom était François-Marie Arouet. On dit qu’il buvait des dizaines de cafés par jour.|Voltaire Nicolas de Largillière
+v|Jean-Jacques Rousseau|1712-1778|Philosophe et écrivain|h|2|Il a écrit un grand livre sur l’éducation, mais a confié ses enfants aux Enfants-Trouvés.|Jean-Jacques Rousseau painted portrait Quentin de La Tour
+v|René Descartes|1596-1650|Philosophe et mathématicien|h|2|« Je pense, donc je suis », c’est lui.|Frans Hals Portret van René Descartes
+v|Friedrich Nietzsche|1844-1900|Philosophe|h|2|Avant tout, on se souvient de sa moustache. Et de « Dieu est mort ».|Nietzsche1882
+v|Karl Marx|1818-1883|Philosophe et économiste|h|1|Il a vécu plus de trente ans à Londres, où il est enterré.|Karl Marx 001
+v|Sigmund Freud|1856-1939|Fondateur de la psychanalyse|h|1|Il fumait une vingtaine de cigares par jour.|Sigmund Freud by Max Halberstadt
+v|Marie Curie|1867-1934|Physicienne et chimiste|f|1|Elle reste la seule personne à avoir reçu un prix Nobel dans deux sciences différentes.|Marie Curie c1920
+v|Albert Einstein|1879-1955|Physicien|h|1|Son prix Nobel récompensait l’effet photoélectrique, et non la relativité.|Albert Einstein Head
+v|Charles Darwin|1809-1882|Naturaliste|h|1|Son voyage sur le « Beagle » a duré près de cinq ans.|Charles Darwin seated crop
+v|Isaac Newton|1642-1727|Physicien et mathématicien|h|2|Il a aussi dirigé la Monnaie royale et fait la chasse aux faux-monnayeurs.|Isaac Newton Godfrey Kneller 1689
+v|Galilée|1564-1642|Astronome et physicien|h|2|Avec sa lunette, il a découvert quatre lunes de Jupiter en 1610.|Justus Sustermans Portrait of Galileo Galilei 1636
+v|Louis Pasteur|1822-1895|Scientifique|h|1|Il a mis au point le premier vaccin contre la rage pour l’homme, en 1885.|Louis Pasteur Nadar
+v|Ada Lovelace|1815-1852|Mathématicienne|f|2|Fille du poète Lord Byron, elle a écrit ce que l’on considère comme le premier programme informatique.|Ada Lovelace portrait
+v|Nikola Tesla|1856-1943|Inventeur|h|2|Il parlait plusieurs langues et vivait à l’hôtel, entouré de pigeons.|Tesla circa 1890
+v|Thomas Edison|1847-1931|Inventeur|h|2|Il a déposé plus de mille brevets aux États-Unis.|Thomas Edison2
+v|Napoléon Bonaparte|1769-1821|Empereur des Français|h|1|Il mesurait environ 1,69 mètre, plutôt grand pour son temps.|Jacques-Louis David The Emperor Napoleon in His Study at the Tuileries Google Art Project
+v|Élisabeth Ire|1533-1603|Reine d’Angleterre|f|1|Elle a régné quarante-quatre ans et ne s’est jamais mariée.|Elizabeth I Armada Portrait
+v|Catherine II de Russie|1729-1796|Impératrice de Russie|f|2|Née en Allemagne, elle a pris le pouvoir en renversant son propre mari.|Catherine II by Rokotov
+v|François Ier|1494-1547|Roi de France|h|1|C’est lui qui a invité Léonard de Vinci à finir sa vie en France.|François Ier Louvre Clouet
+v|Louise Michel|1830-1905|Institutrice et révolutionnaire|f|2|Figure de la Commune de Paris, elle a été déportée en Nouvelle-Calédonie.|Louise Michel portrait
+v|Abraham Lincoln|1809-1865|Président des États-Unis|h|1|Il a fait abolir l’esclavage avant d’être assassiné au théâtre.|Abraham Lincoln November 1863
+v|George Washington|1732-1799|Président des États-Unis|h|1|Un portrait de ce type, signé Gilbert Stuart, figure sur le billet d’un dollar.|Gilbert Stuart Williamstown Portrait of George Washington
+v|Frederick Douglass|1818-1895|Orateur et abolitionniste|h|3|Né esclave, il est devenu l’Américain le plus photographié du XIXe siècle.|Frederick Douglass circa 1879
+v|Sarah Bernhardt|1844-1923|Comédienne|f|2|Elle dormait parfois dans un cercueil et a joué après avoir été amputée d’une jambe.|Sarah Bernhardt Nadar
+v|Joséphine Baker|1906-1975|Artiste et résistante|f|1|Elle est entrée au Panthéon en 2021.|Josephine Baker banana skirt Walery
+v|Charlie Chaplin|1889-1977|Acteur et cinéaste|h|1|Il écrivait, jouait, filmait et composait la musique de ses films.|Charlie Chaplin portrait 1920
+v|Amelia Earhart|1897-1937|Aviatrice|f|2|Première femme à traverser l’Atlantique seule en avion, elle a disparu dans le Pacifique en 1937.|Amelia Earhart standing under nose
+v|Gandhi|1869-1948|Dirigeant indien|h|1|Avant de mener l’Inde à l’indépendance sans violence, il était avocat.|Mahatma-Gandhi studio 1931
+v|Florence Nightingale|1820-1910|Infirmière|f|2|Pionnière des soins infirmiers, elle utilisait des graphiques pour convaincre les ministres.|Florence Nightingale Henry Hering
+v|Claude Monet|1840-1926|Peintre|h|2|Opéré de la cataracte en 1923, il a retouché certaines toiles en redécouvrant les couleurs.|Claude Monet 1899 Nadar
+v|Vincent van Gogh|1853-1890|Peintre|h|1|Il a peint plus de trente autoportraits : il n’avait pas de quoi payer des modèles.|Vincent van Gogh Self-Portrait Google Art Project 454045
+v|Rembrandt|1606-1669|Peintre|h|2|Il s’est représenté près de quatre-vingts fois, de la jeunesse à la vieillesse.|Rembrandt van Rijn Self-Portrait Google Art Project
+v|Léonard de Vinci|1452-1519|Peintre, ingénieur et savant|h|1|Ce dessin passe pour son autoportrait, mais les spécialistes en débattent.|Leonardo da Vinci presumed self-portrait
+v|Auguste Rodin|1840-1917|Sculpteur|h|2|Il a échoué trois fois au concours d’entrée de l’École des beaux-arts.|Auguste Rodin 1893 Nadar
+v|Camille Claudel|1864-1943|Sculptrice|f|2|Élève et compagne de Rodin, elle a passé les trente dernières années de sa vie internée.|Camille Claudel portrait César
+v|Gustave Eiffel|1832-1923|Ingénieur|h|2|Avant sa tour, il avait construit des ponts et la structure de la statue de la Liberté.|Gustave Eiffel 1888 Nadar
+v|Cléo de Mérode|1875-1966|Danseuse|f|3|Star de la Belle Époque, c’est l’une des premières célébrités de la photographie.|Cléo de Mérode Nadar
+v|Sitting Bull|1831-1890|Chef sioux|h|2|Vainqueur à Little Bighorn, il a ensuite paru dans le spectacle de Buffalo Bill.|Sitting Bull by D F Barry
+v|Geronimo|1829-1909|Chef apache|h|2|Il a tenu tête aux armées mexicaine et américaine pendant des années.|Goyaale Geronimo Ben Wittick
+v|Raspoutine|1869-1916|Mystique russe|h|2|Ce guérisseur avait l’oreille de la famille impériale. Des nobles l’ont assassiné.|Rasputin PA
+v|Mata Hari|1876-1917|Danseuse, accusée d’espionnage|f|2|Fusillée en 1917, elle était néerlandaise et s’appelait Margaretha Zelle.|Mata Hari 1910
+v|Harry Houdini|1874-1926|Prestidigitateur|h|2|Le roi de l’évasion a choisi son nom en hommage au magicien français Robert-Houdin.|HarryHoudini1899
+# Lieux : m|nom|ville, pays|pays|latitude|longitude|niveau|fiche|recherche
+m|La tour Eiffel|Paris, France|France|48.858|2.294|1|Construite pour l’Exposition de 1889, elle devait être démontée au bout de vingt ans.|Eiffel Tower Champ de Mars
+m|Notre-Dame de Paris|Paris, France|France|48.853|2.35|1|Ravagée par un incendie en avril 2019, elle a rouvert en décembre 2024.|Notre-Dame de Paris facade
+m|L’Arc de triomphe|Paris, France|France|48.874|2.295|1|Napoléon l’a commandé après Austerlitz, mais il est mort avant de le voir achevé.|Arc de Triomphe Paris
+m|Le Sacré-Cœur|Paris, France|France|48.887|2.343|1|Sa pierre blanchit avec la pluie, ce qui le garde si clair.|Sacré-Coeur Paris
+m|Le Mont-Saint-Michel|Normandie, France|France|48.636|-1.511|1|Ici, la mer peut monter d’une quinzaine de mètres lors des plus grandes marées.|Mont Saint-Michel
+m|Le château de Chambord|Chambord, France|France|47.616|1.517|1|Son escalier à double hélice permet de monter et de descendre sans se croiser.|Château de Chambord
+m|Le château de Versailles|Versailles, France|France|48.805|2.12|1|La galerie des Glaces compte 357 miroirs.|Galerie des Glaces Versailles
+m|Le pont du Gard|Vers-Pont-du-Gard, France|France|43.947|4.535|1|Cet aqueduc romain apportait l’eau à Nîmes depuis une source près d’Uzès.|Pont du Gard
+m|La cité de Carcassonne|Carcassonne, France|France|43.206|2.364|1|Au XIXe siècle, Viollet-le-Duc l’a sauvée de la démolition et en partie réinventée.|Cité de Carcassonne
+m|Le Colisée|Rome, Italie|Italie|41.89|12.492|1|Il pouvait accueillir environ cinquante mille spectateurs.|Colosseum Rome
+m|La tour de Pise|Pise, Italie|Italie|43.723|10.396|1|Elle a commencé à pencher pendant sa construction, au XIIe siècle.|Leaning Tower of Pisa
+m|La basilique Saint-Marc|Venise, Italie|Italie|45.434|12.34|2|Ses mosaïques à fond d’or couvrent environ huit mille mètres carrés.|San Marco basilica Venice
+m|La cathédrale de Florence|Florence, Italie|Italie|43.773|11.256|2|Sa coupole, signée Brunelleschi, reste la plus grande jamais bâtie en brique.|Florence cathedral dome
+m|La fontaine de Trevi|Rome, Italie|Italie|41.901|12.483|1|Les pièces jetées dans le bassin sont récoltées et données à une œuvre caritative.|Trevi Fountain Rome
+m|La basilique Saint-Pierre|Vatican|Vatican|41.902|12.453|1|C’est la plus grande église du monde. Michel-Ange a dessiné sa coupole.|St Peter's Basilica facade
+m|La Sagrada Família|Barcelone, Espagne|Espagne|41.404|2.174|1|Le chantier a commencé en 1882. Gaudí y est enterré.|Sagrada Familia
+m|L’Alhambra|Grenade, Espagne|Espagne|37.176|-3.588|1|Ce palais des sultans a été pris par les Rois catholiques en 1492.|Alhambra Granada
+m|La tour de Belém|Lisbonne, Portugal|Portugal|38.692|-9.216|2|Elle gardait l’entrée du port au temps des grandes explorations.|Torre de Belém
+m|Le palais de Pena|Sintra, Portugal|Portugal|38.788|-9.391|2|Un roi du XIXe siècle a rêvé ce palais de toutes les couleurs sur les ruines d’un couvent.|Pena Palace Sintra
+m|Big Ben|Londres, Royaume-Uni|Royaume-Uni|51.501|-0.125|1|Big Ben est le nom de la grosse cloche. La tour, elle, s’appelle Elizabeth Tower.|Big Ben London
+m|Tower Bridge|Londres, Royaume-Uni|Royaume-Uni|51.506|-0.075|1|Son tablier se lève encore des centaines de fois par an.|Tower Bridge London
+m|Stonehenge|Wiltshire, Royaume-Uni|Royaume-Uni|51.179|-1.826|1|Certaines pierres viennent du pays de Galles, à plus de deux cents kilomètres.|Stonehenge
+m|Le château d’Édimbourg|Édimbourg, Royaume-Uni|Royaume-Uni|55.949|-3.2|2|Bâti sur un ancien volcan, il tire un coup de canon à 13 heures presque chaque jour.|Edinburgh Castle
+m|La Chaussée des Géants|Irlande du Nord, Royaume-Uni|Royaume-Uni|55.241|-6.512|2|Environ quarante mille colonnes de basalte, nées d’une éruption il y a une soixantaine de millions d’années.|Giant's Causeway
+m|Le château de Neuschwanstein|Bavière, Allemagne|Allemagne|47.558|10.75|1|Il a inspiré le château de la Belle au bois dormant de Disneyland.|Neuschwanstein Castle
+m|La porte de Brandebourg|Berlin, Allemagne|Allemagne|52.516|13.378|1|Au temps du Mur, elle se trouvait isolée dans la zone interdite.|Brandenburg Gate Berlin
+m|La cathédrale de Cologne|Cologne, Allemagne|Allemagne|50.941|6.958|2|Commencée en 1248, elle n’a été terminée qu’en 1880.|Cologne Cathedral
+m|Les moulins de Kinderdijk|Kinderdijk, Pays-Bas|Pays-Bas|51.884|4.639|2|Ces dix-neuf moulins pompaient l’eau pour garder les terres au sec.|Kinderdijk windmills
+m|La Grand-Place|Bruxelles, Belgique|Belgique|50.847|4.352|2|Presque entièrement détruite par les canons de Louis XIV en 1695, elle a été rebâtie en quelques années.|Grand Place Brussels
+m|Le pont Charles|Prague, Tchéquie|Tchéquie|50.086|14.411|2|Trente statues le bordent. Selon la légende, on a mis des œufs dans le mortier.|Charles Bridge Prague
+m|Le parlement de Budapest|Budapest, Hongrie|Hongrie|47.507|19.046|2|Il mesure 268 mètres de long et compte 691 pièces.|Hungarian Parliament Building
+m|Le château de Bran|Bran, Roumanie|Roumanie|45.515|25.367|2|On le vend comme le château de Dracula. Bram Stoker n’est jamais venu en Roumanie.|Bran Castle
+m|Le Parthénon|Athènes, Grèce|Grèce|37.971|23.727|1|Il servait de poudrière quand un tir vénitien l’a fait exploser, en 1687.|Parthenon Athens
+m|Les Météores|Thessalie, Grèce|Grèce|39.721|21.631|2|Les moines y montaient autrefois hissés dans des filets.|Meteora monastery
+m|Santorin|Île de Santorin, Grèce|Grèce|36.461|25.376|1|L’île est le bord d’un volcan dont une éruption géante a creusé le centre.|Oia Santorini
+m|Sainte-Sophie|Istanbul, Turquie|Turquie|41.008|28.98|1|Église pendant neuf siècles, puis mosquée, puis musée, et de nouveau mosquée depuis 2020.|Hagia Sophia Istanbul
+m|La Cappadoce|Göreme, Turquie|Turquie|38.643|34.829|1|Dans cette roche tendre, on a creusé des maisons, des églises et des villes souterraines.|Cappadocia Göreme
+m|La cathédrale Saint-Basile|Moscou, Russie|Russie|55.752|37.623|1|Ivan le Terrible l’a fait bâtir. L’histoire des architectes aveuglés est une légende.|Saint Basil's Cathedral
+m|La petite ville de Reine|Îles Lofoten, Norvège|Norvège|67.932|13.089|3|Ici, le soleil ne se couche pas pendant plusieurs semaines autour de juin.|Reine Lofoten
+m|La cascade de Skógafoss|Islande|Islande|63.532|-19.511|2|Elle fait environ soixante mètres de haut. Une légende y cache un coffre d’or.|Skógafoss
+m|Les pyramides de Gizeh|Gizeh, Égypte|Égypte|29.977|31.132|1|La grande pyramide est la seule des Sept Merveilles du monde encore debout.|pyramids Giza
+m|Le Sphinx de Gizeh|Gizeh, Égypte|Égypte|29.975|31.138|1|Ce n’est pas un boulet de Napoléon qui lui a cassé le nez : il manquait déjà bien avant.|Great Sphinx of Giza
+m|Abou Simbel|Nubie, Égypte|Égypte|22.337|31.626|2|Dans les années 1960, on a découpé et remonté le temple plus haut pour le sauver des eaux.|Abu Simbel temple
+m|Pétra|Pétra, Jordanie|Jordanie|30.322|35.451|1|Les Nabatéens ont taillé cette façade directement dans la falaise.|Al Khazneh Petra
+m|Le dôme du Rocher|Jérusalem|Jérusalem|31.778|35.235|2|Achevé vers 691, c’est l’un des plus anciens monuments de l’islam.|Dome of the Rock
+m|Persépolis|Chiraz, Iran|Iran|29.935|52.891|2|Alexandre le Grand a incendié cette capitale perse en 330 avant J.-C.|Persepolis
+m|La place Jemaa el-Fna|Marrakech, Maroc|Maroc|31.626|-7.989|2|Conteurs, musiciens et charmeurs de serpents s’y retrouvent chaque soir.|Jemaa el-Fnaa
+m|Aït-ben-Haddou|Ouarzazate, Maroc|Maroc|31.047|-7.13|2|Ce village de terre a servi de décor à « Gladiator » et à « Game of Thrones ».|Ait Benhaddou
+m|La grande mosquée de Djenné|Djenné, Mali|Mali|13.905|-4.555|2|C’est le plus grand bâtiment en terre crue du monde. Les habitants refont son enduit chaque année.|Great Mosque of Djenné
+m|L’église Saint-Georges de Lalibela|Lalibela, Éthiopie|Éthiopie|12.032|39.041|2|Elle est creusée d’un bloc, vers le bas, dans la roche.|Bete Giyorgis Lalibela
+m|Le Kilimandjaro|Tanzanie|Tanzanie|-3.076|37.353|1|Avec 5 895 mètres, ce volcan est le plus haut sommet d’Afrique.|Mount Kilimanjaro
+m|La montagne de la Table|Le Cap, Afrique du Sud|Afrique du Sud|-33.957|18.403|2|Quand les nuages coulent de son sommet plat, on dit que la nappe est mise.|Table Mountain Cape Town
+m|Les chutes Victoria|Zambie et Zimbabwe|Zambie|-17.924|25.857|2|Leur nom local, Mosi-oa-Tunya, veut dire « la fumée qui gronde ».|Victoria Falls
+m|L’allée des Baobabs|Morondava, Madagascar|Madagascar|-20.251|44.419|2|Certains de ces arbres ont plusieurs siècles et dépassent vingt-cinq mètres.|baobab Morondava
+m|Le Taj Mahal|Agra, Inde|Inde|27.175|78.042|1|L’empereur Shah Jahan l’a fait bâtir en mémoire de son épouse, Mumtaz Mahal.|Taj Mahal Agra
+m|Le palais des Vents|Jaipur, Inde|Inde|26.924|75.827|2|Ses 953 petites fenêtres permettaient aux dames de la cour de voir la rue sans être vues.|Hawa Mahal Jaipur
+m|Le Temple d’or|Amritsar, Inde|Inde|31.62|74.877|2|Sa cuisine offre chaque jour un repas gratuit à des dizaines de milliers de personnes.|Golden Temple Amritsar
+m|Sigirîya|Sigirîya, Sri Lanka|Sri Lanka|7.957|80.76|3|Un roi du Ve siècle a bâti son palais au sommet de ce rocher de près de deux cents mètres.|Sigiriya rock
+m|L’Everest|Népal et Chine|Népal|27.988|86.925|1|8 849 mètres. Hillary et Tenzing l’ont vaincu les premiers, en mai 1953.|Mount Everest Kala Patthar
+m|Le Potala|Lhassa, Tibet, Chine|Chine|29.658|91.117|2|C’était le palais d’hiver des dalaï-lamas, à près de 3 700 mètres d’altitude.|Potala Palace
+m|La Grande Muraille|Chine|Chine|40.432|116.57|1|Non, on ne la voit pas de la Lune. Elle est trop étroite.|Great Wall Mutianyu
+m|La Cité interdite|Pékin, Chine|Chine|39.916|116.397|1|Vingt-quatre empereurs y ont vécu, sur près de cinq siècles.|Hall of Supreme Harmony
+m|Angkor Vat|Siem Reap, Cambodge|Cambodge|13.412|103.867|1|Le plus grand monument religieux du monde figure sur le drapeau du pays.|Angkor Wat
+m|Les temples de Bagan|Bagan, Birmanie|Birmanie|21.172|94.86|2|Plus de deux mille temples et pagodes se dressent encore dans cette plaine.|Bagan temples
+m|La baie d’Along|Vietnam|Vietnam|20.91|107.184|1|Selon la légende, un dragon a créé ces îles en crachant du jade et des perles.|Ha Long Bay
+m|Borobudur|Java, Indonésie|Indonésie|-7.608|110.204|2|Le plus grand temple bouddhiste du monde compte plus de cinq cents statues de Bouddha.|Borobudur
+m|Le grand palais de Bangkok|Bangkok, Thaïlande|Thaïlande|13.75|100.491|2|Il abrite le Bouddha d’émeraude, qui est en réalité en jade ou en jaspe.|Wat Phra Kaew
+m|Le mont Fuji|Japon|Japon|35.361|138.727|1|Ce volcan culmine à 3 776 mètres. Sa dernière éruption date de 1707.|Mount Fuji
+m|Le Pavillon d’or|Kyoto, Japon|Japon|35.039|135.729|1|Un jeune moine l’a incendié en 1950. Celui-ci date de 1955.|Kinkaku-ji
+m|Le torii d’Itsukushima|Miyajima, Japon|Japon|34.296|132.318|2|À marée haute, ce portail rouge semble flotter sur la mer.|Itsukushima torii
+m|Le château de Himeji|Himeji, Japon|Japon|34.839|134.694|2|On le surnomme le Héron blanc, à cause de ses murs éclatants.|Himeji Castle
+m|Uluru|Territoire du Nord, Australie|Australie|-25.345|131.036|1|Ce rocher est sacré pour les Anangu. L’escalade est interdite depuis 2019.|Uluru
+m|Milford Sound|Île du Sud, Nouvelle-Zélande|Nouvelle-Zélande|-44.672|167.926|3|C’est l’un des endroits habités les plus arrosés du monde.|Milford Sound
+m|Le Golden Gate|San Francisco, États-Unis|États-Unis|37.82|-122.478|1|Ouvert en 1937, il était alors le plus long pont suspendu du monde.|Golden Gate Bridge
+m|Le pont de Brooklyn|New York, États-Unis|États-Unis|40.706|-73.997|1|En 1884, on y a fait passer vingt et un éléphants pour prouver qu’il était solide.|Brooklyn Bridge
+m|Le Grand Canyon|Arizona, États-Unis|États-Unis|36.106|-112.113|1|Le Colorado l’a creusé sur plus d’un kilomètre et demi de profondeur.|Grand Canyon
+m|Monument Valley|Arizona et Utah, États-Unis|États-Unis|36.983|-110.1|1|Ces buttes sont en territoire navajo. John Ford y a tourné ses westerns.|Monument Valley
+m|Le Capitole|Washington, États-Unis|États-Unis|38.89|-77.009|1|C’est ici que siège le Congrès américain.|United States Capitol west
+m|L’Empire State Building|New York, États-Unis|États-Unis|40.748|-73.986|1|Il a été construit en à peine plus d’un an et est resté quarante ans le plus haut du monde.|Empire State Building
+m|Les chutes du Niagara|Canada et États-Unis|Canada|43.079|-79.075|1|En 1901, une institutrice de 63 ans les a descendues dans un tonneau. Elle a survécu.|Horseshoe Falls Niagara
+m|Le château Frontenac|Québec, Canada|Canada|46.812|-71.205|2|C’est un hôtel, et l’un des plus photographiés du monde.|Château Frontenac
+m|Chichén Itzá|Yucatán, Mexique|Mexique|20.683|-88.569|1|Aux équinoxes, l’ombre dessine un serpent qui descend l’escalier de la pyramide.|Chichen Itza Castillo
+m|Teotihuacan|Près de Mexico, Mexique|Mexique|19.692|-98.844|2|Personne ne sait quel peuple a bâti cette ville. Son nom a été donné par les Aztèques.|Teotihuacan Pyramid Sun
+m|Tikal|Petén, Guatemala|Guatemala|17.222|-89.624|3|Ses temples mayas dépassent la cime des arbres. On les aperçoit dans « Star Wars ».|Tikal temple
+m|Le Capitole de La Havane|La Havane, Cuba|Cuba|23.135|-82.36|3|Il ressemble à celui de Washington, mais il a été inauguré en 1929.|Capitolio Havana
+m|Le Machu Picchu|Cuzco, Pérou|Pérou|-13.163|-72.545|1|Les Incas l’ont abandonné au XVIe siècle, et les conquistadors ne l’ont jamais trouvé.|Machu Picchu
+m|Le Salar d’Uyuni|Bolivie|Bolivie|-20.134|-67.489|2|Le plus grand désert de sel du monde devient un miroir géant quand il pleut.|Salar de Uyuni
+m|Les chutes d’Iguazú|Argentine et Brésil|Argentine|-25.695|-54.437|2|Un ensemble d’environ deux cent soixante-quinze cascades, au cœur de la forêt.|Iguazu Falls
+m|Le Pain de Sucre|Rio de Janeiro, Brésil|Brésil|-22.949|-43.156|1|Un téléphérique y monte depuis 1912.|Pão de Açúcar Rio de Janeiro
+m|Les moaï de l’île de Pâques|Île de Pâques, Chili|Chili|-27.126|-109.277|1|Près de neuf cents statues. La plupart ont aussi un corps, enterré sous la tête.|Ahu Tongariki
+m|Le Perito Moreno|Patagonie, Argentine|Argentine|-50.496|-73.138|2|Ce glacier avance jusqu’à barrer le lac, puis le barrage de glace s’effondre d’un coup.|Perito Moreno glacier

@@ -131,3 +131,10 @@ html[data-monde=couleur][data-ph=affiche] #dit{left:14px;top:430px}
 /* ====== À mots couverts ====== */
 .cvg{max-height:none;grid-auto-rows:94px}.cv{font-size:25px}.cv .qui .te{width:32px;height:32px}.cvc{height:720px}.cvc section{filter:none;opacity:.55}.cvc .joue{opacity:1}.cvc li{font-size:20px;margin:0 12px 8px 0}.cvc li>*+*{margin-left:7px}
 .cvp .q{font-size:44px}.cvb .aide{display:block;font-size:24px}.cvl{font-size:19px}.cvl li{margin:0 10px 6px 0}.jeuz .cvgo,.jeuz .cvf{display:none}
+/* ====== Les murs ont des yeux, Bons baisers d'où ? ====== */
+.mur{grid-template-columns:720px 1fr}.mur .fixe{--d:96px;--sx:24px;--sy:16px}.mur .fixe::after{height:62px}.cimaise{top:26px;bottom:200px;display:flex;align-items:center;justify-content:center}.tab{width:var(--w)}.tab .toi.loupe{will-change:transform}.tab{overflow:hidden}
+.toi>img:first-child{top:0;left:0}.visiteurs .pupitres{bottom:-24px}.mur .avance{padding-top:22px;padding-left:28px}.mur .jeuz>*{margin-left:28px;margin-right:28px}.mur .q{font-size:44px}.mur .reps{margin:0!important}.mur .reps button{font-size:32px;padding:12px 26px}
+.cartel{padding:20px 24px}.cartel h2{font-size:42px}.cartel h2.long{font-size:32px}.cartel p{font-size:23px}.cartel small{font-size:15px}.votes li{font-size:22px;margin-bottom:4px}.votes .qui{flex-wrap:nowrap}.votes .qui .te{width:34px;height:34px;margin:0 2px}.autres figure{margin-right:12px}.trouveurs{font-size:24px}
+.accroche{height:500px;flex:none}.accroche button{display:flex;align-items:center;justify-content:center}.accroche span{width:auto}.accroche img{width:auto;max-width:330px;max-height:200px}.accroche.n2 img{max-height:430px;max-width:370px}.accroche b{font-size:44px}
+.dists li{font-size:24px;margin:0 18px 6px 0}.dists .te{margin-right:8px}.accro{display:none}
+[data-scene=jeu][data-monde=murs] #dit,[data-scene=jeu][data-monde=baisers] #dit{left:14px;top:440px;bottom:auto;width:auto;max-width:690px}

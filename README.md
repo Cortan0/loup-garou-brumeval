@@ -12,6 +12,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Haut en couleur, jeu de plateau à questions en 3D | 1 et plus | `jeux/couleur.js` (règles, robots, écrans) et `jeux/couleur-3d.js` (le quartier) ; questions du grand quiz et du méga quiz |
 | Le grand quiz | 1 et plus | `jeux/quiz.js`, questions et explications dans `jeux/quiz-questions.js` |
 | Blind test | 1 et plus | `jeux/blind-test.js`, titres dans `jeux/titres.js` |
+| Les murs ont des yeux (tableaux, sculptures, visages) | 1 et plus | `jeux/musee.js`, œuvres dans `jeux/oeuvres.js` et `oeuvres/` |
+| Bons baisers d'où ? (monuments et carte du monde) | 1 et plus | `jeux/musee.js`, lieux dans `jeux/oeuvres.js`, carte dans `jeux/carte-monde.js` |
 | Croquis | 2 et plus | `jeux/croquis.js`, mots dans `jeux/mots-jeux.js` |
 | L'intrus | 3 et plus | `jeux/bluff.js`, mots dans `jeux/mots-jeux.js` |
 | Le dico des menteurs | 3 et plus | `jeux/bluff.js`, définitions dans `jeux/mots-jeux.js` |
@@ -71,6 +73,8 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
+- **Les jeux de culture en images** : les deux jeux partagent `MUSEE` (`jeux/musee.js`). Une épreuve est une entrée de `T` : les œuvres qui conviennent (`ok`) et la question (`fait`). L'hôte n'envoie que des numéros d'œuvre, jamais une adresse d'image.
+- **Ajouter une œuvre, un visage ou un monument** : une ligne dans `outils/oeuvres-liste.txt` (avec son explication), le fichier retenu et sa licence dans `outils/oeuvres-sources.json`, l'image dans un dossier à part, puis `python3 outils/oeuvres.py <dossier>`. Le script refuse tout ce qui n'est pas du domaine public, CC0 ou CC BY. Une photo de sculpture ou de monument a ses propres droits, en plus de ceux de l'œuvre : l'artiste ou l'architecte doit être mort depuis plus de 70 ans. L'option `i` signale une œuvre d'un musée public italien, dont l'usage commercial peut demander une autorisation en Italie.
 - À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=41" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test

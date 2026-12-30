@@ -703,3 +703,46 @@ button.cv:not(:disabled):hover{background:var(--beurre)}.cv.vise{box-shadow:inse
 [data-tele=manette] .statues{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}[data-tele=manette] .rirec{flex:0 0 auto;display:block}[data-tele=manette] .rirec strong{font-size:32px!important}[data-tele=manette] .rirec strong.long{font-size:26px!important}[data-tele=manette] .rduo,[data-tele=manette] .rblague{display:none}
 @media(max-width:640px){.statues{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}.statues .te{width:58px;height:58px}.statues b{font-size:16px}.statues small{font-size:13px}.buzz.avoue{width:190px;font-size:33px}.journal{padding:16px 16px 20px}.rblague{min-height:150px}.duo2.rduo{height:24svh}.rirec em{margin-top:12px;padding-top:10px}}
 @media(prefers-reduced-motion:reduce){.statues .bas .te,.statues .bas::before,.statues .bas::after{animation:none}}
+
+/* ====== Les murs ont des yeux, Bons baisers d'où ? ====== l'image accrochée au mur, les joueurs devant comme des visiteurs */
+[data-monde=murs]{--p:var(--menthe);--f:var(--ve)}[data-monde=baisers]{--p:var(--ciel);--f:var(--bl)}.jeu[data-v=baisers],.mini[data-v=baisers]{--tt:var(--no)}
+.a-cadre{transform-origin:150px -10px;animation:cadre 5s ease-in-out infinite}@keyframes cadre{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.affiche .a-oeil{animation:oeil 6s ease-in-out infinite}@keyframes oeil{0%,18%,100%{transform:translateX(-5px)}30%,68%{transform:translateX(5px)}80%{transform:none}}
+.jeux.une.culture{grid-template-columns:1fr 1fr}
+.mur{grid-template-columns:56vw minmax(0,1fr)}.mur .fixe{--d:min(9vw,15svh);--sx:2.4vw;--sy:calc(var(--h) + 10px)}
+.mur .fixe::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7svh;background:var(--no)}
+.cimaise{position:absolute;left:0;right:0;top:calc(var(--h) + 6px);bottom:25svh;display:grid;place-items:center}
+.visiteurs .pupitres{--w:min(56vw/var(--n)*.98,19svh);z-index:1;flex-wrap:nowrap;bottom:0}.mur.rv .jeuz{justify-content:center;padding-bottom:7svh}
+.tab{width:var(--w,min(47vw,(75svh - var(--h) - 60px)*var(--r)));background:var(--no);padding:14px;box-shadow:0 14px 0 -4px #1c1b2233}
+.toi{position:relative;padding-top:calc(100%/var(--r));overflow:hidden;background:#fffaf0}.toi>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.neuf .plateau:not(.rv)>.cote .tab{animation:accroche .6s cubic-bezier(.2,1.2,.4,1)}@keyframes accroche{from{transform:translateY(-110%) rotate(-5deg)}}
+.tab .toi.loupe{overflow:visible;animation:recule 23s cubic-bezier(.5,.02,.7,.75) both}.tab:has(.loupe){overflow:hidden}@keyframes recule{0%,8%{transform:scale(var(--z))}100%{transform:none}}.loupe .gp{position:absolute}
+.mur .q{font-size:clamp(32px,3.300vw,60px)}.mur .jeuz{gap:18px}.mur .reps{grid-template-columns:1fr;grid-auto-rows:minmax(76px,1fr)}.mur .reps button{font-size:clamp(22px,2vw,36px);padding:14px 26px;justify-content:center}.mur .reps .signe{height:130%;bottom:-18%;right:-8px}
+.mur .q,.mur .jeuz>*{margin-left:max(20px,2.4vw);margin-right:max(20px,2.4vw)}.mur .avance{padding-left:max(20px,2.4vw);padding-right:max(20px,2.4vw)}
+.cartel{background:#fffaf0;padding:22px 26px 20px;box-shadow:8px 8px 0 #1c1b221f}.cartel h2{font-size:clamp(30px,2.900vw,54px);line-height:1;margin-bottom:10px}.cartel h2.long{font-size:clamp(24px,2.100vw,38px)}.cartel p{font-weight:500;font-size:clamp(17px,1.250vw,22px);line-height:1.3}.cartel p b{font-weight:800}.cartel .fiche{margin-top:12px;padding-top:12px;border-top:4px solid var(--no);font-weight:600;text-wrap:pretty}.cartel small{display:block;margin-top:10px;font-size:13px;opacity:.75}.neuf .cartel{animation:monte .45s .1s backwards}
+.votes{list-style:none;padding:0;margin-top:0;margin-bottom:0;display:grid;gap:4px}.votes li{display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 14px 6px;background:var(--gris);font-weight:700}.votes li>span:first-child{flex:1 1 auto}.votes .moi:not(.bon)>span:first-child{text-decoration:line-through;text-decoration-thickness:3px}.votes .bon{background:var(--ve);color:var(--cr)}.votes .qui .te{width:28px;height:28px}
+.trouveurs{font-weight:700}.autres{display:flex;gap:12px}.autres figure{margin:0;flex:1 1 0}.autres img{display:block;width:100%;height:84px;object-fit:cover}.autres figcaption{font-size:14px;font-weight:600;line-height:1.15;margin-top:4px}
+/* deux ou quatre tableaux à comparer : chacun est un bouton */
+.accroche{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}.accroche button{position:relative;background:var(--p);display:grid;place-items:center;padding:14px;min-height:150px;overflow:hidden}.accroche span{display:block;width:min(100%,27svh*var(--r));background:var(--no);padding:7px}.accroche.n2 span{width:min(100%,52svh*var(--r))}.accroche img{display:block;width:100%}.accroche .envers{transform:scaleX(-1)}
+.accroche b{position:absolute;left:0;top:0;background:var(--no);color:var(--cr);font:900 26px/1 var(--lo);padding:7px 14px 10px}.accroche button:not(:disabled):hover{background:var(--ja)}.accroche .on{background:var(--ja);outline:8px solid var(--no);outline-offset:-8px}.neuf .accroche button{animation:monte .45s backwards}.neuf .accroche button:nth-child(2){animation-delay:.08s}.neuf .accroche button:nth-child(3){animation-delay:.16s}.neuf .accroche button:nth-child(4){animation-delay:.24s}
+/* la carte du monde */
+.mappe{background:var(--ciel);position:relative}.mappe svg:not(.te){display:block;width:100%}.mappe:not(.vraie) svg{cursor:crosshair;touch-action:manipulation}.terre{fill:#fffaf0;stroke:var(--no);stroke-width:1;vector-effect:non-scaling-stroke}.bords{fill:none;stroke:#1c1b2266;stroke-width:1;vector-effect:non-scaling-stroke}.ep path{fill:var(--ro);stroke:var(--no);stroke-width:2.5}.ep circle{fill:var(--cr)}.ep.vrai path{fill:var(--ja)}
+.mapb{display:flex;gap:12px;flex-wrap:wrap}.mapb .btn{flex:1 1 150px}.mur .mappe{margin-left:0;margin-right:0;box-shadow:0 5px 0 var(--no),0 -5px 0 var(--no)}
+.vraie>div{position:relative;overflow:hidden}.vraie .fil{stroke:var(--ro);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;fill:none}.vraie span{position:absolute;margin:-19px 0 0 -19px}.vraie .te{background:var(--cr);border-radius:50%;box-shadow:0 0 0 2px var(--no)}
+.dists{list-style:none;padding:0;margin-top:0;margin-bottom:0;display:flex;flex-wrap:wrap;gap:6px 18px}.dists li{display:flex;align-items:center;gap:8px;font-weight:600}.dists b{font-weight:800}
+.suspense :is(.votes .qui,.trouveurs,.dists,.vraie span,.vraie .fil,.vraie .ep){visibility:hidden}
+.accro>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}.accro figure{margin:0}.accro img{display:block;width:100%;height:96px;object-fit:cover}.accro figcaption{font-size:14px;font-weight:600;line-height:1.15;margin-top:5px}
+@media(min-width:901px){[data-scene=jeu]:is([data-monde=murs],[data-monde=baisers]) #dit{left:1vw;top:auto;bottom:21svh;width:auto;max-width:52vw}}
+@media(max-width:900px){
+ .jeux.une.culture{grid-template-columns:1fr}
+ .mur .cote{order:0;min-height:0}.mur .fixe{position:static;height:auto;overflow:visible;--d:60px;--sx:calc(100% - 120px);--sy:calc(var(--h) + env(safe-area-inset-top) + 2px);padding-top:calc(var(--h) + env(safe-area-inset-top) + 74px)}.mur .fixe::after{display:none}
+ .cimaise{position:static;padding:0 0 16px}.tab{width:min(92vw,38svh*var(--r));padding:8px}.rv .tab{width:min(92vw,34svh*var(--r))}
+ .mur .visiteurs{display:none}.mur.rv .visiteurs{display:none}
+ .mur .avance{position:absolute;left:0;right:130px;top:0;padding:calc(var(--h) + env(safe-area-inset-top) + 8px) 16px 0;min-height:0}
+ html:not([data-tele=manette]):is([data-monde=murs],[data-monde=baisers]) .avance .chrono{top:calc(var(--h) + env(safe-area-inset-top) + 4px)!important;left:16px!important;right:auto!important;width:74px;font-size:22px;box-shadow:none}
+ .mur .jeuz{padding-top:14px;gap:12px}.mur .q{font-size:26px}.mur .reps{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(84px,1fr)}.mur .reps button{font-size:19px;padding:12px}.mur .reps .signe{height:90%}
+ .cartel{padding:16px 18px}.accroche{gap:8px;margin-left:10px!important;margin-right:10px!important}.accroche button{padding:8px;min-height:170px}.accroche span{width:min(100%,29svh*var(--r))}.accroche.n2{grid-template-columns:1fr}.accroche.n2 span{width:min(100%,29svh*var(--r))}
+ .mu-carte:not(.rv) .tab{width:min(60vw,20svh*var(--r))}
+}
+[data-tele=manette] .mur .mu-carte .cote,[data-tele=manette] .accroche{flex:1 1 auto}
+@media(prefers-reduced-motion:reduce){.a-cadre,.affiche .a-oeil{animation:none}}
