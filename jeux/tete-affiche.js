@@ -110,7 +110,7 @@ JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,inconnus:t
   autres:v=>v.players.filter(p=>p.id!==v.moi&&v.g.sus[p.id]&&!v.g.vu[p.id]&&p.on).map(p=>p.id),
   /* quand un autre se décide, on ne redessine que les joueurs : le bouton sous le doigt reste en place */
   cle:v=>JSON.stringify([S.tete,v.g.ma,v.g.mienne,v.players.map(p=>[p.id,p.on,p.name,p.ph,p.av])]),
-  maj(v){const g=v.g,p=$('#pup');if(!['cache','demande','soupcon'].includes(g.ph)||!p||U.tete!==this.cle(v))return false;p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s});return true},
+  maj(v){const g=v.g,p=$('#pup');if(!['cache','demande','soupcon'].includes(g.ph)||!p||U.tete!==this.cle(v))return false;RACCORD.tout(p,pupitres(v,{ok:g.ok,actif:g.s}));return true},
   apres(v){U.tete=this.cle(v)},
 
   render(v){const g=v.g,ecran=v.ecran,W=g.W;

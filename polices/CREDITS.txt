@@ -1,0 +1,5 @@
+Anybody, Copyright The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Bricolage Grotesque, Copyright The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+Ces polices sont distribuées sous la licence SIL Open Font License 1.1 : https://openfontlicense.org
+Fichiers repris de Google Fonts, sans modification : lettres latines (.woff2) et latines étendues (-ext.woff2).

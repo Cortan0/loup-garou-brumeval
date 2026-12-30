@@ -110,7 +110,7 @@ JEUX.enquete={n:'Le fin mot de l’affaire',qui:'Seul ou à plusieurs · 15 min'
     /* la télé doit remettre l'écran à l'échelle quand le mur se remplit */
     if(v.ecran&&B.emur!==U.enq.emur)return false;
     const f=document.activeElement,d=f&&f.dataset&&f.dataset.a;
-    const pup=pupitres(v,{ok:g.ok||g.prets}),j=JSON.stringify([v.players.map(p=>[p.id,p.on,p.name,p.ph,p.av]),g.ok||g.prets]);if(U.enqj!==j){U.enqj=j;const p=$('#pup');if(p)p.outerHTML=pup}
+    const pup=pupitres(v,{ok:g.ok||g.prets}),j=JSON.stringify([v.players.map(p=>[p.id,p.on,p.name,p.ph,p.av]),g.ok||g.prets]);if(U.enqj!==j){U.enqj=j;const p=$('#pup');if(p)RACCORD.tout(p,pup)}
     for(const k in B)if(B[k]!==U.enq[k]&&$('#'+k)){$('#'+k).innerHTML=U.enq[k]=B[k]}
     if(d&&!f.isConnected){const z=document.querySelector(`[data-a="${d}"][data-v="${f.dataset.v}"]`)||document.querySelector(`[data-a="${d}"]`);if(z)z.focus({preventScroll:true})}
     return true},

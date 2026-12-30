@@ -153,7 +153,7 @@ JEUX.couleur={n:'Haut en couleur',qui:'Dès 1 joueur, idéal de 2 à 6 · 10 à 
       return `<li class="${p.id===g.s?'la':''} ${p.on?'':'off'} ${o.ok&&o.ok.includes(p.id)?'ok':''}">${pav(p,46)}<div><b>${esc(p.name)}</b><span class="encres" role="img" aria-label="${n} encre${n>1?'s':''} sur ${g.but}, ${pl(f.g,'goutte')}">${FAMILLES.map((x,i)=>`<i class="${f.e[i]?'a':''} ${b&&b.e.includes(i)?'neuve':''}" style="--c:${x.c}"></i>`).join('')}</span></div>${n>=g.but?'<em>À la presse !</em>':`<span class="pot" aria-hidden="true">${Array.from({length:POT},(_,i)=>`<i class="${i<f.g?'a':''}"></i>`).join('')}</span>`}</li>`}).join('')}</ul>`},
   /* une réponse arrive : on ne touche qu'aux joueurs, la 3D et la question ne bougent pas */
   sig:v=>[v.g.ma,v.host,v.chef,SFX.on,SFX.voix,MUSIC.on,P3D.dispo].join('|'),
-  maj(v){if(v.g.ph==='fin'||U.hc!==this.sig(v))return false;const p=$('#pup');if(p)p.outerHTML=this.gens(v,{ok:v.g.ok});QUARTIER.suivre(v);return true},
+  maj(v){if(v.g.ph==='fin'||U.hc!==this.sig(v))return false;const p=$('#pup');if(p)RACCORD.tout(p,this.gens(v,{ok:v.g.ok}));QUARTIER.suivre(v);return true},
 
   /* le quartier vu de haut, pour choisir sa case sur la manette, et partout quand la 3D n'est pas possible */
   plan(v,actif){const g=v.g,k=c=>{const x=PLAN.C[c],t=x.k,f=t[0]==='A'?+t[1]:/\d/.test(t)?+t:null,R=g.R&&g.R.includes(c),n=t[0]==='A'||t==='P'?46:38,X=x.c*50+25,Y=x.r*50+25;
