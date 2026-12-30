@@ -24,12 +24,14 @@ function vAccueil(){
   <div class="jeux une plateaux">${carte('foire',{cl:'large',large:'bande'})}${carte('couleur',{cl:'large',large:'bande'})}</div>
   <h2>À plusieurs, chacun son écran</h2>
   <div class="jeux">${carte('quiz',{cl:'large',large:true})}${['croquis','blindtest','intrus','menteurs'].map(k=>carte(k)).join('')}${carte('loupgarou',{cl:'large',large:true})}${['tete','connais','quidenous'].map(k=>carte(k)).join('')}${['trous','bac','ecrit','telepathie','entre'].map(k=>carte(k)).join('')}</div>
+  <h2>Les grands classiques, à deux</h2>
+  <div class="jeux classiques">${['echecs','dames','reversi','quatre','moulin','navale'].map(k=>carte(k)).join('')}</div>
   <h2>En équipes, les Soleils contre les Lunes</h2>
   <div class="jeux une camp2">${carte('couverts',{cl:'large',large:'bande'})}</div>
   <h2>Dans la vraie vie, l’appli arbitre</h2>
   <div class="jeux reel">${carte('trois',{cl:'large',large:true})}${['rire','defis','mimes','interdit'].map(k=>carte(k)).join('')}</div>
   <h2>Seul ce soir</h2>
-  <div class="jeux solo">${carte('mot',{a:'mot',n:'Le mot du soir',qui:e==='fini'?'Joué aujourd’hui':'3 min',d:e==='fini'?'Revois ton résultat, ou continue en jeu libre.':e==='encours'?'Ta partie du jour t’attend.':'Un mot secret par jour, six essais.'})}${carte('frise',{a:'frise',n:'La frise',qui:r?`Ton record : ${r}`:'5 min',d:'Replace les événements dans l’histoire.'})}${carte('quiz',{a:'solo',n:'Quiz en solo',qui:'5 min',d:'Le grand quiz, face à toi-même.'})}${carte('foire',{a:'solo',n:'La foire contre les robots',qui:'15 min',d:'Trois robots en affaires, et pas d’amis.'})}${carte('blindtest',{a:'solo',n:'Blind test en solo',qui:'5 min',d:'Les mêmes extraits, contre la montre.'})}</div>
+  <div class="jeux solo">${carte('mot',{a:'mot',n:'Le mot du soir',qui:e==='fini'?'Joué aujourd’hui':'3 min',d:e==='fini'?'Revois ton résultat, ou continue en jeu libre.':e==='encours'?'Ta partie du jour t’attend.':'Un mot secret par jour, six essais.'})}${carte('frise',{a:'frise',n:'La frise',qui:r?`Ton record : ${r}`:'5 min',d:'Replace les événements dans l’histoire.'})}${carte('quiz',{a:'solo',n:'Quiz en solo',qui:'5 min',d:'Le grand quiz, face à toi-même.'})}${carte('echecs',{a:'solo',n:'Échecs contre Minuit',qui:'10 à 30 min',d:'Ou contre Midi, si tu débutes. Trois niveaux.'})}${carte('dames',{a:'solo',n:'Dames contre Minuit',qui:'10 à 20 min',d:'Cent cases, et une lune qui calcule bien.'})}${carte('foire',{a:'solo',n:'La foire contre les robots',qui:'15 min',d:'Trois robots en affaires, et pas d’amis.'})}${carte('blindtest',{a:'solo',n:'Blind test en solo',qui:'5 min',d:'Les mêmes extraits, contre la montre.'})}</div>
   <footer><p>Sur téléphone, ajoute l’appli à ton écran d’accueil. Android : « Installer l’appli ». iPhone : Partager, puis « Sur l’écran d’accueil ».</p><p class="credit">Musique de l’accueil : « Hep Cats », Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, raccourcie. Musiques du méga quiz : « Sock Hop » et « Street Party », Kevin MacLeod ; « Cyaron’s Gate », « Remember », « From Here », « Deeper » et « Destiny », <a href="https://tannerhelland.com/music.html">Tanner Helland</a>, même licence, <a href="musique/CREDITS.txt">détail</a>.</p>${CREDIT}<p class="credit">Bruitages : instruments de la VCSL et public de freesound.org (CC0), <a href="sons/CREDITS.txt">détail</a>. Voix de Midi et Minuit : synthèse vocale Kokoro.</p></footer></div></main>`;
 }
 const fenetre=(t,c)=>`<div class="voile"><div class="fen" role="dialog" aria-modal="true" aria-label="${t}">${c}</div></div>`;
@@ -82,8 +84,8 @@ function render(){
   if(!neuf)document.querySelectorAll('#app input:not([type=checkbox]):not([type=file])').forEach(x=>{if(x.id)champs[x.id]=x.value});
   try{if(id&&a.selectionStart!=null)sel=[a.selectionStart,a.selectionEnd]}catch(e){}
   const bt=a&&a.dataset&&a.dataset.a?`[data-a="${a.dataset.a}"]${a.dataset.v!=null?`[data-v="${CSS.escape(a.dataset.v)}"]`:''}`:'';
-  /* le mot du jour et la frise comptent sur des cases neuves pour rejouer leur petit mouvement */
-  if(neuf||!v)$('#app').innerHTML=h;else RACCORD($('#app'),h);
+  /* le mot du jour et la frise comptent sur des cases neuves pour rejouer leur petit mouvement, et les classiques posent eux-mêmes leurs pièces */
+  if(neuf||!v||JEUX[v.jeu].classique&&g)$('#app').innerHTML=h;else RACCORD($('#app'),h);
   for(const c in champs){const x=document.getElementById(c);if(x&&c!=='ttl'&&(c!=='nm'||S.nom))x.value=champs[c]}
   if(id&&$('#'+id)){const x=$('#'+id);x.focus({preventScroll:true});try{if(sel)x.setSelectionRange(...sel)}catch(e){}}
   else if(bt&&!neuf&&$(bt))$(bt).focus({preventScroll:true});
