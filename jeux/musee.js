@@ -161,8 +161,8 @@ JEUX.murs=Object.assign({},MUSEE.base,{n:'Les murs ont des yeux',qui:'Dès 1 jou
 /* sans photo de monument (voir outils/oeuvres.py), le jeu n'est pas proposé */
 if(!MUSEE.lieux)ORDRE.splice(ORDRE.indexOf('baisers'),1);
 else JEUX.baisers=Object.assign({},MUSEE.base,{n:'Bons baisers d’où ?',qui:'Dès 1 joueur · 5 à 12 min',souvenir:'Les cartes postales de la partie',
-  d:'Une carte postale, un monument : c’est où, ça ?',
-  regles:'Une carte postale arrive, mais d’où ? Trouve le monument, son pays, reconnais-le à un détail, puis plante ton épingle sur la carte du monde. Le plus proche marque le plus.',
+  d:'Des photos du XIXe siècle, un monument : c’est où, ça ?',
+  regles:'Une vieille carte postale arrive, mais d’où ? Trouve le monument, son pays, reconnais-le à un détail, puis plante ton épingle sur la carte du monde. Le plus proche marque le plus.',
   opts:{n:12,mode:'mix'},
   champs:(o,h)=>champ('n','Cartes postales',o.n,[[8,'8, petit tour'],[12,'12'],[20,'20, tour du monde']],h)+champ('mode','Épreuves',o.mode,[['mix','Toutes les épreuves'],['carte','Seulement la carte du monde'],['choix','Seulement quatre réponses']],h),
   partie:o=>MUSEE.tirer('musee',o.n,{mix:['nom','carte','pays','detail','carte'],carte:['carte'],choix:['nom','pays','detail']}[o.mode]||['nom'],x=>x.g==='m')});

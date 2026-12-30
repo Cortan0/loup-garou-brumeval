@@ -489,23 +489,23 @@ v|Raspoutine|1869-1916|Mystique russe|h|2|Ce guérisseur avait l’oreille de la
 v|Mata Hari|1876-1917|Danseuse, accusée d’espionnage|f|2|Fusillée en 1917, elle était néerlandaise et s’appelait Margaretha Zelle.|Mata Hari 1910
 v|Harry Houdini|1874-1926|Prestidigitateur|h|2|Le roi de l’évasion a choisi son nom en hommage au magicien français Robert-Houdin.|HarryHoudini1899
 # Lieux : m|nom|ville, pays|pays|latitude|longitude|niveau|fiche|recherche
-m|La tour Eiffel|Paris, France|France|48.858|2.294|1|Construite pour l’Exposition de 1889, elle devait être démontée au bout de vingt ans.|Eiffel Tower Champ de Mars
-m|Notre-Dame de Paris|Paris, France|France|48.853|2.35|1|Ravagée par un incendie en avril 2019, elle a rouvert en décembre 2024.|Notre-Dame de Paris facade
-m|L’Arc de triomphe|Paris, France|France|48.874|2.295|1|Napoléon l’a commandé après Austerlitz, mais il est mort avant de le voir achevé.|Arc de Triomphe Paris
+m|La tour Eiffel|Paris, France|France|48.858|2.294|1|Construite pour l’Exposition de 1889, elle devait être démontée au bout de vingt ans.|met:271707
+m|Notre-Dame de Paris|Paris, France|France|48.853|2.35|1|Ravagée par un incendie en avril 2019, elle a rouvert en décembre 2024.|met:268866
+m|L’Arc de triomphe|Paris, France|France|48.874|2.295|1|Napoléon l’a commandé après Austerlitz, mais il est mort avant de le voir achevé.|met:268865
 m|Le Sacré-Cœur|Paris, France|France|48.887|2.343|1|Sa pierre blanchit avec la pluie, ce qui le garde si clair.|Sacré-Coeur Paris
 m|Le Mont-Saint-Michel|Normandie, France|France|48.636|-1.511|1|Ici, la mer peut monter d’une quinzaine de mètres lors des plus grandes marées.|Mont Saint-Michel
 m|Le château de Chambord|Chambord, France|France|47.616|1.517|1|Son escalier à double hélice permet de monter et de descendre sans se croiser.|Château de Chambord
 m|Le château de Versailles|Versailles, France|France|48.805|2.12|1|La galerie des Glaces compte 357 miroirs.|Galerie des Glaces Versailles
-m|Le pont du Gard|Vers-Pont-du-Gard, France|France|43.947|4.535|1|Cet aqueduc romain apportait l’eau à Nîmes depuis une source près d’Uzès.|Pont du Gard
-m|La cité de Carcassonne|Carcassonne, France|France|43.206|2.364|1|Au XIXe siècle, Viollet-le-Duc l’a sauvée de la démolition et en partie réinventée.|Cité de Carcassonne
-m|Le Colisée|Rome, Italie|Italie|41.89|12.492|1|Il pouvait accueillir environ cinquante mille spectateurs.|Colosseum Rome
+m|Le pont du Gard|Vers-Pont-du-Gard, France|France|43.947|4.535|1|Cet aqueduc romain apportait l’eau à Nîmes depuis une source près d’Uzès.|met:287339
+m|La cité de Carcassonne|Carcassonne, France|France|43.206|2.364|1|Viollet-le-Duc allait commencer sa grande restauration : voici les remparts juste avant, en 1851.|met:283107
+m|Le Colisée|Rome, Italie|Italie|41.89|12.492|1|Il pouvait accueillir environ cinquante mille spectateurs.|met:287727
 m|La tour de Pise|Pise, Italie|Italie|43.723|10.396|1|Elle a commencé à pencher pendant sa construction, au XIIe siècle.|Leaning Tower of Pisa
 m|La basilique Saint-Marc|Venise, Italie|Italie|45.434|12.34|2|Ses mosaïques à fond d’or couvrent environ huit mille mètres carrés.|San Marco basilica Venice
 m|La cathédrale de Florence|Florence, Italie|Italie|43.773|11.256|2|Sa coupole, signée Brunelleschi, reste la plus grande jamais bâtie en brique.|Florence cathedral dome
-m|La fontaine de Trevi|Rome, Italie|Italie|41.901|12.483|1|Les pièces jetées dans le bassin sont récoltées et données à une œuvre caritative.|Trevi Fountain Rome
-m|La basilique Saint-Pierre|Vatican|Vatican|41.902|12.453|1|C’est la plus grande église du monde. Michel-Ange a dessiné sa coupole.|St Peter's Basilica facade
+m|La fontaine de Trevi|Rome, Italie|Italie|41.901|12.483|1|Les pièces jetées dans le bassin sont récoltées et données à une œuvre caritative.|met:288400
+m|La basilique Saint-Pierre|Vatican|Vatican|41.902|12.453|1|C’est la plus grande église du monde. Michel-Ange a dessiné sa coupole.|met:268999
 m|La Sagrada Família|Barcelone, Espagne|Espagne|41.404|2.174|1|Le chantier a commencé en 1882. Gaudí y est enterré.|Sagrada Familia
-m|L’Alhambra|Grenade, Espagne|Espagne|37.176|-3.588|1|Ce palais des sultans a été pris par les Rois catholiques en 1492.|Alhambra Granada
+m|L’Alhambra|Grenade, Espagne|Espagne|37.176|-3.588|1|Ce palais des sultans a été pris par les Rois catholiques en 1492.|met:270824
 m|La tour de Belém|Lisbonne, Portugal|Portugal|38.692|-9.216|2|Elle gardait l’entrée du port au temps des grandes explorations.|Torre de Belém
 m|Le palais de Pena|Sintra, Portugal|Portugal|38.788|-9.391|2|Un roi du XIXe siècle a rêvé ce palais de toutes les couleurs sur les ruines d’un couvent.|Pena Palace Sintra
 m|Big Ben|Londres, Royaume-Uni|Royaume-Uni|51.501|-0.125|1|Big Ben est le nom de la grosse cloche. La tour, elle, s’appelle Elizabeth Tower.|Big Ben London
@@ -521,7 +521,7 @@ m|La Grand-Place|Bruxelles, Belgique|Belgique|50.847|4.352|2|Presque entièremen
 m|Le pont Charles|Prague, Tchéquie|Tchéquie|50.086|14.411|2|Trente statues le bordent. Selon la légende, on a mis des œufs dans le mortier.|Charles Bridge Prague
 m|Le parlement de Budapest|Budapest, Hongrie|Hongrie|47.507|19.046|2|Il mesure 268 mètres de long et compte 691 pièces.|Hungarian Parliament Building
 m|Le château de Bran|Bran, Roumanie|Roumanie|45.515|25.367|2|On le vend comme le château de Dracula. Bram Stoker n’est jamais venu en Roumanie.|Bran Castle
-m|Le Parthénon|Athènes, Grèce|Grèce|37.971|23.727|1|Il servait de poudrière quand un tir vénitien l’a fait exploser, en 1687.|Parthenon Athens
+m|Le Parthénon|Athènes, Grèce|Grèce|37.971|23.727|1|Il servait de poudrière quand un tir vénitien l’a fait exploser, en 1687.|met:262990
 m|Les Météores|Thessalie, Grèce|Grèce|39.721|21.631|2|Les moines y montaient autrefois hissés dans des filets.|Meteora monastery
 m|Santorin|Île de Santorin, Grèce|Grèce|36.461|25.376|1|L’île est le bord d’un volcan dont une éruption géante a creusé le centre.|Oia Santorini
 m|Sainte-Sophie|Istanbul, Turquie|Turquie|41.008|28.98|1|Église pendant neuf siècles, puis mosquée, puis musée, et de nouveau mosquée depuis 2020.|Hagia Sophia Istanbul
@@ -529,12 +529,12 @@ m|La Cappadoce|Göreme, Turquie|Turquie|38.643|34.829|1|Dans cette roche tendre,
 m|La cathédrale Saint-Basile|Moscou, Russie|Russie|55.752|37.623|1|Ivan le Terrible l’a fait bâtir. L’histoire des architectes aveuglés est une légende.|Saint Basil's Cathedral
 m|La petite ville de Reine|Îles Lofoten, Norvège|Norvège|67.932|13.089|3|Ici, le soleil ne se couche pas pendant plusieurs semaines autour de juin.|Reine Lofoten
 m|La cascade de Skógafoss|Islande|Islande|63.532|-19.511|2|Elle fait environ soixante mètres de haut. Une légende y cache un coffre d’or.|Skógafoss
-m|Les pyramides de Gizeh|Gizeh, Égypte|Égypte|29.977|31.132|1|La grande pyramide est la seule des Sept Merveilles du monde encore debout.|pyramids Giza
-m|Le Sphinx de Gizeh|Gizeh, Égypte|Égypte|29.975|31.138|1|Ce n’est pas un boulet de Napoléon qui lui a cassé le nez : il manquait déjà bien avant.|Great Sphinx of Giza
-m|Abou Simbel|Nubie, Égypte|Égypte|22.337|31.626|2|Dans les années 1960, on a découpé et remonté le temple plus haut pour le sauver des eaux.|Abu Simbel temple
+m|Les pyramides de Gizeh|Gizeh, Égypte|Égypte|29.977|31.132|1|La grande pyramide est la seule des Sept Merveilles du monde encore debout.|met:271101
+m|Le Sphinx de Gizeh|Gizeh, Égypte|Égypte|29.975|31.138|1|Ce n’est pas un boulet de Napoléon qui lui a cassé le nez : il manquait déjà bien avant.|met:261777
+m|Abou Simbel|Nubie, Égypte|Égypte|22.337|31.626|2|Dans les années 1960, on a découpé et remonté le temple plus haut pour le sauver des eaux.|met:285955
 m|Pétra|Pétra, Jordanie|Jordanie|30.322|35.451|1|Les Nabatéens ont taillé cette façade directement dans la falaise.|Al Khazneh Petra
-m|Le dôme du Rocher|Jérusalem|Jérusalem|31.778|35.235|2|Achevé vers 691, c’est l’un des plus anciens monuments de l’islam.|Dome of the Rock
-m|Persépolis|Chiraz, Iran|Iran|29.935|52.891|2|Alexandre le Grand a incendié cette capitale perse en 330 avant J.-C.|Persepolis
+m|Le dôme du Rocher|Jérusalem|Jérusalem|31.778|35.235|2|Achevé vers 691, c’est l’un des plus anciens monuments de l’islam.|met:631032
+m|Persépolis|Chiraz, Iran|Iran|29.935|52.891|2|Alexandre le Grand a incendié cette capitale perse en 330 avant J.-C.|met:652165
 m|La place Jemaa el-Fna|Marrakech, Maroc|Maroc|31.626|-7.989|2|Conteurs, musiciens et charmeurs de serpents s’y retrouvent chaque soir.|Jemaa el-Fnaa
 m|Aït-ben-Haddou|Ouarzazate, Maroc|Maroc|31.047|-7.13|2|Ce village de terre a servi de décor à « Gladiator » et à « Game of Thrones ».|Ait Benhaddou
 m|La grande mosquée de Djenné|Djenné, Mali|Mali|13.905|-4.555|2|C’est le plus grand bâtiment en terre crue du monde. Les habitants refont son enduit chaque année.|Great Mosque of Djenné
@@ -543,7 +543,7 @@ m|Le Kilimandjaro|Tanzanie|Tanzanie|-3.076|37.353|1|Avec 5 895 mètres, ce volca
 m|La montagne de la Table|Le Cap, Afrique du Sud|Afrique du Sud|-33.957|18.403|2|Quand les nuages coulent de son sommet plat, on dit que la nappe est mise.|Table Mountain Cape Town
 m|Les chutes Victoria|Zambie et Zimbabwe|Zambie|-17.924|25.857|2|Leur nom local, Mosi-oa-Tunya, veut dire « la fumée qui gronde ».|Victoria Falls
 m|L’allée des Baobabs|Morondava, Madagascar|Madagascar|-20.251|44.419|2|Certains de ces arbres ont plusieurs siècles et dépassent vingt-cinq mètres.|baobab Morondava
-m|Le Taj Mahal|Agra, Inde|Inde|27.175|78.042|1|L’empereur Shah Jahan l’a fait bâtir en mémoire de son épouse, Mumtaz Mahal.|Taj Mahal Agra
+m|Le Taj Mahal|Agra, Inde|Inde|27.175|78.042|1|L’empereur Shah Jahan l’a fait bâtir en mémoire de son épouse, Mumtaz Mahal.|met:264534
 m|Le palais des Vents|Jaipur, Inde|Inde|26.924|75.827|2|Ses 953 petites fenêtres permettaient aux dames de la cour de voir la rue sans être vues.|Hawa Mahal Jaipur
 m|Le Temple d’or|Amritsar, Inde|Inde|31.62|74.877|2|Sa cuisine offre chaque jour un repas gratuit à des dizaines de milliers de personnes.|Golden Temple Amritsar
 m|Sigirîya|Sigirîya, Sri Lanka|Sri Lanka|7.957|80.76|3|Un roi du Ve siècle a bâti son palais au sommet de ce rocher de près de deux cents mètres.|Sigiriya rock
@@ -551,7 +551,7 @@ m|L’Everest|Népal et Chine|Népal|27.988|86.925|1|8 849 mètres. Hillary et T
 m|Le Potala|Lhassa, Tibet, Chine|Chine|29.658|91.117|2|C’était le palais d’hiver des dalaï-lamas, à près de 3 700 mètres d’altitude.|Potala Palace
 m|La Grande Muraille|Chine|Chine|40.432|116.57|1|Non, on ne la voit pas de la Lune. Elle est trop étroite.|Great Wall Mutianyu
 m|La Cité interdite|Pékin, Chine|Chine|39.916|116.397|1|Vingt-quatre empereurs y ont vécu, sur près de cinq siècles.|Hall of Supreme Harmony
-m|Angkor Vat|Siem Reap, Cambodge|Cambodge|13.412|103.867|1|Le plus grand monument religieux du monde figure sur le drapeau du pays.|Angkor Wat
+m|Angkor Vat|Siem Reap, Cambodge|Cambodge|13.412|103.867|1|Le plus grand monument religieux du monde figure sur le drapeau du pays.|met:288198
 m|Les temples de Bagan|Bagan, Birmanie|Birmanie|21.172|94.86|2|Plus de deux mille temples et pagodes se dressent encore dans cette plaine.|Bagan temples
 m|La baie d’Along|Vietnam|Vietnam|20.91|107.184|1|Selon la légende, un dragon a créé ces îles en crachant du jade et des perles.|Ha Long Bay
 m|Borobudur|Java, Indonésie|Indonésie|-7.608|110.204|2|Le plus grand temple bouddhiste du monde compte plus de cinq cents statues de Bouddha.|Borobudur
@@ -564,13 +564,13 @@ m|Uluru|Territoire du Nord, Australie|Australie|-25.345|131.036|1|Ce rocher est 
 m|Milford Sound|Île du Sud, Nouvelle-Zélande|Nouvelle-Zélande|-44.672|167.926|3|C’est l’un des endroits habités les plus arrosés du monde.|Milford Sound
 m|Le Golden Gate|San Francisco, États-Unis|États-Unis|37.82|-122.478|1|Ouvert en 1937, il était alors le plus long pont suspendu du monde.|Golden Gate Bridge
 m|Le pont de Brooklyn|New York, États-Unis|États-Unis|40.706|-73.997|1|En 1884, on y a fait passer vingt et un éléphants pour prouver qu’il était solide.|Brooklyn Bridge
-m|Le Grand Canyon|Arizona, États-Unis|États-Unis|36.106|-112.113|1|Le Colorado l’a creusé sur plus d’un kilomètre et demi de profondeur.|Grand Canyon
+m|Le Grand Canyon|Arizona, États-Unis|États-Unis|36.106|-112.113|1|Le Colorado l’a creusé sur plus d’un kilomètre et demi de profondeur.|met:265934
 m|Monument Valley|Arizona et Utah, États-Unis|États-Unis|36.983|-110.1|1|Ces buttes sont en territoire navajo. John Ford y a tourné ses westerns.|Monument Valley
 m|Le Capitole|Washington, États-Unis|États-Unis|38.89|-77.009|1|C’est ici que siège le Congrès américain.|United States Capitol west
 m|L’Empire State Building|New York, États-Unis|États-Unis|40.748|-73.986|1|Il a été construit en à peine plus d’un an et est resté quarante ans le plus haut du monde.|Empire State Building
-m|Les chutes du Niagara|Canada et États-Unis|Canada|43.079|-79.075|1|En 1901, une institutrice de 63 ans les a descendues dans un tonneau. Elle a survécu.|Horseshoe Falls Niagara
+m|Les chutes du Niagara|Canada et États-Unis|Canada|43.079|-79.075|1|En 1901, une institutrice de 63 ans les a descendues dans un tonneau. Elle a survécu.|met:282057
 m|Le château Frontenac|Québec, Canada|Canada|46.812|-71.205|2|C’est un hôtel, et l’un des plus photographiés du monde.|Château Frontenac
-m|Chichén Itzá|Yucatán, Mexique|Mexique|20.683|-88.569|1|Aux équinoxes, l’ombre dessine un serpent qui descend l’escalier de la pyramide.|Chichen Itza Castillo
+m|Chichén Itzá|Yucatán, Mexique|Mexique|20.683|-88.569|2|La cité maya était encore envahie par la jungle quand le Français Désiré Charnay l’a photographiée.|met:286467
 m|Teotihuacan|Près de Mexico, Mexique|Mexique|19.692|-98.844|2|Personne ne sait quel peuple a bâti cette ville. Son nom a été donné par les Aztèques.|Teotihuacan Pyramid Sun
 m|Tikal|Petén, Guatemala|Guatemala|17.222|-89.624|3|Ses temples mayas dépassent la cime des arbres. On les aperçoit dans « Star Wars ».|Tikal temple
 m|Le Capitole de La Havane|La Havane, Cuba|Cuba|23.135|-82.36|3|Il ressemble à celui de Washington, mais il a été inauguré en 1929.|Capitolio Havana
@@ -580,3 +580,50 @@ m|Les chutes d’Iguazú|Argentine et Brésil|Argentine|-25.695|-54.437|2|Un ens
 m|Le Pain de Sucre|Rio de Janeiro, Brésil|Brésil|-22.949|-43.156|1|Un téléphérique y monte depuis 1912.|Pão de Açúcar Rio de Janeiro
 m|Les moaï de l’île de Pâques|Île de Pâques, Chili|Chili|-27.126|-109.277|1|Près de neuf cents statues. La plupart ont aussi un corps, enterré sous la tête.|Ahu Tongariki
 m|Le Perito Moreno|Patagonie, Argentine|Argentine|-50.496|-73.138|2|Ce glacier avance jusqu’à barrer le lac, puis le barrage de glace s’effondre d’un coup.|Perito Moreno glacier
+m|La tour Saint-Jacques|Paris, France|France|48.858|2.349|2|C’est tout ce qui reste d’une église démolie pendant la Révolution. Des pèlerins en partaient pour Compostelle.|met:265933
+m|Le pont d’Avignon|Avignon, France|France|43.954|4.805|1|La chanson dit qu’on y danse. Les crues du Rhône ont fini par en emporter la plus grande partie.|met:287332
+m|Le palais des Papes|Avignon, France|France|43.951|4.807|2|Au XIVe siècle, les papes ont quitté Rome et vécu ici pendant près de soixante-dix ans.|met:287335
+m|Les arènes d’Arles|Arles, France|France|43.678|4.631|2|Au Moyen Âge, tout un quartier, avec ses maisons et ses chapelles, s’était installé à l’intérieur.|met:287353
+m|La Maison carrée|Nîmes, France|France|43.838|4.356|2|Ce temple romain a servi de modèle à Thomas Jefferson pour le capitole de Virginie.|met:287344
+m|L’arc de triomphe d’Orange|Orange, France|France|44.142|4.805|3|Cet arc romain a servi de tour fortifiée au Moyen Âge.|met:287328
+m|La cathédrale de Rouen|Rouen, France|France|49.44|1.095|2|Sa flèche en fonte était encore en chantier. Une fois achevée, elle a été la plus haute du monde pendant quatre ans.|met:282155
+m|Le fort Saint-Jean|Marseille, France|France|43.295|5.362|2|Il garde l’entrée du Vieux-Port. Une passerelle le relie aujourd’hui au Mucem.|met:287363
+m|La mer de Glace|Chamonix, France|France|45.92|6.93|3|Le glacier a beaucoup fondu depuis. Il faut maintenant descendre des centaines de marches pour l’atteindre.|met:263170
+m|Le mont Blanc|Chamonix, France|France|45.833|6.865|2|En 1861, le photographe Auguste-Rosalie Bisson a suivi cette ascension avec un matériel si lourd qu’il lui fallait une équipe de porteurs.|met:283137
+m|Le Forum romain|Rome, Italie|Italie|41.892|12.485|2|Abandonné, le cœur de la Rome antique a servi de pâturage. On l’appelait « le champ aux vaches ».|met:260950
+m|L’arc de Titus|Rome, Italie|Italie|41.891|12.489|2|Un relief y montre le chandelier à sept branches rapporté du temple de Jérusalem.|met:287970
+m|La piazza del Popolo|Rome, Italie|Italie|41.911|12.476|2|Ses deux églises semblent jumelles, mais l’une a un dôme ovale et l’autre un dôme rond.|met:288398
+m|La place du Capitole|Rome, Italie|Italie|41.893|12.483|3|Michel-Ange a dessiné cette place, et le grand escalier en pente douce qui y monte.|met:288412
+m|Pompéi|Près de Naples, Italie|Italie|40.749|14.485|1|L’éruption du Vésuve a enseveli la ville en l’an 79. On la fouille encore aujourd’hui.|met:629811
+m|La cathédrale de Milan|Milan, Italie|Italie|45.464|9.192|2|Il a fallu près de six siècles pour l’achever. Elle porte plus de trois mille statues.|met:306253
+m|La mosquée-cathédrale de Cordoue|Cordoue, Espagne|Espagne|37.879|-4.779|2|Plus de huit cents colonnes portent ses arcs rayés. Une cathédrale a été bâtie en plein milieu.|met:263840
+m|La cathédrale Saint-Paul|Londres, Royaume-Uni|Royaume-Uni|51.514|-0.098|2|Christopher Wren l’a rebâtie après le grand incendie de Londres de 1666.|met:288279
+m|Trafalgar Square|Londres, Royaume-Uni|Royaume-Uni|51.508|-0.128|3|En 1844, la colonne de l’amiral Nelson était encore en chantier. Les quatre lions sont arrivés en 1867.|met:289387
+m|Le château de Windsor|Windsor, Royaume-Uni|Royaume-Uni|51.484|-0.604|2|Rois et reines d’Angleterre y résident depuis plus de neuf cents ans.|met:306348
+m|L’abbaye de Fountains|Yorkshire, Royaume-Uni|Royaume-Uni|54.11|-1.581|3|Le roi Henri VIII l’a fermée en 1539, comme tous les monastères du pays.|met:291375
+m|Le château de Heidelberg|Heidelberg, Allemagne|Allemagne|49.411|8.715|2|Sa cave abrite un tonneau géant de plus de deux cent mille litres.|met:269575
+m|La cathédrale Saint-Étienne|Vienne, Autriche|Autriche|48.208|16.373|2|Sa flèche dépasse cent trente mètres. Les Viennois la surnomment « Steffl ».|met:282222
+m|L’église Saint-Léger de Lucerne|Lucerne, Suisse|Suisse|47.055|8.314|3|Ses deux clochers ont survécu à l’incendie qui a détruit l’église en 1633.|met:287912
+m|Le Kremlin|Moscou, Russie|Russie|55.752|37.617|1|Cette photo date de 1852. Tout à gauche, on devine les bulbes de Saint-Basile.|met:286462
+m|Le temple de Louxor|Louxor, Égypte|Égypte|25.7|32.639|2|L’obélisque de gauche avait un jumeau. Il se dresse depuis 1836 place de la Concorde, à Paris.|met:285946
+m|La porte sud de Karnak|Karnak, Égypte|Égypte|25.716|32.656|3|Les pharaons ont agrandi le temple de Karnak pendant près de deux mille ans.|met:261844
+m|Les colosses de Memnon|Louxor, Égypte|Égypte|25.72|32.61|2|Dans l’Antiquité, l’un des deux « chantait » au lever du soleil, et les voyageurs venaient l’écouter.|met:271095
+m|Le kiosque de Philae|Assouan, Égypte|Égypte|24.025|32.884|2|Pour l’arracher aux eaux du barrage, on a démonté tout le site et on l’a rebâti sur une île voisine.|met:261889
+m|Le temple d’Edfou|Edfou, Égypte|Égypte|24.978|32.873|3|Consacré au dieu faucon Horus, c’est l’un des temples les mieux conservés du pays.|met:261877
+m|La citadelle du Caire|Le Caire, Égypte|Égypte|30.029|31.26|2|Dans la cour de la mosquée, une horloge offerte par la France, en remerciement de l’obélisque de la Concorde.|met:263132
+m|Le Saint-Sépulcre|Jérusalem|Jérusalem|31.778|35.23|3|Six Églises chrétiennes se partagent le lieu. Deux familles musulmanes en gardent la porte.|met:270444
+m|Baalbek|Plaine de la Bekaa, Liban|Liban|34.007|36.204|3|Ces six colonnes romaines, hautes d’une vingtaine de mètres, sont tout ce qui reste debout du temple de Jupiter.|met:287220
+m|Les cèdres du Liban|Mont Liban|Liban|34.243|36.048|2|Cet arbre figure sur le drapeau du pays. Les Égyptiens en faisaient venir le bois pour leurs bateaux.|met:271098
+m|Le fort d’Agra|Agra, Inde|Inde|27.18|78.021|3|Shah Jahan, le bâtisseur du Taj Mahal, y a fini sa vie prisonnier de son propre fils.|met:286082
+m|Le mausolée d’Itimad-ud-Daula|Agra, Inde|Inde|27.193|78.031|3|On le surnomme « le petit Taj ». Il est pourtant plus ancien que le grand.|met:264532
+m|Le Qutb Minar|Delhi, Inde|Inde|28.524|77.185|2|Ce minaret dépasse soixante-dix mètres. Sa construction a commencé vers l’an 1200.|met:287661
+m|La porte Rumi Darwaza|Lucknow, Inde|Inde|26.861|80.916|3|On la surnomme « la porte turque » : elle s’inspirerait d’une porte d’Istanbul.|met:264551
+m|Les grottes d’Elephanta|Près de Bombay, Inde|Inde|18.963|72.931|3|Ces temples dédiés à Shiva sont creusés dans la roche d’une île. On y va en bateau.|met:264518
+m|Darjeeling et l’Himalaya|Darjeeling, Inde|Inde|27.041|88.266|3|Au-dessus des nuages, le Kangchenjunga, troisième plus haut sommet du monde.|met:264523
+m|Le temple de Minakshi|Madurai, Inde|Inde|9.92|78.119|3|Ses tours sont couvertes de milliers de statues peintes de couleurs vives.|met:287282
+m|La pagode Shwedagon|Rangoun, Birmanie|Birmanie|16.798|96.15|3|Selon la tradition, son grand dôme doré abrite des cheveux du Bouddha.|met:302660
+m|Le palais royal d’Amarapura|Amarapura, Birmanie|Birmanie|21.9|96.05|3|Peu après cette photo, le roi a déplacé sa capitale à Mandalay, à quelques kilomètres.|met:285626
+m|La baie de Hong Kong|Hong Kong, Chine|Chine|22.28|114.16|2|Cette photo a été prise vers 1869. Territoire britannique depuis 1842, la ville est revenue à la Chine en 1997.|met:289319
+m|El Capitan|Yosemite, États-Unis|États-Unis|37.734|-119.638|2|En 2017, Alex Honnold a grimpé seul et sans corde cette paroi de neuf cents mètres.|met:259681
+m|La vallée de Yosemite|Californie, États-Unis|États-Unis|37.72|-119.65|2|Le président Lincoln l’a protégée dès 1864, avant la création du premier parc national.|met:264904
+m|Alcatraz|San Francisco, États-Unis|États-Unis|37.827|-122.423|2|Sur cette photo, c’est encore un fort militaire. La fameuse prison fédérale a ouvert en 1934.|met:264897

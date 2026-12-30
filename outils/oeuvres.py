@@ -2,7 +2,7 @@
 
 - outils/oeuvres-liste.txt : ce que l'on montre et ce que l'on raconte, écrit à la main.
 - outils/oeuvres-sources.json : pour chaque entrée, le fichier de Wikimedia Commons (ou le numéro de l'œuvre au Metropolitan Museum) retenu, sa licence et ce que sa page
-  dit de l'auteur et de la date ; d : le centre du gros plan de la loupe, en % ; c : le recadrage [gauche, haut, droite, bas], en %.
+  dit de l'auteur et de la date ; d : le centre du gros plan de la loupe, en % ; c : le recadrage [gauche, haut, droite, bas], en % ; quand : la date affichée d'une photo ancienne.
 Règle : domaine public, CC0 ou CC BY seulement (usage commercial permis, sans obligation de partager à l'identique).
 Usage : python3 outils/oeuvres.py <dossier des images téléchargées>   (nom du fichier : empreinte() de la clé, voir plus bas)
 """
@@ -53,6 +53,9 @@ def main():
         w, h = Image.open(n).size; r = f'{w / h:.3f}'; d = ','.join(map(str, s['d'])) if s.get('d') else ''
         # le nom du photographe, seulement quand la licence le demande
         cr = f"{s['art']}, {s['lic']}" if s['lic'].lower().startswith('cc by') else ''
+        # une photo d'autrefois : qui l'a prise, et quand
+        if s.get('quand'):
+            cr = ', '.join(x for x in (s['art'], s['quand']) if x)
         cr = cr.replace('|', ' ')
         if f[0] in 'ps':
             _, t, a, q, an, ou, niv, opt, fiche, _ = f; O.append([i, f[0], t, a, q, an, ou, r, niv, d, opt, fiche, cr])
