@@ -799,6 +799,896 @@
 "t": "met:204812",
 "lic": "CC0",
 "art": "Jean-Baptiste Carpeaux",
-"date": "1865–67"
+"date": "1865–67",
+"d": [
+40.0,
+45.0
+]
+},
+"p|Judith I|klimt": {
+"t": "File:Gustav Klimt 039.jpg",
+"lic": "Public domain",
+"art": "Gustav Klimt",
+"date": "1901"
+},
+"p|La Classe de danse|degas": {
+"t": "met:438817",
+"lic": "CC0",
+"art": "Edgar Degas",
+"date": "1874",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+88.0,
+20.0
+]
+},
+"p|Les Joueurs de cartes|cezanne": {
+"t": "met:435868",
+"lic": "CC0",
+"art": "Paul Cézanne",
+"date": "1890–92",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+50.0,
+60.0
+]
+},
+"p|L’Île des morts|bocklin": {
+"t": "met:435683",
+"lic": "CC0",
+"art": "Arnold Böcklin",
+"date": "1880",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+43.0,
+84.0
+]
+},
+"p|La Madeleine pénitente|latour": {
+"t": "met:436839",
+"lic": "CC0",
+"art": "Georges de La Tour",
+"date": "ca. 1640",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+70.0,
+32.0
+]
+},
+"p|Mezzetin|watteau": {
+"t": "met:437926",
+"lic": "CC0",
+"art": "Antoine Watteau",
+"date": "ca. 1718–20",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+55.0,
+38.0
+]
+},
+"p|Esther devant Assuérus|gentileschi": {
+"t": "met:436453",
+"lic": "CC0",
+"art": "Artemisia Gentileschi",
+"date": "1620s",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+73.0,
+65.0
+]
+},
+"p|La Cathédrale de Salisbury vue du jardin de l’évêque|constable": {
+"t": "met:435922",
+"lic": "CC0",
+"art": "John Constable",
+"date": "ca. 1825",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+13.0,
+88.0
+]
+},
+"p|Deux hommes contemplant la lune|friedrich": {
+"t": "met:438417",
+"lic": "CC0",
+"art": "Caspar David Friedrich",
+"date": "ca. 1825–30",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+23.0,
+42.0
+]
+},
+"p|Venise, vue du porche de la Salute|turner": {
+"t": "met:437853",
+"lic": "CC0",
+"art": "Joseph Mallord William Turner",
+"date": "ca. 1835",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+20.0,
+40.0
+]
+},
+"p|Baleiniers|turner": {
+"t": "met:437854",
+"lic": "CC0",
+"art": "Joseph Mallord William Turner",
+"date": "ca. 1845",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+]
+},
+"p|Mars et Vénus unis par l’Amour|veronese": {
+"t": "met:437891",
+"lic": "CC0",
+"art": "Paolo Veronese (Paolo Caliari)",
+"date": "1570s",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+22.0,
+78.0
+]
+},
+"p|La Femme au perroquet|courbet": {
+"t": "met:436002",
+"lic": "CC0",
+"art": "Gustave Courbet",
+"date": "1866",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+28.0,
+13.0
+]
+},
+"p|Jo, la belle Irlandaise|courbet": {
+"t": "met:436001",
+"lic": "CC0",
+"art": "Gustave Courbet",
+"date": "1865–66",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+60.0,
+78.0
+]
+},
+"p|Le Chanteur espagnol|manet": {
+"t": "met:436944",
+"lic": "CC0",
+"art": "Edouard Manet",
+"date": "1860",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+88.0,
+92.0
+]
+},
+"p|Mademoiselle V. en costume d’espada|manet": {
+"t": "met:436945",
+"lic": "CC0",
+"art": "Edouard Manet",
+"date": "1862",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+80.0,
+30.0
+]
+},
+"p|Jeune dame en 1866|manet": {
+"t": "met:436964",
+"lic": "CC0",
+"art": "Edouard Manet",
+"date": "1866",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+87.0,
+38.0
+]
+},
+"p|Chez la modiste|degas": {
+"t": "met:436126",
+"lic": "CC0",
+"art": "Edgar Degas",
+"date": "1882",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+60.0,
+38.0
+]
+},
+"p|Femme assise près d’un vase de fleurs|degas": {
+"t": "met:436121",
+"lic": "CC0",
+"art": "Edgar Degas",
+"date": "1865",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+85.0,
+35.0
+]
+},
+"p|Nature morte aux pommes et au pot de primevères|cezanne": {
+"t": "met:435882",
+"lic": "CC0",
+"art": "Paul Cézanne",
+"date": "ca. 1890",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+70.0,
+20.0
+]
+},
+"p|Madame Cézanne en robe rouge|cezanne": {
+"t": "met:435876",
+"lic": "CC0",
+"art": "Paul Cézanne",
+"date": "1888–90",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+48.0,
+72.0
+]
+},
+"p|Deux Tahitiennes|gauguin": {
+"t": "met:436446",
+"lic": "CC0",
+"art": "Paul Gauguin",
+"date": "1899",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+62.0,
+57.0
+]
+},
+"p|Mäda Primavesi|klimt": {
+"t": "met:436819",
+"lic": "CC0",
+"art": "Gustav Klimt",
+"date": "1912–13",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+58.0,
+8.0
+]
+},
+"p|L’Anglais au Moulin Rouge|lautrec": {
+"t": "met:437835",
+"lic": "CC0",
+"art": "Henri de Toulouse-Lautrec",
+"date": "1892",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+78.0,
+82.0
+]
+},
+"p|Premiers pas, d’après Millet|vangogh": {
+"t": "met:436526",
+"lic": "CC0",
+"art": "Vincent van Gogh",
+"date": "1890",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+78.0,
+47.0
+]
+},
+"p|L’Arlésienne|vangogh": {
+"t": "met:436529",
+"lic": "CC0",
+"art": "Vincent van Gogh",
+"date": "1888–89",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+45.0,
+90.0
+]
+},
+"p|Lauriers-roses|vangogh": {
+"t": "met:436530",
+"lic": "CC0",
+"art": "Vincent van Gogh",
+"date": "1888",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+18.0,
+78.0
+]
+},
+"p|Roses|vangogh": {
+"t": "met:436534",
+"lic": "CC0",
+"art": "Vincent van Gogh",
+"date": "1890",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+50.0,
+80.0
+]
+},
+"p|Étude d’une jeune femme|vermeer": {
+"t": "met:437879",
+"lic": "CC0",
+"art": "Johannes Vermeer",
+"date": "ca. 1665–67",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+38.0,
+38.0
+]
+},
+"p|Jeune femme au luth|vermeer": {
+"t": "met:437880",
+"lic": "CC0",
+"art": "Johannes Vermeer",
+"date": "ca. 1662–63",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+40.0,
+45.0
+]
+},
+"p|Une jeune fille assoupie|vermeer": {
+"t": "met:437878",
+"lic": "CC0",
+"art": "Johannes Vermeer",
+"date": "ca. 1656–57",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+25.0,
+72.0
+]
+},
+"p|Le Christ endormi pendant la tempête|delacroix": {
+"t": "met:436176",
+"lic": "CC0",
+"art": "Eugène Delacroix",
+"date": "ca. 1853",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+25.0,
+35.0
+]
+},
+"p|Joyeux convives à Mardi gras|hals": {
+"t": "met:436622",
+"lic": "CC0",
+"art": "Frans Hals",
+"date": "ca. 1616–17",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+45.0,
+85.0
+]
+},
+"p|Portrait d’un cardinal|greco": {
+"t": "met:436573",
+"lic": "CC0",
+"art": "El Greco (Domenikos Theotokopoulos)",
+"date": "ca. 1600",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+50.0,
+20.0
+]
+},
+"p|La Vision de saint Jean|greco": {
+"t": "met:436576",
+"lic": "CC0",
+"art": "El Greco (Domenikos Theotokopoulos)",
+"date": "ca. 1608–14",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+88.0,
+25.0
+]
+},
+"p|Le Wagon de troisième classe|daumier": {
+"t": "met:436095",
+"lic": "CC0",
+"art": "Honoré Daumier",
+"date": "1864",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+45.0,
+45.0
+]
+},
+"p|La Place Saint-Marc|canaletto": {
+"t": "met:435839",
+"lic": "CC0",
+"art": "Canaletto (Giovanni Antonio Canal)",
+"date": "late 1720s",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+50.0,
+62.0
+]
+},
+"p|L’Orage|cot": {
+"t": "met:435997",
+"lic": "CC0",
+"art": "Pierre-Auguste Cot",
+"date": "1880",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+45.0,
+12.0
+]
+},
+"p|Le Pont de Villeneuve-la-Garenne|sisley": {
+"t": "met:437680",
+"lic": "CC0",
+"art": "Alfred Sisley",
+"date": "1872",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+30.0,
+70.0
+]
+},
+"p|La Robe rose|morisot": {
+"t": "met:438009",
+"lic": "CC0",
+"art": "Berthe Morisot",
+"date": "ca. 1870",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+85.0,
+66.0
+]
+},
+"p|Le Sauveur du monde|durer": {
+"t": "met:436243",
+"lic": "CC0",
+"art": "Albrecht Dürer",
+"date": "ca. 1505",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+68.0,
+76.0
+]
+},
+"p|Boulevard Montmartre, matin d’hiver|pissarro": {
+"t": "met:437310",
+"lic": "CC0",
+"art": "Camille Pissarro",
+"date": "1897",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+60.0,
+88.0
+]
+},
+"p|Œdipe et le Sphinx|moreau": {
+"t": "met:437153",
+"lic": "CC0",
+"art": "Gustave Moreau",
+"date": "1864",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+85.0,
+60.0
+]
+},
+"p|Le Repas du lion|rousseau": {
+"t": "met:438822",
+"lic": "CC0",
+"art": "Henri Rousseau (le Douanier)",
+"date": "ca. 1907",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+47.0,
+82.0
+]
+},
+"p|Les Meules, automne|millet": {
+"t": "met:437097",
+"lic": "CC0",
+"art": "Jean-François Millet",
+"date": "ca. 1874",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+50.0,
+65.0
+]
+},
+"p|Autoportrait|rembrandt": {
+"t": "met:437397",
+"lic": "CC0",
+"art": "Rembrandt (Rembrandt van Rijn)",
+"date": "1660",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+55.0,
+38.0
+]
+},
+"p|Au bord de la mer|renoir": {
+"t": "met:437430",
+"lic": "CC0",
+"art": "Auguste Renoir",
+"date": "1883",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+80.0,
+25.0
+]
+},
+"p|Rubens, son épouse et leur fils|rubens": {
+"t": "met:437532",
+"lic": "CC0",
+"art": "Peter Paul Rubens",
+"date": "ca. 1635",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+18.0,
+62.0
+]
+},
+"p|Femme à la cruche|hooch": {
+"t": "met:436676",
+"lic": "CC0",
+"art": "Pieter de Hooch",
+"date": "ca. 1667–70",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+48.0,
+48.0
+]
+},
+"p|Le Ménage déréglé|steen": {
+"t": "met:437747",
+"lic": "CC0",
+"art": "Jan Steen",
+"date": "ca. 1663–64",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+80.0,
+88.0
+]
+},
+"p|Portrait de Francesco d’Este|weyden": {
+"t": "met:437487",
+"lic": "CC0",
+"art": "Rogier van der Weyden",
+"date": "ca. 1460",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+20.0,
+80.0
+]
+},
+"p|L’Annonciation|memling": {
+"t": "met:437490",
+"lic": "CC0",
+"art": "Hans Memling",
+"date": "ca. 1465–70",
+"c": [
+1.5,
+1.5,
+98.5,
+98.5
+],
+"d": [
+85.0,
+82.0
+]
+},
+"s|Persée tenant la tête de Méduse|canova": {
+"t": "met:204758",
+"lic": "CC0",
+"art": "Antonio Canova",
+"date": "1804–6",
+"d": [
+82.0,
+35.0
+]
+},
+"s|Le Génie de la danse|carpeaux": {
+"t": "met:205229",
+"lic": "CC0",
+"art": "Jean-Baptiste Carpeaux",
+"date": "1864",
+"d": [
+42.0,
+14.0
+]
+},
+"s|Buste de Voltaire|houdon": {
+"t": "met:205459",
+"lic": "CC0",
+"art": "Jean Antoine Houdon",
+"date": "1778"
+},
+"s|Naïade couchée|canova": {
+"t": "met:205177",
+"lic": "CC0",
+"art": "Antonio Canova",
+"date": "1819–24",
+"d": [
+22.0,
+35.0
+]
+},
+"m|La cascade de Skógafoss|Islande": {
+"t": "File:Iceland nature (10014653484).jpg",
+"lic": "CC BY 2.0",
+"art": "Moyan Brenn from Italy",
+"date": "2014-03-30 13:47",
+"c": [
+0,
+0,
+100,
+95.5
+]
+},
+"m|Le Sphinx de Gizeh|Gizeh, Égypte": {
+"t": "File:Giza, Dahshur and Saqqara - Giza8278.jpg",
+"lic": "CC0",
+"art": "lumoplank",
+"date": "before 10 May 2026",
+"d": [
+82.0,
+30.0
+]
+},
+"m|L’allée des Baobabs|Morondava, Madagascar": {
+"t": "File:Allée de baobab Morondava, Madagasikara.jpg",
+"lic": "CC0",
+"art": "Valimbavaka Rahary",
+"date": "2025-05-10 16:49:16",
+"d": [
+62.0,
+82.0
+]
 }
 }

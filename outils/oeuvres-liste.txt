@@ -107,6 +107,14 @@ A|cranach|Lucas Cranach l’Ancien|1472|1553
 A|duccio|Duccio di Buoninsegna|1255|1319
 A|bouguereau|William Bouguereau|1825|1905
 A|peale|Raphaelle Peale|1774|1825
+A|daumier|Honoré Daumier|1808|1879
+A|canaletto|Canaletto|1697|1768
+A|moreau|Gustave Moreau|1826|1898
+A|hooch|Pieter de Hooch|1629|1684
+A|steen|Jan Steen|1626|1679
+A|weyden|Rogier van der Weyden|1399|1464
+A|memling|Hans Memling|1433|1494
+A|peeters|Clara Peeters|1587|1636
 # Tableaux : p|titre|artiste|date affichée|année|lieu|niveau|options (x : pas de faussaire, t : titre trop facile)|fiche|recherche
 p|La Joconde|leonard|vers 1503-1519|1503|Musée du Louvre, Paris|1||Volée en 1911 par un ouvrier italien, elle a disparu pendant plus de deux ans. Ce vol l’a rendue célèbre dans le monde entier.|Mona Lisa by Leonardo da Vinci from C2RMF retouched
 p|La Cène|leonard|1495-1498|1495|Couvent Santa Maria delle Grazie, Milan|1||Léonard a peint sur un mur sec, et non sur un enduit frais. La peinture a commencé à s’abîmer de son vivant.|Leonardo da Vinci The Last Supper high res
@@ -143,11 +151,11 @@ p|Le Balcon|manet|1868-1869|1869|Musée d’Orsay, Paris|2|t|La femme assise au 
 p|Bal du moulin de la Galette|renoir|1876|1876|Musée d’Orsay, Paris|1||C’était un bal populaire de Montmartre, le dimanche après-midi. Les amis de Renoir ont servi de modèles.|Auguste Renoir Dance at Le Moulin de la Galette Google Art Project
 p|Le Déjeuner des canotiers|renoir|1880-1881|1881|Phillips Collection, Washington|1||La jeune femme au petit chien est Aline Charigot, que Renoir épousera plus tard.|Pierre-Auguste Renoir Luncheon of the Boating Party Google Art Project
 p|Jeunes filles au piano|renoir|1892|1892|Musée d’Orsay, Paris|2|t|Renoir a peint plusieurs versions de cette scène. L’État français a acheté celle-ci en 1892.|Auguste Renoir Young Girls at the Piano Google Art Project
-p|La Classe de danse|degas|1874|1874|Musée d’Orsay, Paris|1|t|Le vieux maître au bâton est Jules Perrot, ancien danseur vedette de l’Opéra.|Edgar Degas The Ballet Class Orsay
+p|La Classe de danse|degas|1874|1874|Metropolitan Museum of Art, New York|1|t|Le vieux maître au bâton est Jules Perrot, ancien danseur vedette de l’Opéra.|met:438817
 p|L’Absinthe|degas|1875-1876|1876|Musée d’Orsay, Paris|1||Les deux buveurs sont des amis du peintre : l’actrice Ellen Andrée et l’artiste Marcellin Desboutin.|Edgar Degas In a Café Google Art Project
 p|Les Raboteurs de parquet|caillebotte|1875|1875|Musée d’Orsay, Paris|1|t|Refusé au Salon de 1875, sans doute parce que le sujet a paru vulgaire : des ouvriers au travail.|Gustave Caillebotte The Floor Planers Google Art Project
 p|Rue de Paris, temps de pluie|caillebotte|1877|1877|Art Institute of Chicago|1|t|Le carrefour existe toujours : c’est la place de Dublin, près de la gare Saint-Lazare.|Gustave Caillebotte Paris Street Rainy Day Google Art Project
-p|Les Joueurs de cartes|cezanne|vers 1894-1895|1894|Musée d’Orsay, Paris|1|t|Cézanne en a peint cinq versions. L’une d’elles est parmi les tableaux les plus chers jamais vendus.|Paul Cézanne Les Joueurs de cartes Orsay
+p|Les Joueurs de cartes|cezanne|1890-1892|1891|Metropolitan Museum of Art, New York|1|t|Cézanne en a peint cinq versions. L’une d’elles est parmi les tableaux les plus chers jamais vendus.|met:435868
 p|La Montagne Sainte-Victoire|cezanne|vers 1887|1887|Courtauld Gallery, Londres|1||Cézanne a peint des dizaines de fois cette montagne, voisine de sa ville d’Aix-en-Provence.|Paul Cézanne Mont Sainte-Victoire with Large Pine Courtauld Google Art Project
 p|Pommes et oranges|cezanne|vers 1899|1899|Musée d’Orsay, Paris|2|t|Cézanne disait vouloir étonner Paris avec une pomme.|Paul Cézanne Apples and Oranges Google Art Project
 p|D’où venons-nous ? Que sommes-nous ? Où allons-nous ?|gauguin|1897-1898|1897|Musée des Beaux-Arts, Boston|1||Ce tableau de plus de trois mètres se lit de droite à gauche, de la naissance à la vieillesse.|Paul Gauguin D'ou venons-nous
@@ -249,7 +257,7 @@ p|Dame à la veste verte|macke|1913|1913|Musée Ludwig, Cologne|3|t|August Macke
 p|Autoportrait à l’alkékenge|schiele|1912|1912|Musée Leopold, Vienne|2|t|Schiele a laissé une centaine d’autoportraits et plus. La grippe espagnole l’a emporté à 28 ans.|Egon Schiele Self-Portrait with Physalis Google Art Project
 p|Nu couché|modigliani|1917|1917|Collection particulière|2|t|En 1917, la police a fait décrocher ses nus dès le premier jour de l’exposition. Celui-ci vaut aujourd’hui une fortune.|Amedeo Modigliani Nu couché 1917
 p|Le Cyclope|redon|vers 1914|1914|Musée Kröller-Müller, Otterlo|2|t|Ce géant timide est Polyphème, amoureux de la nymphe Galatée, endormie dans les fleurs.|Odilon Redon The Cyclops
-p|L’Île des morts|bocklin|1880|1880|Kunstmuseum, Bâle|2|t|Böcklin en a peint cinq versions. Rachmaninov en a tiré un poème symphonique.|Arnold Böcklin Die Toteninsel I Basel Kunstmuseum
+p|L’Île des morts|bocklin|1880|1880|Metropolitan Museum of Art, New York|2|t|Böcklin en a peint cinq versions. Rachmaninov en a tiré un poème symphonique.|met:435683
 p|La Neuvième Vague|aivazovski|1850|1850|Musée russe, Saint-Pétersbourg|2||Selon les marins, la neuvième vague est la plus terrible. L’aube laisse pourtant un espoir.|Hovhannes Aivazovsky The Ninth Wave Google Art Project
 p|Repos|hammershoi|1905|1905|Musée d’Orsay, Paris|3||Hammershøi peignait souvent sa femme Ida de dos, dans leur appartement de Copenhague.|Vilhelm Hammershøi Hvile Rest Orsay 1905
 p|Job|mucha|1896|1896|Affiche, diverses collections|2|t|Une publicité pour du papier à cigarettes. Mucha avait fait de l’affiche un art à part entière.|Mucha Job cigarettes 1896
@@ -288,6 +296,56 @@ p|La Toilette de Vénus|boucher|1751|1751|Metropolitan Museum of Art, New York|3
 p|Le Vétéran dans un nouveau champ|homer|1865|1865|Metropolitan Museum of Art, New York|3|t|La guerre de Sécession vient de finir : un soldat a posé sa veste et reprend sa faux.|met:11145
 p|L’Enlèvement des Sabines|poussin|vers 1633-1634|1634|Metropolitan Museum of Art, New York|3|t|À gauche, Romulus lève son manteau : c’est le signal de l’enlèvement.|met:437329
 p|Nature morte au gâteau|peale|1818|1818|Metropolitan Museum of Art, New York|3|t|Raphaelle Peale a été l’un des premiers Américains à se consacrer à la nature morte.|met:11737
+p|La Madeleine pénitente|latour|vers 1640|1640|Metropolitan Museum of Art, New York|2||La flamme se reflète dans le miroir : une seule bougie éclaire toute la scène.|met:436839
+p|Mezzetin|watteau|vers 1718-1720|1719|Metropolitan Museum of Art, New York|3||Mezzetin est un valet de comédie amoureux. Derrière lui, même la statue lui tourne le dos.|met:437926
+p|Esther devant Assuérus|gentileschi|années 1620|1625|Metropolitan Museum of Art, New York|3||Esther s’évanouit devant le roi, qu’elle vient supplier de sauver son peuple.|met:436453
+p|La Cathédrale de Salisbury vue du jardin de l’évêque|constable|vers 1825|1825|Metropolitan Museum of Art, New York|3||L’évêque avait trouvé le ciel de la première version trop sombre. Celle-ci est plus claire.|met:435922
+p|Deux hommes contemplant la lune|friedrich|vers 1825-1830|1828|Metropolitan Museum of Art, New York|2||Une autre version de ce tableau aurait inspiré à Samuel Beckett « En attendant Godot ».|met:438417
+p|Venise, vue du porche de la Salute|turner|vers 1835|1835|Metropolitan Museum of Art, New York|2||Turner est allé trois fois à Venise, toujours avec ses carnets de croquis.|met:437853
+p|Baleiniers|turner|vers 1845|1845|Metropolitan Museum of Art, New York|3||L’écrivain Thackeray s’en amusait : ce que l’on prend pour une tache est en fait une baleine.|met:437854
+p|Mars et Vénus unis par l’Amour|veronese|années 1570|1575|Metropolitan Museum of Art, New York|3||Regarde en bas : Cupidon noue leurs jambes avec un ruban.|met:437891
+p|La Femme au perroquet|courbet|1866|1866|Metropolitan Museum of Art, New York|2||La critique lui a reproché sa pose abandonnée et ses cheveux défaits.|met:436002
+p|Jo, la belle Irlandaise|courbet|1865-1866|1866|Metropolitan Museum of Art, New York|3||Joanna Hiffernan était aussi le modèle et la compagne du peintre Whistler.|met:436001
+p|Le Chanteur espagnol|manet|1860|1860|Metropolitan Museum of Art, New York|2||Le premier succès de Manet au Salon, en 1861.|met:436944
+p|Mademoiselle V. en costume d’espada|manet|1862|1862|Metropolitan Museum of Art, New York|3|t|Le modèle est Victorine Meurent, que l’on retrouve dans « Olympia ».|met:436945
+p|Jeune dame en 1866|manet|1866|1866|Metropolitan Museum of Art, New York|2||Encore Victorine Meurent, le modèle d’« Olympia », avec un perroquet pour confident.|met:436964
+p|Chez la modiste|degas|1882|1882|Metropolitan Museum of Art, New York|2||L’artiste Mary Cassatt, une amie de Degas, a posé pour cette cliente devant le miroir.|met:436126
+p|Femme assise près d’un vase de fleurs|degas|1865|1865|Metropolitan Museum of Art, New York|2||Les fleurs prennent la vedette. Le modèle, poussé sur le côté, regarde ailleurs.|met:436121
+p|Nature morte aux pommes et au pot de primevères|cezanne|vers 1890|1890|Metropolitan Museum of Art, New York|2||Ce tableau a appartenu à Claude Monet.|met:435882
+p|Madame Cézanne en robe rouge|cezanne|1888-1890|1889|Metropolitan Museum of Art, New York|2|t|Hortense Fiquet a posé près d’une trentaine de fois pour son mari.|met:435876
+p|Deux Tahitiennes|gauguin|1899|1899|Metropolitan Museum of Art, New York|1||Gauguin a passé ses dernières années en Polynésie. Il est mort aux îles Marquises en 1903.|met:436446
+p|Mäda Primavesi|klimt|1912-1913|1913|Metropolitan Museum of Art, New York|2|t|Elle avait environ neuf ans. Klimt a fait de nombreux dessins avant de choisir la pose.|met:436819
+p|L’Anglais au Moulin Rouge|lautrec|1892|1892|Metropolitan Museum of Art, New York|2||Cet Anglais est William Warrener, un peintre ami de Lautrec.|met:437835
+p|Premiers pas, d’après Millet|vangogh|1890|1890|Metropolitan Museum of Art, New York|2||À l’asile de Saint-Rémy, Van Gogh peignait en couleurs d’après des images de Millet en noir et blanc.|met:436526
+p|L’Arlésienne|vangogh|1888-1889|1889|Metropolitan Museum of Art, New York|2||Madame Ginoux tenait à Arles le café de la Gare, où Van Gogh a logé.|met:436529
+p|Lauriers-roses|vangogh|1888|1888|Metropolitan Museum of Art, New York|2||Sur la table, un roman d’Émile Zola : « La Joie de vivre ».|met:436530
+p|Roses|vangogh|1890|1890|Metropolitan Museum of Art, New York|2||Ces fleurs étaient vraiment roses. Le pigment a pâli, elles sont devenues presque blanches.|met:436534
+p|Étude d’une jeune femme|vermeer|vers 1665-1667|1666|Metropolitan Museum of Art, New York|2||Une cousine discrète de « La Jeune Fille à la perle ». Elle aussi porte une perle.|met:437879
+p|Jeune femme au luth|vermeer|vers 1662-1663|1662|Metropolitan Museum of Art, New York|2||Elle accorde son instrument, mais c’est la fenêtre qu’elle regarde.|met:437880
+p|Une jeune fille assoupie|vermeer|vers 1656-1657|1656|Metropolitan Museum of Art, New York|3||Les rayons X ont révélé un homme dans l’embrasure. Vermeer l’a effacé.|met:437878
+p|Le Christ endormi pendant la tempête|delacroix|vers 1853|1853|Metropolitan Museum of Art, New York|3||Van Gogh admirait ce tableau : pour lui, ses couleurs parlaient toutes seules.|met:436176
+p|Joyeux convives à Mardi gras|hals|vers 1616-1617|1616|Metropolitan Museum of Art, New York|3||C’est carnaval : l’un porte une saucisse au bonnet, l’autre un collier de harengs et d’œufs.|met:436622
+p|Portrait d’un cardinal|greco|vers 1600|1600|Metropolitan Museum of Art, New York|2|t|Ce cardinal dirigeait l’Inquisition espagnole. Ses lunettes rondes ne le rendent pas plus doux.|met:436573
+p|La Vision de saint Jean|greco|vers 1608-1614|1611|Metropolitan Museum of Art, New York|3||Picasso connaissait ce tableau quand il a peint « Les Demoiselles d’Avignon ».|met:436576
+p|Julie Le Brun au miroir|vigee|1787|1787|Metropolitan Museum of Art, New York|3||C’est la fille de l’artiste. Grâce au miroir, on la voit à la fois de profil et de face.|met:438132
+p|Le Wagon de troisième classe|daumier|vers 1862-1864|1863|Metropolitan Museum of Art, New York|2||Daumier était surtout célèbre pour ses caricatures. L’une d’elles l’a mené en prison.|met:436095
+p|La Place Saint-Marc|canaletto|fin des années 1720|1728|Metropolitan Museum of Art, New York|2||Les voyageurs anglais rapportaient ses vues de Venise comme des cartes postales de luxe.|met:435839
+p|L’Orage|cot|1880|1880|Metropolitan Museum of Art, New York|2||Le couple pourrait être Paul et Virginie, les héros d’un roman très populaire.|met:435997
+p|Le Pont de Villeneuve-la-Garenne|sisley|1872|1872|Metropolitan Museum of Art, New York|2||Né à Paris de parents anglais, Sisley est resté britannique toute sa vie.|met:437680
+p|La Robe rose|morisot|vers 1870|1870|Metropolitan Museum of Art, New York|3||Berthe Morisot est devenue la belle-sœur d’Édouard Manet en 1874.|met:438009
+p|Le Sauveur du monde|durer|vers 1505|1505|Metropolitan Museum of Art, New York|3||Le visage et les mains sont restés à l’état de dessin : Dürer ne l’a jamais terminé.|met:436243
+p|Boulevard Montmartre, matin d’hiver|pissarro|1897|1897|Metropolitan Museum of Art, New York|2||Pissarro l’a peint depuis sa chambre d’hôtel. Il en a fait toute une série, à différentes heures.|met:437310
+p|Œdipe et le Sphinx|moreau|1864|1864|Metropolitan Museum of Art, New York|2||Le Sphinx tue ceux qui ratent son énigme. En bas, on aperçoit un pied et une main.|met:437153
+p|Le Repas du lion|rousseau|vers 1907|1907|Metropolitan Museum of Art, New York|2||Le Douanier Rousseau n’a jamais quitté la France : sa jungle vient du Jardin des Plantes.|met:438822
+p|Les Meules, automne|millet|vers 1874|1874|Metropolitan Museum of Art, New York|3||Ce tableau fait partie d’une série sur les quatre saisons.|met:437097
+p|Autoportrait|rembrandt|1660|1660|Metropolitan Museum of Art, New York|1|t|Rembrandt a 54 ans et n’embellit rien. Il a fait faillite quatre ans plus tôt.|met:437397
+p|Au bord de la mer|renoir|1883|1883|Metropolitan Museum of Art, New York|2||Le modèle est sans doute Aline Charigot, la future femme de Renoir.|met:437430
+p|Rubens, son épouse et leur fils|rubens|vers 1635|1635|Metropolitan Museum of Art, New York|2|t|Rubens avait 53 ans quand il a épousé Helena Fourment, qui en avait 16.|met:437532
+p|Femme à la cruche|hooch|vers 1667-1670|1668|Metropolitan Museum of Art, New York|3|t|Pieter de Hooch a peint à Delft en même temps que Vermeer.|met:436676
+p|Le Ménage déréglé|steen|vers 1663-1664|1664|Metropolitan Museum of Art, New York|3||En néerlandais, « un ménage à la Jan Steen » veut encore dire une maison en pagaille.|met:437747
+p|Portrait de Francesco d’Este|weyden|vers 1460|1460|Metropolitan Museum of Art, New York|3|t|Le marteau et la bague qu’il tient gardent leur mystère : prix de tournoi ou signe de pouvoir ?|met:437487
+p|L’Annonciation|memling|vers 1465-1470|1467|Metropolitan Museum of Art, New York|3||L’ange porte des vêtements de prêtre, comme s’il allait dire la messe.|met:437490
+p|Bouquet de fleurs|peeters|vers 1612|1612|Metropolitan Museum of Art, New York|3||Clara Peeters est l’une des rares femmes peintres connues de son époque.|met:827660
 # Sculptures : s|…, mêmes champs
 s|La Vénus de Milo||vers 150-125 av. J.-C.|-130|Musée du Louvre, Paris|1||Un paysan l’a trouvée en 1820 sur l’île grecque de Milo. On n’a jamais retrouvé ses bras.|Venus de Milo
 s|La Victoire de Samothrace||vers 190 av. J.-C.|-190|Musée du Louvre, Paris|1||Elle était posée sur la proue d’un navire de pierre, pour célébrer une victoire en mer.|Victoire de Samothrace
@@ -303,7 +361,7 @@ s|Moïse|michelange|vers 1513-1515|1515|Église Saint-Pierre-aux-Liens, Rome|2||
 s|L’Esclave mourant|michelange|1513-1516|1514|Musée du Louvre, Paris|2||Il était destiné au tombeau du pape Jules II, jamais achevé comme prévu.|Michelangelo slave Louvre
 s|Le Penseur|rodin|1904|1904|Musée Rodin, Paris|1||Il devait d’abord trôner, en plus petit, au-dessus de La Porte de l’Enfer. Il représentait le poète Dante.|Rodin Thinker
 s|Le Baiser|rodin|vers 1882|1882|Musée Rodin, Paris|1|t|Les amants sont Paolo et Francesca, deux personnages de « L’Enfer » de Dante.|Rodin Kiss
-s|Les Bourgeois de Calais|rodin|1889|1889|Calais, et plusieurs fontes dans le monde|1||En 1347, six hommes se livrent au roi d’Angleterre, la corde au cou, pour sauver leur ville.|Burghers of Calais
+s|Les Bourgeois de Calais|rodin|1889|1889|Calais, et plusieurs fontes dans le monde|1||En 1347, six hommes se livrent au roi d’Angleterre, la corde au cou, pour sauver leur ville.|met:207812
 s|Balzac|rodin|1898|1898|Fontes à Paris et dans le monde|2||Refusé et moqué en 1898. Rodin l’a repris chez lui, et le bronze n’a été installé à Paris qu’en 1939.|Rodin Balzac
 s|L’Extase de sainte Thérèse|bernin|1647-1652|1652|Église Santa Maria della Vittoria, Rome|1||Une fenêtre cachée fait tomber la lumière du jour sur les rayons dorés.|Ecstasy Saint Teresa
 s|Apollon et Daphné|bernin|1622-1625|1625|Galerie Borghèse, Rome|1|i|Au moment où le dieu la rattrape, la nymphe se change en laurier : ses doigts deviennent des feuilles.|Apollo and Daphne Bernini
@@ -331,6 +389,10 @@ s|Les Chevaux de Saint-Marc||Antiquité|200|Basilique Saint-Marc, Venise|2|t|Pri
 s|L’Armée de terre cuite||vers 210 av. J.-C.|-210|Xi’an, Chine|1|t|Des paysans qui creusaient un puits l’ont découverte en 1974. Les visages sont tous différents.|Terracotta Army
 s|Tête olmèque||vers 1200-900 av. J.-C.|-1000|Mexique|2|t|Dix-sept têtes géantes sont connues. On pense qu’il s’agit de portraits de souverains.|Olmec head
 s|Le Taureau ailé de Khorsabad||vers 713 av. J.-C.|-713|Musée du Louvre, Paris|2|t|Il a cinq pattes ! De face il semble immobile, de côté il semble marcher.|Khorsabad Louvre lamassu
+s|Persée tenant la tête de Méduse|canova|1804-1806|1805|Metropolitan Museum of Art, New York|2|t|Canova s’est inspiré de l’Apollon du Belvédère. Une première version est au Vatican.|met:204758
+s|Le Génie de la danse|carpeaux|1864|1864|Metropolitan Museum of Art, New York|3||C’est la figure centrale du grand groupe que Carpeaux a sculpté pour l’Opéra de Paris.|met:205229
+s|Buste de Voltaire|houdon|1778|1778|Metropolitan Museum of Art, New York|2|t|Voltaire a posé quelques semaines avant sa mort, à 83 ans.|met:205459
+s|Naïade couchée|canova|1819-1824|1822|Metropolitan Museum of Art, New York|3||Canova est mort en 1822. Son atelier a terminé cette statue.|met:205177
 # Visages : v|nom|dates|qui|f ou h|niveau|fiche|recherche
 v|Wolfgang Amadeus Mozart|1756-1791|Compositeur|h|1|Il a composé dès l’âge de cinq ans et laissé plus de six cents œuvres en trente-cinq ans de vie.|Mozart Barbara Krafft 1819
 v|Ludwig van Beethoven|1770-1827|Compositeur|h|1|Il était presque totalement sourd quand il a composé sa Neuvième Symphonie.|Beethoven Joseph Karl Stieler 1820

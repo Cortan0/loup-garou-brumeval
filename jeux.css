@@ -726,6 +726,7 @@ button.cv:not(:disabled):hover{background:var(--beurre)}.cv.vise{box-shadow:inse
 .accroche{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}.accroche button{position:relative;background:var(--p);display:grid;place-items:center;padding:14px;min-height:150px;overflow:hidden}.accroche span{display:block;width:min(100%,27svh*var(--r));background:var(--no);padding:7px}.accroche.n2 span{width:min(100%,52svh*var(--r))}.accroche img{display:block;width:100%}.accroche .envers{transform:scaleX(-1)}
 .accroche b{position:absolute;left:0;top:0;background:var(--no);color:var(--cr);font:900 26px/1 var(--lo);padding:7px 14px 10px}.accroche button:not(:disabled):hover{background:var(--ja)}.accroche .on{background:var(--ja);outline:8px solid var(--no);outline-offset:-8px}.neuf .accroche button{animation:monte .45s backwards}.neuf .accroche button:nth-child(2){animation-delay:.08s}.neuf .accroche button:nth-child(3){animation-delay:.16s}.neuf .accroche button:nth-child(4){animation-delay:.24s}
 /* la carte du monde */
+.mapb .btn:disabled{background:var(--gris);color:#1c1b2288;box-shadow:none}.mur.rv.mu-carte .jeuz{padding-bottom:0;gap:12px}
 .mappe{background:var(--ciel);position:relative}.mappe svg:not(.te){display:block;width:100%}.mappe:not(.vraie) svg{cursor:crosshair;touch-action:manipulation}.terre{fill:#fffaf0;stroke:var(--no);stroke-width:1;vector-effect:non-scaling-stroke}.bords{fill:none;stroke:#1c1b2266;stroke-width:1;vector-effect:non-scaling-stroke}.ep path{fill:var(--ro);stroke:var(--no);stroke-width:2.5}.ep circle{fill:var(--cr)}.ep.vrai path{fill:var(--ja)}
 .mapb{display:flex;gap:12px;flex-wrap:wrap}.mapb .btn{flex:1 1 150px}.mur .mappe{margin-left:0;margin-right:0;box-shadow:0 5px 0 var(--no),0 -5px 0 var(--no)}
 .vraie>div{position:relative;overflow:hidden}.vraie .fil{stroke:var(--ro);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;fill:none}.vraie span{position:absolute;margin:-19px 0 0 -19px}.vraie .te{background:var(--cr);border-radius:50%;box-shadow:0 0 0 2px var(--no)}
@@ -738,11 +739,11 @@ button.cv:not(:disabled):hover{background:var(--beurre)}.cv.vise{box-shadow:inse
  .mur .cote{order:0;min-height:0}.mur .fixe{position:static;height:auto;overflow:visible;--d:60px;--sx:calc(100% - 120px);--sy:calc(var(--h) + env(safe-area-inset-top) + 2px);padding-top:calc(var(--h) + env(safe-area-inset-top) + 74px)}.mur .fixe::after{display:none}
  .cimaise{position:static;padding:0 0 16px}.tab{width:min(92vw,38svh*var(--r));padding:8px}.rv .tab{width:min(92vw,34svh*var(--r))}
  .mur .visiteurs{display:none}.mur.rv .visiteurs{display:none}
- .mur .avance{position:absolute;left:0;right:130px;top:0;padding:calc(var(--h) + env(safe-area-inset-top) + 8px) 16px 0;min-height:0}
+ html:not([data-tele=manette]) .mur .avance{position:absolute;left:0;right:130px;top:0;padding:calc(var(--h) + env(safe-area-inset-top) + 8px) 16px 0}
  html:not([data-tele=manette]):is([data-monde=murs],[data-monde=baisers]) .avance .chrono{top:calc(var(--h) + env(safe-area-inset-top) + 4px)!important;left:16px!important;right:auto!important;width:74px;font-size:22px;box-shadow:none}
  .mur .jeuz{padding-top:14px;gap:12px}.mur .q{font-size:26px}.mur .reps{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(84px,1fr)}.mur .reps button{font-size:19px;padding:12px}.mur .reps .signe{height:90%}
  .cartel{padding:16px 18px}.accroche{gap:8px;margin-left:10px!important;margin-right:10px!important}.accroche button{padding:8px;min-height:170px}.accroche span{width:min(100%,29svh*var(--r))}.accroche.n2{grid-template-columns:1fr}.accroche.n2 span{width:min(100%,29svh*var(--r))}
- .mu-carte:not(.rv) .tab{width:min(60vw,20svh*var(--r))}
+ .mu-carte:not(.rv) .tab{width:min(84vw,28svh*var(--r))}
 }
-[data-tele=manette] .mur .mu-carte .cote,[data-tele=manette] .accroche{flex:1 1 auto}
+[data-tele=manette] .mur .q{font-size:clamp(21px,5.600vw,34px)}[data-tele=manette] .mur .jeuz{padding-bottom:0}[data-tele=manette] .mur .reps button{font-size:clamp(20px,5.600vw,38px)}[data-tele=manette] .mappe{margin-top:auto}[data-tele=manette] .accroche{flex:1 1 auto}
 @media(prefers-reduced-motion:reduce){.a-cadre,.affiche .a-oeil{animation:none}}

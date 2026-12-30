@@ -26,7 +26,7 @@ const TV=(()=>{
   function ajuster(){const z=$('.jeuz');nOk=S.view&&S.view.g&&S.view.g.ok?S.view.g.ok.length:0;if(!z)return;z.style.zoom='';const max=HT-z.offsetTop;
     for(let k=1;k>.5&&(z.scrollHeight*k>max+2||z.scrollWidth>z.clientWidth+2);)z.style.zoom=k-=.06;
     /* un vieux navigateur n'étire pas les rangées de réponses : on lui donne leur hauteur */
-    const r=$('.reps,.vf,.defs');if(r){const n=Math.ceil(r.children.length/2),h=Math.floor(r.clientHeight/n);if(h>r.children[0].offsetHeight+4)r.style.gridAutoRows=h+'px'}}
+    const r=$('.reps,.vf,.defs');if(r){const n=Math.ceil(r.children.length/(r.closest('.mur')?1:2)),h=Math.floor(r.clientHeight/n);if(h>r.children[0].offsetHeight+4)r.style.gridAutoRows=h+'px'}}
   const lienJoindre=v=>new URL(lien('./',{rejoindre:v.code}),location.href).href;
   function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;
     return `<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#1c1b22" d="${d}"/></svg>`}

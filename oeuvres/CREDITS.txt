@@ -21,11 +21,15 @@ La Naissance de Vénus : Sandro Botticelli. Public domain. https://commons.wikim
 Le Printemps : Sandro Botticelli. Public domain. https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg
 Le Baiser : Gustav Klimt. Public domain. https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg
 Portrait d’Adele Bloch-Bauer I : Gustav Klimt. Public domain. https://commons.wikimedia.org/wiki/File:Gustav_Klimt_046.jpg
+Judith I : Gustav Klimt. Public domain. https://commons.wikimedia.org/wiki/File:Gustav_Klimt_039.jpg
+La Classe de danse : Edgar Degas. CC0. https://www.metmuseum.org/art/collection/search/438817
+Les Joueurs de cartes : Paul Cézanne. CC0. https://www.metmuseum.org/art/collection/search/435868
 Vue de Tolède : El Greco (Domenikos Theotokopoulos). CC0. https://www.metmuseum.org/art/collection/search/436575
 La Grande Vague de Kanagawa : Katsushika Hokusai. CC0. https://www.metmuseum.org/art/collection/search/45434
 Madame X : John Singer Sargent. CC0. https://www.metmuseum.org/art/collection/search/12127
 Le Gulf Stream : Winslow Homer. CC0. https://www.metmuseum.org/art/collection/search/11122
 Washington traversant le Delaware : Emanuel Leutze. CC0. https://www.metmuseum.org/art/collection/search/11417
+L’Île des morts : Arnold Böcklin. CC0. https://www.metmuseum.org/art/collection/search/435683
 La Mort de Socrate : Jacques Louis David. CC0. https://www.metmuseum.org/art/collection/search/436105
 Champ de blé avec cyprès : Vincent van Gogh. CC0. https://www.metmuseum.org/art/collection/search/436535
 La Jeune Femme à l’aiguière : Johannes Vermeer. CC0. https://www.metmuseum.org/art/collection/search/437881
@@ -60,4 +64,59 @@ La Toilette de Vénus : François Boucher. CC0. https://www.metmuseum.org/art/co
 Le Vétéran dans un nouveau champ : Winslow Homer. CC0. https://www.metmuseum.org/art/collection/search/11145
 L’Enlèvement des Sabines : Nicolas Poussin. CC0. https://www.metmuseum.org/art/collection/search/437329
 Nature morte au gâteau : Raphaelle Peale. CC0. https://www.metmuseum.org/art/collection/search/11737
+La Madeleine pénitente : Georges de La Tour. CC0. https://www.metmuseum.org/art/collection/search/436839
+Mezzetin : Antoine Watteau. CC0. https://www.metmuseum.org/art/collection/search/437926
+Esther devant Assuérus : Artemisia Gentileschi. CC0. https://www.metmuseum.org/art/collection/search/436453
+La Cathédrale de Salisbury vue du jardin de l’évêque : John Constable. CC0. https://www.metmuseum.org/art/collection/search/435922
+Deux hommes contemplant la lune : Caspar David Friedrich. CC0. https://www.metmuseum.org/art/collection/search/438417
+Venise, vue du porche de la Salute : Joseph Mallord William Turner. CC0. https://www.metmuseum.org/art/collection/search/437853
+Baleiniers : Joseph Mallord William Turner. CC0. https://www.metmuseum.org/art/collection/search/437854
+Mars et Vénus unis par l’Amour : Paolo Veronese (Paolo Caliari). CC0. https://www.metmuseum.org/art/collection/search/437891
+La Femme au perroquet : Gustave Courbet. CC0. https://www.metmuseum.org/art/collection/search/436002
+Jo, la belle Irlandaise : Gustave Courbet. CC0. https://www.metmuseum.org/art/collection/search/436001
+Le Chanteur espagnol : Edouard Manet. CC0. https://www.metmuseum.org/art/collection/search/436944
+Mademoiselle V. en costume d’espada : Edouard Manet. CC0. https://www.metmuseum.org/art/collection/search/436945
+Jeune dame en 1866 : Edouard Manet. CC0. https://www.metmuseum.org/art/collection/search/436964
+Chez la modiste : Edgar Degas. CC0. https://www.metmuseum.org/art/collection/search/436126
+Femme assise près d’un vase de fleurs : Edgar Degas. CC0. https://www.metmuseum.org/art/collection/search/436121
+Nature morte aux pommes et au pot de primevères : Paul Cézanne. CC0. https://www.metmuseum.org/art/collection/search/435882
+Madame Cézanne en robe rouge : Paul Cézanne. CC0. https://www.metmuseum.org/art/collection/search/435876
+Deux Tahitiennes : Paul Gauguin. CC0. https://www.metmuseum.org/art/collection/search/436446
+Mäda Primavesi : Gustav Klimt. CC0. https://www.metmuseum.org/art/collection/search/436819
+L’Anglais au Moulin Rouge : Henri de Toulouse-Lautrec. CC0. https://www.metmuseum.org/art/collection/search/437835
+Premiers pas, d’après Millet : Vincent van Gogh. CC0. https://www.metmuseum.org/art/collection/search/436526
+L’Arlésienne : Vincent van Gogh. CC0. https://www.metmuseum.org/art/collection/search/436529
+Lauriers-roses : Vincent van Gogh. CC0. https://www.metmuseum.org/art/collection/search/436530
+Roses : Vincent van Gogh. CC0. https://www.metmuseum.org/art/collection/search/436534
+Étude d’une jeune femme : Johannes Vermeer. CC0. https://www.metmuseum.org/art/collection/search/437879
+Jeune femme au luth : Johannes Vermeer. CC0. https://www.metmuseum.org/art/collection/search/437880
+Une jeune fille assoupie : Johannes Vermeer. CC0. https://www.metmuseum.org/art/collection/search/437878
+Le Christ endormi pendant la tempête : Eugène Delacroix. CC0. https://www.metmuseum.org/art/collection/search/436176
+Joyeux convives à Mardi gras : Frans Hals. CC0. https://www.metmuseum.org/art/collection/search/436622
+Portrait d’un cardinal : El Greco (Domenikos Theotokopoulos). CC0. https://www.metmuseum.org/art/collection/search/436573
+La Vision de saint Jean : El Greco (Domenikos Theotokopoulos). CC0. https://www.metmuseum.org/art/collection/search/436576
+Le Wagon de troisième classe : Honoré Daumier. CC0. https://www.metmuseum.org/art/collection/search/436095
+La Place Saint-Marc : Canaletto (Giovanni Antonio Canal). CC0. https://www.metmuseum.org/art/collection/search/435839
+L’Orage : Pierre-Auguste Cot. CC0. https://www.metmuseum.org/art/collection/search/435997
+Le Pont de Villeneuve-la-Garenne : Alfred Sisley. CC0. https://www.metmuseum.org/art/collection/search/437680
+La Robe rose : Berthe Morisot. CC0. https://www.metmuseum.org/art/collection/search/438009
+Le Sauveur du monde : Albrecht Dürer. CC0. https://www.metmuseum.org/art/collection/search/436243
+Boulevard Montmartre, matin d’hiver : Camille Pissarro. CC0. https://www.metmuseum.org/art/collection/search/437310
+Œdipe et le Sphinx : Gustave Moreau. CC0. https://www.metmuseum.org/art/collection/search/437153
+Le Repas du lion : Henri Rousseau (le Douanier). CC0. https://www.metmuseum.org/art/collection/search/438822
+Les Meules, automne : Jean-François Millet. CC0. https://www.metmuseum.org/art/collection/search/437097
+Autoportrait : Rembrandt (Rembrandt van Rijn). CC0. https://www.metmuseum.org/art/collection/search/437397
+Au bord de la mer : Auguste Renoir. CC0. https://www.metmuseum.org/art/collection/search/437430
+Rubens, son épouse et leur fils : Peter Paul Rubens. CC0. https://www.metmuseum.org/art/collection/search/437532
+Femme à la cruche : Pieter de Hooch. CC0. https://www.metmuseum.org/art/collection/search/436676
+Le Ménage déréglé : Jan Steen. CC0. https://www.metmuseum.org/art/collection/search/437747
+Portrait de Francesco d’Este : Rogier van der Weyden. CC0. https://www.metmuseum.org/art/collection/search/437487
+L’Annonciation : Hans Memling. CC0. https://www.metmuseum.org/art/collection/search/437490
 Ugolin et ses enfants : Jean-Baptiste Carpeaux. CC0. https://www.metmuseum.org/art/collection/search/204812
+Persée tenant la tête de Méduse : Antonio Canova. CC0. https://www.metmuseum.org/art/collection/search/204758
+Le Génie de la danse : Jean-Baptiste Carpeaux. CC0. https://www.metmuseum.org/art/collection/search/205229
+Buste de Voltaire : Jean Antoine Houdon. CC0. https://www.metmuseum.org/art/collection/search/205459
+Naïade couchée : Antonio Canova. CC0. https://www.metmuseum.org/art/collection/search/205177
+La cascade de Skógafoss : Moyan Brenn from Italy. CC BY 2.0. https://commons.wikimedia.org/wiki/File:Iceland_nature_(10014653484).jpg
+Le Sphinx de Gizeh : lumoplank. CC0. https://commons.wikimedia.org/wiki/File:Giza,_Dahshur_and_Saqqara_-_Giza8278.jpg
+L’allée des Baobabs : Valimbavaka Rahary. CC0. https://commons.wikimedia.org/wiki/File:Allée_de_baobab_Morondava,_Madagasikara.jpg
