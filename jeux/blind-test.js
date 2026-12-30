@@ -38,7 +38,7 @@ const BT={
   liste(k){const T=TITRES[k];return T.l.split('\n').map(l=>{const[a,b,c]=l.split('|');return T.film?{t:a,ar:'',qt:c,qa:b}:{t:a,ar:b,qt:c||a,qa:b}})},
   cle:x=>x.k+'|'+x.qa+'|'+x.qt
 };
-JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,tous:'ecoute',
+JEUX.blindtest={n:'Blind test',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,inconnus:true,optsInconnus:{mode:'choix',son:'tous'},tous:'ecoute',
   d:'Reconnais le morceau avant les autres.',
   regles:'Un extrait démarre sur tous les écrans. Trouve le titre avant les autres : 100 points pour la bonne réponse, et jusqu’à 100 de plus pour la vitesse.',
   opts:{theme:'tout',n:10,mode:'choix',son:'tous'},
