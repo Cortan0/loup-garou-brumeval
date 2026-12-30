@@ -26,6 +26,9 @@ def main():
     S = json.load(open(ICI + '/outils/oeuvres-sources.json', encoding='utf8'))
     os.makedirs(ICI + '/oeuvres', exist_ok=True)
     A, O, V, L, C, garde = [], [], [], [], [], set()
+    # un thème trop maigre se répéterait : il attend d'avoir assez d'images, et l'appli ne le montre pas
+    compte = lambda t: sum(k[0] == t for k in S)
+    maigres = [t for t, n in (('v', 24), ('m', 40)) if compte(t) < n]
     for l in open(ICI + '/outils/oeuvres-liste.txt', encoding='utf8'):
         f = l.rstrip('\n').split('|')
         if l[0] == '#' or not f[0]:
@@ -33,7 +36,7 @@ def main():
         if f[0] == 'A':
             A.append(f[1:]); continue
         cle = '|'.join(f[:3]); s = S.get(cle)
-        if not s:
+        if not s or f[0] in maigres:
             continue
         assert libre(s['lic']), (cle, s['lic'])
         i = empreinte(cle); n = f'{ICI}/oeuvres/{i}.webp'; im = None

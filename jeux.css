@@ -709,7 +709,7 @@ button.cv:not(:disabled):hover{background:var(--beurre)}.cv.vise{box-shadow:inse
 [data-monde=murs]{--p:var(--menthe);--f:var(--ve)}[data-monde=baisers]{--p:var(--ciel);--f:var(--bl)}.jeu[data-v=baisers],.mini[data-v=baisers]{--tt:var(--no)}
 .a-cadre{transform-origin:150px -10px;animation:cadre 5s ease-in-out infinite}@keyframes cadre{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
 .affiche .a-oeil{animation:oeil 6s ease-in-out infinite}@keyframes oeil{0%,18%,100%{transform:translateX(-5px)}30%,68%{transform:translateX(5px)}80%{transform:none}}
-.jeux.une.culture{grid-template-columns:1fr 1fr}
+.jeux.une.musee .cad b{max-width:7ch}.jeux.une.culture{grid-template-columns:1fr 1fr}.jeux.une.culture .jeu.large{grid-column:auto}
 .mur{grid-template-columns:56vw minmax(0,1fr)}.mur .fixe{--d:min(9vw,15svh);--sx:2.4vw;--sy:calc(var(--h) + 10px)}
 .mur .fixe::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7svh;background:var(--no)}
 .cimaise{position:absolute;left:0;right:0;top:calc(var(--h) + 6px);bottom:25svh;display:grid;place-items:center}

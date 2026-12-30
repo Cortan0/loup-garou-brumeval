@@ -49,9 +49,13 @@ sargent|John Singer Sargent|1856|1925
 homer|Winslow Homer|1836|1910
 leutze|Emanuel Leutze|1816|1868
 bocklin|Arnold Böcklin|1827|1901
+rodin|Auguste Rodin|1840|1917
+bernin|Le Bernin|1598|1680
 canova|Antonio Canova|1757|1822
 carpeaux|Jean-Baptiste Carpeaux|1827|1875
+bartholdi|Frédéric Auguste Bartholdi|1834|1904
 houdon|Jean-Antoine Houdon|1741|1828
+barye|Antoine-Louis Barye|1795|1875
 cole|Thomas Cole|1801|1848
 bastien|Jules Bastien-Lepage|1848|1884
 labille|Adélaïde Labille-Guiard|1749|1803
@@ -66,7 +70,10 @@ moreau|Gustave Moreau|1826|1898
 hooch|Pieter de Hooch|1629|1684
 steen|Jan Steen|1626|1679
 weyden|Rogier van der Weyden|1399|1464
-memling|Hans Memling|1433|1494`;
+memling|Hans Memling|1433|1494
+robbia|Andrea della Robbia|1435|1525
+saintgaudens|Augustus Saint-Gaudens|1848|1907
+remington|Frederic Remington|1861|1909`;
 /* image|p peinture ou s sculpture|titre|artiste|date affichée|année|lieu|largeur/hauteur|niveau|gros plan|options|explication|crédit */
 const OEUVRES=`75b00a9|p|La Joconde|leonard|vers 1503-1519|1503|Musée du Louvre, Paris|0.671|1|62.0,80.0||Volée en 1911 par un ouvrier italien, elle a disparu pendant plus de deux ans. Ce vol l’a rendue célèbre dans le monde entier.|
 7971e3d|p|La Cène|leonard|1495-1498|1495|Couvent Santa Maria delle Grazie, Milan|1.776|1|36.0,57.0||Léonard a peint sur un mur sec, et non sur un enduit frais. La peinture a commencé à s’abîmer de son vivant.|
@@ -179,14 +186,39 @@ e717688|p|Rubens, son épouse et leur fils|rubens|vers 1635|1635|Metropolitan Mu
 f14cbb8|p|Le Ménage déréglé|steen|vers 1663-1664|1664|Metropolitan Museum of Art, New York|0.847|3|80.0,88.0||En néerlandais, « un ménage à la Jan Steen » veut encore dire une maison en pagaille.|
 fbe71b9|p|Portrait de Francesco d’Este|weyden|vers 1460|1460|Metropolitan Museum of Art, New York|0.694|3|20.0,80.0|t|Le marteau et la bague qu’il tient gardent leur mystère : prix de tournoi ou signe de pouvoir ?|
 bcbc07e|p|L’Annonciation|memling|vers 1465-1470|1467|Metropolitan Museum of Art, New York|0.625|3|85.0,82.0||L’ange porte des vêtements de prêtre, comme s’il allait dire la messe.|
+60e8031|s|Le Penseur|rodin|modèle de 1880|1880|Musée Rodin, Paris, et fontes dans le monde|0.788|1|||Il devait d’abord trôner, en plus petit, au-dessus de La Porte de l’Enfer. Il représentait le poète Dante.|
+4a16495|s|Les Bourgeois de Calais|rodin|1889|1889|Calais, et plusieurs fontes dans le monde|1.312|1|25.0,25.0||En 1347, six hommes se livrent au roi d’Angleterre, la corde au cou, pour sauver leur ville.|
+d8e3334|s|Apollon et Daphné|bernin|1622-1625|1625|Galerie Borghèse, Rome|0.667|1|60.0,15.0|i|Au moment où le dieu la rattrape, la nymphe se change en laurier : ses doigts deviennent des feuilles.|
 49ed694|s|Ugolin et ses enfants|carpeaux|1865-1867|1867|Metropolitan Museum of Art, New York|0.750|3|40.0,45.0||Enfermé dans une tour et condamné à mourir de faim avec ses enfants : une scène de Dante.|
 deeffb9|s|Persée tenant la tête de Méduse|canova|1804-1806|1805|Metropolitan Museum of Art, New York|0.753|2|82.0,35.0|t|Canova s’est inspiré de l’Apollon du Belvédère. Une première version est au Vatican.|
 1feeca4|s|Le Génie de la danse|carpeaux|1864|1864|Metropolitan Museum of Art, New York|0.733|3|42.0,14.0||C’est la figure centrale du grand groupe que Carpeaux a sculpté pour l’Opéra de Paris.|
 fe46f92|s|Buste de Voltaire|houdon|1778|1778|Metropolitan Museum of Art, New York|0.654|2||t|Voltaire a posé quelques semaines avant sa mort, à 83 ans.|
-98ce6ed|s|Naïade couchée|canova|1819-1824|1822|Metropolitan Museum of Art, New York|1.277|3|22.0,35.0||Canova est mort en 1822. Son atelier a terminé cette statue.|`;
+98ce6ed|s|Naïade couchée|canova|1819-1824|1822|Metropolitan Museum of Art, New York|1.277|3|22.0,35.0||Canova est mort en 1822. Son atelier a terminé cette statue.|
+e4a7d1c|s|L’Âge d’airain|rodin|modèle de 1876|1876|Metropolitan Museum of Art, New York|0.639|2||t|La figure semblait si vraie qu’on a accusé Rodin de l’avoir moulée sur le modèle vivant.|
+52d02c6|s|Adam|rodin|modèle de 1880-1881, fonte de 1910|1881|Metropolitan Museum of Art, New York|0.750|2|||Rodin admirait Michel-Ange. Ce doigt tendu vient de la chapelle Sixtine.|
+9f9a8ff|s|Ève|rodin|modèle de 1881, fonte de 1910|1881|Metropolitan Museum of Art, New York|0.563|2||t|Elle se cache le visage et se serre dans ses bras, chassée du paradis.|
+65ae414|s|Orphée et Eurydice|rodin|taillé en 1893|1893|Metropolitan Museum of Art, New York|0.750|2|||Orphée ne doit pas se retourner avant d’être sorti des Enfers. Il se couvre les yeux.|
+e887318|s|Pygmalion et Galatée|rodin|modèle de 1889, marbre de 1908-1909|1889|Metropolitan Museum of Art, New York|0.795|2|68.0,20.0|t|Un sculpteur tombe amoureux de sa statue, et la déesse Vénus lui donne vie.|
+f79390f|s|Portrait de Victor Hugo|rodin|modèle de 1883|1883|Metropolitan Museum of Art, New York|0.646|2||t|L’écrivain refusait de poser. Rodin a dû le dessiner à la dérobée, chez lui.|
+a59a1ac|s|Bacchanale : un faune taquiné par des enfants|bernin|vers 1616-1617|1617|Metropolitan Museum of Art, New York|0.744|3|72.0,22.0|t|Le Bernin avait moins de vingt ans. Il travaillait encore avec son père, Pietro, lui aussi sculpteur.|
+dd99b77|s|Buste de Diderot|houdon|1773|1773|Metropolitan Museum of Art, New York|0.884|2||t|Diderot, l’un des pères de l’Encyclopédie, est montré sans perruque, à l’antique.|
+08955ca|s|La Madone Lehman|robbia|vers 1470-1475|1472|Metropolitan Museum of Art, New York|0.800|3|45.0,35.0|t|La famille della Robbia gardait le secret de cette terre cuite émaillée, blanche et bleue.|
+1d485a1|s|Tigre surprenant une antilope|barye|modèle des années 1830|1835|Metropolitan Museum of Art, New York|1.333|3|25.0,50.0|t|Barye est le plus célèbre des sculpteurs « animaliers ». Il a appris l’anatomie au Jardin des Plantes.|
+b48d6d4|s|Brebis tondue|bonheur|modèle de 1842 environ|1842|Metropolitan Museum of Art, New York|1.488|3||t|Rosa Bonheur, connue pour ses tableaux d’animaux, était aussi sculptrice.|
+d0657f3|s|Diane|saintgaudens|1893-1894|1894|Metropolitan Museum of Art, New York|0.800|2|45.0,15.0|t|C’est une réduction de la girouette dorée qui coiffait le Madison Square Garden de New York.|
+693d7aa|s|Le Dresseur de mustang|remington|1895|1895|Metropolitan Museum of Art, New York|0.750|2|25.0,28.0|t|C’est le premier bronze de Remington, peintre du Far West. Un exemplaire a longtemps orné le Bureau ovale.|
+15def4f|s|La Liberté, étude|bartholdi|1875|1875|Metropolitan Museum of Art, New York|0.898|1|50.0,27.0|t|Une étude en terre cuite de la future statue de New York, onze ans avant son inauguration.|
+d43ff75|s|William l’hippopotame||vers 1961-1878 av. J.-C.|-1900|Metropolitan Museum of Art, New York|0.749|1|82.0,55.0|t|Cette petite faïence égyptienne est devenue la mascotte du musée. Des plantes du Nil sont peintes sur son corps.|
+3745bc5|s|Le Sphinx d’Hatchepsout||vers 1473-1458 av. J.-C.|-1465|Metropolitan Museum of Art, New York|1.196|2|52.0,20.0|t|Hatchepsout était une femme pharaon. Elle porte ici la fausse barbe des rois.|
+748f93c|s|Visage d’une reine d’Égypte||vers 1386-1330 av. J.-C.|-1350|Metropolitan Museum of Art, New York|0.884|2|58.0,60.0|t|Il est taillé dans du jaspe jaune. On ne sait pas de quelle reine il s’agit.|
+b70b6df|s|Le Kouros de New York||vers 590-580 av. J.-C.|-585|Metropolitan Museum of Art, New York|0.635|2||t|C’est l’une des plus anciennes statues grecques en marbre de cette taille. Sa pose vient d’Égypte.|
+835e133|s|Éros endormi||IIIe-IIe siècle av. J.-C.|-200|Metropolitan Museum of Art, New York|1.333|2|75.0,33.0|t|Le terrible petit dieu de l’amour est montré en simple bébé, épuisé.|
+e55ef87|s|Le Joueur de harpe||vers 2800-2700 av. J.-C.|-2750|Metropolitan Museum of Art, New York|0.757|2|60.0,35.0|t|Il vient des Cyclades, en Grèce. C’est l’une des plus anciennes images de musicien.|
+eec8d91|s|Le Diadumène||copie romaine d’un bronze grec, vers 430 av. J.-C.|-430|Metropolitan Museum of Art, New York|0.734|3|||Un athlète noue le ruban de sa victoire. L’original en bronze était de Polyclète.|
+60b8ff5|s|Le Lion ailé à tête humaine||vers 883-859 av. J.-C.|-870|Metropolitan Museum of Art, New York|0.581|2|38.0,20.0|t|Il gardait une porte du palais de Nimroud, en Assyrie. Il a cinq pattes, pour être complet de face et de côté.|
+98773e2|s|Shiva, seigneur de la danse||fin du XIe siècle|1090|Metropolitan Museum of Art, New York|0.750|1|47.0,28.0|t|Dans un cercle de flammes, le dieu hindou détruit et recrée le monde en dansant.|
+ec4aad5|s|Le Masque de la reine mère Idia||XVIe siècle|1520|Metropolitan Museum of Art, New York|0.742|2|50.0,12.0|t|Ce masque en ivoire vient du royaume du Bénin, dans l’actuel Nigeria. Le roi le portait en pendentif.|`;
 /* image|nom|dates|qui|f ou h|largeur/hauteur|niveau|explication|crédit */
 const VISAGES=``;
 /* image|nom|ville|pays|latitude|longitude|largeur/hauteur|niveau|gros plan|explication|crédit */
-const MONUMENTS=`76fee05|La cascade de Skógafoss|Islande|Islande|63.532|-19.511|1.681|2||Elle fait environ soixante mètres de haut. Une légende y cache un coffre d’or.|Moyan Brenn from Italy, CC BY 2.0
-92f759d|Le Sphinx de Gizeh|Gizeh, Égypte|Égypte|29.975|31.138|1.502|1|82.0,30.0|Ce n’est pas un boulet de Napoléon qui lui a cassé le nez : il manquait déjà bien avant.|
-c121d0e|L’allée des Baobabs|Morondava, Madagascar|Madagascar|-20.251|44.419|0.913|2|62.0,82.0|Certains de ces arbres ont plusieurs siècles et dépassent vingt-cinq mètres.|`;
+const MONUMENTS=``;

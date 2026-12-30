@@ -147,17 +147,20 @@ const MUSEE=(()=>{
       else c+=reponses(g.r.map(t=>({t})),{ma:g.ma,bon:null,fige});
       return mur(v,nom,tab,c+suivant,opt)}
   };
-  return{O,T,A,base,tirer,km,TOUT,nomA}
+  return{O,T,A,base,tirer,km,TOUT,nomA,visages:TOUT.some(o=>o.g==='v'),lieux:TOUT.some(o=>o.g==='m')}
 })();
 
 JEUX.murs=Object.assign({},MUSEE.base,{n:'Les murs ont des yeux',qui:'Dès 1 joueur · 5 à 12 min',souvenir:'Les œuvres de la partie',
-  d:'Tableaux, sculptures, visages célèbres : qui a l’œil ?',
+  d:MUSEE.visages?'Tableaux, sculptures, visages célèbres : qui a l’œil ?':'Tableaux et sculptures célèbres : qui a l’œil ?',
   regles:'Des chefs-d’œuvre s’accrochent au mur. Retrouve l’artiste, le titre, l’année, démasque la copie du faussaire, ou devine le tableau à partir d’un détail. Les rapides marquent plus, et chaque réponse a son histoire.',
   opts:{n:12,theme:'tout',niveau:2},
-  champs:(o,h)=>champ('n','Œuvres',o.n,[[8,'8, visite éclair'],[12,'12'],[20,'20, grande visite']],h)+champ('theme','Au mur',o.theme,[['tout','Un peu de tout'],['p','Seulement des tableaux'],['s','Seulement des sculptures'],['v','Seulement des visages']],h)+champ('niveau','Niveau',o.niveau,[[1,'Les plus célèbres'],[2,'Curieux'],[3,'Amateurs d’art']],h),
-  partie:o=>MUSEE.tirer('musee',o.n,{tout:['auteur','detail','visage','galerie','titre','epoque','faux','visage','detail','auteur'],p:['auteur','detail','titre','galerie','epoque','faux'],s:['titre','auteur'],v:['visage']}[o.theme]||['auteur'],
-    x=>x.g!=='m'&&(o.theme==='tout'||x.g===o.theme)&&x.niv<=o.niveau)});
-JEUX.baisers=Object.assign({},MUSEE.base,{n:'Bons baisers d’où ?',qui:'Dès 1 joueur · 5 à 12 min',souvenir:'Les cartes postales de la partie',
+  champs:(o,h)=>champ('n','Œuvres',o.n,[[8,'8, visite éclair'],[12,'12'],[20,'20, grande visite']],h)+champ('theme','Au mur',o.theme,[['tout','Un peu de tout'],['p','Seulement des tableaux'],['s','Seulement des sculptures'],...(MUSEE.visages?[['v','Seulement des visages']]:[])],h)+champ('niveau','Niveau',o.niveau,[[1,'Les plus célèbres'],[2,'Curieux'],[3,'Amateurs d’art']],h),
+  partie(o){const va=x=>x.g!=='m'&&(o.theme==='tout'||x.g===o.theme),assez=MUSEE.TOUT.filter(x=>va(x)&&x.niv<=o.niveau).length>=o.n*1.5; /* trop peu d'œuvres à ce niveau : on les prend toutes */
+    return MUSEE.tirer('musee',o.n,{tout:['auteur','detail','visage','galerie','titre','epoque','faux','visage','detail','auteur'],p:['auteur','detail','titre','galerie','epoque','faux'],s:['titre','auteur','detail'],v:['visage']}[o.theme]||['auteur'],
+    x=>va(x)&&(!assez||x.niv<=o.niveau))}});
+/* sans photo de monument (voir outils/oeuvres.py), le jeu n'est pas proposé */
+if(!MUSEE.lieux)ORDRE.splice(ORDRE.indexOf('baisers'),1);
+else JEUX.baisers=Object.assign({},MUSEE.base,{n:'Bons baisers d’où ?',qui:'Dès 1 joueur · 5 à 12 min',souvenir:'Les cartes postales de la partie',
   d:'Une carte postale, un monument : c’est où, ça ?',
   regles:'Une carte postale arrive, mais d’où ? Trouve le monument, son pays, reconnais-le à un détail, puis plante ton épingle sur la carte du monde. Le plus proche marque le plus.',
   opts:{n:12,mode:'mix'},

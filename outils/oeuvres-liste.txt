@@ -115,6 +115,9 @@ A|steen|Jan Steen|1626|1679
 A|weyden|Rogier van der Weyden|1399|1464
 A|memling|Hans Memling|1433|1494
 A|peeters|Clara Peeters|1587|1636
+A|robbia|Andrea della Robbia|1435|1525
+A|saintgaudens|Augustus Saint-Gaudens|1848|1907
+A|remington|Frederic Remington|1861|1909
 # Tableaux : p|titre|artiste|date affichée|année|lieu|niveau|options (x : pas de faussaire, t : titre trop facile)|fiche|recherche
 p|La Joconde|leonard|vers 1503-1519|1503|Musée du Louvre, Paris|1||Volée en 1911 par un ouvrier italien, elle a disparu pendant plus de deux ans. Ce vol l’a rendue célèbre dans le monde entier.|Mona Lisa by Leonardo da Vinci from C2RMF retouched
 p|La Cène|leonard|1495-1498|1495|Couvent Santa Maria delle Grazie, Milan|1||Léonard a peint sur un mur sec, et non sur un enduit frais. La peinture a commencé à s’abîmer de son vivant.|Leonardo da Vinci The Last Supper high res
@@ -359,7 +362,7 @@ s|David|michelange|1501-1504|1504|Galerie de l’Académie, Florence|1|it|Plus d
 s|La Pietà|michelange|1498-1499|1499|Basilique Saint-Pierre, Vatican|1||C’est la seule œuvre que Michel-Ange ait signée, sur l’écharpe de la Vierge. Il avait 24 ans.|Michelangelo Pietà St Peter
 s|Moïse|michelange|vers 1513-1515|1515|Église Saint-Pierre-aux-Liens, Rome|2||Ses cornes viennent d’une traduction de la Bible qui a confondu « rayons » et « cornes ».|Michelangelo Moses
 s|L’Esclave mourant|michelange|1513-1516|1514|Musée du Louvre, Paris|2||Il était destiné au tombeau du pape Jules II, jamais achevé comme prévu.|Michelangelo slave Louvre
-s|Le Penseur|rodin|1904|1904|Musée Rodin, Paris|1||Il devait d’abord trôner, en plus petit, au-dessus de La Porte de l’Enfer. Il représentait le poète Dante.|Rodin Thinker
+s|Le Penseur|rodin|modèle de 1880|1880|Musée Rodin, Paris, et fontes dans le monde|1||Il devait d’abord trôner, en plus petit, au-dessus de La Porte de l’Enfer. Il représentait le poète Dante.|met:191811
 s|Le Baiser|rodin|vers 1882|1882|Musée Rodin, Paris|1|t|Les amants sont Paolo et Francesca, deux personnages de « L’Enfer » de Dante.|Rodin Kiss
 s|Les Bourgeois de Calais|rodin|1889|1889|Calais, et plusieurs fontes dans le monde|1||En 1347, six hommes se livrent au roi d’Angleterre, la corde au cou, pour sauver leur ville.|met:207812
 s|Balzac|rodin|1898|1898|Fontes à Paris et dans le monde|2||Refusé et moqué en 1898. Rodin l’a repris chez lui, et le bronze n’a été installé à Paris qu’en 1939.|Rodin Balzac
@@ -393,6 +396,32 @@ s|Persée tenant la tête de Méduse|canova|1804-1806|1805|Metropolitan Museum o
 s|Le Génie de la danse|carpeaux|1864|1864|Metropolitan Museum of Art, New York|3||C’est la figure centrale du grand groupe que Carpeaux a sculpté pour l’Opéra de Paris.|met:205229
 s|Buste de Voltaire|houdon|1778|1778|Metropolitan Museum of Art, New York|2|t|Voltaire a posé quelques semaines avant sa mort, à 83 ans.|met:205459
 s|Naïade couchée|canova|1819-1824|1822|Metropolitan Museum of Art, New York|3||Canova est mort en 1822. Son atelier a terminé cette statue.|met:205177
+s|La Petite Danseuse de quatorze ans|degas|modèle de 1881, fonte de 1922|1881|Metropolitan Museum of Art, New York|1||L’original est en cire, avec de vrais cheveux et un vrai tutu. Il a choqué le public en 1881.|met:196439
+s|L’Âge d’airain|rodin|modèle de 1876|1876|Metropolitan Museum of Art, New York|2|t|La figure semblait si vraie qu’on a accusé Rodin de l’avoir moulée sur le modèle vivant.|met:204765
+s|Adam|rodin|modèle de 1880-1881, fonte de 1910|1881|Metropolitan Museum of Art, New York|2||Rodin admirait Michel-Ange. Ce doigt tendu vient de la chapelle Sixtine.|met:191803
+s|Ève|rodin|modèle de 1881, fonte de 1910|1881|Metropolitan Museum of Art, New York|2|t|Elle se cache le visage et se serre dans ses bras, chassée du paradis.|met:191804
+s|Orphée et Eurydice|rodin|taillé en 1893|1893|Metropolitan Museum of Art, New York|2||Orphée ne doit pas se retourner avant d’être sorti des Enfers. Il se couvre les yeux.|met:191330
+s|Pygmalion et Galatée|rodin|modèle de 1889, marbre de 1908-1909|1889|Metropolitan Museum of Art, New York|2|t|Un sculpteur tombe amoureux de sa statue, et la déesse Vénus lui donne vie.|met:191292
+s|Portrait de Victor Hugo|rodin|modèle de 1883|1883|Metropolitan Museum of Art, New York|2|t|L’écrivain refusait de poser. Rodin a dû le dessiner à la dérobée, chez lui.|met:204668
+s|Bacchanale : un faune taquiné par des enfants|bernin|vers 1616-1617|1617|Metropolitan Museum of Art, New York|3|t|Le Bernin avait moins de vingt ans. Il travaillait encore avec son père, Pietro, lui aussi sculpteur.|met:206399
+s|Buste de Diderot|houdon|1773|1773|Metropolitan Museum of Art, New York|2|t|Diderot, l’un des pères de l’Encyclopédie, est montré sans perruque, à l’antique.|met:205719
+s|La Madone Lehman|robbia|vers 1470-1475|1472|Metropolitan Museum of Art, New York|3|t|La famille della Robbia gardait le secret de cette terre cuite émaillée, blanche et bleue.|met:205116
+s|Tigre surprenant une antilope|barye|modèle des années 1830|1835|Metropolitan Museum of Art, New York|3|t|Barye est le plus célèbre des sculpteurs « animaliers ». Il a appris l’anatomie au Jardin des Plantes.|met:207338
+s|Brebis tondue|bonheur|modèle de 1842 environ|1842|Metropolitan Museum of Art, New York|3|t|Rosa Bonheur, connue pour ses tableaux d’animaux, était aussi sculptrice.|met:207574
+s|Diane|saintgaudens|1893-1894|1894|Metropolitan Museum of Art, New York|2|t|C’est une réduction de la girouette dorée qui coiffait le Madison Square Garden de New York.|met:11999
+s|Le Dresseur de mustang|remington|1895|1895|Metropolitan Museum of Art, New York|2|t|C’est le premier bronze de Remington, peintre du Far West. Un exemplaire a longtemps orné le Bureau ovale.|met:11859
+s|La Liberté, étude|bartholdi|1875|1875|Metropolitan Museum of Art, New York|1|t|Une étude en terre cuite de la future statue de New York, onze ans avant son inauguration.|met:209315
+s|William l’hippopotame||vers 1961-1878 av. J.-C.|-1900|Metropolitan Museum of Art, New York|1|t|Cette petite faïence égyptienne est devenue la mascotte du musée. Des plantes du Nil sont peintes sur son corps.|met:544227
+s|Le Sphinx d’Hatchepsout||vers 1473-1458 av. J.-C.|-1465|Metropolitan Museum of Art, New York|2|t|Hatchepsout était une femme pharaon. Elle porte ici la fausse barbe des rois.|met:544442
+s|Visage d’une reine d’Égypte||vers 1386-1330 av. J.-C.|-1350|Metropolitan Museum of Art, New York|2|t|Il est taillé dans du jaspe jaune. On ne sait pas de quelle reine il s’agit.|met:544514
+s|Le Kouros de New York||vers 590-580 av. J.-C.|-585|Metropolitan Museum of Art, New York|2|t|C’est l’une des plus anciennes statues grecques en marbre de cette taille. Sa pose vient d’Égypte.|met:253370
+s|Éros endormi||IIIe-IIe siècle av. J.-C.|-200|Metropolitan Museum of Art, New York|2|t|Le terrible petit dieu de l’amour est montré en simple bébé, épuisé.|met:254502
+s|Le Joueur de harpe||vers 2800-2700 av. J.-C.|-2750|Metropolitan Museum of Art, New York|2|t|Il vient des Cyclades, en Grèce. C’est l’une des plus anciennes images de musicien.|met:254587
+s|Le Diadumène||copie romaine d’un bronze grec, vers 430 av. J.-C.|-430|Metropolitan Museum of Art, New York|3||Un athlète noue le ruban de sa victoire. L’original en bronze était de Polyclète.|met:251838
+s|Le Lion ailé à tête humaine||vers 883-859 av. J.-C.|-870|Metropolitan Museum of Art, New York|2|t|Il gardait une porte du palais de Nimroud, en Assyrie. Il a cinq pattes, pour être complet de face et de côté.|met:322609
+s|Shiva, seigneur de la danse||fin du XIe siècle|1090|Metropolitan Museum of Art, New York|1|t|Dans un cercle de flammes, le dieu hindou détruit et recrée le monde en dansant.|met:39328
+s|Le Masque de la reine mère Idia||XVIe siècle|1520|Metropolitan Museum of Art, New York|2|t|Ce masque en ivoire vient du royaume du Bénin, dans l’actuel Nigeria. Le roi le portait en pendentif.|met:318622
+s|Guerrier haniwa||VIe siècle|550|Metropolitan Museum of Art, New York|3||Au Japon, ces figures en terre cuite étaient posées autour et au-dessus des grandes tombes.|met:45545
 # Visages : v|nom|dates|qui|f ou h|niveau|fiche|recherche
 v|Wolfgang Amadeus Mozart|1756-1791|Compositeur|h|1|Il a composé dès l’âge de cinq ans et laissé plus de six cents œuvres en trente-cinq ans de vie.|Mozart Barbara Krafft 1819
 v|Ludwig van Beethoven|1770-1827|Compositeur|h|1|Il était presque totalement sourd quand il a composé sa Neuvième Symphonie.|Beethoven Joseph Karl Stieler 1820
