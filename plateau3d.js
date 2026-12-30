@@ -30,7 +30,7 @@ const P3D=(()=>{
     nuit:{ciel:'#16233f',sol:'#24406b',soleil:'#a9c8ff',force:1.5,haut:'#86a6d8',bas:'#3a4070',ambiante:1.6,az:42,el:48}};
   const possible=()=>{if(echec||dehors())return false;try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}};
   let peut=null;const dispo=()=>peut===null?peut=possible():peut&&!echec;
-  const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=44';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
+  const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=45';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
   const doux=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,sortie=k=>1-Math.pow(1-k,3);
 
   /* ---------- le dessin ---------- */
