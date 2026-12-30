@@ -71,7 +71,7 @@ const OEUVRES=`{j(O)}`;
 /* image|nom|dates|qui|f ou h|largeur/hauteur|niveau|explication|crédit */
 const VISAGES=`{j(V)}`;
 /* image|nom|ville|pays|latitude|longitude|largeur/hauteur|niveau|gros plan|explication|crédit */
-const LIEUX=`{j(L)}`;
+const MONUMENTS=`{j(L)}`;
 """)
     open(ICI + '/oeuvres/CREDITS.txt', 'w', encoding='utf8').write("""Images des jeux « Les murs ont des yeux » et « Bons baisers d'où ? »
 Elles viennent de Wikimedia Commons et du Metropolitan Museum of Art, recadrées et réduites. Domaine public, CC0 ou CC BY (https://creativecommons.org/licenses/by/4.0/deed.fr et versions précédentes).

@@ -9,7 +9,7 @@ body::after{display:none}
 :focus{outline:6px solid var(--ja);outline-offset:4px}
 .haut{position:absolute;left:0;right:0;top:0}
 /* le temps : la lune cache le soleil, sans mélange d'encres */
-.lune{transition:transform .3s linear}
+
 .trous{font-size:42px}.nom em{font-size:24px}
 .neuf .rangs li{animation:monte .45s .3s backwards}.neuf .rangs li:nth-child(1){animation-delay:1.2s}.neuf .rangs li:nth-child(2){animation-delay:.9s}.neuf .rangs li:nth-child(3){animation-delay:.6s}
 .pup.actif::before{height:calc(var(--w)*.92)}
@@ -115,6 +115,8 @@ html[data-monde=loupgarou][data-scene][data-tele=ecran][data-ph] #dit.la{transfo
 .tetep .jeuz>*{margin-top:0;margin-bottom:12px}.tetep .q{font-size:46px}.tetem{max-width:none;min-width:0;width:640px;grid-template-columns:repeat(8,1fr);grid-gap:6px}.tetet{width:auto}.tetet svg{height:78px}.tetet b{font-size:14px}.tetet.ecarte svg{filter:none}
 .teter>div{font-size:21px;margin:0 8px 8px 0;padding-right:12px}.teter>div>*{margin-left:8px}.teter .te{margin-left:0}.teteev li{font-size:26px}.teteev li>*+*{margin-left:16px}.teteev .tetet{width:120px}.teteev .tetet svg{height:112px}
 .tetef{display:none}
+/* Le fin mot de l'affaire */
+
 
 /* ====== Haut en couleur ====== */
 .hc{margin-top:0;height:720px}.hc>.hcg{top:14px;left:14px;width:262px}.hct{top:18px;right:128px}.hct b{font-size:24px;margin-left:10px}
@@ -138,3 +140,9 @@ html[data-monde=couleur][data-ph=affiche] #dit{left:14px;top:430px}
 .accroche{height:500px;flex:none}.accroche button{display:flex;align-items:center;justify-content:center}.accroche span{width:auto}.accroche img{width:auto;max-width:330px;max-height:200px}.accroche.n2 img{max-height:430px;max-width:370px}.accroche b{font-size:44px}
 .dists li{font-size:24px;margin:0 18px 6px 0}.dists .te{margin-right:8px}.accro{display:none}
 [data-scene=jeu][data-monde=murs] #dit,[data-scene=jeu][data-monde=baisers] #dit{left:14px;top:440px;bottom:auto;width:auto;max-width:690px}
+.eqp .jeuz>*{margin-top:0;margin-bottom:14px}.eqp .q{font-size:46px}.eou{font-size:26px}.eqp .phrase{font-size:27px}.eligne>*+*{margin-left:6px}.eligne{width:auto}.eligne .bu{--w:150px;margin:0 auto}.eligne figure{align-items:stretch;margin:0}.eligne figcaption{font-size:18px;margin:0}.eligne figcaption b{font-size:21px}
+.ecols{grid-template-columns:460px 1fr;grid-gap:22px}.ecot>*{margin-bottom:12px}.etab{grid-template-columns:150px repeat(4,1fr);grid-gap:4px}.etab>*{min-height:62px}.es b{font-size:18px}.es small{font-size:14px}.elieu .pic{font-size:25px}.elieu>*+*{margin-top:4px}.etab .elieu b{font-size:14px}
+.epal{margin-top:16px}.epal>*{margin:0 6px 10px 0}.epal .elieu>*+*{margin:0 0 0 9px}.epal .elieu b{font-size:18px}.eind{margin-bottom:0}.eind p{font-size:20px}.eind>div+div{margin-left:12px}.es>*+*{margin-left:8px}.eqp .consigne{font-size:30px}.eqp .ebas{padding:0 0 18px;position:static}
+.eqr .etab>*{min-height:44px}.eqr .es .te{height:44px}.eqr .elieu .pic{display:none}.eqr .efin{grid-template-columns:180px 1fr;grid-gap:26px}.eqr .eport .bu{--w:150px}.eqr .etamp{font-size:27px}.eqr blockquote{font-size:24px}.eqr .ecols{grid-template-columns:500px 1fr}.eqr .ecols h2{font-size:24px;margin-bottom:6px}.evotes li{margin:0 8px 8px 0;font-size:20px}.evotes li>*+*{margin-left:10px}.evotes span>*{margin-right:5px}.eqr .bilan{padding-bottom:0}
+.eind b,.eind small{display:none}.eind>div:last-child{padding:7px 12px 8px 0}.eind p{font-size:19px;line-height:1.2}.equi{width:52px}.equi .te{width:52px;height:52px}.emis{font-size:14px;margin-top:1px}.epal>span{font-weight:700;font-size:20px;align-self:center}
+.ecols{grid-template-columns:400px 1fr;grid-gap:16px}.etab{grid-template-columns:136px repeat(4,1fr)}.es small{display:none}.es .te{width:46px;height:50px;flex:none}.es>*+*{margin-left:4px}.es b{font-size:15px;letter-spacing:-.03em}.etab .elieu b{font-size:13px}.eind .emis{display:none}.eqp .einds{grid-gap:6px}.eind p{font-size:18px;line-height:1.16}.eqp:not(.eqr) .jeuz>*{margin-left:26px;margin-right:26px}.eqp h2{margin-bottom:6px}.eqp:not(.eqr) .q{margin-bottom:8px}

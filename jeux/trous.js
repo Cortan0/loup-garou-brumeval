@@ -92,8 +92,8 @@ JEUX.trous={n:'Une case en moins',qui:'Dès 3 joueurs · 15 min',min:3,tous:['ec
   choix(){return U.sel=U.sel||[]},
   textes(g){const x=TROU.propre(U.blanche||'');return this.choix().map(i=>i==='*'?x||'…':g.main[i])},
   /* une carte touchée ne redessine que ce qui change : la page ne saute pas sous le doigt */
-  maj(v){const g=v.g;if(g.ph==='vote'){if(U.vma!==g.ma||!$('.tvote'))return false;const p=$('#pup');if(p)p.outerHTML=pupitres(v,{ok:g.ok});return true}
-    if(g.ph!=='ecrire'||!$('#tmain')||g.ma||U.tcle!==this.cle(g))return false;const p=$('#pup');if(p)p.outerHTML=pupitres(v,{ok:g.ok});return true},
+  maj(v){const g=v.g;if(g.ph==='vote'){if(U.vma!==g.ma||!$('.tvote'))return false;const p=$('#pup');if(p)RACCORD.tout(p,pupitres(v,{ok:g.ok}));return true}
+    if(g.ph!=='ecrire'||!$('#tmain')||g.ma||U.tcle!==this.cle(g))return false;const p=$('#pup');if(p)RACCORD.tout(p,pupitres(v,{ok:g.ok}));return true},
   cle:g=>[g.main,g.reste,g.donnes,!!g.ma].join('|'),
   apres(v){const g=v.g;U.vma=g.ma;if(g.ph==='ecrire'){U.tcle=this.cle(g);if($('#tmain')&&!g.ma)this.toucher()}},
   toucher(){const g=S.view.g,s=this.choix(),n=TROU.nb(g.q),b=s.includes('*');

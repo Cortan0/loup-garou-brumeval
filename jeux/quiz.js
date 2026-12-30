@@ -1,7 +1,7 @@
 /* ====== Le grand quiz ====== des manches variées, comme sur un plateau télé */
 const DATER=DATES.split('\n').map(l=>{const[t,a]=l.split('|');return{t,a:+a}});
 const enAnnee=a=>a<0?`${-a} av. J.-C.`:String(a);
-JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,tous:'question',
+JEUX.quiz={n:'Le grand quiz',qui:'Dès 1 joueur · 5 à 15 min',min:1,solo:true,inconnus:true,tous:'question',
   d:'Quatre types de manches, un final qui compte double.',
   regles:'Culture générale en rafale : quatre réponses, vrai ou faux éclair, estimation au plus près et événements à remettre dans l’ordre. Les rapides marquent plus, et la dernière question compte double.',
   opts:{n:12,niveau:'mix'},

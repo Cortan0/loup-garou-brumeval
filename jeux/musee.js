@@ -8,7 +8,7 @@ const MUSEE=(()=>{
   /* g : p peinture, s sculpture, v visage, m monument. niv : 1 connu de tous, 2 moins, 3 pour amateurs */
   for(const[id,g,titre,art,quand,an,ou,r,niv,d,opt,f,c]of lignes(OEUVRES))O[id]={id,g,titre,art,quand,an:+an,ou,r:+r,niv:+niv,d:det(d),opt:opt||'',f,c};
   for(const[id,titre,quand,qui,sexe,r,niv,f,c]of lignes(VISAGES))O[id]={id,g:'v',titre,quand,qui,sexe,an:parseInt(quand)||0,r:+r,niv:+niv,f,c};
-  for(const[id,titre,ville,pays,lat,lon,r,niv,d,f,c]of lignes(LIEUX))O[id]={id,g:'m',titre,ville,pays,lat:+lat,lon:+lon,r:+r,niv:+niv,d:det(d),f,c};
+  for(const[id,titre,ville,pays,lat,lon,r,niv,d,f,c]of lignes(MONUMENTS))O[id]={id,g:'m',titre,ville,pays,lat:+lat,lon:+lon,r:+r,niv:+niv,d:det(d),f,c};
   const TOUT=Object.values(O),src=(id,d)=>`oeuvres/${id}${d?'-d':''}.webp`;
   /* distance à la surface de la Terre, en km */
   const km=(a,b)=>{const q=Math.PI/180,h=Math.sin((b.lat-a.lat)*q/2)**2+Math.cos(a.lat*q)*Math.cos(b.lat*q)*Math.sin((b.lon-a.lon)*q/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))};

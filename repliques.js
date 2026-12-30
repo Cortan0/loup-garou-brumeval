@@ -95,6 +95,33 @@ const REPLIQUES={
     [['N','Celui-ci, c’est mon jeu. Midi, va te coucher.'],['M','Je laisse la lumière du couloir allumée !']],
     [['M','Brumeval ? Quel joli petit village !'],['N','Tu ne diras pas ça cette nuit.']],
     [['N','Regardez bien vos amis. Vous ne les verrez plus jamais pareil.'],['M','Moi, j’ai confiance en tout le monde !'],['N','Tu ne passeras pas la première nuit.']]],
+  echecs:[
+    [['M','Les échecs ! Trente-deux pièces, et un seul roi à faire tomber !'],['N','Enfin un jeu où l’on se tait.']],
+    [['N','Le jeu des rois. Je m’y sens chez moi.'],['M','Moi, je préfère les chevaux !']]],
+  dames:[
+    [['M','Les dames ! On saute, on rafle, on fait le ménage !'],['N','Et on est obligé de prendre. Même les pièges.']],
+    [['N','Cent cases, vingt pions chacun. Comptez bien.'],['M','Et au bout du damier, une couronne !']]],
+  reversi:[
+    [['M','Reversi ! Tout peut se retourner !'],['N','Surtout les certitudes.']],
+    [['N','Un jeu tout en noir et blanc. Quel repos.'],['M','Et à la fin, ça bascule !']]],
+  quatre:[
+    [['M','Quatre à la suite ! Mes soleils contre ses lunes !'],['N','Mes lunes ont déjà un plan.']],
+    [['N','Il suffit d’en aligner quatre. Ou d’empêcher l’autre.'],['M','C’est simple, et c’est terrible !']]],
+  moulin:[
+    [['M','Le moulin ! On y jouait déjà il y a deux mille ans !'],['N','Je m’en souviens. J’avais gagné.']],
+    [['N','Trois pions alignés, et l’autre en perd un.'],['M','Et ça tourne, et ça tourne !']]],
+  navale:[
+    [['M','La bataille navale ! Tous à vos postes !'],['N','Je vois tout, la nuit. Je ne dirai rien.']],
+    [['N','La mer est calme. Cela ne va pas durer.'],['M','Feu à volonté !']]],
+  klechec:[[['M','Échec ! Le roi a chaud !']],[['N','Échec. Cherchez la sortie.']]],
+  klrafle:[[['M','Quelle rafle ! Tout est balayé !']],[['N','Voilà qui change le paysage.']]],
+  klcoule:[[['M','Coulé ! Quel tir !']],[['N','Un bateau de moins. La mer est patiente.']]],
+  klgagne:[[['M','Et c’est gagné ! Quelle partie !'],['N','Serrez-vous la main. C’est l’usage.']],[['N','Une belle fin. Presque élégante.'],['M','Bravo ! La revanche, vite !']]],
+  klnulle:[[['N','Partie nulle. Personne n’a tort.'],['M','Alors tout le monde a gagné !']]],
+  klmidi:[[['M','J’ai gagné ! Moi ! Vous avez vu ça ?']],[['M','C’est pour moi ! On en refait une ?']]],
+  klduo:[[['M','On a gagné, Minuit ! À nous deux !'],['N','Surtout moi.']]],
+  klminuit:[[['N','C’est fini. Vous avez bien résisté.']],[['N','Je joue depuis la nuit des temps. Ne le prenez pas mal.']]],
+  klbattu:[[['N','Bien joué. Je demande une revanche.']],[['M','Battus ! Quel talent !'],['N','Je n’étais pas concentré.']]],
   foire:[
     [['M','Faites vos stands ! Des manèges, des gaufres, et beaucoup de monnaie !'],['N','Surtout la vôtre. Dans ma poche.']],
     [['N','Ce soir, vos amis deviennent des concurrents.'],['M','Des concurrents qui s’adorent !']],
@@ -119,6 +146,14 @@ const REPLIQUES={
   tetetrouve:[[['M','Démasqué ! Quel coup d’œil !']],[['N','Le masque tombe. Joli travail.']],[['M','Je t’ai vu ! Enfin, on t’a vu !']]],
   teterate:[[['N','Fausse piste. C’est gênant pour tout le monde.']],[['M','Oh non, ce n’était pas cette tête-là !']],[['N','Accuser au hasard. Tout un art.']]],
   tetegrime:[[['M','Changement de tête ! On recommence tout !']],[['N','Une nouvelle tête. Certains en rêvent.']]],
+  enquete:[
+    [['M','Un vol, des suspects, et vous ! J’adore les enquêtes !'],['N','Je n’ai rien vu. Je dormais. Notez-le.']],
+    [['N','Quelqu’un ment, ce soir.'],['M','Ce n’est pas moi ! Pourquoi tout le monde me regarde ?']]],
+  enqdossier:[[['M','Regardez-les bien ! L’un d’eux a fait le coup !']],[['N','Une belle brochette d’innocents. Sauf un.']],[['M','Retenez les visages, les chapeaux, les habits !']]],
+  enqsuite:[[['M','Le courrier du soir ! De nouveaux indices !']],[['N','Du nouveau. Enfin, du moins vieux.']]],
+  enqaccuse:[[['N','C’est l’heure. Accusez quelqu’un, et assumez.']],[['M','Alors, qui est-ce ? Et chacun pour soi !']]],
+  enqtrouve:[[['M','Affaire classée ! Quelle équipe !']],[['N','Bravo. J’aurais trouvé, évidemment, mais bravo.']],[['M','Le coupable est sous les verrous !']]],
+  enqrate:[[['N','Et le coupable finit son dessert, tranquillement.']],[['M','Oh non ! Il était juste là, sous notre nez !']],[['N','Une enquête bâclée. Je reprends l’affaire.']]],
   bac:[
     [['M','Petit bac ! Une lettre, cinq mots, et on court !'],['N','Les mots inventés seront jugés.']],
     [['N','Petit bac. Le jeu où l’on oublie tous les prénoms.'],['M','Moi, j’en connais plein !']]],

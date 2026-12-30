@@ -187,6 +187,6 @@ fe46f92|s|Buste de Voltaire|houdon|1778|1778|Metropolitan Museum of Art, New Yor
 /* image|nom|dates|qui|f ou h|largeur/hauteur|niveau|explication|crédit */
 const VISAGES=``;
 /* image|nom|ville|pays|latitude|longitude|largeur/hauteur|niveau|gros plan|explication|crédit */
-const LIEUX=`76fee05|La cascade de Skógafoss|Islande|Islande|63.532|-19.511|1.681|2||Elle fait environ soixante mètres de haut. Une légende y cache un coffre d’or.|Moyan Brenn from Italy, CC BY 2.0
+const MONUMENTS=`76fee05|La cascade de Skógafoss|Islande|Islande|63.532|-19.511|1.681|2||Elle fait environ soixante mètres de haut. Une légende y cache un coffre d’or.|Moyan Brenn from Italy, CC BY 2.0
 92f759d|Le Sphinx de Gizeh|Gizeh, Égypte|Égypte|29.975|31.138|1.502|1|82.0,30.0|Ce n’est pas un boulet de Napoléon qui lui a cassé le nez : il manquait déjà bien avant.|
 c121d0e|L’allée des Baobabs|Morondava, Madagascar|Madagascar|-20.251|44.419|0.913|2|62.0,82.0|Certains de ces arbres ont plusieurs siècles et dépassent vingt-cinq mètres.|`;

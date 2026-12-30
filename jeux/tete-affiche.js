@@ -45,7 +45,7 @@ const TETE=(()=>{
   return{Q,mur,oui,tous,tuile,affiches};
 })();
 
-JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,tous:['cache','soupcon'],brut:true,
+JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,inconnus:true,tous:['cache','soupcon'],brut:true,
   d:'Chacun se cache derrière une tête. Démasquez-vous.',
   regles:'Choisis une tête du mur et cache-toi derrière. À chaque tour, l’un de vous pose une question à tous les autres, et les têtes impossibles tombent. Tu crois savoir qui se cache où ? Dénonce : 100 points si c’est juste, 50 de plus s’il restait au moins trois têtes, 50 de moins si c’est faux. Une seule fois, tu peux changer de tête. Rester caché jusqu’au bout rapporte 100 points.',
   opts:{n:12},champs:(o,h)=>champ('n','Questions',o.n,[[8,'8'],[12,'12'],[18,'18']],h),
@@ -110,7 +110,7 @@ JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,tous:['cac
   autres:v=>v.players.filter(p=>p.id!==v.moi&&v.g.sus[p.id]&&!v.g.vu[p.id]&&p.on).map(p=>p.id),
   /* quand un autre se décide, on ne redessine que les joueurs : le bouton sous le doigt reste en place */
   cle:v=>JSON.stringify([S.tete,v.g.ma,v.g.mienne,v.players.map(p=>[p.id,p.on,p.name,p.ph,p.av])]),
-  maj(v){const g=v.g,p=$('#pup');if(!['cache','demande','soupcon'].includes(g.ph)||!p||U.tete!==this.cle(v))return false;p.outerHTML=pupitres(v,{ok:g.ok,actif:g.s});return true},
+  maj(v){const g=v.g,p=$('#pup');if(!['cache','demande','soupcon'].includes(g.ph)||!p||U.tete!==this.cle(v))return false;RACCORD.tout(p,pupitres(v,{ok:g.ok,actif:g.s}));return true},
   apres(v){U.tete=this.cle(v)},
 
   render(v){const g=v.g,ecran=v.ecran,W=g.W;

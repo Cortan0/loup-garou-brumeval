@@ -8,6 +8,31 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+/* met une partie de la page à jour en gardant tout ce qui n'a pas changé : les personnages continuent leur mouvement au lieu de
+   repartir de zéro, et l'appareil ne redessine que la différence. z finit exactement comme si on avait écrit z.innerHTML=h. */
+const RACCORD=(()=>{
+  const memes=(a,b)=>a.nodeType===b.nodeType&&a.nodeName===b.nodeName,
+    /* --t0 cale les mouvements d'un personnage sur l'horloge au moment où il naît : s'il est déjà là, il garde le sien */
+    caler=(a,b)=>{const t=a.style.getPropertyValue('--t0');if(t&&b.style.getPropertyValue('--t0'))b.setAttribute('style',b.getAttribute('style').replace(/--t0:[^;]*/,'--t0:'+t))};
+  function un(a,b){
+    if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+    if(a.classList.contains('bu'))caler(a,b);
+    if(a.isEqualNode(b))return;
+    /* ce qui porte un état que le texte de la page ne dit pas est refait à neuf */
+    if(/^(INPUT|SELECT|TEXTAREA|CANVAS|VIDEO|AUDIO)$/.test(a.nodeName))return a.replaceWith(b);
+    for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+    for(const x of [...b.attributes])if(a.getAttribute(x.name)!==x.value)a.setAttributeNodeNS(x.cloneNode());
+    enfants(a,b)}
+  function enfants(a,b){
+    const A=[...a.childNodes].filter(x=>!(x.classList&&x.classList.contains('p3dc'))),B=[...b.childNodes];
+    B.forEach((y,i)=>{const x=A[i];if(!x)a.appendChild(y);else if(memes(x,y))un(x,y);else x.replaceWith(y)});
+    A.slice(B.length).forEach(x=>x.remove())}
+  const lire=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content};
+  const R=(z,h)=>enfants(z,lire(h));
+  /* pareil pour un élément entier, comme z.outerHTML=h */
+  R.tout=(z,h)=>{const b=lire(h).firstElementChild;if(b&&memes(z,b))un(z,b);else z.outerHTML=h};
+  return R;
+})();
 const LOCAL=/[?&]local/.test(location.search);
 const ST=(()=>{try{return LOCAL?sessionStorage:localStorage}catch(e){return null}})();
 const ld=k=>{try{return JSON.parse(ST.getItem(k)||'null')}catch(e){return null}};
@@ -75,6 +100,13 @@ function avatar(a,sz=28){
     `<circle cx="29.5" cy="56" r="2.4" fill="#e3c27a" stroke="#8a6a2e" stroke-width=".8"/><circle cx="70.5" cy="56" r="2.4" fill="#e3c27a" stroke="#8a6a2e" stroke-width=".8"/>`][a.a];
   return `<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${id}b" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></radialGradient><radialGradient id="${id}f" cx=".4" cy=".35" r=".75"><stop offset=".6" stop-color="${sk}" stop-opacity="0"/><stop offset="1" stop-color="${skd}" stop-opacity=".55"/></radialGradient><clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${id}c)"><rect width="100" height="100" fill="url(#${id}b)"/><circle cx="22" cy="20" r="9" fill="#f4e2b0" opacity=".14"/>${back}<path d="M14 100c0-20 16-28 36-28s36 8 36 28z" fill="${oc}"/>${outfit}<rect x="43" y="58" width="14" height="16" rx="5" fill="${sk}"/><ellipse cx="50" cy="69" rx="8" ry="3" fill="${skd}" opacity=".5"/><ellipse cx="30" cy="49" rx="4" ry="6" fill="${sk}"/><ellipse cx="70" cy="49" rx="4" ry="6" fill="${sk}"/><ellipse cx="50" cy="46" rx="20" ry="23" fill="${sk}"/><ellipse cx="50" cy="46" rx="20" ry="23" fill="url(#${id}f)"/><circle cx="39" cy="55" r="4" fill="#e8767a" opacity=".22"/><circle cx="61" cy="55" r="4" fill="#e8767a" opacity=".22"/>${eyes}${brows}<path d="M50 48q-2.4 6.5-.4 8.6q2 .6 3.6-.8" stroke="${skd}" stroke-width="1.5" fill="none" stroke-linecap="round"/>${a.f?'':''}<path d="M44.5 61q5.5 ${a.e===1?4.5:a.e===2?.6:2.8} 11 0" stroke="#8a3e3e" stroke-width="1.8" fill="none" stroke-linecap="round"/>${beard}${front}${acc}</g></svg>`;
 }
+/* tout ce qui arrive du réseau passe ici : aucun texte reçu ne peut contenir de quoi fabriquer du HTML ou une adresse piégée */
+const PIEGE={'<':'‹','>':'›','"':'”','`':'’'};
+function propre(x,n=0){
+  if(typeof x==='string')return okPhoto(x)?x:/^(javascript|data|vbscript):/i.test(x.replace(/[\0-\x20]/g,''))?'':x.replace(/[<>"`]/g,c=>PIEGE[c]);
+  if(!x||typeof x!=='object')return x;if(n>14)return null;
+  if(Array.isArray(x))return x.map(y=>propre(y,n+1));
+  const o={};for(const k of Object.keys(x))if(k!=='__proto__')o[propre(k)]=propre(x[k],n+1);return o}
 const okPhoto=x=>typeof x==='string'&&x.length<32000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 
 const ME=ld('bv-me')||{id:rid(10),name:''};if(!ME.av)ME.av=avBase();if(ME.av.m==null){ME.av.m=ri(11);ME.av.q=ri(8)}if(ME.title==null)ME.title='';sv('bv-me',ME);
@@ -131,6 +163,8 @@ const MUSIC=(()=>{
 })();
 
 /* ====== Réseau : PeerJS (internet) ou BroadcastChannel (onglets, ?local) ====== */
+/* un code de 6 caractères : une partie publique, voir public.js */
+const CODEPUB=c=>String(c).length===6;
 const PID=c=>APP.ns+'-'+c;
 const TOP=c=>APP.ns+'/'+c;
 function mkConn(send,close){const h={data:[],close:[]};return{send,close,on:(e,f)=>h[e].push(f),_fire:(e,x)=>h[e].forEach(f=>f(x))}}
@@ -201,13 +235,14 @@ const NET={
       const recu=CHIF.file(async b=>{
         if(b[0]!==123){const s=cs[CHIF.td.decode(b.subarray(0,12))],d=s&&await s.x.ouvre(b.subarray(12));if(d!==undefined)s.c._fire('data',d);return}
         let m;try{m=JSON.parse(CHIF.td.decode(b))}catch(e){return}if(!m||!m.cid)return;const cid=String(m.cid),s=cs[cid];
-        if(m.k==='open'){if(s)return pub(cid,s.ok);if(!/^[a-z0-9]{12}$/.test(cid))return;
+        if(m.k==='open'){if(s)return pub(cid,s.ok);if(!/^[a-z0-9]{12}$/.test(cid)||CODEPUB(code)&&Object.keys(cs).length>=40)return;
           let r;try{r=await CHIF.accueille(m.p,sel,u=>pub(cid,u))}catch(e){return}
           const c=mkConn(r.x.envoie,()=>r.x.apres(()=>pub(cid,{k:'close'})));cs[cid]={c,x:r.x,ok:r.ok};pub(cid,r.ok);onConn(c)}
         else if(m.k==='close'&&s){delete cs[cid];s.c._fire('close')}});
       cl.on('message',(t,b)=>recu(b));
     })});
-    libPeer().then(has=>{if(!has)return;
+    /* pas de connexion directe avec des inconnus : elle leur donnerait notre adresse internet */
+    if(!CODEPUB(code))libPeer().then(has=>{if(!has)return;
       /* L'identifiant peut rester pris quelques secondes après un rechargement : on réessaie sans gêner le relais. */
       const open=n=>{const p=new Peer(PID(nom));
         p.on('open',()=>{NETST.direct=1;ok()});
@@ -231,7 +266,7 @@ const NET={
       bc.postMessage({to:'host',k:'open',cid});setTimeout(()=>{if(!ok){bc.close();onErr('peer-unavailable')}},2500);return}
     if(!CHIF.dispo())return onErr('lib');
     CHIF.salle(code).then(({nom,sel})=>{
-    const direct=()=>{APP.status('Recherche de la partie '+code+' (connexion directe)…');
+    const direct=()=>{if(CODEPUB(code))return onErr('peer-unavailable');APP.status('Recherche de la partie '+code+' (connexion directe)…');
       libPeer().then(has=>{if(!has)return onErr('lib');
         const p=new Peer();let opened=false;
         const to=setTimeout(()=>{if(!opened){p.destroy();onErr('peer-unavailable')}},9000);
