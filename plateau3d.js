@@ -22,7 +22,7 @@
    M.fondre(groupe)                                   à la fin de construire : réunit ce qui ne bouge pas, pour les petites machines
    M.reveiller(ms)                                    redessine pendant ms, après avoir changé la scène à la main */
 const P3D=(()=>{
-  let lib=null,R=null,toile=null,M=null,echec=false,boucle=0,avant=0,eveil=0,lent=0,images=0,niveau=0,taille='';
+  let lib=null,R=null,toile=null,M=null,echec=false,boucle=0,avant=0,eveil=0,lent=0,images=0,niveau=0,ombre=0,taille='';
   const TV=!!window.TELE,RAD=Math.PI/180,dehors=()=>/[?&]plat\b/.test(location.search);
   const AMBIANCES={
     jour:{ciel:'#b5d6dc',sol:'#f2e6cd',soleil:'#fff1d6',force:2.15,haut:'#ffffff',bas:'#e9cfa4',ambiante:1.6,az:-38,el:52},
@@ -30,36 +30,40 @@ const P3D=(()=>{
     nuit:{ciel:'#16233f',sol:'#24406b',soleil:'#a9c8ff',force:1.5,haut:'#86a6d8',bas:'#3a4070',ambiante:1.6,az:42,el:48}};
   const possible=()=>{if(echec||dehors())return false;try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}};
   let peut=null;const dispo=()=>peut===null?peut=possible():peut&&!echec;
-  const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=41';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
+  const charger=()=>lib=lib||new Promise((ok,non)=>{const s=document.createElement('script');s.src='lib/three.js?v=44';s.onload=()=>ok(window.THREE);s.onerror=()=>{lib=null;non(new Error('three.js introuvable'))};document.head.appendChild(s)});
   const doux=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,sortie=k=>1-Math.pow(1-k,3);
 
   /* ---------- le dessin ---------- */
   function preparer(T){
     if(R)return;
     R=new T.WebGLRenderer({antialias:!TV,powerPreference:'high-performance'});
-    R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;toile=R.domElement;toile.className='p3dc';toile.setAttribute('aria-hidden','true');
+    R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFSoftShadowMap;toile=R.domElement;toile.className='p3dc';toile.setAttribute('aria-hidden','true');
     toile.addEventListener('webglcontextlost',e=>{e.preventDefault();rate()});
     ecouter(T)}
   function rate(){if(echec)return;echec=true;arreter();if(M){M=null}if(toile&&toile.parentNode)toile.parentNode.removeChild(toile);APP.render()}
   function mesurer(){
     const z=toile.parentNode;if(!z||!z.isConnected)return false;const l=z.clientWidth,h=z.clientHeight;if(!l||!h)return false;
-    const r=Math.min(window.devicePixelRatio||1,TV?1:[2,1.25,.8][niveau]),k=[l,h,r].join();
+    const r=Math.min(window.devicePixelRatio||1,TV?1:[2,1.5,1.1,.8][niveau]),k=[l,h,r].join();
     if(k!==taille){taille=k;R.setPixelRatio(r);R.setSize(l,h,false);M.l=l;M.h=h;M.cam.aspect=l/h;if(M.libre)cadrer();else M.ensemble(0);reveiller(300)}return true}
   function dessiner(t){
     boucle=0;if(!M||!toile.isConnected||document.hidden)return;
-    const dt=Math.min(.1,(t-avant)/1000);
+    const brut=(t-avant)/1000,dt=Math.min(.1,brut);
     /* au repos, un téléphone ou une télé n'a pas besoin de soixante images par seconde */
     if(t>eveil&&!M.films.length&&t-avant<(TV?66:30))return relancer();
+    const actif=M.films.length>0||M.main;
     avant=t;if(!mesurer())return;/* caché : poser() ou un changement de taille relancera */
     M.films=M.films.filter(f=>f(t));
     const vit=M.def.image?M.def.image(t/1000,dt,M):false;tourner(dt);
+    /* les ombres coûtent autant que tout le reste de l'image : on les refait à chaque image quand un pion ou un dé bouge,
+       et une fois sur quatre quand seul le décor remue. Une petite machine se contente d'une fois sur deux et d'une sur huit. */
+    if(--ombre<=0||!R.shadowMap.enabled){ombre=(actif?1:4)*(niveau>1||TV?2:1);R.shadowMap.needsUpdate=true}
     R.render(M.scene,M.cam);
-    /* une machine trop lente perd en finesse, puis perd les ombres */
-    if(!LOCAL&&niveau<2&&dt<.1){images++;lent+=dt;if(images>=50){if(lent/images>.05){niveau++;taille='';if(niveau===2){R.shadowMap.enabled=false;M.scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}}images=lent=0}}
+    /* une machine trop lente perd en finesse, puis perd les ombres : on vise quarante images par seconde quand ça bouge, vingt-deux au repos */
+    if(!LOCAL&&niveau<3&&brut<1){images++;lent+=Math.min(4,brut/(actif?.025:TV?.09:.045));if(images>=40||lent>60){if(lent/images>1){niveau++;taille='';if(niveau===3){R.shadowMap.enabled=false;M.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{m.needsUpdate=true})})}}images=lent=0}}
     if(M.films.length||t<eveil||vit&&!calme())relancer()}
   const relancer=()=>{if(!boucle)boucle=requestAnimationFrame(dessiner)};
   const arreter=()=>{if(boucle)cancelAnimationFrame(boucle);boucle=0};
-  function reveiller(ms=200){eveil=Math.max(eveil,performance.now()+ms);relancer()}
+  function reveiller(ms=200){eveil=Math.max(eveil,performance.now()+ms);ombre=0;relancer()}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M)reveiller()});addEventListener('resize',()=>{if(M)reveiller(400)});
 
   /* ---------- la caméra ---------- */
@@ -148,7 +152,12 @@ const P3D=(()=>{
     m.reveiller=reveiller;m.image=(l,h,f)=>image(T,l,h,f);m.cube=(n,r,s)=>cube(T,n,r,s);
     /* réunit en un seul objet tout ce qui est immobile et de la même matière : dix fois moins de travail pour une télé.
        Ne touche pas à ce qui a un nom (userData.nom), une image, ou userData.vif */
-    m.fondre=(G=m.racine)=>{G.updateMatrixWorld(true);const L={},inv=new T.Matrix4().copy(G.matrixWorld).invert(),voir=o=>{if(o.userData.nom!=null||o.userData.vif||o.userData.pion)return;
+    /* un bloc dont plusieurs faces ont la même matière : ces faces se dessinent ensemble, en un seul ordre au lieu d'un par face */
+    const grouper=o=>{const g=o.geometry,L=o.material;if(!Array.isArray(L)||!g.index||g.groups.length<2||new Set(L).size===L.length)return;
+      const U=[...new Set(g.groups.map(x=>L[x.materialIndex]))],A=g.index.array,B=new A.constructor(A.length),R=[];let i=0;
+      U.forEach((u,k)=>{const d=i;for(const x of g.groups)if(L[x.materialIndex]===u){B.set(A.subarray(x.start,x.start+x.count),i);i+=x.count}R.push([d,i-d,k])});
+      if(i!==A.length)return;g.setIndex(new T.BufferAttribute(B,1));g.clearGroups();R.forEach(r=>g.addGroup(...r));o.material=U};
+    m.fondre=(G=m.racine)=>{G.traverse(o=>{if(o.isMesh)grouper(o)});G.updateMatrixWorld(true);const L={},inv=new T.Matrix4().copy(G.matrixWorld).invert(),voir=o=>{if(o.userData.nom!=null||o.userData.vif||o.userData.pion)return;
         if(o.isMesh&&!Array.isArray(o.material)&&!o.material.map&&o.visible)(L[o.material.uuid+o.castShadow+o.receiveShadow]=L[o.material.uuid+o.castShadow+o.receiveShadow]||[]).push(o);o.children.slice().forEach(voir)};G.children.slice().forEach(voir);
       for(const k in L){const O=L[k];if(O.length<2)continue;const P=[],N=[];for(const o of O){const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));P.push(g.attributes.position.array);N.push(g.attributes.normal.array)}
         const n=P.reduce((s,a)=>s+a.length,0),p=new Float32Array(n),q=new Float32Array(n);let i=0;P.forEach((a,j)=>{p.set(a,i);q.set(N[j],i);i+=a.length});
@@ -184,6 +193,6 @@ const P3D=(()=>{
     monter(cle,def){if(M&&M.cle===cle){return Promise.resolve(M)}if(!dispo())return Promise.resolve(null);
       return charger().then(T=>{if(M&&M.cle===cle)return M;preparer(T);if(M)liberer();taille='';const m=monde(T,cle,Object.assign({},def,{image:(t,dt,w)=>{for(const id in w.P){const g=w.P[id];g.userData.plan.rotation.y=Math.atan2(w.cam.position.x-g.position.x,w.cam.position.z-g.position.z)*.8}return def.image?def.image(t,dt,w):false}}));poser();return m}).catch(e=>{console.error(e);echec=true;APP.render();return null})},
     poser,quitter(){if(M){liberer();M=null}},reveiller};
-  function poser(){const z=$('.p3d');if(!z){if(toile&&toile.parentNode)toile.parentNode.removeChild(toile);return}if(!M||!toile)return;if(toile.parentNode!==z)z.insertBefore(toile,z.firstChild);mesurer();avant=0;reveiller(400)}
+  function poser(){const z=$('.p3d');if(!z){if(toile&&toile.parentNode)toile.parentNode.removeChild(toile);return}if(!M||!toile)return;if(toile.parentNode!==z)z.insertBefore(toile,z.firstChild);mesurer();avant=0;ombre=0;reveiller(400)}
   function liberer(){arreter();M.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})});if(toile.parentNode)toile.parentNode.removeChild(toile)}
 })();

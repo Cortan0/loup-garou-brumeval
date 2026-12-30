@@ -9,7 +9,7 @@ body::after{display:none}
 :focus{outline:6px solid var(--ja);outline-offset:4px}
 .haut{position:absolute;left:0;right:0;top:0}
 /* le temps : la lune cache le soleil, sans mélange d'encres */
-.lune{transition:transform .3s linear}
+
 .trous{font-size:42px}.nom em{font-size:24px}
 .neuf .rangs li{animation:monte .45s .3s backwards}.neuf .rangs li:nth-child(1){animation-delay:1.2s}.neuf .rangs li:nth-child(2){animation-delay:.9s}.neuf .rangs li:nth-child(3){animation-delay:.6s}
 .pup.actif::before{height:calc(var(--w)*.92)}

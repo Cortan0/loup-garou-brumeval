@@ -44,7 +44,7 @@ JEUX.bac={n:'Petit bac',qui:'Dès 2 joueurs · 10 min',min:2,robots:false,tous:'
     o.R=this.table(h).map(L=>L.map(r=>({p:r.p,x:r.x,n:r.n,lettre:r.lettre,ok:r.ok,moi:r.N.includes(pid),pts:g.ph==='reveal'?r.pts:null})));
     if(g.ph==='controle')o.ok=g.dac;else o.gain=g.gain;return o},
   /* pendant qu'on écrit, on ne redessine que les joueurs */
-  maj(v){const g=v.g;if(g.ph!=='ecrire'||!$('#bacf')||g.fini)return false;const p=$('#pup');if(p)p.outerHTML=pupitres(v,{ok:g.ok});const s=$('#bacs');if(s&&g.stop)s.textContent=this.vite;return true},
+  maj(v){const g=v.g;if(g.ph!=='ecrire'||!$('#bacf')||g.fini)return false;const p=$('#pup');if(p)RACCORD.tout(p,pupitres(v,{ok:g.ok}));const s=$('#bacs');if(s&&g.stop)s.textContent=this.vite;return true},
   vite:'Quelqu’un a tout rempli : plus que quelques secondes !',
   envoie:fini=>envoyer({t:'bac',fini,v:[...document.querySelectorAll('[data-bac]')].map(x=>x.value)}),
   main:(v,T)=>v.g.ph==='ecrire'&&v.g.fini?T.attente(v,'C’est rendu','Les autres écrivent encore.'):v.g.ph==='controle'&&v.g.ok.includes(v.moi)?T.attente(v,'C’est noté','On attend l’avis des autres.'):'',

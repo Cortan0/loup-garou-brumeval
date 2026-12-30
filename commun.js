@@ -8,6 +8,31 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+/* met une partie de la page à jour en gardant tout ce qui n'a pas changé : les personnages continuent leur mouvement au lieu de
+   repartir de zéro, et l'appareil ne redessine que la différence. z finit exactement comme si on avait écrit z.innerHTML=h. */
+const RACCORD=(()=>{
+  const memes=(a,b)=>a.nodeType===b.nodeType&&a.nodeName===b.nodeName,
+    /* --t0 cale les mouvements d'un personnage sur l'horloge au moment où il naît : s'il est déjà là, il garde le sien */
+    caler=(a,b)=>{const t=a.style.getPropertyValue('--t0');if(t&&b.style.getPropertyValue('--t0'))b.setAttribute('style',b.getAttribute('style').replace(/--t0:[^;]*/,'--t0:'+t))};
+  function un(a,b){
+    if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+    if(a.classList.contains('bu'))caler(a,b);
+    if(a.isEqualNode(b))return;
+    /* ce qui porte un état que le texte de la page ne dit pas est refait à neuf */
+    if(/^(INPUT|SELECT|TEXTAREA|CANVAS|VIDEO|AUDIO)$/.test(a.nodeName))return a.replaceWith(b);
+    for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+    for(const x of [...b.attributes])if(a.getAttribute(x.name)!==x.value)a.setAttributeNodeNS(x.cloneNode());
+    enfants(a,b)}
+  function enfants(a,b){
+    const A=[...a.childNodes].filter(x=>!(x.classList&&x.classList.contains('p3dc'))),B=[...b.childNodes];
+    B.forEach((y,i)=>{const x=A[i];if(!x)a.appendChild(y);else if(memes(x,y))un(x,y);else x.replaceWith(y)});
+    A.slice(B.length).forEach(x=>x.remove())}
+  const lire=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content};
+  const R=(z,h)=>enfants(z,lire(h));
+  /* pareil pour un élément entier, comme z.outerHTML=h */
+  R.tout=(z,h)=>{const b=lire(h).firstElementChild;if(b&&memes(z,b))un(z,b);else z.outerHTML=h};
+  return R;
+})();
 const LOCAL=/[?&]local/.test(location.search);
 const ST=(()=>{try{return LOCAL?sessionStorage:localStorage}catch(e){return null}})();
 const ld=k=>{try{return JSON.parse(ST.getItem(k)||'null')}catch(e){return null}};

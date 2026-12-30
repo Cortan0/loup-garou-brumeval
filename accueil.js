@@ -78,7 +78,8 @@ function render(){
   if(!neuf)document.querySelectorAll('#app input:not([type=checkbox]):not([type=file])').forEach(x=>{if(x.id)champs[x.id]=x.value});
   try{if(id&&a.selectionStart!=null)sel=[a.selectionStart,a.selectionEnd]}catch(e){}
   const bt=a&&a.dataset&&a.dataset.a?`[data-a="${a.dataset.a}"]${a.dataset.v!=null?`[data-v="${CSS.escape(a.dataset.v)}"]`:''}`:'';
-  $('#app').innerHTML=h;
+  /* le mot du jour et la frise comptent sur des cases neuves pour rejouer leur petit mouvement */
+  if(neuf||!v)$('#app').innerHTML=h;else RACCORD($('#app'),h);
   for(const c in champs){const x=document.getElementById(c);if(x&&c!=='ttl'&&(c!=='nm'||S.nom))x.value=champs[c]}
   if(id&&$('#'+id)){const x=$('#'+id);x.focus({preventScroll:true});try{if(sel)x.setSelectionRange(...sel)}catch(e){}}
   else if(bt&&!neuf&&$(bt))$(bt).focus({preventScroll:true});
