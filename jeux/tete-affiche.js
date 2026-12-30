@@ -45,7 +45,7 @@ const TETE=(()=>{
   return{Q,mur,oui,tous,tuile,affiches};
 })();
 
-JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,tous:['cache','soupcon'],brut:true,
+JEUX.tete={n:'Tête d’affiche',qui:'Dès 2 joueurs · 10 min',min:2,inconnus:true,tous:['cache','soupcon'],brut:true,
   d:'Chacun se cache derrière une tête. Démasquez-vous.',
   regles:'Choisis une tête du mur et cache-toi derrière. À chaque tour, l’un de vous pose une question à tous les autres, et les têtes impossibles tombent. Tu crois savoir qui se cache où ? Dénonce : 100 points si c’est juste, 50 de plus s’il restait au moins trois têtes, 50 de moins si c’est faux. Une seule fois, tu peux changer de tête. Rester caché jusqu’au bout rapporte 100 points.',
   opts:{n:12},champs:(o,h)=>champ('n','Questions',o.n,[[8,'8'],[12,'12'],[18,'18']],h),
