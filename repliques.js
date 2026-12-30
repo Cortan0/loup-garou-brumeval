@@ -77,6 +77,33 @@ const REPLIQUES={
     [['N','Celui-ci, c’est mon jeu. Midi, va te coucher.'],['M','Je laisse la lumière du couloir allumée !']],
     [['M','Brumeval ? Quel joli petit village !'],['N','Tu ne diras pas ça cette nuit.']],
     [['N','Regardez bien vos amis. Vous ne les verrez plus jamais pareil.'],['M','Moi, j’ai confiance en tout le monde !'],['N','Tu ne passeras pas la première nuit.']]],
+  echecs:[
+    [['M','Les échecs ! Trente-deux pièces, et un seul roi à faire tomber !'],['N','Enfin un jeu où l’on se tait.']],
+    [['N','Le jeu des rois. Je m’y sens chez moi.'],['M','Moi, je préfère les chevaux !']]],
+  dames:[
+    [['M','Les dames ! On saute, on rafle, on fait le ménage !'],['N','Et on est obligé de prendre. Même les pièges.']],
+    [['N','Cent cases, vingt pions chacun. Comptez bien.'],['M','Et au bout du damier, une couronne !']]],
+  reversi:[
+    [['M','Reversi ! Tout peut se retourner !'],['N','Surtout les certitudes.']],
+    [['N','Un jeu tout en noir et blanc. Quel repos.'],['M','Et à la fin, ça bascule !']]],
+  quatre:[
+    [['M','Quatre à la suite ! Mes soleils contre ses lunes !'],['N','Mes lunes ont déjà un plan.']],
+    [['N','Il suffit d’en aligner quatre. Ou d’empêcher l’autre.'],['M','C’est simple, et c’est terrible !']]],
+  moulin:[
+    [['M','Le moulin ! On y jouait déjà il y a deux mille ans !'],['N','Je m’en souviens. J’avais gagné.']],
+    [['N','Trois pions alignés, et l’autre en perd un.'],['M','Et ça tourne, et ça tourne !']]],
+  navale:[
+    [['M','La bataille navale ! Tous à vos postes !'],['N','Je vois tout, la nuit. Je ne dirai rien.']],
+    [['N','La mer est calme. Cela ne va pas durer.'],['M','Feu à volonté !']]],
+  klechec:[[['M','Échec ! Le roi a chaud !']],[['N','Échec. Cherchez la sortie.']]],
+  klrafle:[[['M','Quelle rafle ! Tout est balayé !']],[['N','Voilà qui change le paysage.']]],
+  klcoule:[[['M','Coulé ! Quel tir !']],[['N','Un bateau de moins. La mer est patiente.']]],
+  klgagne:[[['M','Et c’est gagné ! Quelle partie !'],['N','Serrez-vous la main. C’est l’usage.']],[['N','Une belle fin. Presque élégante.'],['M','Bravo ! La revanche, vite !']]],
+  klnulle:[[['N','Partie nulle. Personne n’a tort.'],['M','Alors tout le monde a gagné !']]],
+  klmidi:[[['M','J’ai gagné ! Moi ! Vous avez vu ça ?']],[['M','C’est pour moi ! On en refait une ?']]],
+  klduo:[[['M','On a gagné, Minuit ! À nous deux !'],['N','Surtout moi.']]],
+  klminuit:[[['N','C’est fini. Vous avez bien résisté.']],[['N','Je joue depuis la nuit des temps. Ne le prenez pas mal.']]],
+  klbattu:[[['N','Bien joué. Je demande une revanche.']],[['M','Battus ! Quel talent !'],['N','Je n’étais pas concentré.']]],
   foire:[
     [['M','Faites vos stands ! Des manèges, des gaufres, et beaucoup de monnaie !'],['N','Surtout la vôtre. Dans ma poche.']],
     [['N','Ce soir, vos amis deviennent des concurrents.'],['M','Des concurrents qui s’adorent !']],

@@ -1,0 +1,75 @@
+/* ====== Les grands classiques ====== une colonne de papier pour les joueurs, et le plateau sur tout le reste. --c : le côté d'une case, calculé par classiques-vues.js */
+[data-monde=echecs]{--p:var(--ciel);--f:var(--no)}[data-monde=dames]{--p:var(--beurre);--f:var(--ro)}[data-monde=reversi]{--p:var(--menthe);--f:var(--ve)}[data-monde=quatre]{--p:var(--ciel);--f:var(--ro)}[data-monde=moulin]{--p:var(--rose);--f:var(--ja);--ft:var(--no)}[data-monde=navale]{--p:var(--ciel);--f:var(--bl)}
+.jeu:is([data-v=quatre],[data-v=moulin]),.mini:is([data-v=quatre],[data-v=moulin]){--tt:var(--no)}.gaff{overflow:hidden}
+@media(min-width:641px){.jeux.classiques{grid-template-columns:repeat(3,1fr)}}.jeux.classiques .cad b{font-size:clamp(27px,3.200vw,54px)}
+.kl{position:relative;margin-top:calc(-1*var(--h));height:100vh;height:100svh;display:grid;grid-template-columns:clamp(286px,25vw,400px) minmax(0,1fr);overflow:hidden;background:var(--ciel2)}
+.klc{position:relative;z-index:2;background:var(--cr);display:flex;flex-direction:column;min-height:0;padding-top:calc(var(--h) + 6px)}
+.klz{position:relative;min-height:0;display:grid;place-items:center;margin:calc(var(--h) + 2px) 26px 24px}.klz .p3d{left:-26px;right:-26px;top:calc(-1*var(--h) - 2px);bottom:-24px;width:auto;height:auto;background:var(--ciel2)}
+/* les deux joueurs */
+.klj{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:0 14px;align-items:center;min-height:76px;padding:6px 18px 6px 12px;background:var(--gris);transition:background .2s}.klj .te{width:64px;height:64px;background:var(--p)}.klj.la{background:var(--ja)}.klj.gagne{background:var(--ro);color:var(--cr)}.klj.perdu{opacity:.75}.klj.off .te{filter:grayscale(1);opacity:.5}
+.klj b{display:block;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.klj small{display:block;font-size:15px;font-weight:600;line-height:1.2;margin-top:2px;min-height:21px}
+.klj .chrono,.klt{font-size:28px;padding:4px 10px 7px}.klt{font:900 28px/1 var(--lo);font-variant-numeric:tabular-nums}.kln{font:900 44px/1 var(--lo);letter-spacing:-.03em}
+.klj em{width:16px;height:16px;border-radius:50%;background:var(--ro);animation:tictac 1.4s infinite}
+.klordi{position:relative;display:block;width:64px;height:64px;border-radius:50%;background:var(--ro);overflow:hidden;color:var(--no)}.klordi .vis{display:block;width:100%;height:100%}.klordi.n0{background:#f6c654}.klordi.n2{background:#8fbcd3}
+.klordi span{position:absolute;top:0;width:100%;height:100%}.klordi.n1{background:#f6c654}.klordi.n1 span{clip-path:inset(0 50% 0 0)}.klordi.n1 span+span{background:#8fbcd3;clip-path:inset(0 0 0 50%)}
+.klpr{display:flex;height:21px;padding-right:8px}.klpr svg{flex:0 1 19px;min-width:9px;height:21px;overflow:visible}
+.klfl{display:flex;flex-wrap:wrap;gap:4px;padding-top:6px}.klfl i{width:calc(var(--n)*6px);height:10px;border-radius:6px 3px 3px 6px;background:var(--no)}.klfl .co{background:var(--ro);opacity:.35}
+.klx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 18px 0;min-height:10px}.klx b{margin-left:auto;font-weight:800;font-size:15px}
+.klbt{min-height:44px;padding:0;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.klbt:hover{text-decoration-thickness:4px}.klbt:disabled{text-decoration:none;opacity:.6}
+/* la partie, notée à la française */
+.klno{list-style:none;margin:0;padding:4px 18px;flex:1 1 0;min-height:0;overflow:auto;font-weight:600;font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums;scrollbar-width:thin}.klno li{display:grid;grid-template-columns:34px 1fr 1fr}.klno b{font-weight:800;color:#77705f}.klno li:last-child span:last-child:not(:empty),.klno li:last-child span:nth-child(2):nth-last-child(2):has(+span:empty){font-weight:800}
+.klt2{padding:14px 18px 16px;display:grid;gap:12px;align-content:end}.kle h1{font-size:clamp(29px,2.600vw,42px)}.kle p{font-weight:600;line-height:1.25;margin-top:7px;font-size:17px}.kle{min-height:88px}
+.kla{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px}.kla p{flex:1 1 100%;font-weight:800;line-height:1.2}.kla .btn{padding-left:20px;padding-right:20px;font-size:19px}
+.klpm{display:flex;gap:8px}.klpm button{width:66px;height:66px;background:var(--p);padding:5px}.klpm button:hover{background:var(--ja)}
+.klfini .klt2{background:var(--no);color:var(--cr);padding-top:18px;padding-bottom:20px}.klfini .klt2 .btn{background:var(--ja);color:var(--no)}.klfini .klt2 .btn.b2{background:var(--cr)}.klfini .klt2 .btn:hover{background:var(--ro);color:var(--cr)}.neuf .klfini .klt2{animation:klfin .45s .9s cubic-bezier(.2,1.2,.4,1) backwards}@keyframes klfin{from{transform:translateY(40px);opacity:0}}
+/* le plateau à plat */
+.klb{position:relative;width:calc(var(--c,60px)*var(--l));height:calc(var(--c,60px)*var(--h));box-shadow:0 0 0 7px var(--no),0 0 0 11px var(--ja);user-select:none;-webkit-user-select:none}
+.klf{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}.klm,.klo,.klk{position:absolute;left:0;top:0;width:100%;height:100%}.klo{pointer-events:none}.klk button{touch-action:none}
+.klm i,.klk button,.klp{position:absolute;width:calc(100%/var(--l));height:calc(100%/var(--h))}
+.klp{left:0;top:0;transition:transform .24s cubic-bezier(.3,.1,.2,1);will-change:transform}.klp svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}.klp.tenu{transition:none;z-index:9}.klp.tenu svg{transform:scale(1.22)}
+.klp.pose svg{animation:klpose .3s cubic-bezier(.2,1.5,.4,1)}@keyframes klpose{from{transform:scale(1.5);opacity:0}}.klp.mort svg{transition:transform .22s,opacity .22s;transform:scale(.3);opacity:0}.klp.tourne svg{animation:kltour .3s linear}@keyframes kltour{50%{transform:scaleX(.04) translateY(-14%)}}.klp.rebond svg{animation:klreb .26s}@keyframes klreb{35%{transform:translateY(-9%)}70%{transform:none}85%{transform:translateY(-3%)}}
+.klm .der{background:#f3b32a8c}.klm .sel{background:var(--ja)}.klm .echec{background:var(--ro)}.kl-dames .klm .echec{background:var(--ja)}
+.klm .peut.doit::after,.klm .prend::after,.klm .gagne::after{content:'';position:absolute;left:3%;top:3%;right:3%;bottom:3%;border-radius:50%;box-shadow:0 0 0 calc(var(--c,60px)*.075) var(--ja);animation:klvif 1s infinite alternate}@keyframes klvif{to{transform:scale(1.06)}}
+.kl-moulin .klm i{border-radius:50%}.kl-moulin .klm .prend::after{box-shadow:0 0 0 calc(var(--c,60px)*.09) var(--no)}.kl-moulin .klm .der{background:#f3b32a66}
+.klk button{padding:0;border-radius:0;cursor:default}.klk .peut,.klk .but,.klk .via,.klk .prend,.klk .tir{cursor:pointer}.klk button:focus-visible{outline:5px solid var(--no);outline-offset:-5px;z-index:2}
+.klk .but::after,.klk .via::after{content:'';position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:#1c1b22c4}.klk .via::after{left:42%;top:42%;width:16%;height:16%}.klk .plein::after{left:4%;top:4%;width:92%;height:92%;background:none;box-shadow:inset 0 0 0 calc(var(--c,60px)*.085) var(--ro)}
+.klk .but:hover::after{transform:scale(1.35)}.klk .plein:hover::after{transform:none;background:#e4472b55}
+.kl-reversi .klk .but::after{background:#f6d27e;opacity:.85}
+.kl-moulin .klk .but::after{background:var(--ro);left:30%;top:30%;width:40%;height:40%;box-shadow:0 0 0 calc(var(--c,60px)*.05) var(--cr)}
+/* quatre à la suite : on vise une colonne, le trou visé s'allume */
+.kl-quatre .klb{box-shadow:0 0 0 7px var(--no)}.kl-quatre .klk .but::after{left:34%;top:34%;width:32%;height:32%;background:var(--cr);opacity:.9}.kl-quatre .klm i{display:none}.kl-quatre .klm .gagne{display:block;z-index:3}.kl-quatre .klm{z-index:3;pointer-events:none}.kl-quatre .klm .gagne::after{left:9%;top:9%;right:9%;bottom:9%;box-shadow:0 0 0 calc(var(--c,60px)*.07) var(--cr)}.kl-quatre .klk{z-index:4}
+/* la bataille navale */
+.kl-navale .klz{grid-auto-flow:column;gap:0 34px;justify-content:center;color:var(--cr)}.kl-navale .klz.haute{grid-auto-flow:row;align-content:center;gap:10px}.klz figure{margin:0}.klz figcaption{font-weight:800;font-size:20px;line-height:1;padding-bottom:12px}
+.kl-navale .klb{box-shadow:0 0 0 5px var(--no)}.klz.moi figure:first-child .klb{box-shadow:0 0 0 5px var(--no),0 0 0 10px var(--ja)}.kl-navale .klm .der{background:none;box-shadow:inset 0 0 0 calc(var(--c,40px)*.09) var(--ja)}.kl-navale .klm{z-index:1;pointer-events:none}.kl-navale .klk{z-index:2}
+.klk .tir:hover{background:#f3b32a99}.klk .tir:hover::after{content:'';position:absolute;left:20%;top:20%;width:60%;height:60%;border-radius:50%;box-shadow:inset 0 0 0 3px var(--no)}
+.klp.bat{transition:none}.klp.coule{filter:grayscale(.7) brightness(.8)}.klp.bat.sel svg{outline:4px solid var(--ja);outline-offset:-1px}.place .klk button{cursor:pointer}.place .klb.fixe{opacity:.8}.klatt .duo2{position:static;width:min(560px,46vw);height:56vh}
+.klmer{position:absolute;z-index:1;font-weight:800;font-size:22px;line-height:1;color:var(--cr);pointer-events:none;white-space:nowrap;transform:translate(-50%,-150%)}
+@media(min-width:821px){html:is([data-monde=echecs],[data-monde=dames],[data-monde=reversi],[data-monde=quatre],[data-monde=moulin],[data-monde=navale]):is([data-scene=jeu],[data-scene=fin]) #dit{left:12px;top:calc(var(--h) + 128px);bottom:auto;width:calc(clamp(286px,25vw,400px) - 24px);max-width:none;box-shadow:0 0 0 5px var(--cr)}html:is([data-monde=echecs],[data-monde=dames],[data-monde=reversi],[data-monde=quatre],[data-monde=moulin],[data-monde=navale]) #dit::before{display:none}}
+@media(min-width:821px) and (max-height:640px){.klj{min-height:58px;grid-template-columns:48px minmax(0,1fr)}.klj .te,.klordi{width:48px;height:48px}.kle{min-height:60px}.klno{font-size:15px}}
+/* le téléphone : l'autre en haut, le plateau, puis soi */
+@media(max-width:820px){.kl{display:flex;flex-direction:column;padding-top:calc(var(--h) + env(safe-area-inset-top))}.klc{display:contents}
+ #klh{order:1}.klz{order:2;flex:1 1 0;width:auto;margin:14px 14px}#klq{order:3}.klt2{order:4;background:var(--cr);padding:10px 14px calc(8px + env(safe-area-inset-bottom));gap:4px}.klno{display:none}
+ .klx{position:absolute;z-index:3;right:12px;top:calc(var(--h) + env(safe-area-inset-top) - 52px);min-height:44px;padding:0;right:calc(max(14px,1.8vw) + 168px)}.klx .klbt{background:var(--cr);padding:0 10px;text-decoration:none;font-size:15px}.klx b{display:none}
+ .klj{min-height:56px;grid-template-columns:44px minmax(0,1fr);padding:5px 14px 5px 8px;gap:0 10px}.klj .te,.klordi{width:44px;height:44px}.klj b{font-size:18px}.klj small{font-size:14px;min-height:19px}.kln{font-size:34px}.klj .chrono,.klt{font-size:24px}.klpr{height:18px}.klpr svg{height:18px;flex-basis:16px}
+ .kle{min-height:64px}.kle h1{font-size:26px}.kle p{font-size:15.500px;margin-top:4px}.kla .btn{flex:1;font-size:17px;padding:4px 10px 6px;min-height:52px}.klz .p3d{left:-14px;right:-14px;top:-14px;bottom:-14px}
+ .kl-navale .klz{margin:8px 14px}.klz figcaption{font-size:16px;padding-bottom:9px}.klmer{font-size:16px}.klatt .duo2{width:80vw;height:40vh}}
+@media(max-width:820px) and (max-height:620px){.kle p{display:none}.kle{min-height:28px}}
+/* la télé et sa manette */
+[data-tele=ecran] .kl{height:720px;margin-top:0;grid-template-columns:360px 1fr}[data-tele=ecran] .klj{min-height:104px;grid-template-columns:84px minmax(0,1fr)}[data-tele=ecran] .klj .te,[data-tele=ecran] .klordi{width:84px;height:84px}[data-tele=ecran] .klj b{font-size:29px}[data-tele=ecran] .klj small{font-size:19px}[data-tele=ecran] .klj .chrono,[data-tele=ecran] .klt{font-size:32px}[data-tele=ecran] .kle h1{font-size:44px}[data-tele=ecran] .kle p{font-size:22px}[data-tele=ecran] .klno{font-size:21px}
+[data-tele=ecran] .kla button{display:none}
+html[data-tele=ecran]:is([data-monde=echecs],[data-monde=dames],[data-monde=reversi],[data-monde=quatre],[data-monde=moulin],[data-monde=navale]):is([data-scene=jeu],[data-scene=fin]) #dit{left:12px;width:336px;top:206px}
+[data-tele=manette] .klx{display:none}
+@media(prefers-reduced-motion:reduce){.klp,.klp svg,.klm i::after{transition:none!important;animation:none!important}}
+/* les affiches qui bougent */
+.affiche .a-cavale{transform-origin:150px 330px;animation-name:cavale;animation-duration:3.600s}@keyframes cavale{0%,55%,100%{transform:none}66%{transform:translateY(-26px) rotate(-7deg)}80%{transform:translateY(4px) rotate(2deg)}}
+.affiche .a-rafle{animation-name:rafle;animation-duration:3.200s}@keyframes rafle{0%,20%{transform:none}45%{transform:translate(50px,-86px)}70%,100%{transform:translate(100px,0)}}
+.affiche .a-vire{transform-origin:150px 150px;animation-name:vire;animation-duration:3.600s}@keyframes vire{0%,40%,100%{transform:none}50%{transform:scaleX(.05)}60%,90%{transform:none}}
+.affiche .a-chute{animation-name:chute;animation-duration:3.200s}@keyframes chute{0%{transform:translateY(-190px)}38%{transform:none}48%{transform:translateY(-14px)}56%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.affiche .a-houle{animation-name:houle;animation-duration:4s}@keyframes houle{50%{transform:translateX(-22px) translateY(5px)}}
+
+/* un damier avale son titre : ces affiches ont leur légende sur une bande d'encre */
+.jeu:is([data-v=echecs],[data-v=dames],[data-v=reversi],[data-v=quatre],[data-v=moulin],[data-v=navale]) .cad b,.mini:is([data-v=echecs],[data-v=dames],[data-v=reversi],[data-v=quatre],[data-v=moulin],[data-v=navale]) b{left:0;right:0;bottom:0;background:var(--no);color:var(--cr);padding:13px 18px 15px}.mini:is([data-v=echecs],[data-v=dames],[data-v=reversi],[data-v=quatre],[data-v=moulin],[data-v=navale]) b{padding:9px 6px 11px 12px}
+.klbt em{display:none}.klbt i{font-style:normal}
+/* au téléphone, le bouton de vue prend la place du code, qui se retrouve dans le salon */
+@media(max-width:820px){html:is([data-monde=echecs],[data-monde=dames],[data-monde=reversi],[data-monde=quatre],[data-monde=moulin],[data-monde=navale])[data-scene=jeu] .haut .codeh{display:none}.klbt em{display:inline;font-style:normal}.klbt i{display:none}}
+@media(max-width:400px){.klx{right:calc(max(14px,1.8vw) + 146px)}.klx .klbt{padding:0 8px;font-size:14px}}
