@@ -45,7 +45,7 @@ const ECLAIRS=(()=>{
   return(n,nv)=>{const T=shuffle(F(nv));return Array.from({length:n},(_,i)=>T[i%T.length]())}
 })();
 const MISES=[50,100,200,300];
-JEUX.mega={n:'Le méga quiz',qui:'Dès 2 joueurs · 15 à 30 min',min:2,tous:['question','niveau','choix','vote','mise'],
+JEUX.mega={n:'Le méga quiz',qui:'Dès 2 joueurs · 15 à 30 min',min:2,inconnus:true,optsInconnus:{son:'tous'},tous:['question','niveau','choix','vote','mise'],
   d:'Quiz, blind test, rapidité, mises : tout s’enchaîne. Et le meilleur finit seul contre tous.',
   regles:'Vous votez d’abord pour le niveau : Nul, Lambda ou Génie. Puis l’ascenseur monte, et chaque étage a son jeu : grand quiz, thèmes au choix, blind test, rapidité et mises. Les points s’additionnent, et en finale, celui qui en a le plus affronte tous les autres.',
   opts:{format:'complet',musique:'oui',son:'tous'},
@@ -96,7 +96,7 @@ JEUX.mega={n:'Le méga quiz',qui:'Dès 2 joueurs · 15 à 30 min',min:2,tous:['q
     else if(g.ph==='etape')phase('annonce',g.t==='seul'?10000:7500);
     else if(g.ph==='annonce')this.ouvre(h);
     else if(g.ph==='choix'){const r=g.rep[g.ch];g.q=this.tirer(g.C[r?r.v:ri(4)]);g.th=THEMES_QZ[g.q.th];this.poser(h)}
-    else if(g.ph==='vote'){const n=[0,0,0,0];Object.values(g.rep).forEach(r=>n[r.v]++);const m=Math.max(...n),M=h.M;M.theme=g.C[rnd([0,1,2,3].filter(i=>n[i]===m))];M.sous='blindtest';JEUX.blindtest.start(h,{theme:M.theme,n:M.court?4:6,mode:M.niv===2?'libre':'choix',son:M.son})}
+    else if(g.ph==='vote'){const n=[0,0,0,0];Object.values(g.rep).forEach(r=>n[r.v]++);const m=Math.max(...n),M=h.M;M.theme=g.C[rnd([0,1,2,3].filter(i=>n[i]===m))];M.sous='blindtest';JEUX.blindtest.start(h,{theme:M.theme,n:M.court?4:6,mode:M.niv===2&&!h.pub?'libre':'choix',son:M.son})}
     else if(g.ph==='mise'){joueurs(h).forEach(p=>g.mises[p.id]=MISES[g.rep[p.id]?g.rep[p.id].v:0]);this.poser(h)}
     else if(g.ph==='marques')this.poser(h);
     else if(g.ph==='question')this.corrige(h);

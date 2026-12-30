@@ -30,6 +30,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 | Pince-sans-rire (qui rit, tombe) | 2 et plus | `jeux/rire.js`, contenu dans `jeux/mots-rire.js` |
 | Tout, un mot, rien (deux équipes) | 4 et plus | `jeux/trois.js`, cartes dans `jeux/mots-trois.js` |
 | Une case en moins (phrases à trous) | 3 et plus, robots admis | `jeux/trous.js`, phrases et cartes dans `jeux/mots-trous.js` |
+| Échecs, dames, reversi, quatre à la suite, le moulin, la bataille navale | 2 (les autres attendent leur tour), ou seul contre l'ordinateur | `jeux/classiques-regles.js` (règles, ordinateur), `jeux/classiques.js` (partie, pendule, tournoi), `jeux/classiques-dessins.js` (plateaux, pièces) et `jeux/classiques-vues.js` (écrans), style dans `classiques.css` |
 | Le mot du soir | seul | `jeux/mot.js`, mots dans `jeux/mots.js` |
 | La frise | seul | `jeux/frise.js`, dates dans `jeux/quiz-questions.js` |
 
@@ -46,6 +47,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - `outils/fins3d.py` tourne les deux cinématiques de fin (`brumeval/fin-loups`, `brumeval/fin-village`) dans ce village. `CINE`, dans `jeux/brumeval-vues.js`, les joue avant l’écran de fin ; `BANDE` cale leurs sons.
 - **Faites vos stands** : le plateau est un huit, décrit une fois pour toutes par `FOIRE.CASES`. Les prix et les loyers se règlent en tête de `jeux/foire.js`, puis `node outils/equilibre-foire.mjs` joue des centaines de parties entre robots et montre les écarts. Le jeu doit garder un nom, un plateau, des cases, des textes et des dessins à lui : ne rien reprendre d’un jeu du commerce.
 - Les stands sont modelés dans `STAND` (`jeux/foire-3d.js`) avec des formes simples, fondues en un seul maillage coloré. La base 3D commune aux jeux de plateau est `plateau3d.js` (mode d’emploi en tête du fichier) ; sans WebGL, ou avec `?plat` dans l’adresse, la foire se joue sur un plateau à plat.
+- **Les grands classiques** : `REGLES` contient, pour chaque jeu, les coups permis, la fin de partie et la note d'une position ; l'ordinateur (`REGLES.penser`, trois niveaux) tourne dans un Worker. L'hôte refuse tout coup qui n'est pas dans `coups()`. `CLASSIQUE(cle, …)` ajoute un jeu à deux sans réécrire la partie commune (pendule, nulle, abandon, forfait après une minute d'absence, le gagnant reste). Après un changement de règle ou de note, `node outils/equilibre-classiques.mjs` fait jouer les niveaux entre eux. Dames : règles françaises, cent cases, prise majoritaire. Aucun nom de marque (Othello, Puissance 4 et Touché-coulé sont évités), dessins originaux.
 - `loup-garou.html` ne fait que renvoyer vers le salon, pour les anciens liens.
 - Loup-garou : le Conteur, la Veilleuse et les loups racontent la partie. Leurs phrases sont dans `conteur.js` (même règle : relancer `outils/voix.py` après un changement), les sons du village dans `sons/brumeval/`, montés par `outils/bruits-brumeval.py`.
 - Croquis : la feuille fait toujours 800 unités de large. Sa hauteur suit l'écran du téléphone qui dessine, tant qu'elle est blanche, et les autres écrans prennent le même format.
@@ -54,6 +56,10 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - `tele/tele.js` et `tele/tele.css` sont **fabriqués** par `outils/tele.mjs`, pour des navigateurs de télé de 2017 et plus. **À refaire après tout changement d'un script ou d'un style**, sinon la télé et les téléphones n'ont plus la même version.
 - Connexion : relais MQTT public d'abord, puis connexion directe (PeerJS).
 - Chiffrement (`CHIF` dans `commun.js`) : tout ce que s'envoient l'hôte et les joueurs est chiffré de bout en bout, et le code n'apparaît pas sur le relais. Il faut donc une page en https (ou localhost). Une personne qui connaît le code peut toujours rejoindre, elle apparaît alors dans la liste des joueurs.
+- **Parties publiques** (`public.js`, mode d’emploi en tête du fichier) : jouer avec des inconnus. Les parties ouvertes s’annoncent sur les relais publics (code, jeu, nombre de joueurs, rien d’autre). Leur code fait 6 caractères, celui d’un salon privé 4, et c’est lui qui met en place les protections : pseudo tiré au sort, ni photo, ni surnom, ni prénom, pas de connexion directe (elle montrerait l’adresse internet), et relecture de tout ce que l’hôte envoie. Un salon privé n’est jamais annoncé.
+- Pour proposer un jeu aux inconnus : `inconnus:true` dans `JEUX`, **seulement si les joueurs ne peuvent s’y envoyer ni texte, ni dessin, ni voix**. `inconnusMax` limite le nombre de joueurs, `optsInconnus` impose des options.
+- Limites des parties publiques : pas de serveur, donc ni modération, ni signalement, ni classement. Une exclusion ne vaut que pour la partie, et quelqu’un qui modifierait l’appli pourrait tenir une partie avec de fausses questions. Les deux relais sont des serveurs d’essai gratuits, sans garantie : à remplacer avant de monétiser.
+- Tout ce qui arrive du réseau passe par `propre()` (`commun.js`), qui retire de quoi fabriquer du HTML. Ne pas envoyer de HTML entre joueurs.
 - **Pas de répétitions** : `VUS` (`salon.js`) retient sur chaque appareil, joueur ou hôte, ce qu'il a déjà vu passer. `VUS.trier` sert d'abord ce qui n'a jamais été vu, puis le plus ancien. Un jeu qui tire un contenu déclare `vu(g)`, la liste `[clé, texte…]` de ce qui est à l'écran.
 - **Ajouter des questions ou des mots** : une ligne de plus dans le bon fichier, au format indiqué en tête. Les questions à quatre réponses sont rangées par thème (`QZ_THEMES`), et une partie pioche dans le plus de thèmes possible. Dans `jeux/mots.js`, ajouter les nouveaux mots à la fin, sinon le mot du jour change pour tout le monde.
 - **Ajouter un jeu à plusieurs** : l'inscrire dans `JEUX` (voir le haut de `salon.js`), avec son affiche dans `affiches.js`, ses couleurs dans `jeux.css` et sa place dans `ORDRE` (`salon.js`) et `vAccueil` (`accueil.js`).
@@ -73,7 +79,7 @@ Une personne ouvre un **salon** et donne le code à 4 lettres (ou le lien). Tout
 - **Les équipes** : `equipes.js`, la base commune des jeux en deux camps (Soleils et Lunes). Mode d'emploi en haut du fichier.
 - **Pince-sans-rire** : cinq numéros, choisis dans `start()`. Les blagues du spectacle de Midi et Minuit (`Q_SPECTACLE`) sont enregistrées : relancer `outils/voix.py` après un changement. Une carte ne part que vers l'écran de la personne qui la lit. Le contenu reste écrit pour nous : ne rien recopier d'un jeu du commerce, ni son nom.
 - **Une case en moins** : une carte est un groupe nominal avec son article, et une phrase doit accepter le masculin, le féminin et le pluriel. `TROU.coller` contracte « de », « à », « que », « sans » et « en » juste avant un trou. Tout est écrit pour nous : ne rien recopier d’un jeu du commerce. Les listes `_A` ne servent que dans le mode « Entre adultes ».
-- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=43" --include=*.js --include=*.html .` montre où il est écrit).
+- À chaque mise en ligne, augmenter le numéro `?v=` partout (`grep -rn "v=45" --include=*.js --include=*.html .` montre où il est écrit).
 
 ## Blind test
 

@@ -214,7 +214,7 @@ Un hibou s’installe sur ton enseigne. Les gens font la queue pour le voir.|or|
   const remplace=(h,a,b)=>{h.g=JSON.parse(JSON.stringify(h.g).split(JSON.stringify(a)).join(JSON.stringify(b)))};
   return{DEPART,RECETTE,FAM,CASES,STANDS,CARTES,cote,le,du,niveau,famille,double,loyer,loyerNu,prixLampe,investi,revente,mesStands,fortune,debut,suivant,agir,pret,voir,remplace,ROBOT}
 })();
-JEUX.foire={n:'Faites vos stands',qui:'De 2 à 8 joueurs · 20 min',min:2,max:8,solo:true,tous:['enchere','quiz'],muetSon:true,brut:true,
+JEUX.foire={n:'Faites vos stands',qui:'De 2 à 8 joueurs · 20 min',min:2,max:8,solo:true,inconnus:true,inconnusMax:4,tous:['enchere','quiz'],muetSon:true,brut:true,
   d:'Monte ta fête foraine et fais payer les visiteurs.',
   regles:'Lance les dés, achète des stands, accroche des ampoules : chaque visiteur te paie l’entrée. Le jour, les stands du soleil rapportent double. La nuit, c’est au tour de ceux de la lune. À la fin, le plus riche emporte la foire.',
   opts:{tours:12,temps:1,quiz:'oui'},
