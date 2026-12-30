@@ -221,4 +221,70 @@ ec4aad5|s|Le Masque de la reine mère Idia||XVIe siècle|1520|Metropolitan Museu
 /* image|nom|dates|qui|f ou h|largeur/hauteur|niveau|explication|crédit */
 const VISAGES=``;
 /* image|nom|ville|pays|latitude|longitude|largeur/hauteur|niveau|gros plan|explication|crédit */
-const MONUMENTS=``;
+const MONUMENTS=`7743160|La tour Eiffel|Paris, France|France|48.858|2.294|1.546|1|28.0,45.0|Construite pour l’Exposition de 1889, elle devait être démontée au bout de vingt ans.|années 1890
+27040e7|Notre-Dame de Paris|Paris, France|France|48.853|2.35|0.763|1|50.0,54.0|Ravagée par un incendie en avril 2019, elle a rouvert en décembre 2024.|Edouard Baldus, années 1860
+d676100|L’Arc de triomphe|Paris, France|France|48.874|2.295|1.282|1|76.0,62.0|Napoléon l’a commandé après Austerlitz, mais il est mort avant de le voir achevé.|Edouard Baldus, années 1860
+a1f069f|Le pont du Gard|Vers-Pont-du-Gard, France|France|43.947|4.535|1.686|1|60.0,38.0|Cet aqueduc romain apportait l’eau à Nîmes depuis une source près d’Uzès.|Edouard Baldus, vers 1861
+19729d2|La cité de Carcassonne|Carcassonne, France|France|43.206|2.364|1.404|1|38.0,50.0|Viollet-le-Duc allait commencer sa grande restauration : voici les remparts juste avant, en 1851.|Gustave Le Gray, 1851
+53d6d83|Le Colisée|Rome, Italie|Italie|41.89|12.492|1.164|1|55.0,35.0|Il pouvait accueillir environ cinquante mille spectateurs.|Jane Martha St. John, 1856
+5a1fe0c|La fontaine de Trevi|Rome, Italie|Italie|41.901|12.483|0.775|1|50.0,62.0|Les pièces jetées dans le bassin sont récoltées et données à une œuvre caritative.|Eugène Constant, vers 1848
+44c8607|La basilique Saint-Pierre|Vatican|Vatican|41.902|12.453|1.272|1|47.0,42.0|C’est la plus grande église du monde. Michel-Ange a dessiné sa coupole.|années 1850
+394dc94|L’Alhambra|Grenade, Espagne|Espagne|37.176|-3.588|1.529|1|70.0,75.0|Ce palais des sultans a été pris par les Rois catholiques en 1492.|John Gregory Crace, 1855
+78b129e|Le Parthénon|Athènes, Grèce|Grèce|37.971|23.727|1.256|1|50.0,80.0|Il servait de poudrière quand un tir vénitien l’a fait exploser, en 1687.|Félix Bonfils, vers 1870
+ed75a9b|Les pyramides de Gizeh|Gizeh, Égypte|Égypte|29.977|31.132|1.391|1|45.0,20.0|La grande pyramide est la seule des Sept Merveilles du monde encore debout.|Francis Frith, 1857
+92f759d|Le Sphinx de Gizeh|Gizeh, Égypte|Égypte|29.975|31.138|1.350|1|32.0,42.0|Ce n’est pas un boulet de Napoléon qui lui a cassé le nez : il manquait déjà bien avant.|Félix Bonfils, XIXe siècle
+1e1d167|Abou Simbel|Nubie, Égypte|Égypte|22.337|31.626|0.813|2|66.0,32.0|Dans les années 1960, on a découpé et remonté le temple plus haut pour le sauver des eaux.|Félix Teynard, vers 1851
+c47c865|Le dôme du Rocher|Jérusalem|Jérusalem|31.778|35.235|1.272|2|33.0,27.0|Achevé vers 691, c’est l’un des plus anciens monuments de l’islam.|Felice Beato, vers 1856
+0fe944f|Persépolis|Chiraz, Iran|Iran|29.935|52.891|1.242|2|85.0,60.0|Alexandre le Grand a incendié cette capitale perse en 330 avant J.-C.|Luigi Pesce, XIXe siècle
+6018989|Le Taj Mahal|Agra, Inde|Inde|27.175|78.042|1.259|1|48.0,35.0|L’empereur Shah Jahan l’a fait bâtir en mémoire de son épouse, Mumtaz Mahal.|XIXe siècle
+8a516ea|Angkor Vat|Siem Reap, Cambodge|Cambodge|13.412|103.867|1.221|1|48.0,32.0|Le plus grand monument religieux du monde figure sur le drapeau du pays.|Emile Gsell, 1866
+4a7967c|Le Grand Canyon|Arizona, États-Unis|États-Unis|36.106|-112.113|0.815|1||Le Colorado l’a creusé sur plus d’un kilomètre et demi de profondeur.|William H. Bell, 1872
+180b970|Les chutes du Niagara|Canada et États-Unis|Canada|43.079|-79.075|1.427|1|38.0,65.0|En 1901, une institutrice de 63 ans les a descendues dans un tonneau. Elle a survécu.|Silas A. Holmes, vers 1855
+96f6960|Chichén Itzá|Yucatán, Mexique|Mexique|20.683|-88.569|1.292|2|50.0,38.0|La cité maya était encore envahie par la jungle quand le Français Désiré Charnay l’a photographiée.|Désiré Charnay, XIXe siècle
+51ae0d9|La tour Saint-Jacques|Paris, France|France|48.858|2.349|0.760|2|46.0,22.0|C’est tout ce qui reste d’une église démolie pendant la Révolution. Des pèlerins en partaient pour Compostelle.|Charles Soulier, vers 1867
+dc51590|Le pont d’Avignon|Avignon, France|France|43.954|4.805|1.412|1|44.0,32.0|La chanson dit qu’on y danse. Les crues du Rhône ont fini par en emporter la plus grande partie.|Edouard Baldus, vers 1864
+a974460|Le palais des Papes|Avignon, France|France|43.951|4.807|1.271|2|32.0,38.0|Au XIVe siècle, les papes ont quitté Rome et vécu ici pendant près de soixante-dix ans.|Edouard Baldus, 1859
+130495e|Les arènes d’Arles|Arles, France|France|43.678|4.631|1.253|2|35.0,25.0|Au Moyen Âge, tout un quartier, avec ses maisons et ses chapelles, s’était installé à l’intérieur.|Edouard Baldus, 1860
+7ba6846|La Maison carrée|Nîmes, France|France|43.838|4.356|1.292|2|15.0,15.0|Ce temple romain a servi de modèle à Thomas Jefferson pour le capitole de Virginie.|Edouard Baldus, 1853
+ac73632|L’arc de triomphe d’Orange|Orange, France|France|44.142|4.805|1.264|3|50.0,20.0|Cet arc romain a servi de tour fortifiée au Moyen Âge.|Edouard Baldus, vers 1864
+1f918d4|La cathédrale de Rouen|Rouen, France|France|49.44|1.095|0.750|2|47.0,30.0|Sa flèche en fonte était encore en chantier. Une fois achevée, elle a été la plus haute du monde pendant quatre ans.|Edmond Bacot, vers 1852
+698cfce|Le fort Saint-Jean|Marseille, France|France|43.295|5.362|1.546|2|28.0,40.0|Il garde l’entrée du Vieux-Port. Une passerelle le relie aujourd’hui au Mucem.|Edouard Baldus, vers 1861
+d69aca6|La mer de Glace|Chamonix, France|France|45.92|6.93|1.025|3|35.0,72.0|Le glacier a beaucoup fondu depuis. Il faut maintenant descendre des centaines de marches pour l’atteindre.|William Henry Fox Talbot, 1852
+12b1ef8|Le mont Blanc|Chamonix, France|France|45.833|6.865|0.597|2|25.0,55.0|En 1861, le photographe Auguste-Rosalie Bisson a suivi cette ascension avec un matériel si lourd qu’il lui fallait une équipe de porteurs.|Auguste-Rosalie Bisson, 1861
+6b39b6b|Le Forum romain|Rome, Italie|Italie|41.892|12.485|2.353|2|58.0,20.0|Abandonné, le cœur de la Rome antique a servi de pâturage. On l’appelait « le champ aux vaches ».|Félix Bonfils, vers 1870
+469d3e1|L’arc de Titus|Rome, Italie|Italie|41.891|12.489|1.304|2|32.0,45.0|Un relief y montre le chandelier à sept branches rapporté du temple de Jérusalem.|Jane Martha St. John, vers 1853
+807d53b|La piazza del Popolo|Rome, Italie|Italie|41.911|12.476|1.289|2|32.0,45.0|Ses deux églises semblent jumelles, mais l’une a un dôme ovale et l’autre un dôme rond.|Eugène Constant, vers 1848
+75f3b49|La place du Capitole|Rome, Italie|Italie|41.893|12.483|1.323|3|48.0,18.0|Michel-Ange a dessiné cette place, et le grand escalier en pente douce qui y monte.|Eugène Constant, vers 1848
+b039ccb|Pompéi|Près de Naples, Italie|Italie|40.749|14.485|1.362|1|55.0,42.0|L’éruption du Vésuve a enseveli la ville en l’an 79. On la fouille encore aujourd’hui.|Firmin-Eugène Le Dien, vers 1853
+c2f73f9|La cathédrale de Milan|Milan, Italie|Italie|45.464|9.192|0.803|2|25.0,55.0|Il a fallu près de six siècles pour l’achever. Elle porte plus de trois mille statues.|Calvert Richard Jones, 1846
+3e7a929|La mosquée-cathédrale de Cordoue|Cordoue, Espagne|Espagne|37.879|-4.779|1.414|2|28.0,25.0|Plus de huit cents colonnes portent ses arcs rayés. Une cathédrale a été bâtie en plein milieu.|XIXe siècle
+bd69e56|La cathédrale Saint-Paul|Londres, Royaume-Uni|Royaume-Uni|51.514|-0.098|0.993|2||Christopher Wren l’a rebâtie après le grand incendie de Londres de 1666.|E. Ryder, XIXe siècle
+10dd927|Trafalgar Square|Londres, Royaume-Uni|Royaume-Uni|51.508|-0.128|1.215|3|24.0,35.0|En 1844, la colonne de l’amiral Nelson était encore en chantier. Les quatre lions sont arrivés en 1867.|William Henry Fox Talbot, 1844
+3d740ed|Le château de Windsor|Windsor, Royaume-Uni|Royaume-Uni|51.484|-0.604|1.182|2|42.0,48.0|Rois et reines d’Angleterre y résident depuis plus de neuf cents ans.|William Henry Fox Talbot, 1841
+28197ce|L’abbaye de Fountains|Yorkshire, Royaume-Uni|Royaume-Uni|54.11|-1.581|1.238|3|24.0,38.0|Le roi Henri VIII l’a fermée en 1539, comme tous les monastères du pays.|Joseph Cundall, années 1850
+68984c0|Le château de Heidelberg|Heidelberg, Allemagne|Allemagne|49.411|8.715|1.248|2|38.0,45.0|Sa cave abrite un tonneau géant de plus de deux cent mille litres.|John Joscelyn Coghill, vers 1855
+fcc2cf4|La cathédrale Saint-Étienne|Vienne, Autriche|Autriche|48.208|16.373|0.815|2|45.0,40.0|Sa flèche dépasse cent trente mètres. Les Viennois la surnomment « Steffl ».|Alois Auer, vers 1853
+67448b1|L’église Saint-Léger de Lucerne|Lucerne, Suisse|Suisse|47.055|8.314|1.244|3|48.0,35.0|Ses deux clochers ont survécu à l’incendie qui a détruit l’église en 1633.|James Knight, vers 1853
+2956745|Le Kremlin|Moscou, Russie|Russie|55.752|37.617|1.222|1|38.0,40.0|Cette photo date de 1852. Tout à gauche, on devine les bulbes de Saint-Basile.|Roger Fenton, 1852
+551ad45|Le temple de Louxor|Louxor, Égypte|Égypte|25.7|32.639|1.258|2|56.0,38.0|L’obélisque de gauche avait un jumeau. Il se dresse depuis 1836 place de la Concorde, à Paris.|Félix Teynard, vers 1851
+9f1d803|La porte sud de Karnak|Karnak, Égypte|Égypte|25.716|32.656|1.266|3|48.0,25.0|Les pharaons ont agrandi le temple de Karnak pendant près de deux mille ans.|Félix Teynard, vers 1851
+0ef4f89|Les colosses de Memnon|Louxor, Égypte|Égypte|25.72|32.61|1.433|2|37.0,25.0|Dans l’Antiquité, l’un des deux « chantait » au lever du soleil, et les voyageurs venaient l’écouter.|Francis Frith, 1857
+c2638a6|Le kiosque de Philae|Assouan, Égypte|Égypte|24.025|32.884|1.497|2|58.0,45.0|Pour l’arracher aux eaux du barrage, on a démonté tout le site et on l’a rebâti sur une île voisine.|Félix Teynard, vers 1851
+d2ee8aa|Le temple d’Edfou|Edfou, Égypte|Égypte|24.978|32.873|1.289|3||Consacré au dieu faucon Horus, c’est l’un des temples les mieux conservés du pays.|Félix Teynard, vers 1851
+8db026e|La citadelle du Caire|Le Caire, Égypte|Égypte|30.029|31.26|1.355|2|50.0,30.0|Dans la cour de la mosquée, une horloge offerte par la France, en remerciement de l’obélisque de la Concorde.|Félix Bonfils, années 1870
+3632028|Le Saint-Sépulcre|Jérusalem|Jérusalem|31.778|35.23|1.232|3|30.0,40.0|Six Églises chrétiennes se partagent le lieu. Deux familles musulmanes en gardent la porte.|John Anthony, années 1860
+9405fde|Baalbek|Plaine de la Bekaa, Liban|Liban|34.007|36.204|1.266|3|50.0,25.0|Ces six colonnes romaines, hautes d’une vingtaine de mètres, sont tout ce qui reste debout du temple de Jupiter.|Maxime Du Camp, 1850
+5a224d5|Les cèdres du Liban|Mont Liban|Liban|34.243|36.048|1.439|2|52.0,62.0|Cet arbre figure sur le drapeau du pays. Les Égyptiens en faisaient venir le bois pour leurs bateaux.|Francis Frith, 1857
+ba19e2a|Le fort d’Agra|Agra, Inde|Inde|27.18|78.021|1.155|3|48.0,32.0|Shah Jahan, le bâtisseur du Taj Mahal, y a fini sa vie prisonnier de son propre fils.|John Murray, années 1850
+62e0eb8|Le mausolée d’Itimad-ud-Daula|Agra, Inde|Inde|27.193|78.031|1.305|3|50.0,40.0|On le surnomme « le petit Taj ». Il est pourtant plus ancien que le grand.|XIXe siècle
+e558666|Le Qutb Minar|Delhi, Inde|Inde|28.524|77.185|0.698|2|50.0,45.0|Ce minaret dépasse soixante-dix mètres. Sa construction a commencé vers l’an 1200.|vers 1858
+be62ab0|La porte Rumi Darwaza|Lucknow, Inde|Inde|26.861|80.916|1.406|3|55.0,30.0|On la surnomme « la porte turque » : elle s’inspirerait d’une porte d’Istanbul.|XIXe siècle
+8bde460|Les grottes d’Elephanta|Près de Bombay, Inde|Inde|18.963|72.931|1.297|3|52.0,20.0|Ces temples dédiés à Shiva sont creusés dans la roche d’une île. On y va en bateau.|XIXe siècle
+b30749b|Darjeeling et l’Himalaya|Darjeeling, Inde|Inde|27.041|88.266|1.366|3|45.0,14.0|Au-dessus des nuages, le Kangchenjunga, troisième plus haut sommet du monde.|XIXe siècle
+65d3523|Le temple de Minakshi|Madurai, Inde|Inde|9.92|78.119|1.224|3|44.0,30.0|Ses tours sont couvertes de milliers de statues peintes de couleurs vives.|Linnaeus Tripe, 1858
+4addd18|La pagode Shwedagon|Rangoun, Birmanie|Birmanie|16.798|96.15|1.330|3|40.0,35.0|Selon la tradition, son grand dôme doré abrite des cheveux du Bouddha.|Linnaeus Tripe, 1855
+49b895f|Le palais royal d’Amarapura|Amarapura, Birmanie|Birmanie|21.9|96.05|1.401|3|57.0,25.0|Peu après cette photo, le roi a déplacé sa capitale à Mandalay, à quelques kilomètres.|Linnaeus Tripe, 1855
+85b349c|La baie de Hong Kong|Hong Kong, Chine|Chine|22.28|114.16|2.427|2||Cette photo a été prise vers 1869. Territoire britannique depuis 1842, la ville est revenue à la Chine en 1997.|John Thomson, vers 1869
+5f784ad|El Capitan|Yosemite, États-Unis|États-Unis|37.734|-119.638|0.772|2||En 2017, Alex Honnold a grimpé seul et sans corde cette paroi de neuf cents mètres.|Carleton E. Watkins, vers 1865
+8ac2377|La vallée de Yosemite|Californie, États-Unis|États-Unis|37.72|-119.65|1.387|2|50.0,30.0|Le président Lincoln l’a protégée dès 1864, avant la création du premier parc national.|Carleton E. Watkins, vers 1872
+17db926|Alcatraz|San Francisco, États-Unis|États-Unis|37.827|-122.423|1.493|2|72.0,48.0|Sur cette photo, c’est encore un fort militaire. La fameuse prison fédérale a ouvert en 1934.|Carleton E. Watkins, 1863`;

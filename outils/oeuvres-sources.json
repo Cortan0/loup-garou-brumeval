@@ -1659,38 +1659,6 @@
 35.0
 ]
 },
-"m|La cascade de Skógafoss|Islande": {
-"t": "File:Iceland nature (10014653484).jpg",
-"lic": "CC BY 2.0",
-"art": "Moyan Brenn from Italy",
-"date": "2014-03-30 13:47",
-"c": [
-0,
-0,
-100,
-95.5
-]
-},
-"m|Le Sphinx de Gizeh|Gizeh, Égypte": {
-"t": "File:Giza, Dahshur and Saqqara - Giza8278.jpg",
-"lic": "CC0",
-"art": "lumoplank",
-"date": "before 10 May 2026",
-"d": [
-82.0,
-30.0
-]
-},
-"m|L’allée des Baobabs|Morondava, Madagascar": {
-"t": "File:Allée de baobab Morondava, Madagasikara.jpg",
-"lic": "CC0",
-"art": "Valimbavaka Rahary",
-"date": "2025-05-10 16:49:16",
-"d": [
-62.0,
-82.0
-]
-},
 "s|Le Penseur|rodin": {
 "t": "met:191811",
 "lic": "CC0",
@@ -1922,51 +1890,1122 @@
 ]
 },
 "m|La tour Eiffel|Paris, France": {
-"t": "File:Eiffel Tower 20051010.jpg",
-"lic": "Public domain",
-"art": "Tognopop",
-"date": "2005-10-10"
-},
-"m|Le Mont-Saint-Michel|Normandie, France": {
-"t": "File:Le Mont-Saint-Michel - Pontorson, France - August 14, 2018 01.jpg",
-"lic": "CC BY 4.0",
-"art": "Giorgio Galeotti",
-"date": "2018-08-14 11:19:36"
-},
-"m|La Chaussée des Géants|Irlande du Nord, Royaume-Uni": {
-"t": "File:20180408 133652 Giants Causeway.jpg",
-"lic": "CC BY 4.0",
-"art": "Bernard Ladenthin",
-"date": "2018-04-08 13:36:52"
-},
-"m|La petite ville de Reine|Îles Lofoten, Norvège": {
-"t": "File:Lofoten - Fischerdorf Reine.jpg",
-"lic": "CC BY 4.0",
-"art": "Ralf Hüsges",
-"date": "Taken on 19 June 2025, 10:12:07"
-},
-"m|La grande mosquée de Djenné|Djenné, Mali": {
-"t": "File:Grand Mosque of Djenne (6863773).jpg",
-"lic": "CC BY 2.0",
-"art": "upyernoz from Haverford, USA",
-"date": "2005-03-19 16:46"
-},
-"m|Le palais des Vents|Jaipur, Inde": {
-"t": "File:Hall Of The Winds (2374765058).jpg",
-"lic": "CC BY 2.0",
-"art": "wonker from London, United Kingdom",
-"date": "2008-03-10 05:58"
-},
-"m|Milford Sound|Île du Sud, Nouvelle-Zélande": {
-"t": "File:Amazing Milford Sound. NZ (24758935924).jpg",
+"t": "met:271707",
 "lic": "CC0",
-"art": "Bernard Spragg. NZ from Christchurch, New Zealand",
-"date": "2016-02-14 07:15"
+"art": "",
+"date": "1890s",
+"quand": "années 1890",
+"c": [
+2.0,
+2.0,
+98.0,
+98.0
+],
+"d": [
+28.0,
+45.0
+]
 },
-"m|Le pont de Brooklyn|New York, États-Unis": {
-"t": "File:DSC00750001 DxO - Flickr - Auslandsoesterreicherflickraccountinhaber.jpg",
-"lic": "CC BY 2.0",
-"art": "Auslandsoesterreicherflickraccountinhaber from NY, NY",
-"date": "Taken on 19 September 2004, 13:32"
+"m|Notre-Dame de Paris|Paris, France": {
+"t": "met:268866",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "1860s",
+"quand": "années 1860",
+"c": [
+2.0,
+2.0,
+98.0,
+96.0
+],
+"d": [
+50.0,
+54.0
+]
+},
+"m|L’Arc de triomphe|Paris, France": {
+"t": "met:268865",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "1860s",
+"quand": "années 1860",
+"c": [
+2.0,
+2.0,
+98.0,
+95.0
+],
+"d": [
+76.0,
+62.0
+]
+},
+"m|La tour Saint-Jacques|Paris, France": {
+"t": "met:265933",
+"lic": "CC0",
+"art": "Charles Soulier",
+"date": "ca. 1867",
+"quand": "vers 1867",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+46.0,
+22.0
+]
+},
+"m|Le pont du Gard|Vers-Pont-du-Gard, France": {
+"t": "met:287339",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "ca. 1861",
+"quand": "vers 1861",
+"c": [
+2.0,
+2.0,
+98.0,
+86.0
+],
+"d": [
+60.0,
+38.0
+]
+},
+"m|La cité de Carcassonne|Carcassonne, France": {
+"t": "met:283107",
+"lic": "CC0",
+"art": "Gustave Le Gray",
+"date": "1851",
+"quand": "1851",
+"c": [
+3.0,
+3.0,
+97.0,
+97.0
+],
+"d": [
+38.0,
+50.0
+]
+},
+"m|Le pont d’Avignon|Avignon, France": {
+"t": "met:287332",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "ca. 1864",
+"quand": "vers 1864",
+"c": [
+3.0,
+2.0,
+97.0,
+85.0
+],
+"d": [
+44.0,
+32.0
+]
+},
+"m|Le palais des Papes|Avignon, France": {
+"t": "met:287335",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "1859 or after",
+"quand": "1859",
+"c": [
+3.0,
+2.0,
+97.0,
+91.0
+],
+"d": [
+32.0,
+38.0
+]
+},
+"m|Les arènes d’Arles|Arles, France": {
+"t": "met:287353",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "before June 1, 1860",
+"quand": "1860",
+"c": [
+3.0,
+2.0,
+97.0,
+92.0
+],
+"d": [
+35.0,
+25.0
+]
+},
+"m|La Maison carrée|Nîmes, France": {
+"t": "met:287344",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "1853",
+"quand": "1853",
+"c": [
+3.0,
+2.0,
+97.0,
+93.0
+],
+"d": [
+15.0,
+15.0
+]
+},
+"m|L’arc de triomphe d’Orange|Orange, France": {
+"t": "met:287328",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "ca. 1864",
+"quand": "vers 1864",
+"c": [
+3.0,
+2.0,
+97.0,
+90.0
+],
+"d": [
+50.0,
+20.0
+]
+},
+"m|La cathédrale de Rouen|Rouen, France": {
+"t": "met:282155",
+"lic": "CC0",
+"art": "Edmond Bacot",
+"date": "1852–54",
+"quand": "vers 1852",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+47.0,
+30.0
+]
+},
+"m|Le fort Saint-Jean|Marseille, France": {
+"t": "met:287363",
+"lic": "CC0",
+"art": "Edouard Baldus",
+"date": "ca. 1861",
+"quand": "vers 1861",
+"c": [
+4.0,
+2.0,
+98.0,
+91.0
+],
+"d": [
+28.0,
+40.0
+]
+},
+"m|La mer de Glace|Chamonix, France": {
+"t": "met:263170",
+"lic": "CC0",
+"art": "William Henry Fox Talbot",
+"date": "1852",
+"quand": "1852",
+"c": [
+31.0,
+22.0,
+68.0,
+69.0
+],
+"d": [
+35.0,
+72.0
+]
+},
+"m|Le mont Blanc|Chamonix, France": {
+"t": "met:283137",
+"lic": "CC0",
+"art": "Auguste-Rosalie Bisson",
+"date": "1861",
+"quand": "1861",
+"c": [
+2.0,
+2.0,
+98.0,
+98.0
+],
+"d": [
+25.0,
+55.0
+]
+},
+"m|Le Colisée|Rome, Italie": {
+"t": "met:287727",
+"lic": "CC0",
+"art": "Jane Martha St. John",
+"date": "1856",
+"quand": "1856",
+"c": [
+3.0,
+2.0,
+90.0,
+97.0
+],
+"d": [
+55.0,
+35.0
+]
+},
+"m|La fontaine de Trevi|Rome, Italie": {
+"t": "met:288400",
+"lic": "CC0",
+"art": "Eugène Constant",
+"date": "1848–52",
+"quand": "vers 1848",
+"c": [
+2.0,
+2.0,
+98.0,
+96.0
+],
+"d": [
+50.0,
+62.0
+]
+},
+"m|Le Forum romain|Rome, Italie": {
+"t": "met:260950",
+"lic": "CC0",
+"art": "Félix Bonfils",
+"date": "ca. 1870s",
+"quand": "vers 1870",
+"c": [
+3.0,
+4.0,
+95.0,
+95.0
+],
+"d": [
+58.0,
+20.0
+]
+},
+"m|L’arc de Titus|Rome, Italie": {
+"t": "met:287970",
+"lic": "CC0",
+"art": "Jane Martha St. John",
+"date": "1853–56",
+"quand": "vers 1853",
+"c": [
+2.0,
+2.0,
+98.0,
+95.0
+],
+"d": [
+32.0,
+45.0
+]
+},
+"m|La piazza del Popolo|Rome, Italie": {
+"t": "met:288398",
+"lic": "CC0",
+"art": "Eugène Constant",
+"date": "1848–52",
+"quand": "vers 1848",
+"c": [
+3.0,
+2.0,
+97.0,
+97.0
+],
+"d": [
+32.0,
+45.0
+]
+},
+"m|La place du Capitole|Rome, Italie": {
+"t": "met:288412",
+"lic": "CC0",
+"art": "Eugène Constant",
+"date": "1848–52",
+"quand": "vers 1848",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+48.0,
+18.0
+]
+},
+"m|La basilique Saint-Pierre|Vatican": {
+"t": "met:268999",
+"lic": "CC0",
+"art": "",
+"date": "1850s",
+"quand": "années 1850",
+"c": [
+3.0,
+3.0,
+97.0,
+95.0
+],
+"d": [
+47.0,
+42.0
+]
+},
+"m|Pompéi|Près de Naples, Italie": {
+"t": "met:629811",
+"lic": "CC0",
+"art": "Firmin-Eugène Le Dien",
+"date": "ca. 1853",
+"quand": "vers 1853",
+"c": [
+3.0,
+3.0,
+95.0,
+95.0
+],
+"d": [
+55.0,
+42.0
+]
+},
+"m|La cathédrale de Milan|Milan, Italie": {
+"t": "met:306253",
+"lic": "CC0",
+"art": "Calvert Richard Jones",
+"date": "1846",
+"quand": "1846",
+"c": [
+8.0,
+10.0,
+92.0,
+95.0
+],
+"d": [
+25.0,
+55.0
+]
+},
+"m|L’Alhambra|Grenade, Espagne": {
+"t": "met:270824",
+"lic": "CC0",
+"art": "John Gregory Crace",
+"date": "1855",
+"quand": "1855",
+"c": [
+4.0,
+4.0,
+96.0,
+94.0
+],
+"d": [
+70.0,
+75.0
+]
+},
+"m|La mosquée-cathédrale de Cordoue|Cordoue, Espagne": {
+"t": "met:263840",
+"lic": "CC0",
+"art": "",
+"date": "1880s–90s",
+"quand": "XIXe siècle",
+"c": [
+4.0,
+4.0,
+96.0,
+96.0
+],
+"d": [
+28.0,
+25.0
+]
+},
+"m|La cathédrale Saint-Paul|Londres, Royaume-Uni": {
+"t": "met:288279",
+"lic": "CC0",
+"art": "E. Ryder",
+"date": "1850s–1910s",
+"quand": "XIXe siècle",
+"c": [
+9.0,
+11.0,
+49.0,
+92.0
+]
+},
+"m|Trafalgar Square|Londres, Royaume-Uni": {
+"t": "met:289387",
+"lic": "CC0",
+"art": "William Henry Fox Talbot",
+"date": "first week of April 1844",
+"quand": "1844",
+"c": [
+5.0,
+6.0,
+95.0,
+95.0
+],
+"d": [
+24.0,
+35.0
+]
+},
+"m|Le château de Windsor|Windsor, Royaume-Uni": {
+"t": "met:306348",
+"lic": "CC0",
+"art": "William Henry Fox Talbot",
+"date": "June 1841",
+"quand": "1841",
+"c": [
+10.0,
+10.0,
+90.0,
+90.0
+],
+"d": [
+42.0,
+48.0
+]
+},
+"m|L’abbaye de Fountains|Yorkshire, Royaume-Uni": {
+"t": "met:291375",
+"lic": "CC0",
+"art": "Joseph Cundall",
+"date": "1850s",
+"quand": "années 1850",
+"c": [
+3.0,
+2.0,
+97.0,
+96.0
+],
+"d": [
+24.0,
+38.0
+]
+},
+"m|Le château de Heidelberg|Heidelberg, Allemagne": {
+"t": "met:269575",
+"lic": "CC0",
+"art": "John Joscelyn Coghill",
+"date": "ca. 1855",
+"quand": "vers 1855",
+"c": [
+3.0,
+3.0,
+97.0,
+94.0
+],
+"d": [
+38.0,
+45.0
+]
+},
+"m|La cathédrale Saint-Étienne|Vienne, Autriche": {
+"t": "met:282222",
+"lic": "CC0",
+"art": "Alois Auer",
+"date": "ca. 1853",
+"quand": "vers 1853",
+"c": [
+8.0,
+8.0,
+92.0,
+86.0
+],
+"d": [
+45.0,
+40.0
+]
+},
+"m|L’église Saint-Léger de Lucerne|Lucerne, Suisse": {
+"t": "met:287912",
+"lic": "CC0",
+"art": "James Knight",
+"date": "1853–56",
+"quand": "vers 1853",
+"c": [
+4.0,
+4.0,
+96.0,
+92.0
+],
+"d": [
+48.0,
+35.0
+]
+},
+"m|Le Parthénon|Athènes, Grèce": {
+"t": "met:262990",
+"lic": "CC0",
+"art": "Félix Bonfils",
+"date": "ca. 1870s",
+"quand": "vers 1870",
+"c": [
+2.0,
+2.0,
+98.0,
+95.0
+],
+"d": [
+50.0,
+80.0
+]
+},
+"m|Le Kremlin|Moscou, Russie": {
+"t": "met:286462",
+"lic": "CC0",
+"art": "Roger Fenton",
+"date": "1852",
+"quand": "1852",
+"c": [
+6.0,
+8.0,
+94.0,
+92.0
+],
+"d": [
+38.0,
+40.0
+]
+},
+"m|Les pyramides de Gizeh|Gizeh, Égypte": {
+"t": "met:271101",
+"lic": "CC0",
+"art": "Francis Frith",
+"date": "1857",
+"quand": "1857",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+45.0,
+20.0
+]
+},
+"m|Le Sphinx de Gizeh|Gizeh, Égypte": {
+"t": "met:261777",
+"lic": "CC0",
+"art": "Félix Bonfils",
+"date": "1860s–70s, printed ca. 1870",
+"quand": "XIXe siècle",
+"c": [
+3.0,
+3.0,
+97.0,
+96.0
+],
+"d": [
+32.0,
+42.0
+]
+},
+"m|Abou Simbel|Nubie, Égypte": {
+"t": "met:285955",
+"lic": "CC0",
+"art": "Félix Teynard",
+"date": "1851–52",
+"quand": "vers 1851",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+66.0,
+32.0
+]
+},
+"m|Le temple de Louxor|Louxor, Égypte": {
+"t": "met:285946",
+"lic": "CC0",
+"art": "Félix Teynard",
+"date": "1851–52",
+"quand": "vers 1851",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+56.0,
+38.0
+]
+},
+"m|La porte sud de Karnak|Karnak, Égypte": {
+"t": "met:261844",
+"lic": "CC0",
+"art": "Félix Teynard",
+"date": "1851–52, printed 1853–54",
+"quand": "vers 1851",
+"c": [
+3.0,
+3.0,
+97.0,
+96.0
+],
+"d": [
+48.0,
+25.0
+]
+},
+"m|Les colosses de Memnon|Louxor, Égypte": {
+"t": "met:271095",
+"lic": "CC0",
+"art": "Francis Frith",
+"date": "1857",
+"quand": "1857",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+37.0,
+25.0
+]
+},
+"m|Le kiosque de Philae|Assouan, Égypte": {
+"t": "met:261889",
+"lic": "CC0",
+"art": "Félix Teynard",
+"date": "1851–52, printed 1853–54",
+"quand": "vers 1851",
+"c": [
+2.0,
+2.0,
+98.0,
+95.0
+],
+"d": [
+58.0,
+45.0
+]
+},
+"m|Le temple d’Edfou|Edfou, Égypte": {
+"t": "met:261877",
+"lic": "CC0",
+"art": "Félix Teynard",
+"date": "1851–52, printed 1853–54",
+"quand": "vers 1851",
+"c": [
+2.0,
+2.0,
+98.0,
+96.0
+]
+},
+"m|La citadelle du Caire|Le Caire, Égypte": {
+"t": "met:263132",
+"lic": "CC0",
+"art": "Félix Bonfils",
+"date": "1870s",
+"quand": "années 1870",
+"c": [
+3.0,
+3.0,
+97.0,
+92.0
+],
+"d": [
+50.0,
+30.0
+]
+},
+"m|Le dôme du Rocher|Jérusalem": {
+"t": "met:631032",
+"lic": "CC0",
+"art": "Felice Beato",
+"date": "1856–57",
+"quand": "vers 1856",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+33.0,
+27.0
+]
+},
+"m|Le Saint-Sépulcre|Jérusalem": {
+"t": "met:270444",
+"lic": "CC0",
+"art": "John Anthony",
+"date": "1860s",
+"quand": "années 1860",
+"c": [
+7.0,
+8.0,
+93.0,
+92.0
+],
+"d": [
+30.0,
+40.0
+]
+},
+"m|Baalbek|Plaine de la Bekaa, Liban": {
+"t": "met:287220",
+"lic": "CC0",
+"art": "Maxime Du Camp",
+"date": "September 15, 1850",
+"quand": "1850",
+"c": [
+28.5,
+20.0,
+72.0,
+71.0
+],
+"d": [
+50.0,
+25.0
+]
+},
+"m|Les cèdres du Liban|Mont Liban": {
+"t": "met:271098",
+"lic": "CC0",
+"art": "Francis Frith",
+"date": "1857",
+"quand": "1857",
+"c": [
+2.0,
+2.0,
+98.0,
+93.0
+],
+"d": [
+52.0,
+62.0
+]
+},
+"m|Persépolis|Chiraz, Iran": {
+"t": "met:652165",
+"lic": "CC0",
+"art": "Luigi Pesce",
+"date": "1840s–60s",
+"quand": "XIXe siècle",
+"c": [
+4.0,
+5.0,
+95.0,
+95.0
+],
+"d": [
+85.0,
+60.0
+]
+},
+"m|Le Taj Mahal|Agra, Inde": {
+"t": "met:264534",
+"lic": "CC0",
+"art": "",
+"date": "1860s–70s",
+"quand": "XIXe siècle",
+"c": [
+4.0,
+4.0,
+93.0,
+96.0
+],
+"d": [
+48.0,
+35.0
+]
+},
+"m|Le fort d’Agra|Agra, Inde": {
+"t": "met:286082",
+"lic": "CC0",
+"art": "John Murray",
+"date": "1850s",
+"quand": "années 1850",
+"c": [
+3.0,
+3.0,
+97.0,
+96.0
+],
+"d": [
+48.0,
+32.0
+]
+},
+"m|Le mausolée d’Itimad-ud-Daula|Agra, Inde": {
+"t": "met:264532",
+"lic": "CC0",
+"art": "",
+"date": "1860s–70s",
+"quand": "XIXe siècle",
+"c": [
+4.0,
+4.0,
+96.0,
+96.0
+],
+"d": [
+50.0,
+40.0
+]
+},
+"m|Le Qutb Minar|Delhi, Inde": {
+"t": "met:287661",
+"lic": "CC0",
+"art": "",
+"date": "1858–61",
+"quand": "vers 1858",
+"c": [
+4.0,
+3.0,
+96.0,
+96.0
+],
+"d": [
+50.0,
+45.0
+]
+},
+"m|La porte Rumi Darwaza|Lucknow, Inde": {
+"t": "met:264551",
+"lic": "CC0",
+"art": "",
+"date": "1860s–70s",
+"quand": "XIXe siècle",
+"c": [
+3.0,
+4.0,
+97.0,
+95.0
+],
+"d": [
+55.0,
+30.0
+]
+},
+"m|Les grottes d’Elephanta|Près de Bombay, Inde": {
+"t": "met:264518",
+"lic": "CC0",
+"art": "",
+"date": "1860s–70s",
+"quand": "XIXe siècle",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+52.0,
+20.0
+]
+},
+"m|Darjeeling et l’Himalaya|Darjeeling, Inde": {
+"t": "met:264523",
+"lic": "CC0",
+"art": "",
+"date": "1860s–70s",
+"quand": "XIXe siècle",
+"c": [
+4.0,
+5.0,
+96.0,
+95.0
+],
+"d": [
+45.0,
+14.0
+]
+},
+"m|Le temple de Minakshi|Madurai, Inde": {
+"t": "met:287282",
+"lic": "CC0",
+"art": "Linnaeus Tripe",
+"date": "January–March 1858",
+"quand": "1858",
+"c": [
+2.0,
+2.0,
+97.0,
+96.0
+],
+"d": [
+44.0,
+30.0
+]
+},
+"m|La pagode Shwedagon|Rangoun, Birmanie": {
+"t": "met:302660",
+"lic": "CC0",
+"art": "Linnaeus Tripe",
+"date": "November 1855",
+"quand": "1855",
+"c": [
+5.0,
+5.0,
+95.0,
+90.0
+],
+"d": [
+40.0,
+35.0
+]
+},
+"m|Le palais royal d’Amarapura|Amarapura, Birmanie": {
+"t": "met:285626",
+"lic": "CC0",
+"art": "Linnaeus Tripe",
+"date": "1 September–21 October 1855",
+"quand": "1855",
+"c": [
+2.0,
+2.0,
+98.0,
+97.0
+],
+"d": [
+57.0,
+25.0
+]
+},
+"m|Angkor Vat|Siem Reap, Cambodge": {
+"t": "met:288198",
+"lic": "CC0",
+"art": "Emile Gsell",
+"date": "1866",
+"quand": "1866",
+"c": [
+5.0,
+5.0,
+96.0,
+87.0
+],
+"d": [
+48.0,
+32.0
+]
+},
+"m|La baie de Hong Kong|Hong Kong, Chine": {
+"t": "met:289319",
+"lic": "CC0",
+"art": "John Thomson",
+"date": "ca. 1869",
+"quand": "vers 1869",
+"c": [
+2.0,
+3.0,
+98.0,
+97.0
+]
+},
+"m|Chichén Itzá|Yucatán, Mexique": {
+"t": "met:286467",
+"lic": "CC0",
+"art": "Désiré Charnay",
+"date": "1857–89",
+"quand": "XIXe siècle",
+"c": [
+3.0,
+2.0,
+97.0,
+95.0
+],
+"d": [
+50.0,
+38.0
+]
+},
+"m|Le Grand Canyon|Arizona, États-Unis": {
+"t": "met:265934",
+"lic": "CC0",
+"art": "William H. Bell",
+"date": "1872",
+"quand": "1872",
+"c": [
+3.0,
+12.0,
+97.0,
+97.0
+]
+},
+"m|El Capitan|Yosemite, États-Unis": {
+"t": "met:259681",
+"lic": "CC0",
+"art": "Carleton E. Watkins",
+"date": "1865–66",
+"quand": "vers 1865",
+"c": [
+3.0,
+3.0,
+97.0,
+97.0
+]
+},
+"m|La vallée de Yosemite|Californie, États-Unis": {
+"t": "met:264904",
+"lic": "CC0",
+"art": "Carleton E. Watkins",
+"date": "ca. 1872, printed ca. 1876",
+"quand": "vers 1872",
+"c": [
+11.0,
+13.0,
+89.0,
+88.0
+],
+"d": [
+50.0,
+30.0
+]
+},
+"m|Alcatraz|San Francisco, États-Unis": {
+"t": "met:264897",
+"lic": "CC0",
+"art": "Carleton E. Watkins",
+"date": "1863, printed ca. 1876",
+"quand": "1863",
+"c": [
+13.0,
+13.0,
+88.0,
+80.0
+],
+"d": [
+72.0,
+48.0
+]
+},
+"m|Les chutes du Niagara|Canada et États-Unis": {
+"t": "met:282057",
+"lic": "CC0",
+"art": "Silas A. Holmes",
+"date": "ca. 1855",
+"quand": "vers 1855",
+"c": [
+4.0,
+8.0,
+95.0,
+92.0
+],
+"d": [
+38.0,
+65.0
+]
 }
 }
