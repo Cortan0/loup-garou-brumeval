@@ -45,7 +45,7 @@ const PLAN=(()=>{
 /* ce que rapporte une réponse : gouttes à celui qui joue, aux autres, et taille du pot */
 const POT=5,GAIN={case:2,autre:1,midi:2,minuit:4,perte:2};
 
-JEUX.couleur={n:'Haut en couleur',qui:'Dès 1 joueur, idéal de 2 à 6 · 10 à 25 min',min:2,solo:true,tous:['question'],brut:true,
+JEUX.couleur={n:'Haut en couleur',qui:'Dès 1 joueur, idéal de 2 à 6 · 10 à 25 min',min:2,solo:true,inconnus:true,inconnusMax:6,tous:['question'],brut:true,
   d:'Un plateau en 3D, six encres à gagner, et ton affiche à imprimer.',
   regles:'Lance les deux dés, choisis ta rue, et réponds juste dans les ateliers pour gagner leurs encres. Tout le monde répond à chaque question : cinq gouttes remplissent un pot et donnent une encre. Quand tu as toutes tes encres, file à la presse. Le premier qui imprime son affiche gagne.',
   opts:{encres:4,niveau:1},
